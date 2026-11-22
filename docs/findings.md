@@ -288,6 +288,33 @@ Benchmark table (held-out CAL, every model):
   footprint came within ~5 cm of the edge.
 - **Physics trim removed** (default off since 2026-10-07): it never trimmed
   nominal futures and only broke the residual-scaling coupling.
+- **Fix A: estimate − NDT pose measures δ** (2026-11-22, new recording, 78
+  nominal + 24 IMU trials, model-free, `ndt_delta_check.py`,
+  `ndt_filter_check.py`, outputs `experiments/analysis/ndt_delta/`).
+  z = EKF estimate − NDT pose at the scan time; z − δ_true = NDT's own error.
+  - Nominal NDT error p99: 0.08 deg heading, 0.06 m lateral (Autoware's own
+    δ p99: 0.31 deg / 0.07 m).
+  - z follows δ until the heading error reaches ~5–7 deg (slope 1.00 on every
+    imu_bias_003, imu_bias_008/007 t1–t2, imu_scale/007, imu_stuck/007 trial;
+    the s1-type case: bias_003 2.3 deg true, z 2.3 deg, NDT "healthy" 100%).
+    Beyond that NDT loses lock and returns ≈ the EKF prior (z ≈ 0–2 deg while
+    δ is 12–180 deg) or stops publishing (gaps up to 53 s).
+  - NDT's NVTL separates the two exactly on this data: every sample with NDT
+    error > 0.5 deg / 0.3 m has NVTL below the nominal minimum (2.79; lost
+    lock ~2.3–2.4, nominal median 3.10); 1 of 34.5 k accurate samples is below.
+  - Filter (same pose_error_filter, step gaps; update with z, R = NDT's
+    nominal error variance, only while NVTL ≥ nominal minimum), error left
+    in the fault window, heading RMS / lateral RMS: ≤ 0.3 deg / ≤ 0.1 m on
+    every trial except imu_stuck (0.1–0.3 deg / 0.5–1.0 m); current δ = 0
+    update 0.7–3.5 deg / 0.04–1.15 m; Autoware 1.2–145 deg / 0.02–8.4 m.
+    Nominal p99 |δ̂ − δ|: 0.07 deg / 0.06 m (current 0.32 deg / 0.07 m; gaps
+    alone 0.54 deg / 2.2 m). Without the NVTL gate A fails (77–133 deg left
+    on goal_012).
+  - Not yet: through `layer2_envelope.py` with Layer 1 (needs the new model),
+    the EKF-gate half of the health weight, R and the gate leave-one-trial-out
+    (R is from truth on nominal; the innovation spread is the truth-free
+    alternative). Holds for IMU faults; a LiDAR fault can make NDT
+    confidently wrong, which the NVTL gate need not catch (fix B).
 
 ## 5. Faults and experiments
 

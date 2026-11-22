@@ -281,7 +281,7 @@ def reference_health(lq, D, cal):
     return w_m * w_p
 
 
-def pose_error_filter(t, e_int, v, w, cal, r_hat=None, mid=False):
+def pose_error_filter(t, e_int, v, w, cal, r_hat=None, mid=False, z=None, R=None):
     """The pose-error estimator of docs/architecture.md (Formal model):
     delta = (psi, x, y), estimate minus truth in the estimate's heading frame.
     Predict with the error dynamics driven by the consistency gaps (process
@@ -293,8 +293,10 @@ def pose_error_filter(t, e_int, v, w, cal, r_hat=None, mid=False):
     vehicle under a stuck gyro); default g_psi, exact when the vehicle itself
     does not turn. mid: evaluate the dynamics at the step's midpoint (gaps
     that cover the interval (t[k-1], t[k]), i.e. per-step gaps); halves the
-    lateral error when the heading error grows fast (stuck gyro). Returns
-    delta and its std."""
+    lateral error when the heading error grows fast (stuck gyro).
+    z, R: a real measurement of delta instead of delta = 0 (fix A: estimate -
+    NDT pose, ndt_delta_check.py), (n, 3) and the (3, 3) noise; rows with
+    w = 0 or a NaN in z are not used. Returns delta and its std."""
     n = len(t)
     bands = cal['bands']
     q = np.array([(drift_band(bands, 3, 'Psi') / 1.96) ** 2 / 3,
@@ -317,7 +319,12 @@ def pose_error_filter(t, e_int, v, w, cal, r_hat=None, mid=False):
                           gl[k] + v[k] * math.sin(psi) - r * x]) * dt
         F = np.array([[1, 0, 0], [v[k] * math.sin(psi) * dt, 1, r * dt], [v[k] * math.cos(psi) * dt, -r * dt, 1]])
         P = F @ P @ F.T + np.diag(q) * dt
-        if w[k] > 0:
+        if z is not None:
+            if w[k] > 0 and np.isfinite(z[k]).all():
+                K = P @ np.linalg.inv(P + R)
+                d = d + K @ (z[k] - d)
+                P = (np.eye(3) - K) @ P
+        elif w[k] > 0:
             K = P @ np.linalg.inv(P + R0 / w[k])
             d = d - K @ d
             P = (np.eye(3) - K) @ P

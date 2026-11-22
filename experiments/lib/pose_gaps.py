@@ -112,3 +112,67 @@ def nominal_window_times(run_dir):
     from st_gat.pipeline.sequence_builder import SequenceBuilder
     frames = read_frames(os.path.join(run_dir, 'rosbag'), goal_id=os.path.basename(os.path.dirname(run_dir)), verbose=False)
     return np.array(compute_window_times(frames, SequenceBuilder._MAX_FRAME_GAP_SEC))
+
+
+# ── Autoware's NDT pose before fusion: EKF - NDT measures delta (fix A) ─────
+NDT_TOPIC = '/localization/pose_estimator/pose_with_covariance'
+NDT_SCALARS = {
+    'nvtl': '/localization/pose_estimator/nearest_voxel_transformation_likelihood',
+    'tp': '/localization/pose_estimator/transform_probability',
+    'iter': '/localization/pose_estimator/iteration_num',
+    'corr': '/localization/pose_estimator/initial_to_result_distance',
+}
+
+
+def read_ndt(bag_dir):
+    """NDT pose (t, x, y, yaw) and its scalars (t, value) on the header clock
+    (sim time, = scan time: what NDT matched, not when it published)."""
+    import rosbag2_py
+    from rclpy.serialization import deserialize_message
+    from rosidl_runtime_py.utilities import get_message
+    r = rosbag2_py.SequentialReader()
+    r.open(rosbag2_py.StorageOptions(uri=bag_dir, storage_id=''), rosbag2_py.ConverterOptions('cdr', 'cdr'))
+    types = {t.name: t.type for t in r.get_all_topics_and_types()}
+    topics = [t for t in [NDT_TOPIC, *NDT_SCALARS.values()] if t in types]
+    if NDT_TOPIC not in topics:
+        raise ValueError(f'{bag_dir}: {NDT_TOPIC} not recorded')
+    r.set_filter(rosbag2_py.StorageFilter(topics=topics))
+    mt = {k: get_message(types[k]) for k in topics}
+    key = {v: k for k, v in NDT_SCALARS.items()}
+    out = {'pose': []} | {k: [] for k in NDT_SCALARS}
+    while r.has_next():
+        k, data, _ = r.read_next()
+        m = deserialize_message(data, mt[k])
+        ts = m.stamp if k != NDT_TOPIC else m.header.stamp
+        t = ts.sec + ts.nanosec * 1e-9
+        if k == NDT_TOPIC:
+            p, q = m.pose.pose.position, m.pose.pose.orientation
+            yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y ** 2 + q.z ** 2))
+            out['pose'].append((t, p.x, p.y, yaw))
+        else:
+            out[key[k]].append((t, float(m.data)))
+    return {k: np.array(v).reshape(-1, 4 if k == 'pose' else 2) for k, v in out.items()}
+
+
+def ndt_delta(B, N, ts=None):
+    """At NDT stamps ts (default: every NDT pose), on the header clock
+    (B = read_bag(..., clock='header')):
+      meas = estimate - NDT, and true = estimate - AWSIM truth, both
+      (psi, x, y) in the estimate's heading frame (step_gaps' convention).
+    true - meas = NDT - truth: NDT's own error, the measurement noise."""
+    nd = N['pose']
+    if ts is None:
+        ts = nd[:, 0]
+    est, gt = B[EST_TOPIC], B[GT_TOPIC]
+    eyaw = np.interp(ts, est[:, 0], np.unwrap(est[:, 3]))
+    exy = np.stack([np.interp(ts, est[:, 0], est[:, c]) for c in (1, 2)], -1)
+    c, s = np.cos(eyaw), np.sin(eyaw)
+
+    def rel(xy, yaw):
+        d = exy - xy
+        return np.stack([wrap(eyaw - yaw), d[:, 0] * c + d[:, 1] * s, -d[:, 0] * s + d[:, 1] * c], -1)
+    meas = rel(np.stack([np.interp(ts, nd[:, 0], nd[:, k]) for k in (1, 2)], -1),
+               np.interp(ts, nd[:, 0], np.unwrap(nd[:, 3])))
+    true = rel(np.stack([np.interp(ts, gt[:, 0], gt[:, k]) for k in (1, 2)], -1),
+               np.interp(ts, gt[:, 0], np.unwrap(gt[:, 3])))
+    return ts, meas, true
