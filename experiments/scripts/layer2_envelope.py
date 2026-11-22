@@ -338,6 +338,9 @@ GAP_SOURCE = 'step'       # filter input: 'step' (default; pose_gaps.py: per-ste
                           # rotating-frame terms (r_hat = the estimate's own yaw rate) and a midpoint step)
                           # or 'head' (the consistency heads' residuals; baseline, layer2_envelope_head/)
 STEP_GATE_Q = 0.999       # step: envelope moves when |delta_hat| exceeds this nominal quantile of the estimate
+REFERENCE = 'pseudo'      # filter update: 'pseudo' (delta = 0, weighted by LiDAR health) or 'ndt'
+                          # (fix A: z = estimate - NDT pose, R = NDT's nominal error, used while
+                          # NVTL >= its nominal minimum; ndt_delta_check.py, findings.md section 4)
 
 
 def step_cal(cal):
@@ -347,17 +350,26 @@ def step_cal(cal):
     return c
 
 
-def apply_estimator(ev, t, e, v, lq, cal, g=None, rh=None):
+def step_filter(t, g, v, lq, D, cal, rh, za=None, nv=None):
+    """The step-input filter with the configured reference update."""
+    if REFERENCE == 'ndt' and za is not None and 'ndt_R' in cal:
+        w = (np.isfinite(nv) & (np.nan_to_num(nv, nan=-np.inf) >= cal['nvtl_min'])).astype(float)
+        return pose_error_filter(t, g, v, w, step_cal(cal), r_hat=rh, mid=True, z=za, R=cal['ndt_R'])
+    return pose_error_filter(t, g, v, reference_health(lq, D, cal), step_cal(cal), r_hat=rh, mid=True)
+
+
+def apply_estimator(ev, t, e, v, lq, cal, g=None, rh=None, za=None, nv=None):
     """Replace the legacy pose-error estimate in ev with the formal-model
     filter (docs/architecture.md). The envelope moves while Layer 1 distrusts
     the state or the estimate is outside the nominal band (I2).
     g: de-biased per-step gaps (GAP_SOURCE 'step'); default the heads' residuals.
-    rh: the estimate's own per-step yaw rate (step: rotating-frame terms)."""
+    rh: the estimate's own per-step yaw rate (step: rotating-frame terms).
+    za, nv: estimate - NDT measurement and NVTL per window (REFERENCE 'ndt')."""
     if ESTIMATOR != 'filter' or lq is None or 'lq_ref' not in cal:
         return ev
     w = reference_health(lq, ev['D'], cal)
     if GAP_SOURCE == 'step' and g is not None:
-        d, sd = pose_error_filter(t, g, v, w, step_cal(cal), r_hat=rh, mid=True)
+        d, sd = step_filter(t, g, v, lq, ev['D'], cal, rh, za, nv)
         bP, bY = cal.get('step_gate', (drift_band(cal['step_bands'], 3, 'Psi'), drift_band(cal['step_bands'], 3, 'Y')))
     else:
         ic = list(cal['int_ch'])
@@ -632,7 +644,9 @@ def build_pool(model, device, args):
                              lq_all[m] if lq_all is not None else None)
         sub = apply_estimator(sub, t_all[m], e[m], v_all[m], lq_all[m] if lq_all is not None else None, cal,
                               g=g_step[0][m] if g_step is not None else None,
-                              rh=g_step[1][m] if g_step is not None else None)
+                              rh=g_step[1][m] if g_step is not None else None,
+                              za=g_step[2][m] if g_step is not None else None,
+                              nv=g_step[3][m] if g_step is not None else None)
         if ev is None:
             ev = {k: np.zeros(len(trial)) for k in sub}
         for k in sub:
@@ -664,14 +678,17 @@ def calibrate_step_gaps(cal, trial, t_all, v_all, lq_all, u, flag, e, args):
     _, files = _trial_ids_for(cfg.CAL_DIR)
     G = np.zeros((len(trial), 3))
     RH = np.zeros(len(trial))
+    ZA = np.full((len(trial), 3), np.nan)
+    NV = np.full(len(trial), np.nan)
+    TRUE = np.zeros((len(trial), 3))
     for tid, fname in enumerate(files):
         m = np.where(trial == tid)[0]
         name = fname[:-4]
         cache = os.path.join(args.output_dir, 'step_gaps', f'{name}.npz')
         if os.path.exists(cache) and not args.no_cache:
             z = np.load(cache)
-            if 'rh' in z:
-                G[m], RH[m] = z['g'], z['rh']
+            if 'za' in z:
+                G[m], RH[m], ZA[m], NV[m], TRUE[m] = z['g'], z['rh'], z['za'], z['nv'], z['true']
                 continue
         run = find_nominal_run(name)
         assert run is not None, name
@@ -680,11 +697,23 @@ def calibrate_step_gaps(cal, trial, t_all, v_all, lq_all, u, flag, e, args):
         B = PG.read_bag(os.path.join(run, 'rosbag'))
         g, true = PG.step_gaps(B, ta)
         rh = PG.step_yaw_rate(B, ta)
+        za, nv = PG.ndt_meas_at(os.path.join(run, 'rosbag'), ta)
         os.makedirs(os.path.dirname(cache), exist_ok=True)
-        np.savez(cache, g=g, true=true, ta=ta, rh=rh)
-        G[m], RH[m] = g, rh
+        np.savez(cache, g=g, true=true, ta=ta, rh=rh, za=za, nv=nv)
+        G[m], RH[m], ZA[m], NV[m], TRUE[m] = g, rh, za, nv, true
     moving = v_all > 1.0
     cal['step_bias'] = G[moving].mean(0)
+    # fix A: NDT's own error (z - delta_true, from truth on nominal calibration
+    # trials only) and the NVTL lock gate (its nominal minimum while moving)
+    okz = moving & np.isfinite(ZA).all(1)
+    if okz.any():
+        err = TRUE[okz] - ZA[okz]
+        err[:, 0] = PG.wrap(err[:, 0])
+        cal['ndt_R'] = np.diag(err.var(0))
+        cal['nvtl_min'] = float(np.nanmin(NV[okz]))
+        print(f"  NDT reference: error std {np.degrees(np.sqrt(cal['ndt_R'][0, 0])):.3f} deg, "
+              f"{np.sqrt(cal['ndt_R'][1, 1]):.3f} / {np.sqrt(cal['ndt_R'][2, 2]):.3f} m; NVTL gate {cal['nvtl_min']:.2f}"
+              f"{'  (used: --reference ndt)' if REFERENCE == 'ndt' else ''}")
     Gd = np.zeros_like(G)
     for tid in np.unique(trial):
         m = trial == tid
@@ -711,8 +740,7 @@ def calibrate_step_gaps(cal, trial, t_all, v_all, lq_all, u, flag, e, args):
     for tid in np.unique(trial):
         m = np.where(trial == tid)[0]
         sub = evidence_state(t_all[m], u[m], flag[m], e[m], v_all[m], cal, lq_all[m])
-        d, _ = pose_error_filter(t_all[m], Gd[m], v_all[m], reference_health(lq_all[m], sub['D'], cal), step_cal(cal),
-                                 r_hat=RH[m], mid=True)
+        d, _ = step_filter(t_all[m], Gd[m], v_all[m], lq_all[m], sub['D'], cal, RH[m], ZA[m], NV[m])
         mags.append(np.abs(d[:, [0, 2]]))
     mags = np.concatenate(mags)
     cal['step_gate'] = (float(np.quantile(mags[:, 0], STEP_GATE_Q)), float(np.quantile(mags[:, 1], STEP_GATE_Q)))
@@ -720,7 +748,7 @@ def calibrate_step_gaps(cal, trial, t_all, v_all, lq_all, u, flag, e, args):
           f"{cal['step_bias'][2]:+.3f} m/s; band at 3 s heading {np.degrees(drift_band(bands, 3, 'Psi')):.2f} deg, "
           f"lateral {drift_band(bands, 3, 'Y'):.2f} m; gate (q{STEP_GATE_Q}) {np.degrees(cal['step_gate'][0]):.2f} deg / "
           f"{cal['step_gate'][1]:.2f} m")
-    return Gd, RH
+    return Gd, RH, ZA, NV
 
 
 # ── nominal floor ───────────────────────────────────────────────────────────
@@ -780,7 +808,10 @@ def process_trial(run_dir, model, device, pool, builder, args):
         B = PG.read_bag(bag)
         g = PG.step_gaps(B, t + tr['t0'])[0] - pool['cal']['step_bias']
         rh = PG.step_yaw_rate(B, t + tr['t0'])
-    ev = apply_estimator(ev, t, e, v, lq, pool['cal'], g=g, rh=rh)
+    za = nv = None
+    if REFERENCE == 'ndt':
+        za, nv = PG.ndt_meas_at(bag, t + tr['t0'])
+    ev = apply_estimator(ev, t, e, v, lq, pool['cal'], g=g, rh=rh, za=za, nv=nv)
     ev['u'] = u
     ev['pchan'] = P
     bag = os.path.join(run_dir, 'rosbag')
@@ -1113,9 +1144,12 @@ def main():
     ap.add_argument('--estimator', choices=['filter', 'legacy'], default='filter')
     ap.add_argument('--gap-source', choices=['head', 'step'], default='step',
                     help="2b filter input: corrected per-step gaps (pose_gaps.py, default) or the consistency heads' residuals")
+    ap.add_argument('--reference', choices=['pseudo', 'ndt'], default='pseudo',
+                    help="2b filter update: delta = 0 weighted by LiDAR health (default) or the estimate - NDT "
+                         "measurement gated on NVTL (fix A)")
     args = ap.parse_args()
-    global ESTIMATOR, GAP_SOURCE
-    ESTIMATOR, GAP_SOURCE = args.estimator, args.gap_source
+    global ESTIMATOR, GAP_SOURCE, REFERENCE
+    ESTIMATOR, GAP_SOURCE, REFERENCE = args.estimator, args.gap_source, args.reference
     os.makedirs(args.output_dir, exist_ok=True)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     model = L2._load_model(args.model, device)

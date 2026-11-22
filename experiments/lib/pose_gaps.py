@@ -126,7 +126,8 @@ NDT_SCALARS = {
 
 def read_ndt(bag_dir):
     """NDT pose (t, x, y, yaw) and its scalars (t, value) on the header clock
-    (sim time, = scan time: what NDT matched, not when it published)."""
+    (sim time, = scan time: what NDT matched, not when it published);
+    'pose_rx': each pose's bag receive time (the Layer 1 window clock)."""
     import rosbag2_py
     from rclpy.serialization import deserialize_message
     from rosidl_runtime_py.utilities import get_message
@@ -139,9 +140,9 @@ def read_ndt(bag_dir):
     r.set_filter(rosbag2_py.StorageFilter(topics=topics))
     mt = {k: get_message(types[k]) for k in topics}
     key = {v: k for k, v in NDT_SCALARS.items()}
-    out = {'pose': []} | {k: [] for k in NDT_SCALARS}
+    out = {'pose': [], 'pose_rx': []} | {k: [] for k in NDT_SCALARS}
     while r.has_next():
-        k, data, _ = r.read_next()
+        k, data, rx = r.read_next()
         m = deserialize_message(data, mt[k])
         ts = m.stamp if k != NDT_TOPIC else m.header.stamp
         t = ts.sec + ts.nanosec * 1e-9
@@ -149,9 +150,13 @@ def read_ndt(bag_dir):
             p, q = m.pose.pose.position, m.pose.pose.orientation
             yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y ** 2 + q.z ** 2))
             out['pose'].append((t, p.x, p.y, yaw))
+            out['pose_rx'].append(rx * 1e-9)
         else:
             out[key[k]].append((t, float(m.data)))
-    return {k: np.array(v).reshape(-1, 4 if k == 'pose' else 2) for k, v in out.items()}
+    rx = np.array(out.pop('pose_rx'))
+    res = {k: np.array(v).reshape(-1, 4 if k == 'pose' else 2) for k, v in out.items()}
+    res['pose_rx'] = rx
+    return res
 
 
 def ndt_delta(B, N, ts=None):
@@ -176,3 +181,26 @@ def ndt_delta(B, N, ts=None):
     true = rel(np.stack([np.interp(ts, gt[:, 0], gt[:, k]) for k in (1, 2)], -1),
                np.interp(ts, gt[:, 0], np.unwrap(gt[:, 3])))
     return ts, meas, true
+
+
+def ndt_meas_at(bag_dir, ta):
+    """Fix A on the Layer 1 window clock: for window times ta (bag receive
+    clock), the estimate - NDT measurement (psi, x, y) of the latest NDT pose
+    received in (previous window, this window], computed at that pose's scan
+    time (ndt_delta), and its NVTL; NaN where none arrived (causal, each NDT
+    pose used once)."""
+    B = read_bag(bag_dir, clock='header')
+    N = read_ndt(bag_dir)
+    ts, meas, _ = ndt_delta(B, N)
+    nv = N['nvtl']
+    nvtl = np.interp(ts, nv[:, 0], nv[:, 1]) if len(nv) else np.full(len(ts), np.nan)
+    rx = N['pose_rx']
+    order = np.argsort(rx)
+    rx, meas, nvtl = rx[order], meas[order], nvtl[order]
+    j = np.searchsorted(rx, ta, side='right') - 1          # latest received at or before ta
+    prev = np.r_[-np.inf, ta[:-1]]
+    ok = (j >= 0) & (rx[np.clip(j, 0, None)] > prev)
+    z = np.full((len(ta), 3), np.nan)
+    q = np.full(len(ta), np.nan)
+    z[ok], q[ok] = meas[j[ok]], nvtl[j[ok]]
+    return z, q

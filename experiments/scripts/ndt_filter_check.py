@@ -90,6 +90,24 @@ def run(x, bias, cal, R, ref, var):
     return d
 
 
+def calibrate(nom):
+    """Nominal step-gap bias (pooled and leave-one-trial-out), drift bands,
+    NDT error variance R and the update references."""
+    moving = [x['v'] > 1.0 for x in nom]
+    gsum = sum(x['g'][m].sum(0) for x, m in zip(nom, moving))
+    gn = sum(int(m.sum()) for m in moving)
+    bias_all = gsum / gn
+    bias_loo = [(gsum - x['g'][m].sum(0)) / (gn - m.sum()) for x, m in zip(nom, moving)]
+    cal = {'bands': bands_from([(x['t'] - x['t'][0], x['g'] - b) for x, b in zip(nom, bias_loo)])}
+    nv = np.concatenate([x['nvtl'][m] for x, m in zip(nom, moving)])
+    tp = np.concatenate([x['tp'][m] for x, m in zip(nom, moving)])
+    noise = np.concatenate([(x['true'] - x['z'])[m] for x, m in zip(nom, moving)])
+    noise = noise[np.isfinite(noise).all(1)]
+    noise[:, 0] = W(noise[:, 0])
+    ref = {'nvtl_min': float(np.nanmin(nv)), 'tp': (float(np.nanquantile(tp, .01)), float(np.nanquantile(tp, .5)))}
+    return bias_all, bias_loo, cal, np.diag(noise.var(0)), ref
+
+
 def main():
     os.makedirs(os.path.join(OUT_DIR, 'cache'), exist_ok=True)
     nom_dirs = [d for c in campaigns('nominal') for d in trial_dirs(c)]
@@ -97,21 +115,9 @@ def main():
     with Pool(4) as p:
         data = dict(p.map(grid_data, nom_dirs + [d for ds in fault_dirs.values() for d in ds], chunksize=1))
     nom = [data[d] for d in nom_dirs if data.get(d) is not None]
-
+    bias_all, bias_loo, cal, R, ref = calibrate(nom)
     moving = [x['v'] > 1.0 for x in nom]
-    gsum = sum(x['g'][m].sum(0) for x, m in zip(nom, moving))
-    gn = sum(int(m.sum()) for m in moving)
-    bias_all = gsum / gn
-    bias_loo = [(gsum - x['g'][m].sum(0)) / (gn - m.sum()) for x, m in zip(nom, moving)]
-    bands = bands_from([(x['t'] - x['t'][0], x['g'] - b) for x, b in zip(nom, bias_loo)])
-    cal = {'bands': bands}
-    nv = np.concatenate([x['nvtl'][m] for x, m in zip(nom, moving)])
-    tp = np.concatenate([x['tp'][m] for x, m in zip(nom, moving)])
-    noise = np.concatenate([(x['true'] - x['z'])[m] for x, m in zip(nom, moving)])
-    noise = noise[np.isfinite(noise).all(1)]
-    noise[:, 0] = W(noise[:, 0])
-    R = np.diag(noise.var(0))
-    ref = {'nvtl_min': float(np.nanmin(nv)), 'tp': (float(np.nanquantile(tp, .01)), float(np.nanquantile(tp, .5)))}
+    bands = cal['bands']
     print(f'{len(nom)} nominal trials; step band at 3 s: heading {np.degrees(LE.drift_band(bands, 3, "Psi")):.2f} deg, '
           f'lateral {LE.drift_band(bands, 3, "Y"):.2f} m; R std {np.degrees(np.sqrt(R[0, 0])):.3f} deg, '
           f'{np.sqrt(R[1, 1]):.3f} / {np.sqrt(R[2, 2]):.3f} m; NVTL gate {ref["nvtl_min"]:.2f}')
