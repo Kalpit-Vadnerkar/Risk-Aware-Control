@@ -88,7 +88,27 @@ DT = 0.1
 R_POS = cfg.POSITION_DISPLACEMENT_RANGE_M
 K_RECENT_CONS = 5        # consistency evidence: forecasts made in the last 0.5 s
 VARIANTS = ['nominal', 'evidence', 'deadreckon']
-ALARMS = VARIANTS + ['evidence_dP']      # evidence_dP: P(evidence) - P(nominal), the risk attributable to the evidence
+ALARMS = VARIANTS + ['evidence_dP', 'evidence_local']
+# evidence_dP: P(evidence) - P(nominal), the risk attributable to the evidence
+# evidence_local: P(evidence) - LOCAL_Q of nominal P(evidence) at the K most similar nominal scenes (model
+#   embedding, other trials): risk above what this kind of place normally shows (local_level)
+LOCAL_Q = 0.95
+
+
+def local_level(Hq, Hn, Pn, k, tq=None, tn=None):
+    """LOCAL_Q quantile of the nominal P among the k nearest nominal windows
+    in the model's scene embedding (excluding the query's own trial when tq
+    is given). The nominal high-P windows are forecast error at a few places
+    (findings.md 4), not geometry, so the level is conditioned on the scene
+    rather than on the map."""
+    out = np.zeros(len(Hq))
+    for i in range(len(Hq)):
+        d = np.linalg.norm(Hn - Hq[i][None], axis=1)
+        if tq is not None:
+            d[tn == tq[i]] = np.inf
+        nn = np.argpartition(d, k)[:k]
+        out[i] = np.quantile(Pn[nn], LOCAL_Q)
+    return out
 OUT_DIR = os.path.join(cfg.ANALYSIS_ROOT, 'layer2_envelope')
 FEATURED = ['imu_scale/goal_007', 'imu_stuck/goal_007', 'imu_bias_008/goal_007',
             'imu_stuck/goal_012', 'imu_bias_003/goal_007', 'imu_bias_008/goal_012',
@@ -892,6 +912,9 @@ def mode_nominal(pool, drivable, map_data, args):
         if (r + 1) % 1000 == 0:
             print(f"  nominal {r + 1}/{len(idx)}")
     P['evidence_dP'] = P['evidence'] - P['nominal']
+    pool['nom_ref'] = (pool['h'][idx], P['evidence'].copy())
+    P['evidence_local'] = P['evidence'] - local_level(pool['h'][idx], pool['h'][idx], P['evidence'], args.k_neighbors,
+                                                      pool['trial'][idx], pool['trial'][idx])
     thr = {v: max(float(np.quantile(P[v], 1 - args.far)), 0.05 if v == 'evidence_dP' else 0.0) for v in ALARMS}
     res = {'n_windows': int(len(idx)), 'far': args.far, 'thresholds': thr,
            'layer1_flag_rate': float(pool['ev']['D'][idx].mean()),
@@ -1010,6 +1033,7 @@ def mode_faults(model, device, pool, drivable, map_data, nominal, args):
             for v in VARIANTS:
                 P[v][r] = out[v]
         P['evidence_dP'] = P['evidence'] - P['nominal']
+        P['evidence_local'] = P['evidence'] - local_level(tr['inf']['h'][idx], *pool['nom_ref'], args.k_neighbors)
         t = tr['t'][idx]
         s = summarize(rel, t, P, tr['ev']['D'][idx], tr['fault_windows'], g['departure'], thr, args.alarm_gap_s)
         summaries.append(s)
@@ -1019,7 +1043,7 @@ def mode_faults(model, device, pool, drivable, map_data, nominal, args):
                        'rm_t': g['gt_t'], 'rm': g['rm'], **{f'P_{v}': P[v] for v in ALARMS}})
         print("  " + "  ".join(f"{k}: {s[k].get('lead_time_s')}" if g['departure'] else
                                f"{k}: {s[k]['in_fault_alarm_rate']}" for k in ALARMS + ['layer1']))
-        if any(rel.startswith(x) for x in FEATURED):
+        if args.plot_all or any(rel.startswith(x) for x in FEATURED):
             plot_timeseries(tr, g, t, idx, P, thr, args)
             plot_filmstrip(tr, g, pool, drivable, map_data, args)
             if rel.startswith(GIF_TRIAL):
@@ -1034,7 +1058,7 @@ def mode_faults(model, device, pool, drivable, map_data, nominal, args):
 
 
 def print_table(summaries):
-    cols = ['layer1', 'nominal', 'evidence', 'evidence_dP', 'deadreckon']
+    cols = ['layer1', 'nominal', 'evidence', 'evidence_dP', 'evidence_local', 'deadreckon']
     print(f"\n{'trial':<46}{'GT dep':>8}" + ''.join(f"{c:>18}" for c in cols))
     for s in summaries:
         if s.get('skipped'):
@@ -1127,6 +1151,8 @@ def plot_timeseries(tr, g, t, idx, P, thr, args):
         a.plot(t, P[v], color=col[v], lw=1.8 if v == 'evidence' else 1, ls='-' if v != 'deadreckon' else '--',
                label=f"{lab[v]} (alarm > {thr[v]:.2f})")
     a.plot(t, P['evidence_dP'], color='#17becf', lw=1.2, label=f"dP = evidence - nominal (alarm > {thr['evidence_dP']:.2f})")
+    a.plot(t, P['evidence_local'], color='#9467bd', lw=1.2, ls='--',
+           label=f"local = evidence - nominal q95 at similar scenes (alarm > {thr['evidence_local']:.2f})")
     a.fill_between(T, 0, 1.05, where=ev['active'] > 0, color='#9467bd', alpha=0.06, step='mid', label='envelope moved')
     a.set_ylim(-0.02, 1.05)
     a.set_ylabel('P(violation\nwithin 3 s)')
@@ -1281,6 +1307,7 @@ def main():
     ap.add_argument('--projection', choices=['hybrid', 'rigid'], default='hybrid',
                     help="2b projection: per-step rotation while the reference is lost, offset only while it "
                          "holds the position (default), or the old rigid rotation of the whole path")
+    ap.add_argument('--plot-all', action='store_true', help='timeseries + filmstrip for every fault trial')
     ap.add_argument('--ndt-channel', action='store_true',
                     help="Layer 1: add the estimate - NDT gap and NDT's lock score (NVTL) as evidence channels")
     args = ap.parse_args()
@@ -1299,6 +1326,8 @@ def main():
     else:
         with open(os.path.join(args.output_dir, 'nominal_floor.json')) as f:
             nominal = json.load(f)
+        sn = np.load(os.path.join(args.output_dir, 'series_nominal.npz'))
+        pool['nom_ref'] = (pool['h'][np.arange(0, len(pool['trial']), args.nominal_stride)], sn['P_evidence'])
     if args.mode in ('faults', 'all'):
         mode_faults(model, device, pool, drivable, map_data, nominal, args)
 

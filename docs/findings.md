@@ -366,6 +366,17 @@ Benchmark table (held-out CAL, every model):
   rule only lowers the threshold (0 m: 0.61, 0.3 m: 0.30, 0.5 m: 0.16 on a
   fresh draw). The tail is forecast error, so the fix is in the forecast or
   in conditioning the threshold on it, not in the geometry.
+  - Tried: a locally conditioned threshold (`evidence_local` = P_evidence −
+    the nominal q95 of P_evidence at the 150 nearest nominal scenes in the
+    model embedding, threshold at 1% nominal: 0.50). Catches all 12, same
+    false-alarm rates, but shorter leads (scale 1.1–2.1 vs 2.7–3.9 s, bias
+    grazes 2.3–2.8 vs 3.3–3.8 s). Not adopted: plain P_evidence at 0.75 stays
+    the method; reported as a baseline column. Final run (hybrid projection,
+    fix A, every trial plotted): `h30_30_ego6/layer2_envelope_nov22_final/`.
+  - Known limit (filmstrips, imu_scale/007): the projection holds the error
+    rate constant over 3 s, so it over-rotates when a scale fault's error
+    stops growing at the end of a turn (true path between forecast and
+    envelope). Direction and alarm are right; the spread is pessimistic.
 
 ## 5. Faults and experiments
 
