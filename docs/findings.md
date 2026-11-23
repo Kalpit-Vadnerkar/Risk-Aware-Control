@@ -310,11 +310,62 @@ Benchmark table (held-out CAL, every model):
     Nominal p99 |δ̂ − δ|: 0.07 deg / 0.06 m (current 0.32 deg / 0.07 m; gaps
     alone 0.54 deg / 2.2 m). Without the NVTL gate A fails (77–133 deg left
     on goal_012).
-  - Not yet: through `layer2_envelope.py` with Layer 1 (needs the new model),
-    the EKF-gate half of the health weight, R and the gate leave-one-trial-out
+  - Through `layer2_envelope.py` (ego_v6 retrained on the new data,
+    `--reference ndt`): lead times ≈ the δ = 0 update on every trial. Fix A
+    improves the estimate, not the alarm: on real departures both filters
+    follow the large error through the gaps.
+  - Not yet: the EKF-gate half of the health weight, R and the gate leave-one-trial-out
     (R is from truth on nominal; the innovation spread is the truth-free
     alternative). Holds for IMU faults; a LiDAR fault can make NDT
     confidently wrong, which the NVTL gate need not catch (fix B).
+- **2b projection: what the envelope draws over the horizon** (2026-11-22,
+  `evidence_bundle`, `--projection hybrid`). True future = estimated future
+  − the pose error at each future step. The old rigid rotation about the
+  current point (rate from the heads' residuals, not the filter) drew the
+  stuck-gyro envelope away from the true path.
+  - Model-free check (actual estimate future, filter δ̂ at t, +3 s endpoint vs
+    truth, moving windows with heading error > 2 deg): no correction 4–21 m
+    on stuck/scale; rigid 5.2–5.9 m stuck, 0.8–1.1 m scale, 0.4–1.0 m bias
+    (worse than none, 0.04–0.2 m: NDT keeps the bias trials' positions right,
+    only the heading label is wrong); hybrid ~2 / 0.2 / 0.03–0.3 m. With the
+    true future δ the decomposition is exact (≤ 0.3 m), so what is left is
+    the rate extrapolation of a fast-growing error.
+  - Rule: while NDT is locked, shift by the current (X, Y) only, until the
+    predicted heading error passes 5 deg (every IMU-trial NDT sample below
+    5 deg was locked; 5–6: 95%, 6–8: 44%, > 12: 0%); then, or when lock is
+    already lost, rotate every step by its own Ψ + rate·τ. Without the 5 deg
+    switch stuck/012 t1–t2 lost their lead (4.1–4.5 → 0.3 s): NDT was still
+    locked but the stuck gyro passes 5 deg within the horizon.
+  - Full pipeline, 12 real departures, evidence lead time old → hybrid:
+    stuck/007 0.5–0.7 → 2.4–2.6 s (the old alarm flickered: P 0.70 → 0.89 →
+    0.18 → 1.0 over 2 s), scale/007 2.1–2.9 → 2.7–3.9 s, stuck/012 4.1–4.5
+    (same), bias_008/007 2.9–4.1 → 2.3–4.2 s. All 12 caught. Nominal
+    thresholds unchanged (0.75 at 1%; P_evidence = P_nominal on nominal).
+    No-departure trials in alarm ≤ 0.06 of fault time, except
+    bias_003/007/t2 (tight corner) 0.15 → 0.11. Outputs
+    `h30_30_ego6/layer2_envelope_nov22_hybrid2/`.
+  - The two bias_003/007 "departures" (t1, t3) are 5 cm grazes at a corner
+    nominal driving passes with +5 cm; Layer 1 alarms 98% of fault time on
+    every bias_003 / bias_008/012 trial (the estimate is 2–5 deg off), the
+    envelope stays quiet: detection without a needed response.
+- **Layer 1 NDT channels add nothing on IMU faults** (2026-11-22,
+  `--ndt-channel`: estimate − NDT gap while locked, −NVTL / silent). CUSUM
+  recalibrated to the same 6 episodes/h (h 17.2 → 20.9); Layer 1 lead times
+  0.0–0.4 s *shorter* on every departure (the larger Bonferroni family and
+  h), envelope results identical. The pose-consistency channels already see
+  IMU faults; the NDT channels would matter for LiDAR / localization faults,
+  none of which are collected. Off by default.
+- **Why nominal P(violation) is high at "tight corners"** (2026-11-22, 7209
+  nominal windows): it is not tight geometry. Of 163 windows whose real
+  future passes within 10 cm of the edge, 2 have P > 0.5. The 134 windows
+  with P > 0.5 have a real margin of +0.45 m (median) but the forecast mean
+  itself is off-road in 59% (forecast endpoint error 1.5 m vs 0.46 m
+  typical; speed 6 vs 4 m/s; mild curves; ~8 locations, traffic-light zones
+  over-represented: benchmark offroad 7% there vs 1.9% overall). 85–90% of
+  the 1% tail has an off-road forecast mean at any violation depth; a depth
+  rule only lowers the threshold (0 m: 0.61, 0.3 m: 0.30, 0.5 m: 0.16 on a
+  fresh draw). The tail is forecast error, so the fix is in the forecast or
+  in conditioning the threshold on it, not in the geometry.
 
 ## 5. Faults and experiments
 
