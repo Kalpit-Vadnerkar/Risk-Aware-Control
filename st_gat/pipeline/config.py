@@ -361,6 +361,11 @@ DATA_TAG = {'bbox_v1': HORIZON_TAG, 'ego_v2': f"{HORIZON_TAG}_ego", 'ego_v3': f"
 # ego-model run never overwrites the canonical, git-tracked results.
 ANALYSIS_ROOT = os.path.join(REPO_ROOT, 'experiments', 'analysis',
                              *([] if GRAPH_FRAME == 'bbox_v1' else [DATA_TAG]))
+# STGAT_ANALYSIS_SUBDIR=<name>: a candidate model's whole analysis chain
+# (outputs AND the reports scripts read from each other) under its own
+# subtree, e.g. a retrained bbox_v1 before promote_model.py.
+if os.environ.get('STGAT_ANALYSIS_SUBDIR'):
+    ANALYSIS_ROOT = os.path.join(ANALYSIS_ROOT, os.environ['STGAT_ANALYSIS_SUBDIR'])
 
 # Candidate lanelets are scoped to this radius around each graph rebuild's
 # centre position before applying route-first sorting (added 2026-08-05 —
@@ -423,6 +428,15 @@ if MULTI_SOURCE:
     # EKF - vehicle yaw rate (rad/s), EKF - wheel speed (m/s)[, pose - vehicle yaw rate, pose - wheel speed]; also predicted
     FEATURE_SIZES['consistency'] = 5 if POSE_PLANAR else (4 if POSE_CONSISTENCY else 2)
     FEATURE_SIZES['loc_quality'] = 2   # log1p(EKF gate Mahalanobis), LiDAR-map transform probability / 10
+# Input ablation (2026-11-22): STGAT_DROP_INPUTS=loc_quality[,..] removes
+# those inputs from the model (training AND inference read this, so a
+# checkpoint loads only with the same setting). loc_quality is Autoware's own
+# NDT/EKF health -- the ablation asks whether Layer 1 needs it.
+DROP_INPUTS = tuple(k for k in os.environ.get('STGAT_DROP_INPUTS', '').split(',') if k)
+STORED_FEATURE_SIZES = dict(FEATURE_SIZES)   # what the extracted data holds (schema hash), dropped or not
+for _k in DROP_INPUTS:
+    assert _k in FEATURE_SIZES and _k not in ('position', 'consistency'), f'cannot drop input {_k!r}'
+    del FEATURE_SIZES[_k]
 
 # ── Schema versioning (added 2026-08-07 — see the ST-GAT pipeline audit in
 # docs/archive/research_notes/) ─────────────────────────────────────────────────────
@@ -452,7 +466,7 @@ def compute_schema_hash() -> str:
     import hashlib
     import json
     payload = {
-        'FEATURE_SIZES':        FEATURE_SIZES,
+        'FEATURE_SIZES':        STORED_FEATURE_SIZES,
         'NODE_FEATURES':        NODE_FEATURES,
         'MAX_GRAPH_NODES':      MAX_GRAPH_NODES,
         'GRAPH_RADIUS_M':       GRAPH_RADIUS_M,

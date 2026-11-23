@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Layer 2 — the safety envelope as specified in docs/architecture.md
-(2026-10-07). Needs a multi-source model (STGAT_GRAPH_FRAME=ego_v4).
+(2026-10-07). Needs a multi-source model (STGAT_GRAPH_FRAME=ego_v6).
 
 Per window (time t, 10 Hz):
 
@@ -15,6 +15,7 @@ Per window (time t, 10 Hz):
                                                           -> HOW MUCH, WHICH WAY
     onset         every channel (consistency, lateral, heading, along-track,
                   speed, traffic-light) -> conformal p-value vs nominal;
+                  [--ndt-channel: estimate - NDT pose gap, NDT lock score] ->
                   Bonferroni-combined into a bounded score u; capped CUSUM on
                   u (h: 1% of nominal windows distrusted, cap 2h); distrust ends
                   when the last 2 s look nominal (scan-count recovery test)
@@ -27,13 +28,15 @@ Per window (time t, 10 Hz):
                   calibration windows nearest in the model's scene embedding
                   (other trials only). [lane-keeping prior: not yet]
 
-  2b evidence growth    while distrusted, integrate from onset:
-                  Psi = int e_yaw dt            (estimated - true heading)
-                  X   = int e_speed dt          (estimated - true along-track)
-                  Y   = int v sin(Psi) dt       (estimated - true lateral)
-                  spread = integrated calibrated band (sigma_e * tau);
-                  every counterfactual is rigidly moved to a sampled true
-                  pose and keeps drifting at the current measured rate.
+  2b evidence growth    pose-error filter on delta = (Psi, X, Y), estimated
+                  minus true pose in the estimate's heading frame: predict
+                  with the per-step gaps (pose_gaps.py), update with the
+                  absolute reference (--reference: delta = 0 weighted by
+                  LiDAR health, or fix A: estimate - NDT pose gated on NVTL).
+                  Projection over the horizon (evidence_bundle): while the
+                  reference holds the position, shift by the current (X, Y);
+                  while it is lost, rotate every step of the path by
+                  Psi + rate * tau (rate = the filter's own error rate).
                   P(violation) therefore grows the longer a fault lasts
                   unmitigated; slowing down slows the lateral growth.
 
@@ -51,7 +54,8 @@ Outputs (cfg.ANALYSIS_ROOT/layer2_envelope/): nominal_floor.json,
 fault_summary.json, per-trial timeseries + filmstrip PNGs, one GIF.
 
 Usage (ROS + venv):
-  STGAT_GRAPH_FRAME=ego_v4 python3 experiments/scripts/layer2_envelope.py [--mode all]
+  STGAT_GRAPH_FRAME=ego_v6 python3 experiments/scripts/layer2_envelope.py --model <ckpt> \
+      --reference ndt [--ndt-channel] [--projection hybrid] --output-dir <dir> [--mode all]
 """
 
 import argparse
@@ -126,6 +130,9 @@ def window_speed(seqs):
 
 CHANNEL_NAMES = ['cons_ekf_yaw', 'cons_ekf_speed', 'cons_pose_yaw', 'cons_pose_along', 'cons_pose_lat',
                  'lateral', 'heading', 'along', 'speed', 'tl_color', 'tl_confidence']
+NDT_CHANNEL_NAMES = ['ndt_gap', 'ndt_lock']
+NDT_CHANNEL = False       # --ndt-channel: add NDT_CHANNEL_NAMES to the Layer 1 evidence
+NDT_HOLD_S = 0.5          # an NDT pose / score is current for this long (NDT runs at ~10 Hz)
 K_RECENT_BEH = 10        # behavioural evidence: forecasts made in the last 1 s
 RECOVERY_W_S = 2.0       # recovery test window
 POS_WINDOW_S = 3.0       # along/lateral pose error: sliding-window integral (see sliding_position_error)
@@ -162,6 +169,35 @@ def evidence_channels(e, comp, series, prev_ok):
     for key in ('velocity_longitudinal', 'traffic_light_color', 'traffic_light_confidence'):
         cols.append(recent_at(series[key], prev_ok, K_RECENT_BEH) if key in series else np.full(N, np.nan))
     return np.stack(cols, 1)
+
+
+def ndt_channels(t, za, nv, cal):
+    """(N, 2) Layer 1 evidence from the NDT pose before fusion (fix A data):
+      ndt_gap   |estimate - NDT pose| per component over its nominal spread
+                (cal['ndt_gap_std']), combined as a root sum of squares; only
+                while NDT is locked (NVTL >= its nominal minimum), else NaN
+                (p = 1: ndt_lock carries that case)
+      ndt_lock  -NVTL (low score = evidence); +inf when NDT has been silent
+                for more than NDT_HOLD_S
+    Both are held for NDT_HOLD_S between NDT poses."""
+    n = len(t)
+    gap = np.full(n, np.nan)
+    lock = np.full(n, np.inf)
+    last_z, last_v, tz, tv = None, None, -np.inf, -np.inf
+    for k in range(n):
+        if k and t[k] - t[k - 1] > 1.0:
+            tz = tv = -np.inf
+        if np.isfinite(nv[k]):
+            last_v, tv = nv[k], t[k]
+        if np.isfinite(za[k]).all():
+            last_z, tz = za[k], t[k]
+        if t[k] - tv <= NDT_HOLD_S:
+            lock[k] = -last_v
+            if last_v >= cal['nvtl_min'] and t[k] - tz <= NDT_HOLD_S:
+                zz = np.array(last_z, float)
+                zz[0] = PG.wrap(zz[0])
+                gap[k] = float(np.sqrt(np.sum((zz / cal['ndt_gap_std']) ** 2)))
+    return np.stack([gap, lock], 1)
 
 
 def pvalues(X, nominal_sorted):
@@ -358,6 +394,22 @@ def step_filter(t, g, v, lq, D, cal, rh, za=None, nv=None):
     return pose_error_filter(t, g, v, reference_health(lq, D, cal), step_cal(cal), r_hat=rh, mid=True)
 
 
+def reference_locked(t, lq, D, cal, nv=None, w_s=0.5):
+    """True while the absolute reference holds the estimate's POSITION: an
+    NDT pose with NVTL >= its nominal minimum in the last w_s (REFERENCE
+    'ndt'), else LiDAR health >= 0.5. Autoware's EKF fuses that pose, so the
+    estimate's path follows the true path and only its heading label is
+    wrong (proj_check: rotating the path then adds 0.4-1 m at +3 s)."""
+    if REFERENCE == 'ndt' and nv is not None and 'nvtl_min' in cal:
+        ok = np.nan_to_num(nv, nan=-np.inf) >= cal['nvtl_min']
+    else:
+        ok = reference_health(lq, np.zeros(len(t)), cal) >= 0.5
+    last = np.full(len(t), -np.inf)
+    for k in range(len(t)):
+        last[k] = t[k] if ok[k] else (last[k - 1] if k else -np.inf)
+    return t - last <= w_s
+
+
 def apply_estimator(ev, t, e, v, lq, cal, g=None, rh=None, za=None, nv=None):
     """Replace the legacy pose-error estimate in ev with the formal-model
     filter (docs/architecture.md). The envelope moves while Layer 1 distrusts
@@ -379,6 +431,12 @@ def apply_estimator(ev, t, e, v, lq, cal, g=None, rh=None, za=None, nv=None):
     ev = dict(ev)
     ev['Psi'], ev['X'], ev['Y'] = d[:, 0], d[:, 1], d[:, 2]
     ev['sPsi'], ev['sX'], ev['sY'] = sd[:, 0], sd[:, 1], sd[:, 2]
+    if GAP_SOURCE == 'step' and g is not None:
+        # the filter's own error rates (0.5 s mean of the de-biased gaps) drive the projection,
+        # not the heads' residuals evidence_state carries
+        sm = lambda a: np.convolve(np.nan_to_num(a), np.ones(5) / 5, 'same')
+        ev['rate_yaw'], ev['rate_spd'] = sm(g[:, 0]), sm(g[:, 1])
+        ev['locked'] = reference_locked(t, lq, ev['D'], cal, nv)
     ev['active'] = moved.astype(float)
     ev['tau'] = np.where(moved, np.maximum(ev['tau'], DT), 0.0)
     return ev
@@ -483,10 +541,30 @@ def nominal_bundle(seq, mu_norm, err_local_draws):
     return ref + (mu_norm[None] + L2._rot(err_local_draws, yaw)) * R_POS
 
 
+PROJECTION = 'hybrid'      # 2b projection of the counterfactuals: 'hybrid' (default) or 'rigid' (pre-2026-11-22)
+PSI_LOCK = math.radians(5.0)   # NDT holds lock below this heading error: every NDT sample of the 24 IMU
+                               # trials with |heading error| < 5 deg had NVTL >= its nominal minimum
+                               # (5-6 deg: 95%, 6-8: 44%, > 12: 0%; ndt_delta caches, 2026-11-22)
+
+
 def evidence_bundle(base, ref, yaw, ev, i, se_rate, rng):
-    """2b: rigid move of every counterfactual to a sampled true pose
-    (estimated - true = Psi, X, Y), continuing to drift at the measured
-    rates. tau == 0 -> unchanged."""
+    """2b: move every counterfactual to a sampled true path (estimated - true
+    = Psi, X, Y). True future = estimated future - the pose error at each
+    future step, so what matters is how the position error evolves:
+      reference locked (ev['locked']): Autoware's EKF keeps fusing the NDT
+        pose, the path is already right and the position error stays where
+        it is -> shift by the current (X, Y) only, until the predicted
+        heading error psi(tau) = Psi + rate * tau passes PSI_LOCK (NDT then
+        loses lock: the stuck gyro passes 5 deg within the horizon);
+      reference lost: the vehicle moves as the estimate thinks, but along a
+        heading that is off by psi(tau) -> every step of the path is rotated
+        by its own psi(tau) and re-accumulated from the corrected current
+        position, plus the along-track drift.
+    rate = the filter's own error rate (apply_estimator). 'rigid' (old):
+    rotate the whole path about the current point by psi(tau).
+    proj_check (model-free, actual estimate future, +3 s endpoint vs truth,
+    moving windows with heading error > 2 deg): stuck 5.2-5.9 -> 2.0-2.3 m,
+    scale 0.8-1.1 -> 0.2 m, bias 0.4-1.0 -> 0.03-0.3 m. tau == 0 -> unchanged."""
     K, T = base.shape[:2]
     if ev['tau'][i] <= 0:
         return base, np.zeros((K, 2)), np.zeros(K)
@@ -500,11 +578,21 @@ def evidence_bundle(base, ref, yaw, ev, i, se_rate, rng):
     u = np.array([math.cos(yaw), math.sin(yaw)])
     n = np.array([-math.sin(yaw), math.cos(yaw)])
     shift = -lat[:, None] * n[None, :] - alo[:, None] * u[None, :]                 # (K,2)
-    drift = -(srate[:, None] * t)[..., None] * u[None, None, :]                   # (K,T,2)
+    hybrid = PROJECTION == 'hybrid' and 'locked' in ev
     rel = base - ref
     c, s_ = np.cos(dpsi), np.sin(dpsi)
-    rot = np.stack([c * rel[..., 0] - s_ * rel[..., 1], s_ * rel[..., 0] + c * rel[..., 1]], -1)
-    return ref + shift[:, None, :] + drift + rot, shift, -psi0
+    if not hybrid:
+        drift = -(srate[:, None] * t)[..., None] * u[None, None, :]               # (K,T,2)
+        rot = np.stack([c * rel[..., 0] - s_ * rel[..., 1], s_ * rel[..., 0] + c * rel[..., 1]], -1)
+        return ref + shift[:, None, :] + drift + rot, shift, -psi0
+    # lost: from now if the reference is lost, else from the first step where the
+    # predicted heading error passes the NDT lock limit (NDT then loses lock)
+    lost = np.abs(dpsi) >= PSI_LOCK if ev['locked'][i] else np.ones((K, T), bool)
+    lost = np.maximum.accumulate(lost, axis=1)
+    inc = np.diff(np.concatenate([np.zeros((K, 1, 2)), rel], 1), axis=1)          # per-step motion
+    rinc = np.stack([c * inc[..., 0] - s_ * inc[..., 1], s_ * inc[..., 0] + c * inc[..., 1]], -1)
+    step = np.where(lost[..., None], rinc - (srate[:, None] * DT)[..., None] * u[None, None, :], inc)
+    return ref + shift[:, None, :] + np.cumsum(step, 1), shift, -psi0
 
 
 def evaluate(seq, mu_norm, h, pool, ev, i, drivable, map_data, rng, args, exclude_trial=None, keep=False):
@@ -576,6 +664,17 @@ def build_pool(model, device, args):
     for tid in np.unique(trial):
         m = np.where(trial == tid)[0]
         t_all[m] = np.arange(len(m)) * DT
+    cal = {}
+    inputs = step_inputs(trial, args) if (GAP_SOURCE == 'step' or NDT_CHANNEL) else None
+    if NDT_CHANNEL:
+        calibrate_ndt(cal, window_speed(seqs), inputs[2], inputs[3], inputs[4])
+        nd = np.zeros((len(trial), 2))
+        for tid in np.unique(trial):
+            m = trial == tid
+            nd[m] = ndt_channels(t_all[m], inputs[2][m], inputs[3][m], cal)
+        Xch = np.concatenate([Xch, nd], 1)
+        print(f"  Layer 1 NDT channels: ndt_gap nominal q99 {np.nanquantile(nd[:, 0], .99):.2f} (NaN {np.isnan(nd[:, 0]).mean():.1%}), "
+              f"NDT silent > {NDT_HOLD_S} s on {np.isinf(nd[:, 1]).mean():.2%} of nominal windows")
     # per-channel nominal references (for fault trials) and leave-one-trial-out
     # p-values for the calibration windows themselves
     ref_all = [np.sort(Xch[~np.isnan(Xch[:, c]), c]) for c in range(Xch.shape[1])]
@@ -587,10 +686,10 @@ def build_pool(model, device, args):
     u, pc = combined_score(Pn)
     flag = (pc < ALPHA_FLAG).astype(float)
     int_ch = (2, 3, 4) if e.shape[1] >= 5 else ((2, 3) if e.shape[1] >= 4 else (0, 1))
-    cal = {'ref': ref_all, 'int_ch': int_ch,
+    cal.update({'ref': ref_all, 'int_ch': int_ch,
            'q90': np.nanquantile(np.abs(e), 0.90, axis=0),
            'q99': np.nanquantile(np.abs(e), 0.99, axis=0),
-           'kappa': float(np.quantile(u, args.kappa_q))}
+           'kappa': float(np.quantile(u, args.kappa_q))})
     # (h is calibrated on distrust episodes per hour below; the cap = 2h only acts above h)
     # h: the lowest threshold giving <= args.max_episodes_per_hour distrust
     # episodes on nominal driving (episodes = runs of S > h merged across the
@@ -636,7 +735,16 @@ def build_pool(model, device, args):
     pool['se_rate'] = cal['q90'][list(int_ch[:2])] / 1.645
     pe = np.array([L2.pose_error(s) for s in seqs[::5]])
     pool['pose_sigma'] = pe.std(0)
-    g_step = calibrate_step_gaps(cal, trial, t_all, v_all, lq_all, u, flag, e, args) if GAP_SOURCE == 'step' else None
+    g_step = calibrate_step_gaps(cal, trial, t_all, v_all, lq_all, u, flag, e, args, inputs) if GAP_SOURCE == 'step' else None
+    if g_step is not None:
+        # the projection's rate is the 0.5 s mean of the de-biased step gaps: its nominal spread
+        sm = np.concatenate([np.stack([np.convolve(np.nan_to_num(g_step[0][m][:, c]), np.ones(5) / 5, 'same')
+                                       for c in (0, 1)], -1)
+                             for m in (np.where(trial == tid)[0] for tid in np.unique(trial))])
+        mv = np.concatenate([v_all[trial == tid] for tid in np.unique(trial)]) > 1.0
+        pool['se_rate'] = np.quantile(np.abs(sm[mv]), 0.90, axis=0) / 1.645
+        print(f"  projection rate noise: {np.degrees(pool['se_rate'][0]):.3f} deg/s, {pool['se_rate'][1]:.3f} m/s "
+              f"(projection: {PROJECTION})")
     ev = None
     for tid in np.unique(trial):
         m = np.where(trial == tid)[0]
@@ -669,12 +777,10 @@ def build_pool(model, device, args):
     return pool
 
 
-def calibrate_step_gaps(cal, trial, t_all, v_all, lq_all, u, flag, e, args):
-    """GAP_SOURCE 'step': per-step gaps for every calibration window (raw
-    bags, cached per trial), de-biased leave-one-trial-out; the step input's
-    drift bands (Q) and the gate for moving the envelope (STEP_GATE_Q nominal
-    quantile of the filter's own estimate, LOO). Returns the de-biased gaps
-    and the estimate's per-step yaw rate."""
+def step_inputs(trial, args):
+    """Per-step gaps, the estimate's yaw rate, estimate - NDT and NVTL, and
+    the true pose error for every calibration window (raw bags, cached per
+    trial in output_dir/step_gaps)."""
     _, files = _trial_ids_for(cfg.CAL_DIR)
     G = np.zeros((len(trial), 3))
     RH = np.zeros(len(trial))
@@ -701,19 +807,40 @@ def calibrate_step_gaps(cal, trial, t_all, v_all, lq_all, u, flag, e, args):
         os.makedirs(os.path.dirname(cache), exist_ok=True)
         np.savez(cache, g=g, true=true, ta=ta, rh=rh, za=za, nv=nv)
         G[m], RH[m], ZA[m], NV[m], TRUE[m] = g, rh, za, nv, true
+    return G, RH, ZA, NV, TRUE
+
+
+def calibrate_ndt(cal, v_all, ZA, NV, TRUE):
+    """fix A: NDT's own error (z - delta_true, from truth on nominal
+    calibration trials only) and the NVTL lock gate (its nominal minimum while
+    moving); the spread of estimate - NDT itself (scale of the ndt_gap channel)."""
+    okz = (v_all > 1.0) & np.isfinite(ZA).all(1)
+    if not okz.any():
+        return
+    err = TRUE[okz] - ZA[okz]
+    err[:, 0] = PG.wrap(err[:, 0])
+    cal['ndt_R'] = np.diag(err.var(0))
+    cal['nvtl_min'] = float(np.nanmin(NV[okz]))
+    zz = ZA[okz].copy()
+    zz[:, 0] = PG.wrap(zz[:, 0])
+    cal['ndt_gap_std'] = zz.std(0)
+    print(f"  NDT reference: error std {np.degrees(np.sqrt(cal['ndt_R'][0, 0])):.3f} deg, "
+          f"{np.sqrt(cal['ndt_R'][1, 1]):.3f} / {np.sqrt(cal['ndt_R'][2, 2]):.3f} m; NVTL gate {cal['nvtl_min']:.2f}"
+          f"{'  (used: --reference ndt)' if REFERENCE == 'ndt' else ''}; estimate - NDT std "
+          f"{np.degrees(cal['ndt_gap_std'][0]):.3f} deg, {cal['ndt_gap_std'][1]:.3f} / {cal['ndt_gap_std'][2]:.3f} m")
+
+
+def calibrate_step_gaps(cal, trial, t_all, v_all, lq_all, u, flag, e, args, inputs=None):
+    """GAP_SOURCE 'step': per-step gaps for every calibration window,
+    de-biased leave-one-trial-out; the step input's drift bands (Q) and the
+    gate for moving the envelope (STEP_GATE_Q nominal quantile of the filter's
+    own estimate, LOO). Returns the de-biased gaps, the estimate's per-step
+    yaw rate, estimate - NDT and NVTL."""
+    G, RH, ZA, NV, TRUE = inputs if inputs is not None else step_inputs(trial, args)
+    if 'nvtl_min' not in cal:
+        calibrate_ndt(cal, v_all, ZA, NV, TRUE)
     moving = v_all > 1.0
     cal['step_bias'] = G[moving].mean(0)
-    # fix A: NDT's own error (z - delta_true, from truth on nominal calibration
-    # trials only) and the NVTL lock gate (its nominal minimum while moving)
-    okz = moving & np.isfinite(ZA).all(1)
-    if okz.any():
-        err = TRUE[okz] - ZA[okz]
-        err[:, 0] = PG.wrap(err[:, 0])
-        cal['ndt_R'] = np.diag(err.var(0))
-        cal['nvtl_min'] = float(np.nanmin(NV[okz]))
-        print(f"  NDT reference: error std {np.degrees(np.sqrt(cal['ndt_R'][0, 0])):.3f} deg, "
-              f"{np.sqrt(cal['ndt_R'][1, 1]):.3f} / {np.sqrt(cal['ndt_R'][2, 2]):.3f} m; NVTL gate {cal['nvtl_min']:.2f}"
-              f"{'  (used: --reference ndt)' if REFERENCE == 'ndt' else ''}")
     Gd = np.zeros_like(G)
     for tid in np.unique(trial):
         m = trial == tid
@@ -797,20 +924,24 @@ def process_trial(run_dir, model, device, pool, builder, args):
     inf = _flatten_series(L2.infer(model, device, L2._SeqList(seqs), args.batch))
     prev_ok = RTC.prev_ok_from_time(t)
     e, Xch = _layer1_raw(inf, seqs, prev_ok)
+    bag = os.path.join(run_dir, 'rosbag')
+    za = nv = None
+    if REFERENCE == 'ndt' or NDT_CHANNEL:
+        za, nv = PG.ndt_meas_at(bag, t + tr['t0'])
+    if NDT_CHANNEL:
+        Xch = np.concatenate([Xch, ndt_channels(t, za, nv, pool['cal'])], 1)
     P = pvalues(Xch, pool['cal']['ref'])
     u, pc = combined_score(P)
     v = window_speed(seqs)
     lq = window_locq(seqs)
     ev = evidence_state(t, u, (pc < ALPHA_FLAG).astype(float), e, v, pool['cal'], lq)
-    bag = os.path.join(run_dir, 'rosbag')
     g = rh = None
     if GAP_SOURCE == 'step':
         B = PG.read_bag(bag)
         g = PG.step_gaps(B, t + tr['t0'])[0] - pool['cal']['step_bias']
         rh = PG.step_yaw_rate(B, t + tr['t0'])
-    za = nv = None
-    if REFERENCE == 'ndt':
-        za, nv = PG.ndt_meas_at(bag, t + tr['t0'])
+    if REFERENCE != 'ndt':
+        za = nv = None
     ev = apply_estimator(ev, t, e, v, lq, pool['cal'], g=g, rh=rh, za=za, nv=nv)
     ev['u'] = u
     ev['pchan'] = P
@@ -1147,9 +1278,15 @@ def main():
     ap.add_argument('--reference', choices=['pseudo', 'ndt'], default='pseudo',
                     help="2b filter update: delta = 0 weighted by LiDAR health (default) or the estimate - NDT "
                          "measurement gated on NVTL (fix A)")
+    ap.add_argument('--projection', choices=['hybrid', 'rigid'], default='hybrid',
+                    help="2b projection: per-step rotation while the reference is lost, offset only while it "
+                         "holds the position (default), or the old rigid rotation of the whole path")
+    ap.add_argument('--ndt-channel', action='store_true',
+                    help="Layer 1: add the estimate - NDT gap and NDT's lock score (NVTL) as evidence channels")
     args = ap.parse_args()
-    global ESTIMATOR, GAP_SOURCE, REFERENCE
-    ESTIMATOR, GAP_SOURCE, REFERENCE = args.estimator, args.gap_source, args.reference
+    global ESTIMATOR, GAP_SOURCE, REFERENCE, PROJECTION, NDT_CHANNEL
+    ESTIMATOR, GAP_SOURCE, REFERENCE, PROJECTION = args.estimator, args.gap_source, args.reference, args.projection
+    NDT_CHANNEL = args.ndt_channel
     os.makedirs(args.output_dir, exist_ok=True)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     model = L2._load_model(args.model, device)
