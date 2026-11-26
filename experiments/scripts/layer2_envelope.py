@@ -394,7 +394,7 @@ GAP_SOURCE = 'step'       # filter input: 'step' (default; pose_gaps.py: per-ste
                           # rotating-frame terms (r_hat = the estimate's own yaw rate) and a midpoint step)
                           # or 'head' (the consistency heads' residuals; baseline, layer2_envelope_head/)
 STEP_GATE_Q = 0.999       # step: envelope moves when |delta_hat| exceeds this nominal quantile of the estimate
-REFERENCE = 'pseudo'      # filter update: 'pseudo' (delta = 0, weighted by LiDAR health) or 'ndt'
+REFERENCE = 'ndt'         # filter update: 'ndt' (default since 2026-11-23) or 'pseudo' (delta = 0, weighted by LiDAR health)
                           # (fix A: z = estimate - NDT pose, R = NDT's nominal error, used while
                           # NVTL >= its nominal minimum; ndt_delta_check.py, findings.md section 4)
 
@@ -1301,9 +1301,9 @@ def main():
     ap.add_argument('--estimator', choices=['filter', 'legacy'], default='filter')
     ap.add_argument('--gap-source', choices=['head', 'step'], default='step',
                     help="2b filter input: corrected per-step gaps (pose_gaps.py, default) or the consistency heads' residuals")
-    ap.add_argument('--reference', choices=['pseudo', 'ndt'], default='pseudo',
-                    help="2b filter update: delta = 0 weighted by LiDAR health (default) or the estimate - NDT "
-                         "measurement gated on NVTL (fix A)")
+    ap.add_argument('--reference', choices=['pseudo', 'ndt'], default='ndt',
+                    help="2b filter update: the estimate - NDT measurement gated on NVTL (fix A, default) or "
+                         "delta = 0 weighted by LiDAR health (pre-2026-11-22)")
     ap.add_argument('--projection', choices=['hybrid', 'rigid'], default='hybrid',
                     help="2b projection: per-step rotation while the reference is lost, offset only while it "
                          "holds the position (default), or the old rigid rotation of the whole path")
