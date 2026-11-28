@@ -72,7 +72,7 @@ from trials import fault_campaigns  # noqa: E402
 
 T = cfg.OUTPUT_SEQ_LEN
 CONFIGS = FA.CONFIGS
-PROPS = ['const', 'h1']
+PROPS = ['const', 'h1', 'h1b']   # h1b: belief-frame scale fix (2026-11-28 follow-up)
 VARS = ['nominal'] + PROPS
 FORECASTERS = FA.FORECASTERS
 OUT_DIR = os.path.join(cfg.ANALYSIS_ROOT, 'h1_error_growth_dev')
@@ -106,7 +106,7 @@ def fit_fault_models(t, g, rh, v, sigma):
     gs, rs = causal_mean(np.nan_to_num(g)), causal_mean(np.nan_to_num(rh))
     valid = (v > 1.0) & ~((g == 0) & (rh == 0))
     out = {'model': np.zeros(n, int), 'b': np.zeros(n), 'km1': np.zeros(n), 's': np.zeros(n),
-           'bic': np.full((n, 3), np.nan), 'n': np.zeros(n, int)}
+           'bic': np.full((n, 3), np.nan), 'n': np.zeros(n, int), 'beta': np.zeros(n), 'a': np.zeros(n)}
     s2 = sigma ** 2
     for i in range(n):
         lo = max(0, i - int(round(FIT_S / DT)) + 1)
@@ -129,6 +129,7 @@ def fit_fault_models(t, g, rh, v, sigma):
             beta = min(float(coef[1]), 0.95)
             km1 = float(np.clip(beta / (1 - beta), *K_MINUS_1))
             out_b_s, out_km1 = float(coef[0]) / (1 - beta), km1
+            out_a, out_beta = float(coef[0]), float(coef[1])
         if w.std() >= OMEGA_ID:
             rss_t = float(((x - x.mean()) ** 2).sum())
             bic[2] = rss_t * sc + 1 * math.log(neff)
@@ -138,6 +139,7 @@ def fit_fault_models(t, g, rh, v, sigma):
             out['model'][i] = m
             if m == 1:
                 out['b'][i], out['km1'][i] = out_b_s, out_km1
+                out['a'][i], out['beta'][i] = out_a, out_beta
             else:
                 out['s'][i] = rs[i]
     return out
@@ -145,6 +147,17 @@ def fit_fault_models(t, g, rh, v, sigma):
 
 def fm_at(fm, i):
     return int(fm['model'][i]), float(fm['b'][i]), float(fm['km1'][i]), float(fm['s'][i])
+
+
+def fmb_at(fm, i):
+    """h1b parameters: (model, a, beta). The forecasts are BELIEF trajectories
+    (trained and run on estimated poses), so their heading change is the
+    estimated r^, and g = a + beta r^ applies to it directly (beta = 1 - 1/k).
+    Only scale is propagated; stuck -> const (a stuck belief cannot turn, so a
+    road-following belief forecast is invalid; the physical runaway needs a
+    closed-loop rollout), bias -> const."""
+    m = int(fm['model'][i])
+    return (1 if m == 1 else 0), float(fm['a'][i]), float(fm['beta'][i])
 
 
 # ── propagation ─────────────────────────────────────────────────────────────
@@ -180,11 +193,17 @@ def psi_profile(model, b, km1, s, psi0, rate_noise, dh, t):
     return None
 
 
-def evidence_bundle_h1(base, ref, yaw, h_past, ev, i, se_rate, rng, fm):
+def evidence_bundle_h1(base, ref, yaw, h_past, ev, i, se_rate, rng, fm, belief=False):
     """layer2_envelope.evidence_bundle with the heading error of each
     counterfactual integrated along its own yaw profile (same draws, same
-    hybrid projection). Bias model -> exactly evidence_bundle."""
-    model, b, km1, s = fm
+    hybrid projection). Bias model -> exactly evidence_bundle.
+    belief=True (h1b): fm = (model, a, beta) from fmb_at; scale only,
+    psi = psi0 + (a + n) t + beta dh_k."""
+    if belief:
+        model, a_, beta_ = fm
+        b, km1, s = a_, beta_, 0.0
+    else:
+        model, b, km1, s = fm
     if model == 0 or ev['tau'][i] <= 0:
         return LE.evidence_bundle(base, ref, yaw, ev, i, se_rate, rng)
     K, T_ = base.shape[:2]
@@ -224,7 +243,7 @@ def energy_score(X, y):
     return float(t1 - 0.5 * np.sqrt(D2).mean())
 
 
-def evaluate(seq, mus, keys, pool, fpool, ev, i, fm, drivable, map_data, rng, args, exclude_trial=None, truth=None):
+def evaluate(seq, mus, keys, pool, fpool, ev, i, fm, drivable, map_data, rng, args, exclude_trial=None, truth=None, fmb=None):
     """FA.evaluate_all for nominal / const / h1 (rng consumed exactly as there)."""
     ref = L2._ref(seq)
     yaw = seq['past'][-1]['yaw']
@@ -254,8 +273,12 @@ def evaluate(seq, mus, keys, pool, fpool, ev, i, fm, drivable, map_data, rng, ar
                 tr2, _sh, _dp = evidence_bundle_h1(base, ref, yaw, h_past, ev, i, pool['se_rate'],
                                                    np.random.default_rng(seed), fm)
                 bundles['h1'] = (tr2, mo)
+            if fmb is not None and fmb[0] == 1:
+                tr3, _sh, _dp = evidence_bundle_h1(base, ref, yaw, h_past, ev, i, pool['se_rate'],
+                                                   np.random.default_rng(seed), fmb, belief=True)
+                bundles['h1b'] = (tr3, mo)
         for v in VARS:
-            src = v if v in bundles else ('const' if v == 'h1' and 'const' in bundles else 'nominal')
+            src = v if v in bundles else ('const' if v in ('h1', 'h1b') and 'const' in bundles else 'nominal')
             if src != v:
                 for suf in ('', '|road', '|obj', '|es'):
                     if f'{c}|{src}{suf}' in out:
@@ -307,7 +330,7 @@ def nominal_fault_models(pool, args):
     smg = np.zeros(len(trial))
     smg[order] = sm
     sigma = float(np.std(smg[moving]))
-    fm = {k: None for k in ('model', 'b', 'km1', 's', 'bic', 'n')}
+    fm = {k: None for k in ('model', 'b', 'km1', 's', 'bic', 'n', 'beta', 'a')}
     for tid in np.unique(trial):
         m = np.where(trial == tid)[0]
         f = fit_fault_models(pool['t_all'][m], Gd[m, 0], RH[m], v[m], sigma)
@@ -340,7 +363,7 @@ def stage_nominal(args, ctx):
         mus = FA.window_mus(seq, pool['pos_mean'][i], fpool['fp']['plan']['mu'][i])
         truth = L2._ref(seq) + fpool['fut'][i] * R_POS
         out = evaluate(seq, mus, FA.window_keys(seq, pool['h'][i], fpool), pool, fpool, pool['ev'], i, fm_at(fm, i),
-                       drivable, map_data, rng, args, exclude_trial=pool['trial'][i], truth=truth)
+                       drivable, map_data, rng, args, exclude_trial=pool['trial'][i], truth=truth, fmb=fmb_at(fm, i))
         for k, x in out.items():
             res.setdefault(k, []).append(x)
         done.append(i)
@@ -405,7 +428,8 @@ def stage_faults(args, ctx):
         wz = GT[:, 6]
         res = {}
         tc = {'true': [], 'const': [], **{f'h1_{f}': [] for f in FORECASTERS + ['oracle']},
-              **{f'h1a_{f}': [] for f in FORECASTERS + ['oracle']}}
+              **{f'h1a_{f}': [] for f in FORECASTERS + ['oracle']},
+              **{f'h1b_{f}': [] for f in FORECASTERS + ['oracle']}}
         wn, wf = [], []
         for r, i in enumerate(idx):
             seq = tr['seqs'][i]
@@ -413,7 +437,7 @@ def stage_faults(args, ctx):
             mus = FA.window_mus(seq, tr['inf']['pos_mean'][i], mu_plan[r])
             truth = np.stack([np.interp(ta + tj, GT[:, 0], GT[:, c]) for c in (1, 2)], -1)
             out = evaluate(seq, mus, FA.window_keys(seq, tr['inf']['h'][i], fpool), pool, fpool, ev, i, fm_at(fm, i),
-                           drivable, map_data, rng, args, truth=truth)
+                           drivable, map_data, rng, args, truth=truth, fmb=fmb_at(fm, i))
             for k, x in out.items():
                 res.setdefault(k, []).append(x)
             # truth-of-error check: mean heading-error profiles, no noise
@@ -432,12 +456,21 @@ def stage_faults(args, ctx):
                 w0 = (dh[4] - dh[0]) / (4 * DT)
                 cf = km1 if mdl == 1 else (-1.0 if mdl == 2 else 0.0)
                 tc[f'h1a_{f}'].append(tc['const'][-1] + cf * (dh - w0 * (tj - tj[0])))
+                # h1b: belief forecasts carry r^ -> beta * dh; the true-yaw column is PHYSICAL w -> (k-1) * dh
+                if mdl == 1:
+                    sl = km1 if f == 'oracle' else fm['beta'][i]
+                    ic = b if f == 'oracle' else fm['a'][i]
+                    tc[f'h1b_{f}'].append(ev['Psi'][i] + ic * tj + sl * dh)
+                elif mdl == 2 and f == 'oracle':
+                    tc[f'h1b_{f}'].append(tc['h1_oracle'][-1])      # physical stuck form on the true yaw
+                else:
+                    tc[f'h1b_{f}'].append(tc['const'][-1])
             w = np.interp(ta + np.arange(-5, T + 1) * DT, GT[:, 0], wz)
             wn.append(w[:6].mean()); wf.append(np.abs(np.convolve(w[6:], np.ones(5) / 5, 'valid')).max())
         t = tr['t'][idx]
         lab = np.array([float(((g['gt_t'] > x) & (g['gt_t'] <= x + T * DT) & (g['rm'] < 0)).any()) for x in t])
         inf_ = np.array([any(w['start'] <= x <= w['end'] for w in tr['fault_windows']) for x in t])
-        rec = {'trial': rel, 't': t, 'D': ev['D'][idx], 'tau': ev['tau'][idx], 'Psi': ev['Psi'][idx],
+        rec = {'trial': rel, 't': t, 't0': tr['t0'], 'D': ev['D'][idx], 'tau': ev['tau'][idx], 'Psi': ev['Psi'][idx],
                'rate_yaw': ev['rate_yaw'][idx], 'fault_windows': tr['fault_windows'], 'in_fault': inf_,
                'departure': g['departure'], 'label_road': lab, 'plan_info': pinfo,
                'true_psi': g['true_psi'][idx], 'true_lat': g['true_lat'][idx],
@@ -450,6 +483,126 @@ def stage_faults(args, ctx):
         print(f"  {len(idx)} windows in {time.time() - t0:.0f} s; departure {g['departure']}; active {act.mean():.1%}; "
               f"models on active: " + ', '.join(f"{n} {np.mean(rec['fm']['model'][act] == k):.0%}"
                                                for k, n in enumerate(MODEL_NAMES)) if act.any() else '', flush=True)
+
+
+# ── stuck: closed-loop rollout check (diagnostic only, not in the pipeline) ──
+
+WHEELBASE = 2.79
+KAPPA_MAX = math.tan(0.6) / WHEELBASE
+
+
+def lookahead(v):
+    return float(np.clip(1.5 * v, 4.0, 15.0))
+
+
+def rollout_stuck(plan_xy, x0, yaw_true0, pos_est0, yaw_est0, s, v_prof, locked, dt=0.01, H=T * DT):
+    """Pure-pursuit tracking of the plan (fixed at the window) with a
+    frozen-yaw estimator: est heading = yaw_est0 + s t (the stuck gyro), est
+    position = the true position (locked: NDT holds position) or dead-reckoned
+    along the est heading (lost). Kinematic bicycle at the recorded speed.
+    Returns est - true heading at t = 0.1 .. 3.0 s and the true heading change."""
+    p, h, pe, he = np.array(x0, float), yaw_true0, np.array(pos_est0, float), yaw_est0
+    seg = np.r_[0.0, np.cumsum(np.hypot(*np.diff(plan_xy, axis=0).T))]
+    out_psi, out_dh = [], []
+    n = int(round(H / dt))
+    k_out = int(round(DT / dt))
+    for k in range(1, n + 1):
+        tk = k * dt
+        v = float(np.interp(tk, np.arange(len(v_prof)) * DT, v_prof))
+        L = lookahead(v)
+        q = pe if not locked else p
+        j = int(np.argmin(np.hypot(*(plan_xy - q).T)))
+        tgt_s = seg[j] + L
+        tx, ty = np.interp(tgt_s, seg, plan_xy[:, 0]), np.interp(tgt_s, seg, plan_xy[:, 1])
+        alpha = math.atan2(ty - q[1], tx - q[0]) - he
+        kappa = float(np.clip(2 * math.sin(alpha) / L, -KAPPA_MAX, KAPPA_MAX))
+        h += v * kappa * dt
+        p = p + v * dt * np.array([math.cos(h), math.sin(h)])
+        he += s * dt
+        if not locked:
+            pe = pe + v * dt * np.array([math.cos(he), math.sin(he)])
+        if k % k_out == 0:
+            out_psi.append(he - h)
+            out_dh.append(h - yaw_true0)
+    return np.array(out_psi), np.array(out_dh)
+
+
+def stage_stuck_rollout(args):
+    tj = np.arange(1, T + 1) * DT
+    res = {'note': 'diagnostic only (development data): does a simple closed loop with a frozen-yaw estimator '
+                   'reproduce the true heading-error runaway under a stuck gyro? Not used in the pipeline.',
+           'lookahead': 'clip(1.5 v, 4, 15) m', 'kappa_max': KAPPA_MAX, 'trials': {}}
+    allp = {k: [] for k in ('true', 'const', 'h1_oracle', 'roll_locked', 'roll_lost')}
+    for p in sorted(glob.glob(os.path.join(args.output_dir, 'faults', 'imu_stuck__*.pkl'))):
+        with open(p, 'rb') as f:
+            r = pickle.load(f)
+        if r.get('skipped'):
+            continue
+        run = os.path.join(L2.DATA_DIR, r['trial'])
+        B = PG.read_bag(os.path.join(run, 'rosbag'))
+        pts_t, pts = FA.read_plans(os.path.join(run, 'rosbag'))
+        est, GT = B[PG.EST_TOPIC], B[PG.GT_TOPIC]
+        pre = (r['t'] <= r['departure']) if r['departure'] is not None else np.ones(len(r['t']), bool)
+        m = np.where((r['tau'] > 0) & r['in_fault'] & pre)[0]
+        rec = {k: [] for k in allp}
+        for i in m:
+            ta = r['t'][i] + r['t0']
+            jp = int(np.searchsorted(pts_t, ta, side='right')) - 1
+            if jp < 0 or len(pts[jp]) < 2:
+                continue
+            g = lambda c, tt: np.interp(tt, GT[:, 0], GT[:, c])
+            e = lambda c, tt: np.interp(tt, est[:, 0], est[:, c])
+            gy = np.unwrap(GT[:, 3]); ey = np.unwrap(est[:, 3])
+            yt0, ye0 = float(np.interp(ta, GT[:, 0], gy)), float(np.interp(ta, est[:, 0], ey))
+            s = (ye0 - float(np.interp(ta - 0.5, est[:, 0], ey))) / 0.5
+            v_prof = np.hypot(g(4, ta + np.r_[0, tj]), g(5, ta + np.r_[0, tj]))
+            for key, lk in (('roll_locked', True), ('roll_lost', False)):
+                ps, _dh = rollout_stuck(pts[jp][:, :2], (g(1, ta), g(2, ta)), yt0, (e(1, ta), e(2, ta)), ye0, s, v_prof, lk)
+                rec[key].append(ps)
+            rec['true'].append(r['tc']['true'][i]); rec['const'].append(r['tc']['const'][i])
+            rec['h1_oracle'].append(r['tc']['h1_oracle'][i])
+        if not rec['true']:
+            continue
+        tru = np.array(rec['true'])
+        d = {'n': len(tru), 'true_end_abs_median_deg': float(np.degrees(np.median(np.abs(tru[:, -1]))))}
+        for k in ('const', 'h1_oracle', 'roll_locked', 'roll_lost'):
+            x = np.array(rec[k]); er = PG.wrap(x - tru)
+            d[k] = {'rmse_deg': float(np.degrees(np.sqrt(np.mean(er ** 2)))),
+                    'end_abs_median_deg': float(np.degrees(np.median(np.abs(er[:, -1])))),
+                    'pred_end_median_deg': float(np.degrees(np.median(x[:, -1])))}
+            allp[k].append(x)
+        d['true_end_median_deg'] = float(np.degrees(np.median(tru[:, -1])))
+        allp['true'].append(tru)
+        res['trials'][r['trial']] = d
+        print(r['trial'], json.dumps(d), flush=True)
+    tru = np.concatenate(allp['true'])
+    res['ALL'] = {'n': int(len(tru)), 'true_end_abs_median_deg': float(np.degrees(np.median(np.abs(tru[:, -1]))))}
+    for k in ('const', 'h1_oracle', 'roll_locked', 'roll_lost'):
+        x = np.concatenate(allp[k]); er = PG.wrap(x - tru)
+        res['ALL'][k] = {'rmse_deg': float(np.degrees(np.sqrt(np.mean(er ** 2)))),
+                         'end_abs_median_deg': float(np.degrees(np.median(np.abs(er[:, -1]))))}
+    with open(os.path.join(args.output_dir, 'stuck_rollout.json'), 'w') as f:
+        json.dump(res, f, indent=1)
+    print(json.dumps(res['ALL'], indent=1))
+
+
+def stuck_md(ro):
+    L = ["\n## Stuck: requires a closed-loop (controller + faulted estimator) rollout\n",
+         "A stuck belief cannot turn (r^ = s), so a road-following belief forecast is invalid under stuck, and h1b "
+         "does not propagate stuck with any forecaster. Diagnostic only: pure pursuit on the plan at the window "
+         f"(lookahead {ro['lookahead']}), frozen-yaw estimator (est heading = est yaw + s t, s = the estimate's "
+         "0.5 s yaw rate), kinematic bicycle at the recorded AWSIM speed; position locked to truth (NDT) or lost "
+         "(dead-reckoned on the frozen heading). Active pre-departure in-fault windows of imu_stuck. "
+         "RMSE over 3 s / median |error| at +3 s, degrees; pred / true = median signed est - true at +3 s.\n",
+         "| trial | n | true +3 s median | const | h1_oracle (true yaw) | rollout locked | rollout lost | pred +3 s: locked / lost / true |",
+         "|---|---|---|---|---|---|---|---|"]
+    for tr_, d in list(ro['trials'].items()) + [('ALL', ro['ALL'])]:
+        c = lambda k: f"{d[k]['rmse_deg']:.1f} / {d[k]['end_abs_median_deg']:.1f}"
+        pe = (f"{d['roll_locked']['pred_end_median_deg']:.1f} / {d['roll_lost']['pred_end_median_deg']:.1f} / "
+              f"{d['true_end_median_deg']:.1f}") if 'true_end_median_deg' in d else '-'
+        L.append(f"| {tr_[:40]} | {d['n']} | {d['true_end_abs_median_deg']:.1f} | {c('const')} | {c('h1_oracle')} | "
+                 f"{c('roll_locked')} | {c('roll_lost')} | {pe} |")
+    return '\n'.join(L) + '\n'
 
 
 # ── report ──────────────────────────────────────────────────────────────────
@@ -640,7 +793,11 @@ def stage_report(args):
            'checks': checks, 'model_mix': mix, 'fault_window_strata': strata_counts,
            'departure_situations_goal_x_campaign': [list(s) for s in situations],
            'rows': rows, 'truth_check': tcr}
-    with open(os.path.join(args.output_dir, 'h1_summary.json'), 'w') as f:
+    ro = os.path.join(args.output_dir, 'stuck_rollout.json')
+    if os.path.exists(ro):
+        with open(ro) as f:
+            out['stuck_rollout'] = json.load(f)
+    with open(os.path.join(args.output_dir, args.summary_name + '.json'), 'w') as f:
         json.dump(out, f, indent=1, default=float)
     write_md(args, out)
 
@@ -650,9 +807,10 @@ def truth_check(faults):
     windows. Subsets: envelope active (where the propagation is used), and
     all in-fault moving windows."""
     out = {}
-    names = ['const'] + [f'h1_{f}' for f in FORECASTERS + ['oracle']] + [f'h1a_{f}' for f in FORECASTERS + ['oracle']]
+    names = ['const'] + [f'h1{x}_{f}' for x in ('', 'a', 'b') for f in FORECASTERS + ['oracle']]
+    names = [n for n in names if all(n in r['tc'] for r in faults)]
     camps = sorted({r['camp'] for r in faults})
-    for sub in ('active', 'all_in_fault', 'active_turn_onset', 'active_nonbias'):
+    for sub in ('active', 'all_in_fault', 'active_turn_onset', 'active_nonbias', 'active_scale_model', 'active_stuck_model'):
         out[sub] = {}
         for cp in camps + ['ALL']:
             rs = [r for r in faults if cp in ('ALL', r['camp'])]
@@ -665,6 +823,10 @@ def truth_check(faults):
                     m &= r['stratum'] == 1
                 if sub == 'active_nonbias':
                     m &= r['fm']['model'] != 0
+                if sub == 'active_scale_model':
+                    m &= r['fm']['model'] == 1
+                if sub == 'active_stuck_model':
+                    m &= r['fm']['model'] == 2
                 masks.append(m)
             n = int(sum(m.sum() for m in masks))
             if n == 0:
@@ -688,7 +850,7 @@ def _f(x, fmt='{:.2f}'):
 
 
 def write_md(args, out):
-    L = ["# H1 forecast-driven error growth: DEVELOPMENT run\n",
+    L = ["# H1 forecast-driven error growth: DEVELOPMENT run (with the belief-frame fix h1b)\n",
          "**Development data (the 24 IMU trials of 2026-11-22).** Per `docs/preregistration_forecaster.md` these results are "
          "never quoted as evidence for or against H1. Purpose: a correct implementation and a sanity check.\n",
          f"Generated by `experiments/scripts/layer2_error_growth.py`. {out['n_nominal_windows']} nominal windows, "
@@ -777,11 +939,16 @@ def write_md(args, out):
              "the TRUE future yaw (upper bound for any forecaster). With the bias model chosen, h1 = const.\n")
     names = ['const'] + [f'h1_{f}' for f in FORECASTERS + ['oracle']]
     names_a = [f'h1a_{f}' for f in FORECASTERS + ['oracle']]
+    names_b = [f'h1b_{f}' for f in FORECASTERS + ['oracle']]
+    L.append("`h1b_<f>` (follow-up fix): the forecasts are BELIEF trajectories, so their heading change is the estimated "
+             "rate r^ and the OLS slope applies directly: scale psi = Psi + a t + beta dh_f (beta = 1 - 1/k); stuck and bias "
+             "-> const for every forecaster (a stuck belief cannot turn: needs a closed-loop rollout, see below). "
+             "`h1b_oracle` = the physical form on the TRUE yaw: (k-1) for scale, s - w for stuck.\n")
     L.append("`h1a_<f>` (truth check only, NOT the pre-registered form): anchored at the current measured rate, the "
              "fitted slope applied only to the CHANGE of f's yaw rate: psi = Psi + rate t + (k-1)(dh_f(t) - w_f(0) t). "
              "Pre-departure windows only (after a departure the vehicle is off the road).\n")
-    for sub in ('active', 'active_nonbias', 'active_turn_onset', 'all_in_fault'):
-        for nms, lab in ((names, 'pre-registered h1'), (['const'] + names_a, 'anchored h1a')):
+    for sub in ('active', 'active_scale_model', 'active_stuck_model', 'active_nonbias', 'active_turn_onset', 'all_in_fault'):
+        for nms, lab in ((names, 'pre-registered h1'), (['const'] + names_a, 'anchored h1a'), (['const'] + names_b, 'belief-frame h1b')):
             L.append(f"### {sub}: {lab}\n")
             L.append("| campaign | n (trials) | true |psi| +3 s median | " + " | ".join(nms) + " |")
             L.append("|---|---|---|" + "---|" * len(nms))
@@ -792,14 +959,16 @@ def write_md(args, out):
                 L.append(f"| {cp} | {d['n']} ({d['n_trials']}) | {d['true_end_abs_median_deg']:.2f} | " + " | ".join(
                     f"{d[nm]['rmse_deg']:.2f} / {d[nm]['end_abs_median_deg']:.2f}" for nm in nms) + " |")
             L.append("")
-    with open(os.path.join(args.output_dir, 'h1_summary.md'), 'w') as f:
+    if 'stuck_rollout' in out:
+        L.append(stuck_md(out['stuck_rollout']))
+    with open(os.path.join(args.output_dir, args.summary_name + '.md'), 'w') as f:
         f.write('\n'.join(L) + '\n')
     print('\n'.join(L))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--stage', choices=['nominal', 'faults', 'report'], required=True)
+    ap.add_argument('--stage', choices=['nominal', 'faults', 'report', 'stuck-rollout'], required=True)
     ap.add_argument('--model', default=FA.MODEL)
     ap.add_argument('--batch', type=int, default=256)
     ap.add_argument('--k-draws', type=int, default=200)
@@ -817,10 +986,13 @@ def main():
     ap.add_argument('--no-cache', action='store_true')
     ap.add_argument('--seed', type=int, default=20261007)
     ap.add_argument('--output-dir', default=OUT_DIR)
+    ap.add_argument('--summary-name', default='h1_fix_summary')
     args = ap.parse_args()
     os.makedirs(args.output_dir, exist_ok=True)
     if args.stage == 'report':
         return stage_report(args)
+    if args.stage == 'stuck-rollout':
+        return stage_stuck_rollout(args)
     link_caches(args)
     ctx = FA.setup(args)
     if args.stage == 'nominal':

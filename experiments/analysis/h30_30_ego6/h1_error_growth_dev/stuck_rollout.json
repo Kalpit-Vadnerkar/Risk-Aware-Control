@@ -1,0 +1,177 @@
+{
+ "note": "diagnostic only (development data): does a simple closed loop with a frozen-yaw estimator reproduce the true heading-error runaway under a stuck gyro? Not used in the pipeline.",
+ "lookahead": "clip(1.5 v, 4, 15) m",
+ "kappa_max": 0.24521032557049904,
+ "trials": {
+  "imu_stuck/goal_007/t1_20261122_070856": {
+   "n": 22,
+   "true_end_abs_median_deg": 126.19288985400527,
+   "const": {
+    "rmse_deg": 23.929719484192987,
+    "end_abs_median_deg": 46.14501521754764,
+    "pred_end_median_deg": 71.92584167849495
+   },
+   "h1_oracle": {
+    "rmse_deg": 8.863865185564395,
+    "end_abs_median_deg": 5.75932108090733,
+    "pred_end_median_deg": 123.42541659774459
+   },
+   "roll_locked": {
+    "rmse_deg": 48.79604897277118,
+    "end_abs_median_deg": 69.84638985927428,
+    "pred_end_median_deg": 48.696268060410276
+   },
+   "roll_lost": {
+    "rmse_deg": 8.001037850333182,
+    "end_abs_median_deg": 6.091964536897104,
+    "pred_end_median_deg": 137.96594534724167
+   },
+   "true_end_median_deg": 126.19288985400527
+  },
+  "imu_stuck/goal_007/t2_20261122_071728": {
+   "n": 23,
+   "true_end_abs_median_deg": 114.46815547313841,
+   "const": {
+    "rmse_deg": 24.113983421303335,
+    "end_abs_median_deg": 44.38006477782911,
+    "pred_end_median_deg": 54.77914255475389
+   },
+   "h1_oracle": {
+    "rmse_deg": 11.146113595983426,
+    "end_abs_median_deg": 6.214638080473875,
+    "pred_end_median_deg": 110.07054468830249
+   },
+   "roll_locked": {
+    "rmse_deg": 40.42465699257106,
+    "end_abs_median_deg": 67.39140244476509,
+    "pred_end_median_deg": 51.571896910251795
+   },
+   "roll_lost": {
+    "rmse_deg": 7.7232862949678225,
+    "end_abs_median_deg": 8.77047338086598,
+    "pred_end_median_deg": 123.23862885400439
+   },
+   "true_end_median_deg": 114.46815547313841
+  },
+  "imu_stuck/goal_007/t3_20261122_072607": {
+   "n": 22,
+   "true_end_abs_median_deg": 123.788240388744,
+   "const": {
+    "rmse_deg": 23.654355541602712,
+    "end_abs_median_deg": 45.808014430561975,
+    "pred_end_median_deg": 68.52340815248677
+   },
+   "h1_oracle": {
+    "rmse_deg": 8.604165449857948,
+    "end_abs_median_deg": 5.60501401574779,
+    "pred_end_median_deg": 121.00260772744309
+   },
+   "roll_locked": {
+    "rmse_deg": 47.46965454272516,
+    "end_abs_median_deg": 69.02612987532184,
+    "pred_end_median_deg": 48.09110098998035
+   },
+   "roll_lost": {
+    "rmse_deg": 8.014665603526549,
+    "end_abs_median_deg": 6.852359410029523,
+    "pred_end_median_deg": 134.9462214216775
+   },
+   "true_end_median_deg": 123.788240388744
+  },
+  "imu_stuck/goal_012/t1_20261122_071259": {
+   "n": 24,
+   "true_end_abs_median_deg": 43.52184923727107,
+   "const": {
+    "rmse_deg": 14.0657301234915,
+    "end_abs_median_deg": 21.30016379241807,
+    "pred_end_median_deg": -7.741673155474375
+   },
+   "h1_oracle": {
+    "rmse_deg": 11.69813527975547,
+    "end_abs_median_deg": 14.708498091601072,
+    "pred_end_median_deg": -7.741673155474375
+   },
+   "roll_locked": {
+    "rmse_deg": 7.692486707890075,
+    "end_abs_median_deg": 8.785699391670974,
+    "pred_end_median_deg": -29.237059020791357
+   },
+   "roll_lost": {
+    "rmse_deg": 8.061121040711877,
+    "end_abs_median_deg": 11.420249529960147,
+    "pred_end_median_deg": -45.82886490183899
+   },
+   "true_end_median_deg": -43.52184923727107
+  },
+  "imu_stuck/goal_012/t2_20261122_072140": {
+   "n": 19,
+   "true_end_abs_median_deg": 62.39628629740638,
+   "const": {
+    "rmse_deg": 22.230510269534648,
+    "end_abs_median_deg": 41.69354336125729,
+    "pred_end_median_deg": -10.002096176289145
+   },
+   "h1_oracle": {
+    "rmse_deg": 15.473635402093402,
+    "end_abs_median_deg": 19.00530193338495,
+    "pred_end_median_deg": -10.002096176289145
+   },
+   "roll_locked": {
+    "rmse_deg": 12.67012511611324,
+    "end_abs_median_deg": 16.165763445078657,
+    "pred_end_median_deg": -46.2178974466317
+   },
+   "roll_lost": {
+    "rmse_deg": 9.347637632689853,
+    "end_abs_median_deg": 14.842739162599633,
+    "pred_end_median_deg": -72.10279983555341
+   },
+   "true_end_median_deg": -62.39628629740638
+  },
+  "imu_stuck/goal_012/t3_20261122_072938": {
+   "n": 19,
+   "true_end_abs_median_deg": 63.86300470916591,
+   "const": {
+    "rmse_deg": 22.20508241296911,
+    "end_abs_median_deg": 41.50597615074524,
+    "pred_end_median_deg": -11.817621908799175
+   },
+   "h1_oracle": {
+    "rmse_deg": 12.149931009577115,
+    "end_abs_median_deg": 15.87519509567494,
+    "pred_end_median_deg": -11.817621908799175
+   },
+   "roll_locked": {
+    "rmse_deg": 12.851475555862125,
+    "end_abs_median_deg": 12.271382112397768,
+    "pred_end_median_deg": -47.03374523905051
+   },
+   "roll_lost": {
+    "rmse_deg": 9.305379904927364,
+    "end_abs_median_deg": 15.889469814673934,
+    "pred_end_median_deg": -74.13808342666792
+   },
+   "true_end_median_deg": -63.86300470916591
+  }
+ },
+ "ALL": {
+  "n": 129,
+  "true_end_abs_median_deg": 78.52472605222967,
+  "const": {
+   "rmse_deg": 21.885518777969413,
+   "end_abs_median_deg": 38.04393376524449
+  },
+  "h1_oracle": {
+   "rmse_deg": 11.42992210520036,
+   "end_abs_median_deg": 8.92485061628763
+  },
+  "roll_locked": {
+   "rmse_deg": 33.77434847516889,
+   "end_abs_median_deg": 27.683138976019663
+  },
+  "roll_lost": {
+   "rmse_deg": 8.379757379479777,
+   "end_abs_median_deg": 9.116266305839147
+  }
+ }
+}
