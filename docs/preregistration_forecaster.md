@@ -100,6 +100,47 @@ road departures.
   data than CV extrapolation of the other agents.
 - **First look:** feasibility on existing nominal data, development only.
 
+## H5: closed-loop forecast under a suspected fault (added 2026-11-28)
+
+Origin: development finding on the 24 IMU trials
+(`h1_error_growth_dev/h1_fix_summary.md`, `stuck_rollout.json`).
+- Under a stuck gyro the belief heading cannot turn. The controller keeps
+  steering on the frozen estimate, and the physical car runs away by −70 to
+  −108° in 3 s.
+- A forecast of nominal behaviour cannot predict this. A forecast of the
+  closed loop (controller + faulted estimator + vehicle) can.
+- The untuned rollout on dev data: pure pursuit on the plan, frozen-yaw
+  estimator, dead-reckoned position, kinematic bicycle. It cut the heading
+  RMSE from 21.9° (constant rate) to 8.4°.
+
+**Change.** For each fault hypothesis the evidence supports (bias / scale /
+stuck), roll the closed loop forward over the horizon. The forecaster supplies
+the plan / intent the controller tracks, and the fault model supplies the
+estimator. The physical rollouts become the counterfactuals for 2c.
+
+Comparators:
+- (i) the constant-rate propagation (current)
+- (ii) H1b (belief forecast + fault map)
+- (iii) closed-loop rollouts with the plan from each forecaster: ST-GAT, CV,
+  CTRV, Autoware plan
+- (iv) as an upper bound, closed-loop rollouts with the recorded true speed
+  profile
+
+The lookahead rule, the controller form and the fault-hypothesis selection
+are frozen on dev data **before** the sweep is collected. They are recorded
+here when frozen.
+
+- **Prediction if the closed-loop forecast matters:**
+  - On stuck and large-scale faults, (iii) gives longer lead and better Brier
+    than (i) and (ii) at matched harmless alarms.
+  - Harmless arms (stuck released on a straight) stay quiet.
+- **Prediction if the forecaster matters within (iii):** ST-GAT's plan beats
+  CV/CTRV inside (iii) when a turn or braking falls within the horizon.
+  Otherwise the gain is attributed to the closed-loop model, not the learned
+  forecaster, and is reported that way.
+- **Evaluation data:** the stuck and scale rows of the severity sweep and the
+  H2 strata, on unseen trials.
+
 ## Not in this round
 
 - Horizon-length ablation: no hypothesis registered yet. Models for 2 / 4 / 6 s
@@ -119,3 +160,7 @@ road departures.
   (controller acting on a frozen estimate). H1's prediction is now restricted
   to bias and scale. Stuck is reported separately as needing a closed-loop
   rollout.
+- 2026-11-28: H5 added (closed-loop forecast under a suspected fault), from the
+  dev-data stuck rollout. Horizon models trained (2/4/6 s, nominal accuracy
+  only, see `experiments/analysis/horizon_ablation/summary.md`); still no
+  horizon hypothesis on fault data.
