@@ -1,0 +1,110 @@
+# Pre-registration: where the forecaster should matter
+
+Written 2026-11-28, **before** any of the data that evaluates it.
+- Context: `experiments/analysis/h30_30_ego6/forecaster_relevance_review.md`
+  and `layer1_gate_ablation/summary.md`. On the 24 IMU trials (road
+  departure, 3 s horizon), neither the ST-GAT forecast nor the Layer 1 gate
+  is necessary.
+- Kalpit's position (2026-11-28): the forecaster makes sense for the general
+  architecture. The null result comes from (a) the easy scenarios tested and
+  (b) error growth that ignores the future motion.
+- Approach: add harder scenarios where a forecaster should plausibly have an
+  edge. Do not invent scenarios to make it win.
+
+Rules:
+- Any change to this file after evaluation data arrives is logged below with
+  the date and the reason.
+- The 24 existing trials are **development data**. Results on them are never
+  quoted as evidence for these hypotheses.
+
+## Fixed metrics (for every hypothesis)
+
+1. Catches / lead time at 1% nominal FAR.
+2. The same at a matched harmless-trial in-alarm share of 0.10. Both are
+   always reported.
+3. Brier and reliability of P(violation) on fault windows.
+4. Energy score of the counterfactual spread vs truth (forecast quality,
+   reported separately from consequence).
+5. Three-tier labels (`experiment_plan.md`). The thresholds are unchanged from
+   the gate ablation: manifested is |ψ|>0.34° or |lat|>0.06 m. A departure is
+   the existing road-margin label with the 5 cm graze rule.
+
+Comparators, always the same set:
+- ST-GAT
+- CV
+- CTRV
+- CV / CTRV with the kinematic key
+- CV with the embedding key, reported as "learned retrieval, simple forecast"
+- Autoware's planned trajectory
+
+The trials are independent units; the windows are not. Report counts of
+independent situations (route × fault onset location), not only window counts.
+
+## H1: forecast-driven error growth (fixes the model–code mismatch)
+
+The code (`layer2_consequence_estimation.py:pose_counterfactuals`) grows the
+heading error as ψ₀ + ė·t, a constant rate. The formulation in
+`architecture.md` grows it as ∫ g(ω_true(s), v(s)) ds over the horizon. Under
+a gyro-scale fault the error rate is (k−1)·ω(s), so it depends on the future
+yaw rate, which only a forecast supplies. Under bias it is constant, and under
+stuck it is −ω(s).
+
+- **Change.** Estimate the fault-model parameters from evidence: bias b, scale
+  k, or a stuck flag, from the past 3 s of step gaps against the rate sensor.
+  Then integrate the error over the horizon using the yaw-rate profile *of each
+  counterfactual*. This is a joint, not rigid, rotation.
+- **Prediction if the forecaster matters:**
+  - On scale and stuck faults with a turn inside the horizon, ST-GAT gives
+    longer lead than CV/CTRV at matched harmless alarms.
+  - CV, which has a constant ω, under-predicts error growth at turn onset.
+- **Prediction if it doesn't:** equal lead within ±0.3 s, or the gain is
+  explained by plan / CV-embedding-key alone.
+- **Evaluation data:** the severity sweep (scale and stuck rows) on unseen
+  goals.
+
+## H2: harder scenarios in the severity sweep (no new fault types)
+
+All of these are ordinary driving situations already present on the map and
+already in the experiment plan. Only the onset placement is controlled.
+
+| Scenario | Why a forecaster could matter | Stratum |
+|---|---|---|
+| Fault onset 3 / 6 s before a turn (vs none within 20 s) | the turn starts inside the horizon; CV/CTRV extrapolate straight | time-to-next-turn |
+| Onset during deceleration to a stop / red light | speed profile changes inside the horizon, so along-track and the error integral change | braking vs cruise |
+| Onset in a lane change or curve entry | the yaw-rate profile is non-constant | ω̇ magnitude |
+| Dense NPC traffic, object-overlap safe set | others' futures enter P(violation) | object vs road violations |
+
+- **Prediction if the forecaster matters:** ST-GAT's lead or Brier advantage
+  over CV grows as time-to-turn falls below the horizon, and in braking /
+  dense strata. It does not grow on straight cruise.
+- **Prediction if it doesn't:** no stratum interaction.
+
+## H3: LiDAR faults (the reference is corrupted)
+
+The raw step gaps work because the NDT reference is clean.
+
+- **Prediction:** under a reference fault (extrinsic offset, degradation), the
+  raw gaps lose their independent anchor. Layer 1's behavioural channels,
+  meaning "is the car moving the way this scene implies", become a necessary
+  consistency source. They catch faults or give lead that the raw gaps do not.
+- **First look:** the offline peek. This is development only, since it has no
+  real consequence. **Evaluation:** the live LiDAR campaign.
+
+## H4: object-overlap safe set (multi-agent)
+
+About 44% of the nominal top-1% P windows are already object conflicts, not
+road departures.
+
+- **Prediction if the forecaster matters:** a forecaster that models
+  interaction gives better-calibrated object-overlap P on nominal and fault
+  data than CV extrapolation of the other agents.
+- **First look:** feasibility on existing nominal data, development only.
+
+## Not in this round
+
+- Horizon-length ablation (Kalpit, 2026-11-28: kept in the back pocket).
+- Perception faults (parked; see `experiment_plan.md`).
+
+## Change log
+
+- 2026-11-28: created.
