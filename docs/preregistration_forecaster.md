@@ -112,3 +112,10 @@ road departures.
 - 2026-11-28: created.
 - 2026-11-28: horizon models started (no evaluation data yet). The offline
   LiDAR peek was dropped (Kalpit): H3 is evaluated on the live campaign only.
+- 2026-11-28: H1 clarified on dev data, before any evaluation data. Forecasts
+  predict the *belief* path, so under a scale fault the heading error grows as
+  (1 − 1/k)·r̂_forecast, not (k − 1)·r̂_forecast. Under stuck, the belief
+  cannot follow the road, so the physical runaway is a closed-loop effect
+  (controller acting on a frozen estimate). H1's prediction is now restricted
+  to bias and scale. Stuck is reported separately as needing a closed-loop
+  rollout.
