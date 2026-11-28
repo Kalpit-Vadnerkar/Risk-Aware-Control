@@ -1,0 +1,1328 @@
+{
+  "nominal": {
+    "n_windows": 7209,
+    "thresholds": {
+      "nis": 4.160567400000001,
+      "nis_1s": 2.130842227999991,
+      "cov": 0.18358024
+    },
+    "binary_nominal_rate": {
+      "aw_diag": 0.023304203079483977,
+      "aw_mrm": 0.0004161464835622139
+    },
+    "nees_gt_chi2_99": 0.03786933000416146,
+    "nees_median": 0.22275443883235962
+  },
+  "table": {
+    "evidence": {
+      "caught": 14,
+      "n_dep": 14,
+      "lead_min": 2.279728651046753,
+      "lead_max": 4.468338251113892,
+      "nodep_alarm_max": 0.11333333333333333,
+      "nodep_alarm_median": 0.0018711025183607772
+    },
+    "layer1": {
+      "caught": 14,
+      "n_dep": 14,
+      "lead_min": 3.496126413345337,
+      "lead_max": 12.669908046722412,
+      "nodep_alarm_max": 0.9844559585492227,
+      "nodep_alarm_median": 0.9770593048628429
+    },
+    "nis": {
+      "caught": 6,
+      "n_dep": 14,
+      "lead_min": 0.17421555519104004,
+      "lead_max": 12.669908046722412,
+      "nodep_alarm_max": 0.34196891191709844,
+      "nodep_alarm_median": 0.06860316314476966
+    },
+    "nis_1s": {
+      "caught": 0,
+      "n_dep": 14,
+      "lead_min": null,
+      "lead_max": null,
+      "nodep_alarm_max": 0.1085972850678733,
+      "nodep_alarm_median": 0.0
+    },
+    "cov": {
+      "caught": 7,
+      "n_dep": 14,
+      "lead_min": 1.9571311473846436,
+      "lead_max": 3.2852728366851807,
+      "nodep_alarm_max": 0.6649350649350649,
+      "nodep_alarm_median": 0.04338830673969993
+    },
+    "aw_diag": {
+      "caught": 12,
+      "n_dep": 14,
+      "lead_min": 0.5191361904144287,
+      "lead_max": 4.2893335819244385,
+      "nodep_alarm_max": 0.7428571428571429,
+      "nodep_alarm_median": 0.10796979865771811
+    },
+    "aw_mrm": {
+      "caught": 3,
+      "n_dep": 14,
+      "lead_min": 0.14204740524291992,
+      "lead_max": 0.28972339630126953,
+      "nodep_alarm_max": 0.0,
+      "nodep_alarm_median": 0.0
+    }
+  },
+  "trials": [
+    {
+      "trial": "imu_bias_003/goal_007/t1_20261122_051305",
+      "departure": 157.59985375404358,
+      "clock_check_dpsi_deg": 0.006038262681865866,
+      "nis": {
+        "pre_fault_alarm_rate": 0.0035460992907801418,
+        "in_fault_alarm_rate": 0.12666666666666668,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 2.4962046146392822
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.010638297872340425,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.0035460992907801418,
+        "in_fault_alarm_rate": 0.03333333333333333,
+        "lead_time_s": 0.8946845531463623,
+        "first_alarm_after_fault_s": 4.107975244522095
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.11,
+        "lead_time_s": 3.2795445919036865,
+        "first_alarm_after_fault_s": 42.70296812057495
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.98,
+        "lead_time_s": 4.08907151222229,
+        "first_alarm_after_fault_s": 0.5189833641052246
+      },
+      "drift": {
+        "fault_windows": 300,
+        "nees_gt_chi2_99_in_fault": 0.9433333333333334,
+        "big_error_windows": 106,
+        "big_error_but_cov_quiet": 1.0,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 2.5422566153404222,
+        "max_true_lat_m": 0.15631165391778643,
+        "ekf_2sig_psi_deg_at_max": 0.916337134550878,
+        "ekf_2sig_lat_m_at_max": 0.10803926510321443
+      }
+    },
+    {
+      "trial": "imu_bias_003/goal_007/t2_20261122_052425",
+      "departure": null,
+      "clock_check_dpsi_deg": 0.008547301988786327,
+      "nis": {
+        "pre_fault_alarm_rate": 0.01744186046511628,
+        "in_fault_alarm_rate": 0.04666666666666667
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.011627906976744186,
+        "in_fault_alarm_rate": 0.0
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.046511627906976744,
+        "in_fault_alarm_rate": 0.03666666666666667
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.023255813953488372,
+        "in_fault_alarm_rate": 0.11333333333333333
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.98
+      },
+      "drift": {
+        "fault_windows": 300,
+        "nees_gt_chi2_99_in_fault": 0.94,
+        "big_error_windows": 21,
+        "big_error_but_cov_quiet": 1.0,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 2.1365341072318964,
+        "max_true_lat_m": 0.15253048424034876,
+        "ekf_2sig_psi_deg_at_max": 0.9947298478245646,
+        "ekf_2sig_lat_m_at_max": 0.1133154890273409
+      }
+    },
+    {
+      "trial": "imu_bias_003/goal_007/t3_20261122_053747",
+      "departure": 125.26606750488281,
+      "clock_check_dpsi_deg": 0.009694903923994422,
+      "nis": {
+        "pre_fault_alarm_rate": 0.011904761904761904,
+        "in_fault_alarm_rate": 0.056666666666666664,
+        "lead_time_s": 0.17421555519104004,
+        "first_alarm_after_fault_s": 2.2524759769439697
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.05357142857142857,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 23.048454761505127
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.07142857142857142,
+        "in_fault_alarm_rate": 0.02,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 15.446857690811157
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.10333333333333333,
+        "lead_time_s": 3.775141954421997,
+        "first_alarm_after_fault_s": 39.44572734832764
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.9766666666666667,
+        "lead_time_s": 4.178687810897827,
+        "first_alarm_after_fault_s": 0.46164608001708984
+      },
+      "drift": {
+        "fault_windows": 300,
+        "nees_gt_chi2_99_in_fault": 0.9066666666666666,
+        "big_error_windows": 13,
+        "big_error_but_cov_quiet": 1.0,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 2.054280751052139,
+        "max_true_lat_m": 0.14303319538211964,
+        "ekf_2sig_psi_deg_at_max": 0.9492964462370945,
+        "ekf_2sig_lat_m_at_max": 0.11190850920446953
+      }
+    },
+    {
+      "trial": "imu_bias_003/goal_012/t1_20261122_051725",
+      "departure": null,
+      "clock_check_dpsi_deg": 0.004590023444715215,
+      "nis": {
+        "pre_fault_alarm_rate": 0.002386634844868735,
+        "in_fault_alarm_rate": 0.0
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.01909307875894988,
+        "in_fault_alarm_rate": 0.0
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.05250596658711217,
+        "in_fault_alarm_rate": 0.075
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.98
+      },
+      "drift": {
+        "fault_windows": 400,
+        "nees_gt_chi2_99_in_fault": 0.915,
+        "big_error_windows": 33,
+        "big_error_but_cov_quiet": 1.0,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 2.1457569857930063,
+        "max_true_lat_m": 0.08779946746431751,
+        "ekf_2sig_psi_deg_at_max": 1.0917388719812153,
+        "ekf_2sig_lat_m_at_max": 0.09532584184114458
+      }
+    },
+    {
+      "trial": "imu_bias_003/goal_012/t2_20261122_052920",
+      "departure": null,
+      "clock_check_dpsi_deg": 0.0020183634142513615,
+      "nis": {
+        "pre_fault_alarm_rate": 0.0030211480362537764,
+        "in_fault_alarm_rate": 0.06483790523690773
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.006042296072507553,
+        "in_fault_alarm_rate": 0.017456359102244388
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.012084592145015106,
+        "in_fault_alarm_rate": 0.0024937655860349127
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.9775561097256857
+      },
+      "drift": {
+        "fault_windows": 401,
+        "nees_gt_chi2_99_in_fault": 0.9501246882793017,
+        "big_error_windows": 269,
+        "big_error_but_cov_quiet": 1.0,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 2.330426911132571,
+        "max_true_lat_m": 0.08851500100083394,
+        "ekf_2sig_psi_deg_at_max": 0.9343047153074971,
+        "ekf_2sig_lat_m_at_max": 0.09723221359095506
+      }
+    },
+    {
+      "trial": "imu_bias_003/goal_012/t3_20261122_054716",
+      "departure": null,
+      "clock_check_dpsi_deg": 0.007124238798794811,
+      "nis": {
+        "pre_fault_alarm_rate": 0.007905138339920948,
+        "in_fault_alarm_rate": 0.031210986267166042
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.011857707509881422,
+        "in_fault_alarm_rate": 0.0
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.003952569169960474,
+        "in_fault_alarm_rate": 0.008739076154806492
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.02766798418972332,
+        "in_fault_alarm_rate": 0.0012484394506866417
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.9762796504369539
+      },
+      "drift": {
+        "fault_windows": 801,
+        "nees_gt_chi2_99_in_fault": 0.898876404494382,
+        "big_error_windows": 103,
+        "big_error_but_cov_quiet": 1.0,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 2.2601547204425905,
+        "max_true_lat_m": 0.10740653198802143,
+        "ekf_2sig_psi_deg_at_max": 0.9514121875442708,
+        "ekf_2sig_lat_m_at_max": 0.10723938572485386
+      }
+    },
+    {
+      "trial": "imu_bias_008/goal_007/t1_20261122_055545",
+      "departure": 178.96946835517883,
+      "clock_check_dpsi_deg": 0.002567704045902552,
+      "nis": {
+        "pre_fault_alarm_rate": 0.012618296529968454,
+        "in_fault_alarm_rate": 0.8666666666666667,
+        "lead_time_s": 12.669908046722412,
+        "first_alarm_after_fault_s": 0.8035280704498291
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.0031545741324921135,
+        "in_fault_alarm_rate": 0.05333333333333334,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 167.1854681968689
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.025236593059936908,
+        "in_fault_alarm_rate": 0.09333333333333334,
+        "lead_time_s": 0.644855260848999,
+        "first_alarm_after_fault_s": 3.4072012901306152
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 171.79221725463867
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.0031545741324921135,
+        "in_fault_alarm_rate": 0.176,
+        "lead_time_s": 4.0866289138793945,
+        "first_alarm_after_fault_s": 108.77913165092468
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.9733333333333334,
+        "lead_time_s": 12.669908046722412,
+        "first_alarm_after_fault_s": 0.603762149810791
+      },
+      "drift": {
+        "fault_windows": 375,
+        "nees_gt_chi2_99_in_fault": 0.9786666666666667,
+        "big_error_windows": 363,
+        "big_error_but_cov_quiet": 0.9449035812672176,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 26.43487085727002,
+        "max_true_lat_m": 4.739838965142548,
+        "ekf_2sig_psi_deg_at_max": 2.373395423886501,
+        "ekf_2sig_lat_m_at_max": 0.5194404512784738
+      }
+    },
+    {
+      "trial": "imu_bias_008/goal_007/t2_20261122_060917",
+      "departure": 79.38229632377625,
+      "clock_check_dpsi_deg": 0.00013432475832997418,
+      "nis": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.52,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 0.7702300548553467
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.003134796238244514,
+        "in_fault_alarm_rate": 0.37333333333333335,
+        "lead_time_s": 3.2852728366851807,
+        "first_alarm_after_fault_s": 9.571231842041016
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.003134796238244514,
+        "in_fault_alarm_rate": 0.44,
+        "lead_time_s": 4.2893335819244385,
+        "first_alarm_after_fault_s": 8.567171096801758
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.13333333333333333,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 1.179203748703003
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.38666666666666666,
+        "lead_time_s": 2.279728651046753,
+        "first_alarm_after_fault_s": 0.7702300548553467
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.9733333333333334,
+        "lead_time_s": 12.27482295036316,
+        "first_alarm_after_fault_s": 0.5816817283630371
+      },
+      "drift": {
+        "fault_windows": 75,
+        "nees_gt_chi2_99_in_fault": 0.9733333333333334,
+        "big_error_windows": 73,
+        "big_error_but_cov_quiet": 0.6164383561643836,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 35.308583153870515,
+        "max_true_lat_m": 7.38148115877545,
+        "ekf_2sig_psi_deg_at_max": 2.53379843935819,
+        "ekf_2sig_lat_m_at_max": 0.5944896640570771
+      }
+    },
+    {
+      "trial": "imu_bias_008/goal_007/t3_20261122_062002",
+      "departure": 102.68165731430054,
+      "clock_check_dpsi_deg": 0.002552885124490144,
+      "nis": {
+        "pre_fault_alarm_rate": 0.017064846416382253,
+        "in_fault_alarm_rate": 0.8451327433628318,
+        "lead_time_s": 12.163850545883179,
+        "first_alarm_after_fault_s": 0.6060032844543457
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.020477815699658702,
+        "in_fault_alarm_rate": 0.084070796460177,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 96.21057748794556
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.020477815699658702,
+        "in_fault_alarm_rate": 0.13716814159292035,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 10.798568487167358
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 100.9971444606781
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.26548672566371684,
+        "lead_time_s": 4.189116477966309,
+        "first_alarm_after_fault_s": 6.603748798370361
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.9690265486725663,
+        "lead_time_s": 12.36685824394226,
+        "first_alarm_after_fault_s": 0.6060032844543457
+      },
+      "drift": {
+        "fault_windows": 226,
+        "nees_gt_chi2_99_in_fault": 0.9823008849557522,
+        "big_error_windows": 219,
+        "big_error_but_cov_quiet": 0.91324200913242,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 25.86454140163173,
+        "max_true_lat_m": 4.525282926541648,
+        "ekf_2sig_psi_deg_at_max": 2.2730863486454194,
+        "ekf_2sig_lat_m_at_max": 0.4740616472488775
+      }
+    },
+    {
+      "trial": "imu_bias_008/goal_012/t1_20261122_060329",
+      "departure": null,
+      "clock_check_dpsi_deg": 0.0035497650508140633,
+      "nis": {
+        "pre_fault_alarm_rate": 0.0057306590257879654,
+        "in_fault_alarm_rate": 0.2623376623376623
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.02005730659025788,
+        "in_fault_alarm_rate": 0.6649350649350649
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.008595988538681949,
+        "in_fault_alarm_rate": 0.7428571428571429
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.011461318051575931,
+        "in_fault_alarm_rate": 0.01038961038961039
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.9792207792207792
+      },
+      "drift": {
+        "fault_windows": 385,
+        "nees_gt_chi2_99_in_fault": 0.9922077922077922,
+        "big_error_windows": 380,
+        "big_error_but_cov_quiet": 0.3263157894736842,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 179.87869553640834,
+        "max_true_lat_m": 1.7095815068805784,
+        "ekf_2sig_psi_deg_at_max": 1.207731576181403,
+        "ekf_2sig_lat_m_at_max": 0.09252966477672293
+      }
+    },
+    {
+      "trial": "imu_bias_008/goal_012/t2_20261122_061346",
+      "departure": null,
+      "clock_check_dpsi_deg": 0.003098875254054632,
+      "nis": {
+        "pre_fault_alarm_rate": 0.015267175572519083,
+        "in_fault_alarm_rate": 0.34196891191709844
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.5751295336787565
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.022900763358778626,
+        "in_fault_alarm_rate": 0.6502590673575129
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.030534351145038167,
+        "in_fault_alarm_rate": 0.05958549222797927
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.9844559585492227
+      },
+      "drift": {
+        "fault_windows": 386,
+        "nees_gt_chi2_99_in_fault": 0.9922279792746114,
+        "big_error_windows": 382,
+        "big_error_but_cov_quiet": 0.418848167539267,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 179.7797762203557,
+        "max_true_lat_m": 2.12600145089186,
+        "ekf_2sig_psi_deg_at_max": 0.9803268250580387,
+        "ekf_2sig_lat_m_at_max": 0.38068873174034573
+      }
+    },
+    {
+      "trial": "imu_bias_008/goal_012/t3_20261122_062630",
+      "departure": null,
+      "clock_check_dpsi_deg": 0.003225309188174748,
+      "nis": {
+        "pre_fault_alarm_rate": 0.005747126436781609,
+        "in_fault_alarm_rate": 0.3125
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.6171875
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.017241379310344827,
+        "in_fault_alarm_rate": 0.7057291666666666
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.06609195402298851,
+        "in_fault_alarm_rate": 0.0390625
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.9765625
+      },
+      "drift": {
+        "fault_windows": 384,
+        "nees_gt_chi2_99_in_fault": 0.9947916666666666,
+        "big_error_windows": 380,
+        "big_error_but_cov_quiet": 0.3763157894736842,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 179.79634814477387,
+        "max_true_lat_m": 2.8501512742628994,
+        "ekf_2sig_psi_deg_at_max": 1.1768435742553407,
+        "ekf_2sig_lat_m_at_max": 0.13876545954166797
+      }
+    },
+    {
+      "trial": "imu_scale/goal_007/t1_20261122_063255",
+      "departure": 55.24342584609985,
+      "clock_check_dpsi_deg": 8.54085153593762e-05,
+      "nis": {
+        "pre_fault_alarm_rate": 0.004830917874396135,
+        "in_fault_alarm_rate": 0.15873015873015872,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 5.893445014953613
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.00966183574879227,
+        "in_fault_alarm_rate": 0.31746031746031744,
+        "lead_time_s": 2.362276792526245,
+        "first_alarm_after_fault_s": 8.679803133010864
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.01932367149758454,
+        "in_fault_alarm_rate": 0.38095238095238093,
+        "lead_time_s": 3.1564769744873047,
+        "first_alarm_after_fault_s": 7.885602951049805
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.09523809523809523,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 11.486462593078613
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.38095238095238093,
+        "lead_time_s": 3.1564769744873047,
+        "first_alarm_after_fault_s": 7.885602951049805
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.6507936507936508,
+        "lead_time_s": 6.559866905212402,
+        "first_alarm_after_fault_s": 4.482213020324707
+      },
+      "drift": {
+        "fault_windows": 63,
+        "nees_gt_chi2_99_in_fault": 0.5714285714285714,
+        "big_error_windows": 34,
+        "big_error_but_cov_quiet": 0.4117647058823529,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 28.27720655821665,
+        "max_true_lat_m": 5.5041670683133965,
+        "ekf_2sig_psi_deg_at_max": 2.336086950644739,
+        "ekf_2sig_lat_m_at_max": 0.512693827290723
+      }
+    },
+    {
+      "trial": "imu_scale/goal_007/t2_20261122_064105",
+      "departure": 45.36946392059326,
+      "clock_check_dpsi_deg": 5.412087956051789e-05,
+      "nis": {
+        "pre_fault_alarm_rate": 0.05,
+        "in_fault_alarm_rate": 0.19672131147540983,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 4.008593559265137
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.0375,
+        "in_fault_alarm_rate": 0.4098360655737705,
+        "lead_time_s": 3.276304244995117,
+        "first_alarm_after_fault_s": 7.204018831253052
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.025,
+        "in_fault_alarm_rate": 0.4918032786885246,
+        "lead_time_s": 4.2797887325286865,
+        "first_alarm_after_fault_s": 6.200534343719482
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.11475409836065574,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 10.804993391036987
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.075,
+        "in_fault_alarm_rate": 0.45901639344262296,
+        "lead_time_s": 3.8796136379241943,
+        "first_alarm_after_fault_s": 6.600709438323975
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.7377049180327869,
+        "lead_time_s": 7.268481016159058,
+        "first_alarm_after_fault_s": 3.2118420600891113
+      },
+      "drift": {
+        "fault_windows": 61,
+        "nees_gt_chi2_99_in_fault": 0.6885245901639344,
+        "big_error_windows": 41,
+        "big_error_but_cov_quiet": 0.3902439024390244,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 30.503001507052392,
+        "max_true_lat_m": 5.627929288519077,
+        "ekf_2sig_psi_deg_at_max": 2.5375932899095375,
+        "ekf_2sig_lat_m_at_max": 0.5520050749765034
+      }
+    },
+    {
+      "trial": "imu_scale/goal_007/t3_20261122_064958",
+      "departure": 77.60730719566345,
+      "clock_check_dpsi_deg": 0.00016619352785434536,
+      "nis": {
+        "pre_fault_alarm_rate": 0.006172839506172839,
+        "in_fault_alarm_rate": 0.1724137931034483,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 4.694178819656372
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.015432098765432098,
+        "in_fault_alarm_rate": 0.3620689655172414,
+        "lead_time_s": 2.526381731033325,
+        "first_alarm_after_fault_s": 7.503233432769775
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.021604938271604937,
+        "in_fault_alarm_rate": 0.4482758620689655,
+        "lead_time_s": 3.322956085205078,
+        "first_alarm_after_fault_s": 3.926147937774658
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.1206896551724138,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 10.287488222122192
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.3793103448275862,
+        "lead_time_s": 2.726123571395874,
+        "first_alarm_after_fault_s": 7.303491592407227
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.6896551724137931,
+        "lead_time_s": 6.313341856002808,
+        "first_alarm_after_fault_s": 3.716273307800293
+      },
+      "drift": {
+        "fault_windows": 58,
+        "nees_gt_chi2_99_in_fault": 0.6379310344827587,
+        "big_error_windows": 35,
+        "big_error_but_cov_quiet": 0.4,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 28.981651008331088,
+        "max_true_lat_m": 5.571752831407826,
+        "ekf_2sig_psi_deg_at_max": 2.2584534621226857,
+        "ekf_2sig_lat_m_at_max": 0.5045403199365369
+      }
+    },
+    {
+      "trial": "imu_scale/goal_012/t1_20261122_063652",
+      "departure": null,
+      "clock_check_dpsi_deg": 2.930217257973303e-05,
+      "nis": {
+        "pre_fault_alarm_rate": 0.02727272727272727,
+        "in_fault_alarm_rate": 0.0738255033557047
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.08181818181818182,
+        "in_fault_alarm_rate": 0.053691275167785234
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.03636363636363636,
+        "in_fault_alarm_rate": 0.14093959731543623
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.045454545454545456,
+        "in_fault_alarm_rate": 0.0
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.2214765100671141
+      },
+      "drift": {
+        "fault_windows": 149,
+        "nees_gt_chi2_99_in_fault": 0.19463087248322147,
+        "big_error_windows": 27,
+        "big_error_but_cov_quiet": 0.7037037037037037,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 27.5125629414524,
+        "max_true_lat_m": 2.6026434466905672,
+        "ekf_2sig_psi_deg_at_max": 1.851215454087792,
+        "ekf_2sig_lat_m_at_max": 0.20054580409249845
+      }
+    },
+    {
+      "trial": "imu_scale/goal_012/t2_20261122_064449",
+      "departure": null,
+      "clock_check_dpsi_deg": 7.217845129725678e-05,
+      "nis": {
+        "pre_fault_alarm_rate": 0.005333333333333333,
+        "in_fault_alarm_rate": 0.05429864253393665
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.016,
+        "in_fault_alarm_rate": 0.1085972850678733
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.04072398190045249
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.0026666666666666666,
+        "in_fault_alarm_rate": 0.06334841628959276
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.008,
+        "in_fault_alarm_rate": 0.0
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.14479638009049775
+      },
+      "drift": {
+        "fault_windows": 221,
+        "nees_gt_chi2_99_in_fault": 0.13122171945701358,
+        "big_error_windows": 27,
+        "big_error_but_cov_quiet": 0.6666666666666666,
+        "big_error_but_nis_quiet": 0.5185185185185185,
+        "max_true_psi_deg": 26.85178963702005,
+        "max_true_lat_m": 2.473011986942046,
+        "ekf_2sig_psi_deg_at_max": 1.8349440885673785,
+        "ekf_2sig_lat_m_at_max": 0.20549090053439648
+      }
+    },
+    {
+      "trial": "imu_scale/goal_012/t3_20261122_070401",
+      "departure": null,
+      "clock_check_dpsi_deg": 5.446863937383411e-05,
+      "nis": {
+        "pre_fault_alarm_rate": 0.012618296529968454,
+        "in_fault_alarm_rate": 0.07236842105263158
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.05362776025236593,
+        "in_fault_alarm_rate": 0.046052631578947366
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.01892744479495268,
+        "in_fault_alarm_rate": 0.15789473684210525
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.03785488958990536,
+        "in_fault_alarm_rate": 0.0
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.21052631578947367
+      },
+      "drift": {
+        "fault_windows": 152,
+        "nees_gt_chi2_99_in_fault": 0.18421052631578946,
+        "big_error_windows": 26,
+        "big_error_but_cov_quiet": 0.7307692307692307,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 26.845486206851646,
+        "max_true_lat_m": 2.4222610753829272,
+        "ekf_2sig_psi_deg_at_max": 1.6130010766843035,
+        "ekf_2sig_lat_m_at_max": 0.18264076926712125
+      }
+    },
+    {
+      "trial": "imu_stuck/goal_007/t1_20261122_070856",
+      "departure": 68.59692883491516,
+      "clock_check_dpsi_deg": 2.8562668528077436e-07,
+      "nis": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.005405405405405406,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 3.4569854736328125
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.01020408163265306,
+        "in_fault_alarm_rate": 0.9585585585585585,
+        "lead_time_s": 2.3003714084625244,
+        "first_alarm_after_fault_s": 4.645587682723999
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.006802721088435374,
+        "in_fault_alarm_rate": 0.963963963963964,
+        "lead_time_s": 2.889225482940674,
+        "first_alarm_after_fault_s": 4.05673360824585
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.007207207207207207,
+        "lead_time_s": 0.28972339630126953,
+        "first_alarm_after_fault_s": 6.656235694885254
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.5243243243243243,
+        "lead_time_s": 2.4982762336730957,
+        "first_alarm_after_fault_s": 4.447682857513428
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.5567567567567567,
+        "lead_time_s": 4.090986251831055,
+        "first_alarm_after_fault_s": 2.8549728393554688
+      },
+      "drift": {
+        "fault_windows": 555,
+        "nees_gt_chi2_99_in_fault": 0.972972972972973,
+        "big_error_windows": 539,
+        "big_error_but_cov_quiet": 0.012987012987012988,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 178.1096538371488,
+        "max_true_lat_m": 9.390305992689486,
+        "ekf_2sig_psi_deg_at_max": 2.4875496987823356,
+        "ekf_2sig_lat_m_at_max": 0.47417060362846913
+      }
+    },
+    {
+      "trial": "imu_stuck/goal_007/t2_20261122_071728",
+      "departure": 78.45597386360168,
+      "clock_check_dpsi_deg": 4.045363274904667e-07,
+      "nis": {
+        "pre_fault_alarm_rate": 0.011904761904761904,
+        "in_fault_alarm_rate": 0.006944444444444444,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 38.60313367843628
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.05952380952380952,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.7222222222222222,
+        "lead_time_s": 1.9571311473846436,
+        "first_alarm_after_fault_s": 40.200119972229004
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.7263888888888889,
+        "lead_time_s": 2.5602850914001465,
+        "first_alarm_after_fault_s": 39.5969660282135
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.006944444444444444,
+        "lead_time_s": 0.14204740524291992,
+        "first_alarm_after_fault_s": 42.01520371437073
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.5,
+        "lead_time_s": 2.3622562885284424,
+        "first_alarm_after_fault_s": 22.589847087860107
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.4361111111111111,
+        "lead_time_s": 4.359933614730835,
+        "first_alarm_after_fault_s": 37.79731750488281
+      },
+      "drift": {
+        "fault_windows": 720,
+        "nees_gt_chi2_99_in_fault": 0.7347222222222223,
+        "big_error_windows": 529,
+        "big_error_but_cov_quiet": 0.017013232514177693,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 179.265890103974,
+        "max_true_lat_m": 9.260330793467247,
+        "ekf_2sig_psi_deg_at_max": 2.5086336411550656,
+        "ekf_2sig_lat_m_at_max": 0.48041556312060646
+      }
+    },
+    {
+      "trial": "imu_stuck/goal_007/t3_20261122_072607",
+      "departure": 42.448280334472656,
+      "clock_check_dpsi_deg": 3.1998985605918034e-07,
+      "nis": {
+        "pre_fault_alarm_rate": 0.012269938650306749,
+        "in_fault_alarm_rate": 0.009174311926605505,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 3.296661853790283
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.04294478527607362,
+        "in_fault_alarm_rate": 0.9559633027522936,
+        "lead_time_s": 2.1546919345855713,
+        "first_alarm_after_fault_s": 4.898272752761841
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.049079754601226995,
+        "in_fault_alarm_rate": 0.9614678899082569,
+        "lead_time_s": 2.7758214473724365,
+        "first_alarm_after_fault_s": 4.277143239974976
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.007339449541284404,
+        "lead_time_s": 0.18178939819335938,
+        "first_alarm_after_fault_s": 6.871175289154053
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.07975460122699386,
+        "in_fault_alarm_rate": 0.9596330275229358,
+        "lead_time_s": 2.575690507888794,
+        "first_alarm_after_fault_s": 4.477274179458618
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.42018348623853213,
+        "lead_time_s": 4.178100347518921,
+        "first_alarm_after_fault_s": 2.874864339828491
+      },
+      "drift": {
+        "fault_windows": 545,
+        "nees_gt_chi2_99_in_fault": 0.9724770642201835,
+        "big_error_windows": 529,
+        "big_error_but_cov_quiet": 0.015122873345935728,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 178.6343667708613,
+        "max_true_lat_m": 9.294124470651454,
+        "ekf_2sig_psi_deg_at_max": 2.5482946493697543,
+        "ekf_2sig_lat_m_at_max": 0.4596609010614959
+      }
+    },
+    {
+      "trial": "imu_stuck/goal_012/t1_20261122_071259",
+      "departure": 83.76793432235718,
+      "clock_check_dpsi_deg": 2.1837842941552715e-05,
+      "nis": {
+        "pre_fault_alarm_rate": 0.014814814814814815,
+        "in_fault_alarm_rate": 0.01443001443001443,
+        "lead_time_s": 2.2605433464050293,
+        "first_alarm_after_fault_s": 24.661439180374146
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.007407407407407408,
+        "in_fault_alarm_rate": 0.8023088023088023,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 27.455686807632446
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.8080808080808081,
+        "lead_time_s": 0.6686396598815918,
+        "first_alarm_after_fault_s": 26.253342866897583
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.014814814814814815,
+        "in_fault_alarm_rate": 0.8383838383838383,
+        "lead_time_s": 4.468338251113892,
+        "first_alarm_after_fault_s": 22.453644275665283
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.5137085137085137,
+        "lead_time_s": 4.078077793121338,
+        "first_alarm_after_fault_s": 22.843904733657837
+      },
+      "drift": {
+        "fault_windows": 693,
+        "nees_gt_chi2_99_in_fault": 0.8282828282828283,
+        "big_error_windows": 571,
+        "big_error_but_cov_quiet": 0.02626970227670753,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 177.2635507895925,
+        "max_true_lat_m": 8.06316988478088,
+        "ekf_2sig_psi_deg_at_max": 3.646805758778195,
+        "ekf_2sig_lat_m_at_max": 0.08531287460365387
+      }
+    },
+    {
+      "trial": "imu_stuck/goal_012/t2_20261122_072140",
+      "departure": 85.60411262512207,
+      "clock_check_dpsi_deg": 2.4466724764851267e-07,
+      "nis": {
+        "pre_fault_alarm_rate": 0.0071174377224199285,
+        "in_fault_alarm_rate": 0.011816838995568686,
+        "lead_time_s": 1.6968894004821777,
+        "first_alarm_after_fault_s": 24.84076166152954
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.060498220640569395,
+        "in_fault_alarm_rate": 0.7991137370753324,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 27.266440629959106
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.03558718861209965,
+        "in_fault_alarm_rate": 0.8183161004431314,
+        "lead_time_s": 0.8706402778625488,
+        "first_alarm_after_fault_s": 9.435204029083252
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.028469750889679714,
+        "in_fault_alarm_rate": 0.11669128508124077,
+        "lead_time_s": 4.103877305984497,
+        "first_alarm_after_fault_s": 22.43377375602722
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.6794682422451994,
+        "lead_time_s": 3.496126413345337,
+        "first_alarm_after_fault_s": 23.041524648666382
+      },
+      "drift": {
+        "fault_windows": 677,
+        "nees_gt_chi2_99_in_fault": 0.8242245199409158,
+        "big_error_windows": 555,
+        "big_error_but_cov_quiet": 0.025225225225225224,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 178.9766042135617,
+        "max_true_lat_m": 8.169110753292891,
+        "ekf_2sig_psi_deg_at_max": 2.3944808453941113,
+        "ekf_2sig_lat_m_at_max": 0.3326765059419694
+      }
+    },
+    {
+      "trial": "imu_stuck/goal_012/t3_20261122_072938",
+      "departure": 73.21604633331299,
+      "clock_check_dpsi_deg": 0.0007180122352777238,
+      "nis": {
+        "pre_fault_alarm_rate": 0.004484304932735426,
+        "in_fault_alarm_rate": 0.04838709677419355,
+        "lead_time_s": 2.129847764968872,
+        "first_alarm_after_fault_s": 23.72629404067993
+      },
+      "nis_1s": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "cov": {
+        "pre_fault_alarm_rate": 0.026905829596412557,
+        "in_fault_alarm_rate": 0.09237536656891496,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 26.936248064041138
+      },
+      "aw_diag": {
+        "pre_fault_alarm_rate": 0.02242152466367713,
+        "in_fault_alarm_rate": 0.12756598240469208,
+        "lead_time_s": 0.5191361904144287,
+        "first_alarm_after_fault_s": 12.738264560699463
+      },
+      "aw_mrm": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": null
+      },
+      "evidence": {
+        "pre_fault_alarm_rate": 0.013452914798206279,
+        "in_fault_alarm_rate": 0.1627565982404692,
+        "lead_time_s": 4.129271984100342,
+        "first_alarm_after_fault_s": 21.726869821548462
+      },
+      "layer1": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.15102639296187684,
+        "lead_time_s": 3.517428159713745,
+        "first_alarm_after_fault_s": 22.33871364593506
+      },
+      "drift": {
+        "fault_windows": 682,
+        "nees_gt_chi2_99_in_fault": 0.8328445747800587,
+        "big_error_windows": 564,
+        "big_error_but_cov_quiet": 0.8882978723404256,
+        "big_error_but_nis_quiet": 1.0,
+        "max_true_psi_deg": 179.34589205534493,
+        "max_true_lat_m": 8.320564233178224,
+        "ekf_2sig_psi_deg_at_max": 2.506524101969879,
+        "ekf_2sig_lat_m_at_max": 0.3019138786007747
+      }
+    }
+  ]
+}

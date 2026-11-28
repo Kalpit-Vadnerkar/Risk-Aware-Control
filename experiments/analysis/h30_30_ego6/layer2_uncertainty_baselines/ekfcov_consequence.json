@@ -1,0 +1,260 @@
+{
+  "threshold": 0.7146000000000003,
+  "nominal_p99": 0.7146000000000003,
+  "table": {
+    "ekfcov": {
+      "caught": 8,
+      "n_dep": 14,
+      "lead_min": 0.27337002754211426,
+      "lead_max": 3.2795445919036865,
+      "nodep_alarm_max": 0.6432291666666666,
+      "nodep_alarm_median": 0.030022371364653244
+    }
+  },
+  "trials": [
+    {
+      "trial": "imu_bias_003/goal_007/t1_20261122_051305",
+      "departure": 157.59985375404358,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.043333333333333335,
+        "lead_time_s": 3.2795445919036865,
+        "first_alarm_after_fault_s": 65.30344867706299
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_bias_003/goal_007/t2_20261122_052425",
+      "departure": null,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.01744186046511628,
+        "in_fault_alarm_rate": 0.05333333333333334
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_bias_003/goal_007/t3_20261122_053747",
+      "departure": 125.26606750488281,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.011904761904761904,
+        "in_fault_alarm_rate": 0.06666666666666667,
+        "lead_time_s": 3.1748857498168945,
+        "first_alarm_after_fault_s": 39.056419134140015
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_bias_003/goal_012/t1_20261122_051725",
+      "departure": null,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.0
+      },
+      "P_ekfcov_max": 0.765
+    },
+    {
+      "trial": "imu_bias_003/goal_012/t2_20261122_052920",
+      "departure": null,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.03323262839879154,
+        "in_fault_alarm_rate": 0.0773067331670823
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_bias_003/goal_012/t3_20261122_054716",
+      "departure": null,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.019762845849802372,
+        "in_fault_alarm_rate": 0.0012484394506866417
+      },
+      "P_ekfcov_max": 0.85
+    },
+    {
+      "trial": "imu_bias_008/goal_007/t1_20261122_055545",
+      "departure": 178.96946835517883,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.0031545741324921135,
+        "in_fault_alarm_rate": 0.12266666666666666,
+        "lead_time_s": 2.685960292816162,
+        "first_alarm_after_fault_s": 110.17980027198792
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_bias_008/goal_007/t2_20261122_060917",
+      "departure": 79.38229632377625,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.16,
+        "lead_time_s": 0.27337002754211426,
+        "first_alarm_after_fault_s": 0.7702300548553467
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_bias_008/goal_007/t3_20261122_062002",
+      "departure": 102.68165731430054,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.15486725663716813,
+        "lead_time_s": 2.5937416553497314,
+        "first_alarm_after_fault_s": 18.00068998336792
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_bias_008/goal_012/t1_20261122_060329",
+      "departure": null,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.017191977077363897,
+        "in_fault_alarm_rate": 0.6337662337662338
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_bias_008/goal_012/t2_20261122_061346",
+      "departure": null,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.04071246819338423,
+        "in_fault_alarm_rate": 0.6347150259067358
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_bias_008/goal_012/t3_20261122_062630",
+      "departure": null,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.08333333333333333,
+        "in_fault_alarm_rate": 0.6432291666666666
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_scale/goal_007/t1_20261122_063255",
+      "departure": 55.24342584609985,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.2857142857142857,
+        "lead_time_s": 1.9547712802886963,
+        "first_alarm_after_fault_s": 9.087308645248413
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_scale/goal_007/t2_20261122_064105",
+      "departure": 45.36946392059326,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.29508196721311475,
+        "lead_time_s": 1.873734712600708,
+        "first_alarm_after_fault_s": 8.606588363647461
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_scale/goal_007/t3_20261122_064958",
+      "departure": 77.60730719566345,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.3275862068965517,
+        "lead_time_s": 2.1371607780456543,
+        "first_alarm_after_fault_s": 7.892454385757446
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_scale/goal_012/t1_20261122_063652",
+      "departure": null,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.08636363636363636,
+        "in_fault_alarm_rate": 0.006711409395973154
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_scale/goal_012/t2_20261122_064449",
+      "departure": null,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.005333333333333333,
+        "in_fault_alarm_rate": 0.0
+      },
+      "P_ekfcov_max": 0.85
+    },
+    {
+      "trial": "imu_scale/goal_012/t3_20261122_070401",
+      "departure": null,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.06624605678233439,
+        "in_fault_alarm_rate": 0.0
+      },
+      "P_ekfcov_max": 0.995
+    },
+    {
+      "trial": "imu_stuck/goal_007/t1_20261122_070856",
+      "departure": 68.59692883491516,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.009009009009009009,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 58.05030846595764
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_stuck/goal_007/t2_20261122_071728",
+      "departure": 78.45597386360168,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.005952380952380952,
+        "in_fault_alarm_rate": 0.002777777777777778,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 22.589847087860107
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_stuck/goal_007/t3_20261122_072607",
+      "departure": 42.448280334472656,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.011009174311926606,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 53.07324743270874
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_stuck/goal_012/t1_20261122_071259",
+      "departure": 83.76793432235718,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.0,
+        "in_fault_alarm_rate": 0.759018759018759,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 23.254924774169922
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_stuck/goal_012/t2_20261122_072140",
+      "departure": 85.60411262512207,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.010676156583629894,
+        "in_fault_alarm_rate": 0.7872968980797637,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 23.241178274154663
+      },
+      "P_ekfcov_max": 1.0
+    },
+    {
+      "trial": "imu_stuck/goal_012/t3_20261122_072938",
+      "departure": 73.21604633331299,
+      "ekfcov": {
+        "pre_fault_alarm_rate": 0.013452914798206279,
+        "in_fault_alarm_rate": 0.7947214076246334,
+        "lead_time_s": null,
+        "first_alarm_after_fault_s": 22.538634061813354
+      },
+      "P_ekfcov_max": 1.0
+    }
+  ]
+}

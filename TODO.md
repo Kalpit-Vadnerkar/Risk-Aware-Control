@@ -1,67 +1,68 @@
 # Risk-Aware Control — Task List
 
-**Last updated:** 2026-10-07. Design: `docs/architecture.md`. Measured state:
-`docs/findings.md`. Collection plan: `docs/experiment_plan.md`. This file is
-only the actionable list; completed items move to `findings.md`.
+**Last updated:** 2026-11-26.
+- Design: `docs/architecture.md`
+- Measured state: `docs/findings.md`
+- Collection plan and validation gates: `docs/experiment_plan.md`
 
-## 1. Build the architecture (CURRENT)
+This file is only the actionable list; completed items move to
+`findings.md`.
 
-- [x] ego_v3 predictor (ego-frame map, route fix, route-ahead input,
-      normalized selection) — accepted by Kalpit, not yet promoted.
-- [x] Model safety benchmark / ablation table.
-- [x] Layer 2 machinery: safe sets (road, objects), 2a pools, matched-FAR
-      evaluation against AWSIM ground truth; hand-built dead-reckoning
-      baseline (4/4 departures).
-- [x] **ego_v4 multi-source predictor**: redundant inputs + consistency head,
-      `--selection kinematic`; first model to pass the benchmark gate.
-- [ ] Layer 1 scores for the consistency heads (conformal, per step) and a
-      combined onset statistic over all channels.
-- [ ] Layer 2b: integrate calibrated consistency gaps from onset into the
-      pose-error distribution (replaces the dead-reckoning coupling as the
-      method; keep dead-reckoning as a baseline).
-- [ ] Layer 2a: lane-keeping prior under trust (fixes the nominal open-loop
-      tail that sets every threshold).
-- [ ] Baselines from Autoware's own monitors (gyro bias/scale validator, pose
-      instability detector, EKF gate).
-- [ ] Rerun all 38 fault trials; update `findings.md` §4.
-- [ ] Promote the chosen model via `promote_model.py` (wire the benchmark
-      gate into it), then rerun the Layer 1 results for Paper 1.
+## 1. Validation gates (CURRENT; closed loop waits on these)
 
-## 2. Violation types beyond road departure
+- [ ] **Forecast ablation**: ST-GAT vs Autoware planned trajectory vs CV /
+      CTRV in the consequence estimate (`layer2_forecast_ablation.py`, run
+      2026-11-26). If the claim breaks, fix it before collecting more.
+- [ ] **Own-uncertainty baselines** at 1% FAR on the existing 24 IMU trials
+      (`layer2_uncertainty_baselines.py --part detect`, then
+      `--part consequence` for the EKF-covariance envelope).
+- [ ] **Three-tier scoring** (injected / manifested / consequential) in the
+      Layer 2 summaries; nominal p99 bands of the raw true error.
+- [ ] Severity-sweep campaigns in `campaigns.yaml`: fixed bias, scale,
+      stuck by time-to-turn, slow drift, pulse and recovery; onset gating by
+      time to the next turn (needs a gate mode in `fault_injector.py`). Pick
+      2–3 extra goals. Kalpit collects.
+- [ ] LiDAR offline peek: inject (`lidar_fault_offline.py`), replay
+      (`lidar_fault_replay.sh`, Kalpit), then evaluate (eval script to write
+      after the first replay).
+- [ ] LiDAR method extension: reference-motion vs rate-sensor gap; three
+      per-sensor NDT references on replay.
+- [ ] Live LiDAR injector relay on the raw clouds (after the peek).
+- [ ] Wheel-speed fault relay (the "independent sensor" role), proposed.
 
-- [ ] Red-light running: stop-line safe set + labeller on the unfaulted
-      signal topic; validate on existing TL + nominal data.
-- [ ] Speed-limit safe set.
-- [ ] Object conflicts with real ground truth (needs cross traffic).
+## 2. Writing
 
-## 3. Experiments (Kalpit runs collection) — see `docs/experiment_plan.md`
+- [x] General problem formulation with the integrals (`architecture.md`,
+      2026-11-26).
+- [ ] Mirror the formulation and headline claim into the Claude Doc (after
+      the ablation result).
+- [ ] Conformal claim: "calibrated on nominal, with the measured coverage
+      loss under faults". Never "coverage under faults".
+- [ ] Broader literature review (reachability, conformal-for-planning, AV
+      runtime assurance) before claiming novelty.
+- Deck for the advisor meeting: not yet. The story, not an info dump; built
+  when there are results to show.
 
-- [ ] IMU severity x geometry campaign.
-- [ ] `tl_false_green` injector mode (decision pending).
-- [ ] AWSIM rebuild for traffic density; Arm B batch.
-- [ ] More nominal trials per goal.
-- [ ] Open from the TL severity sweep: goal_026 vs the ramp pilot.
-- [ ] Root-cause the goal_026 failures (try it first in a batch).
+## 3. Model / Layer 1 (lower priority now)
 
-## 4. Writing and scope
-
-- [ ] Broader literature review (reachability, conformal-for-planning,
-      AV safety verification) before claiming the calibration x
-      consequence synthesis is novel.
-- [ ] Layer 3 scope: signal definition only, or closed-loop response.
+- [ ] Promote a model (`promote_model.py` with the benchmark gate):
+      canonical is still bbox_v1, Layer 2 uses ego_v6.
+- [ ] Layer 2a lane-keeping prior under trust (nominal tail).
 - [ ] Revisit embedding k (k = 150 under-covers at 0.857).
 
-## 5. Ablation backlog (lower priority)
+## 4. Parked
 
-Graph re-pooling cadence; capacity sweep (128/128/128/2/4 never revisited);
-object-set pooling; sparse-adjacency GCN; `MAX_GRAPH_NODES` as a variable.
-Each gets a row in the benchmark table.
+- Closed-loop response (Layer 3 correction): after the gates.
+- Red-light safe set and `tl_false_green`; speed-limit safe set.
+- Object conflicts with real cross traffic (AWSIM rebuild); Arm B batch.
+- Perception faults: only once a safe set and labeller can be built and
+  tested reliably (the fake stopped vehicle experience).
+- Ablation backlog: graph re-pooling cadence, capacity sweep, object-set
+  pooling, sparse-adjacency GCN, `MAX_GRAPH_NODES`.
 
 ## Out of scope
 
-- New obstacle/staged-avoidance experiments (`obs_*`): control contribution,
-  not safety evidence.
-- New LiDAR fault collection here (the T-ITS paper's data is the reference).
+- Obstacle / staged-avoidance experiments (`obs_*`).
 - Multiple speed levels (all runs at 11.11 m/s).
 - Reviving the closed-set / belief-divergence framing (`findings.md` §6).
 
@@ -70,8 +71,8 @@ Each gets a row in the benchmark table.
 | Parameter | Value | Notes |
 |---|---|---|
 | Speed | 11.11 m/s (map limit) | single condition |
-| NPC density | 10 | single condition; override plumbed, needs AWSIM rebuild |
-| Conformal target | 90% | reliability diagram is the headline |
-| Fault goals | goal_007, goal_012, goal_026 | most TL-zone entries per trial |
-| Canonical model | `st_gat/models/h30_30/st_gat_rise.pth` (bbox_v1) | best: `h30_30_ego3` |
-| Calibration trials | 17 (`CAL_DIR`) | more needed beyond goals 007/012/026 |
+| NPC density | 10 | override plumbed, needs AWSIM rebuild |
+| Conformal target | 90% | reliability diagram is the headline for Paper 1 |
+| Fault goals | goal_007, goal_012 (IMU); + 2–3 to pick | goal_026 out of IMU campaigns |
+| Layer 2 model | `h30_30_ego6` (`STGAT_GRAPH_FRAME=ego_v6`) | canonical still bbox_v1 |
+| Alarm | 1% nominal FAR, 1 s merge gap | lead = onset of the episode live at the violation |

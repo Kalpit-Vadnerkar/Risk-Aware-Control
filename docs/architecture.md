@@ -7,6 +7,17 @@ is the repo copy agents read. What is measured so far lives in
 
 ## The question
 
+**Headline claim.** Faults can largely be detected today, and small ones are
+often absorbed by the stack. What no current monitor provides is the
+*consequence* of a detected fault: whether, and how soon, it will make the
+vehicle's true motion unsafe. Without that, choosing an action for a
+detected fault is guesswork. The monitor's output is that consequence: a
+calibrated P(violation) over the next 3 s, with lead time, at a fixed
+nominal false-alarm rate. Estimating the belief error is an input to it, not
+the result. "Anomaly ≠ consequence" is the claim the results must show:
+detectors fire on every manifested fault, the consequence alarm only on the
+ones that become unsafe.
+
 Not "which fault is this", but: how far off-nominal is the vehicle right
 now, and what does that imply about whether this behavior is unsafe? Every
 anomaly is described by three quantities, and all three change the safety
@@ -81,7 +92,158 @@ Alarm thresholds: per variant, firing on 1% of nominal windows (matched
 false-alarm rate). Lead time: onset of the alarm episode still active at the
 real violation (gaps ≤ 1 s merged).
 
-## Formal model and consistency checks
+## Problem formulation (general, sensor-independent)
+
+The monitor is general. Nothing in this section assumes an IMU, a LiDAR, or
+NDT. Those enter only in the ground-vehicle instance below.
+
+**Belief and error.** The true state is x(t). The vehicle's estimator turns
+its sensors into a belief x̂(t), and the vehicle plans and acts on x̂. The
+belief error
+
+```math
+\delta(t) = \hat x(t) \ominus x(t)
+```
+
+is the difference on the state space (for a pose: expressed in the
+estimate's own frame). A fault in any sensor the estimator uses shows up,
+if at all, as δ ≠ 0.
+
+**What counts as unsafe.** A safe set S_t holds the true motions that are
+acceptable over the horizon H (road footprint, no overlap with objects; more
+types plug in). The event to predict is
+
+```math
+V_t = \mathbf 1\big[\exists\, \tau \in (0, H]:\ x(t+\tau) \notin \mathcal S_t\big].
+```
+
+**The quantity the monitor reports.** I_t = everything observed up to t. The
+monitor reports
+
+```math
+P_t = \Pr(V_t = 1 \mid I_t), \qquad
+x(t+\tau) = \hat x(t+\tau) \ominus^{-1} \delta(t+\tau).
+```
+
+The true future is the believed future corrected by the error, so P_t splits
+into two factors from two different sources:
+
+```math
+P_t = \iint \mathbf 1\big[\hat x_{t:t+H} \ominus^{-1} \delta_{t:t+H} \notin \mathcal S_t\big]\;
+\underbrace{p(\hat x_{t:t+H} \mid I_t)}_{\text{(A) future of the belief: predictor}}\;
+\underbrace{p(\delta_{t:t+H} \mid I_t)}_{\text{(B) error trajectory: evidence}}\; d\hat x\, d\delta
+```
+
+- (A) is what the vehicle will believe and do next: a learned forecast plus
+  recorded forecast errors from similar scenes (2a).
+- (B) is how wrong that belief is now and how the error will evolve (2b).
+
+Neither factor alone gives P_t. Redundant sensors and a map reference give
+(B) but say nothing about the future path. The predictor gives (A) but
+cannot tell how wrong the belief is.
+
+**Evidence, by what it observes.** Three kinds, from the weakest to the
+strongest observation of δ:
+
+| Kind | Definition | Observes | Gives |
+|---|---|---|---|
+| Behavioural residual | r(t) = y(t) − ŷ(t \| t−τ): an observed channel minus the predictor's forecast of it | that something is off-nominal, through one (possibly corrupted) source | when (onset) |
+| Consistency gap | g(t) = ẋ̂(t) − m(t): a rate of the belief minus an independent sensor's measurement of the same rate | the error's rate, δ̇ | which way, how fast |
+| Reference measurement | z(t) = h(δ(t)) + ε, valid while a health score q(t) ≥ q_min | the error itself | how much |
+
+"Residual" always means the predictor's residual (Layer 1, when).
+Comparisons between two sources are "gaps". Envelopes are never sized from
+residuals alone (`findings.md` §3.4).
+
+**Error dynamics: what the gaps integrate to.** Kinematics links the
+belief's rates to the true rates, so the error obeys
+
+```math
+\dot\delta = f(\delta, g, u) + w, \qquad
+\delta(t) = \delta(t_0) + \int_{t_0}^{t} f\big(\delta(s), g(s), u(s)\big)\, ds + \int_{t_0}^{t} w(s)\, ds
+```
+
+Here u is the vehicle's own input (speed) and w the independent sensor's
+noise and bias. The last integral is why a gap-only estimate drifts. Its
+spread after τ seconds is the nominal drift band b(τ), measured on nominal
+trials and not assumed.
+
+**Combining the evidence.** The error is estimated recursively as a
+posterior. The gaps predict it; the reference, when healthy, corrects it:
+
+```math
+p(\delta_t \mid I_t) \;\propto\;
+\underbrace{p(z_t \mid \delta_t)^{\mathbf 1[q_t \ge q_{\min}]}}_{\text{reference, gated on health}}
+\int p(\delta_t \mid \delta_{t-\Delta}, g_t)\; p(\delta_{t-\Delta} \mid I_{t-\Delta})\; d\delta_{t-\Delta}
+```
+
+With Gaussian noise and linearised f this is a Kalman filter (process noise
+from b(τ), measurement noise R from the reference's nominal error). If the
+reference is lost, the posterior keeps integrating the gaps and its
+covariance grows at the measured drift rate. That is the honest uncertainty
+of dead reckoning.
+
+**Projecting over the horizon.** For each counterfactual k, the error at
+t + τ continues the same dynamics from a posterior draw. The true path
+integrates the believed path's velocity corrected by the drawn error:
+
+```math
+\delta_k(t) \sim p(\delta_t \mid I_t), \qquad
+\delta_k(t+\tau) = \delta_k(t) + \int_t^{t+\tau} f\big(\delta_k(s), \bar g_k, u(s)\big)\, ds, \qquad
+x_k(t+\tau) = \hat x_k(t+\tau) \ominus^{-1} \delta_k(t+\tau)
+```
+
+where ḡ_k is a draw of the current gap (rate). The estimator's own
+behaviour sets which part of δ reaches the true motion. While the vehicle's
+estimator still fuses a healthy reference, it keeps re-anchoring the belief,
+so the believed path is already right and only the current offset applies.
+Once it loses the reference, the vehicle follows the believed path off by
+the growing δ(τ). This regime switch ℓ is a property of the vehicle, so it
+is measured, not tuned (for NDT: the lock limit, 5° of heading error).
+
+**Estimate, alarm, lead time.** With K counterfactuals,
+
+```math
+\hat P_t = \frac{1}{K} \sum_{k=1}^{K} \mathbf 1\big[x_k(t : t+H) \notin \mathcal S_t\big], \qquad
+\mathrm{se}(\hat P_t) \le \tfrac{1}{2\sqrt K} = 0.035 \;(K = 200),
+```
+
+```math
+A_t = \mathbf 1[\hat P_t > c_\alpha], \qquad
+c_\alpha = \text{the } (1-\alpha) \text{ quantile of } \hat P \text{ on nominal windows (leave-one-trial-out)}, \quad \alpha = 1\%,
+```
+
+```math
+L = T_v - \inf\{\, t \le T_v : A \text{ on over } [t, T_v] \text{ with gaps} \le 1\,\mathrm s \,\}
+```
+
+T_v is the first true violation (AWSIM truth). A detection without a
+violation is not a miss and not a hit: an alarm on a fault that never
+becomes unsafe is a false alarm of the consequence monitor, however real the
+fault is.
+
+**What comes from where.**
+
+| Quantity | Symbol | Source (general) | This instance |
+|---|---|---|---|
+| Future of the belief | p(x̂_{t:t+H} \| I_t) | learned predictor + scene-matched forecast errors | ST-GAT, embedding k-NN (2a) |
+| When to distrust | onset D_t | predictor residuals, conformal p-values | Layer 1 |
+| Error rate, direction | g, δ̇ | belief rates vs independent rate sensors | pose rates vs wheel speed, vehicle yaw rate |
+| Error size | z | absolute reference with a health score | NDT pose, NVTL ≥ 2.79 |
+| Regime ℓ | reference held / lost | the vehicle estimator's own behaviour | NDT lock limit 5° |
+| Unsafe | S_t | map + tracked objects | road lanelets, object footprints |
+| Threshold | c_α | nominal false-alarm rate | 1% of nominal windows |
+
+**Limits of the general form.**
+- Without a reference or a rate sensor for some state component, (B) has no
+  information about that component. The anomaly is then flagged (when) but
+  cannot be sized; that is stated, not hidden.
+- If the reference is itself the faulted source, its health score must catch
+  it. Otherwise z is confidently wrong, and the check must come from gaps
+  between the reference's own motion and the rate sensors (the LiDAR-fault
+  test in `experiment_plan.md`).
+
+## Formal model: the ground-vehicle instance
 
 Every mechanism that moves the envelope has to follow from the equations
 below. A change that cannot be stated as one of them is a patch.
@@ -220,7 +382,10 @@ bias_003/007/t2 (0.11). Layer 1 NDT channels (`--ndt-channel`) tried, off:
 Consumes P(violation) per type, its level and its growth rate; graded
 responses (slow down, increase gaps, hand over, stop). A working response
 shows up in the signal (lower speed flattens 2b's position-error growth).
-Scope (signal definition only vs. closed-loop control) is an open decision.
+Closed-loop response (Autoware / +L1 / +L2 / +L3 correction,
+`presentation/STORY.md`) is kept, but out of scope until the validation
+gates in `experiment_plan.md` are met: the forecast ablation, the baselines,
+the severity sweep, and the LiDAR faults.
 
 ## Code map
 
