@@ -102,9 +102,13 @@ road departures.
 
 ## Not in this round
 
-- Horizon-length ablation (Kalpit, 2026-11-28: kept in the back pocket).
+- Horizon-length ablation: no hypothesis registered yet. Models for 2 / 4 / 6 s
+  outputs are being trained on nominal data (2026-11-28). A prediction must be
+  added here before they are evaluated on fault data.
 - Perception faults (parked; see `experiment_plan.md`).
 
 ## Change log
 
 - 2026-11-28: created.
+- 2026-11-28: horizon models started (no evaluation data yet). The offline
+  LiDAR peek was dropped (Kalpit): H3 is evaluated on the live campaign only.
