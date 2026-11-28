@@ -63,6 +63,43 @@ def min_dist_to_zone(x, y, zone_points):
     return min(math.hypot(x - zx, y - zy) for zx, zy in zone_points)
 
 
+_ARCS = None
+
+
+def check_gated(e, goal_id):
+    """'' if the gated imu_bias_on event is consistent, else the reason."""
+    global _ARCS
+    import numpy as np
+    import onset_gates as G
+    if _ARCS is None:
+        _ARCS = G.load_route_arcs()
+    g, cfg, pos = e.get('gate') or {}, G.gate_config(e['onset_gate']), e['position']
+    geom = _ARCS.get(goal_id)
+    if geom is None:
+        return f'no route_arcs.json entry for {goal_id}'
+    d = np.hypot(geom.xy[:, 0] - pos['x'], geom.xy[:, 1] - pos['y'])
+    if d.min() > 12.0:
+        return f'arming position {d.min():.1f} m off the route'
+    if g.get('s_m') is not None and np.min(np.abs(np.where(d <= d.min() + 1.0)[0] * geom.step_m - g['s_m'])) > 10.0:
+        return f"logged s={g['s_m']} m does not match the position on the route"
+    mode = cfg['mode']
+    if mode == 'time_to_turn':
+        ttt = g.get('ttt_s')
+        if ttt is None or not (cfg['ttt_s'] - cfg['tol_s'] - 0.05 <= ttt <= cfg['ttt_s'] + 0.05):
+            return f'ttt at arming {ttt} outside [{cfg["ttt_s"] - cfg["tol_s"]}, {cfg["ttt_s"]}]'
+    elif mode == 'none_within':
+        dist = g.get('dist_to_turn_m')
+        if g.get('in_turn') is not None or (dist is not None and dist / cfg['speed_floor_mps'] < cfg['none_s'] - 0.05):
+            return f'a turn within {cfg["none_s"]} s at arming (dist {dist} m)'
+    elif mode == 'braking':
+        if (g.get('accel_mps2') or 0) > -cfg['decel_mps2'] + 0.05:
+            return f"accel {g.get('accel_mps2')} at arming is not braking"
+    elif mode == 'curve_entry':
+        if abs(g.get('steer_rad') or 0) < cfg['steer_rad'] - 1e-3:
+            return f"steering {g.get('steer_rad')} below {cfg['steer_rad']}"
+    return ''
+
+
 def verify_trial(trial_dir, zones_by_goal):
     goal_id = os.path.basename(os.path.dirname(trial_dir))
     trial_name = os.path.basename(trial_dir)
@@ -89,6 +126,16 @@ def verify_trial(trial_dir, zones_by_goal):
             continue
         pos, zone_kind = e['position'], e['zone_kind']
         checked += 1
+        if zone_kind.startswith('gate_'):
+            # Onset-gated cycle (added 2026-11-28): no zone to be in. Re-derive
+            # the arc length from the logged position (independent projection
+            # onto route_arcs.json) and check the gate's own criterion.
+            bad = check_gated(e, goal_id)
+            if bad:
+                mismatches.append({'cycle': e.get('cycle'), 'zone_kind': zone_kind, 'position': pos,
+                                   'distance_to_nearest_zone_m': None, 'expected_radius_m': None,
+                                   'gate_problem': bad})
+            continue
         pts, radius = (leadin_pts, LEADIN_ZONE_RADIUS_M) if zone_kind == 'bias_leadin' \
             else (turn_pts, TURN_ZONE_RADIUS_M)
         d = min_dist_to_zone(pos['x'], pos['y'], pts)
@@ -129,6 +176,9 @@ def main():
             print(f'  {result["goal"]}/{result["trial"]}: {result["checked"]} '
                   f'on-cycles checked in-zone — {status}')
             for m in result['mismatches']:
+                if m.get('gate_problem'):
+                    print(f"    cycle {m['cycle']} ({m['zone_kind']}): {m['gate_problem']}")
+                    continue
                 print(f'    cycle {m["cycle"]} ({m["zone_kind"]}): position {m["position"]} is '
                       f'{m["distance_to_nearest_zone_m"]}m from nearest zone '
                       f'(expected <= {m["expected_radius_m"]}m)')

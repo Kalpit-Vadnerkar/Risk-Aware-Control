@@ -187,6 +187,75 @@ def start_fault_injector(campaign, log_file, arm):
                   os.path.join(os.path.dirname(log_file), 'fault_injector.log'))
 
 
+LIDAR_FAULTED_TOPIC = '/sensing/lidar/top/pointcloud_raw_ex_faulted'
+
+
+def lidar_relay_mode() -> bool:
+    """True if Autoware was launched to read the relay's faulted clouds
+    (Run_Autoware_Headless.sh --lidar-relay): crop_box_filter_self then
+    subscribes to pointcloud_raw_ex_faulted, before any relay exists."""
+    try:
+        out = subprocess.run(['ros2', 'topic', 'info', LIDAR_FAULTED_TOPIC], capture_output=True,
+                             text=True, timeout=15).stdout
+    except Exception:
+        return False
+    for line in out.splitlines():
+        if line.startswith('Subscription count:'):
+            return int(line.split(':')[1]) > 0
+    return False
+
+
+def start_lidar_injector(campaign, log_file, arm):
+    """LiDAR relay (added 2026-11-28). Needed for every campaign while
+    Autoware runs in relay mode (passthrough without a lidar fault)."""
+    f = campaign.fault
+    args = ['--log-file', log_file, '--arm', arm, '--zone-goals', ','.join(campaign.goals)]
+    if f.get('lidar_fault'):
+        args += ['--lidar-fault', f['lidar_fault'], '--lidar-params', json.dumps(f.get('lidar_params', {}))]
+    return _start('lidar_fault_injector.py', args, 'LiDAR fault relay',
+                  os.path.join(os.path.dirname(log_file), 'lidar_fault_injector.log'))
+
+
+def set_lidar_injector_goal(goal_id):
+    subprocess.run(['ros2', 'param', 'set', '/lidar_fault_injector', 'active_goal_id', goal_id],
+                   capture_output=True, text=True, timeout=10)
+
+
+def append_trial_log(campaign_log, trial_log, t0, t1):
+    """Append another process's startup line + this trial's events (the
+    LiDAR relay's log) to the trial's fault_log.jsonl."""
+    if not os.path.exists(campaign_log):
+        return
+    with open(campaign_log) as f, open(trial_log, 'a') as out:
+        for i, line in enumerate(f):
+            try:
+                e = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if i == 0 or t0 <= e.get('wall_time', 0.0) <= t1:
+                out.write(line)
+
+
+def lidar_issues(trial_log, configured: bool) -> list:
+    """A configured LiDAR fault must arm, and the relay must not report a
+    wiring error (the silent no-op guard)."""
+    if not os.path.exists(trial_log):
+        return ['lidar: fault_log.jsonl missing'] if configured else []
+    ev = []
+    for line in open(trial_log):
+        try:
+            ev.append(json.loads(line).get('event'))
+        except json.JSONDecodeError:
+            pass
+    issues = []
+    if configured and 'lidar_fault_on' not in ev:
+        issues.append('lidar fault configured but never armed (no lidar_fault_on)')
+    if 'lidar_wiring_error' in ev:
+        issues.append('lidar relay wiring error: the faulted clouds did not reach crop_box_filter_self '
+                      '(restart Autoware with ./Run_Autoware_Headless.sh --lidar-relay)')
+    return issues
+
+
 def start_object_relay(meta_dir):
     """Copies perception objects -> objects_filtered (what planning reads)."""
     return _start('object_relay.py', [], 'Object relay', os.path.join(meta_dir, 'object_relay.log'))
@@ -421,7 +490,7 @@ class TrialRunner:
         status = self.result.get('status')
         if status in NOT_STARTED:
             issues.append(f'{status}: the vehicle never started the route')
-        elif not c.campaign.fault and status != 'goal_reached':
+        elif (not c.campaign.fault or c.campaign.fault == {'relay_only': True}) and status != 'goal_reached':
             issues.append(f'{status}: a nominal trial must reach the goal')
         if (fv.tl_fault_configured or fv.imu_fault_configured) and not fv.valid:
             issues += fv.issues or ['fault never armed']
@@ -560,16 +629,30 @@ def main():
             campaign_log = os.path.join(meta, 'fault_log.jsonl')
             print(f"\n{'#' * 60}\n# Campaign {cname}: {campaign.description}\n{'#' * 60}")
             # Relays first: the reset below needs IMU and TL data flowing
-            relay = injector = None
+            relay = injector = lidar = None
+            lidar_log = os.path.join(meta, 'lidar_fault_log.jsonl')
             try:
                 relay = start_object_relay(meta)
                 injector = start_fault_injector(campaign, campaign_log, args.arm)
+                # LiDAR relay (2026-11-28): only when Autoware reads the faulted
+                # clouds; a LiDAR campaign refuses to run otherwise.
+                relay_mode = lidar_relay_mode()
+                if (campaign.fault.get('lidar_fault') or campaign.fault.get('relay_only')) and not relay_mode:
+                    print('\n' + '!' * 70 + f'\n! {cname} is a LiDAR-fault campaign but Autoware reads AWSIM\'s clouds '
+                          f'directly,\n! so the fault would be a silent no-op. Restart Autoware with\n'
+                          f'!   ./Run_Autoware_Headless.sh --lidar-relay\n' + '!' * 70)
+                    stopped = True
+                    break
+                if relay_mode:
+                    lidar = start_lidar_injector(campaign, lidar_log, args.arm)
                 print('\nInitial vehicle reset...')
                 reset_with_retry()
                 time.sleep(3)
                 for i, (_, gid, _) in enumerate(items):
                     # Restrict the injector's zone matching to this trial's goal
                     R.set_fault_injector_goal(gid)
+                    if lidar is not None:
+                        set_lidar_injector_goal(gid)
                     config = TrialConfig(campaign=campaign, goal=goals[gid], trial_num=next_trial_num(cname, gid), arm=args.arm)
                     n_mrm = mrm_flapping()
                     if n_mrm > HEALTH_MAX_TRIGGERS:
@@ -582,8 +665,13 @@ def main():
                     t0 = time.time()
                     runner = TrialRunner(config)
                     runner.run()
-                    write_trial_fault_log(campaign_log, config.fault_log_file, t0, time.time())
+                    t1 = time.time()
+                    write_trial_fault_log(campaign_log, config.fault_log_file, t0, t1)
+                    if lidar is not None:
+                        append_trial_log(lidar_log, config.fault_log_file, t0, t1)
                     issues = runner.validate(t0)
+                    if lidar is not None or campaign.fault.get('lidar_fault'):
+                        issues += lidar_issues(config.fault_log_file, bool(campaign.fault.get('lidar_fault')))
                     runner.result.update({'valid': not issues, 'issues': issues})
                     config.save_result(runner.result)
                     results.append((config, runner.result))
@@ -606,6 +694,7 @@ def main():
             finally:
                 _stop(relay, 'Object relay')
                 _stop(injector, 'Fault injector')
+                _stop(lidar, 'LiDAR fault relay')
             if stopped:
                 break
     except KeyboardInterrupt:

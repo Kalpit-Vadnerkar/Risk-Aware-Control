@@ -118,3 +118,260 @@ campaigns:
       tl_fault: tl_confidence
       tl_params: {confidence_scale: 0.3}
       duration_s: 15
+
+  # ════════════════════════════════════════════════════════════════════════
+  # NEW 2026-11-28, NOT YET COLLECTED. Lab runbook:
+  # docs/lab_runbook_lidar_sweep.md (order, preflight, checks). Priority:
+  # LiDAR first (gate 4 / H3), then the IMU severity sweep, then H2 strata.
+  # ════════════════════════════════════════════════════════════════════════
+
+  # ── LiDAR (raw per-sensor clouds via experiments/lib/lidar_fault_injector.py)
+  # Needs Autoware started with ./Run_Autoware_Headless.sh --lidar-relay (the
+  # runner refuses otherwise). Faults reach NDT AND perception (a sensor
+  # fault hits every consumer). Onset: 20 s after the runway clears (150 m
+  # from spawn, moving); one episode per trial. Recording: base profile only
+  # (verify_lidar_fault_delivery.py uses the concatenated cloud + its info;
+  # lidar_raw would add ~5 GB per trial).
+  # Magnitudes, chosen without an offline peek, from physical reasoning,
+  # mild (likely harmless) -> severe (likely NDT loss):
+  #  extrinsic yaw (kit frame): NDT fits the rotated scan, so the believed
+  #    heading is off by ~dyaw while position stays right. The controller
+  #    then holds a lateral offset of about lookahead x sin(dyaw): 5-10 m x
+  #    0.5 deg = 4-9 cm (harmless), x 2 deg = 0.2-0.35 m (manifests), x 5 deg
+  #    = 0.4-0.9 m (lane margin ~0.8 m: consequential).
+  #  extrinsic lateral (kit frame): position belief off by dy, the car drives
+  #    dy off-centre: 0.3 m inside the margin, 1.0 m beyond it.
+  #  dropout: one sensor of three (NDT keeps two); all sensors 5 s (EKF dead
+  #    reckoning, short) / 20 s (220 m at 11 m/s: NDT re-convergence or loss).
+  #  decimate: NDT uses ~1500 random points after voxel filtering, so 30 %
+  #    kept is harmless, 5 % (~4k points) marginal, 1 % (~850) below it.
+  #  range cut: urban canyon facades sit 10-30 m away: 30 m mild, 15 m loses
+  #    most of the far structure, 8 m leaves road and nearby cars (fog
+  #    visibility classes).
+  #  sector (top only, sensor frame): 120 / 240 deg of the window blocked.
+  #  range noise: VLP-16 spec ~0.03 m; 0.05 nominal-like, 0.2 degraded,
+  #    0.5 m comparable to NDT's 2 m voxels' structure (severe).
+  #  delay (stamp older by 0.05 / 0.2 s): all sensors -> along-track error
+  #    v x delay = 0.55 / 2.2 m at 11 m/s; one sensor -> the concatenate
+  #    node's 10 ms matching window drops it (desync).
+  #  ramps: 0 -> 5 deg yaw and 1 -> 0.01 kept over 60 s (slow drift).
+  lidar_relay_nominal:
+    description: "[NEW, not collected] Control: relay mode, passthrough, no fault (relay's own effect)."
+    goals: [goal_007, goal_012]
+    fault: {relay_only: true}
+  lidar_extr_yaw_all_05:
+    description: "[NEW, not collected] Kit extrinsic yaw 0.5 deg, all sensors, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 0.5, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_extr_yaw_all_20:
+    description: "[NEW, not collected] Kit extrinsic yaw 2 deg, all sensors, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 2.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_extr_yaw_all_50:
+    description: "[NEW, not collected] Kit extrinsic yaw 5 deg, all sensors, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_extr_dy_all_03:
+    description: "[NEW, not collected] Kit extrinsic lateral 0.3 m, all sensors, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: extrinsic, lidar_params: {dy_m: 0.3, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_extr_dy_all_10:
+    description: "[NEW, not collected] Kit extrinsic lateral 1.0 m, all sensors, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: extrinsic, lidar_params: {dy_m: 1.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_extr_yaw_top_20:
+    description: "[NEW, not collected] Top sensor only, extrinsic yaw 2 deg, 60 s (two good references remain: H3)."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 2.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
+  lidar_extr_yaw_top_50:
+    description: "[NEW, not collected] Top sensor only, extrinsic yaw 5 deg, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
+  lidar_dropout_top:
+    description: "[NEW, not collected] Top sensor publishes nothing for 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: dropout, lidar_params: {onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
+  lidar_dropout_all_05:
+    description: "[NEW, not collected] All sensors silent for 5 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: dropout, lidar_params: {onset_delay_s: 20, schedule: {top: {duration_s: 5}, left: {duration_s: 5}, right: {duration_s: 5}}}}
+  lidar_dropout_all_20:
+    description: "[NEW, not collected] All sensors silent for 20 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: dropout, lidar_params: {onset_delay_s: 20, schedule: {top: {duration_s: 20}, left: {duration_s: 20}, right: {duration_s: 20}}}}
+  lidar_decim_all_030:
+    description: "[NEW, not collected] All sensors keep 30 % of points, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: decimate, lidar_params: {frac: 0.30, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_decim_all_005:
+    description: "[NEW, not collected] All sensors keep 5 % of points, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: decimate, lidar_params: {frac: 0.05, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_decim_all_001:
+    description: "[NEW, not collected] All sensors keep 1 % of points, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: decimate, lidar_params: {frac: 0.01, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_range_all_30:
+    description: "[NEW, not collected] All sensors: points beyond 30 m dropped, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: range, lidar_params: {max_range_m: 30.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_range_all_15:
+    description: "[NEW, not collected] All sensors: points beyond 15 m dropped, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: range, lidar_params: {max_range_m: 15.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_range_all_08:
+    description: "[NEW, not collected] All sensors: points beyond 8 m dropped, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: range, lidar_params: {max_range_m: 8.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_sector_top_120:
+    description: "[NEW, not collected] Top sensor: azimuth -60..60 deg (sensor frame) blocked, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: sector, lidar_params: {az0_deg: -60, az1_deg: 60, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
+  lidar_sector_top_240:
+    description: "[NEW, not collected] Top sensor: azimuth -120..120 deg (sensor frame) blocked, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: sector, lidar_params: {az0_deg: -120, az1_deg: 120, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
+  lidar_noise_all_005:
+    description: "[NEW, not collected] All sensors: Gaussian range noise 0.05 m, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: noise, lidar_params: {sigma_m: 0.05, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_noise_all_020:
+    description: "[NEW, not collected] All sensors: Gaussian range noise 0.2 m, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: noise, lidar_params: {sigma_m: 0.20, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_noise_all_050:
+    description: "[NEW, not collected] All sensors: Gaussian range noise 0.5 m, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: noise, lidar_params: {sigma_m: 0.50, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_delay_all_005:
+    description: "[NEW, not collected] All sensors: header stamp 0.05 s older, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: delay, lidar_params: {delay_s: -0.05, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_delay_all_020:
+    description: "[NEW, not collected] All sensors: header stamp 0.2 s older, 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: delay, lidar_params: {delay_s: -0.20, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+  lidar_delay_top_005:
+    description: "[NEW, not collected] Top sensor only: stamp 0.05 s older (desynced from the other two), 60 s."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: delay, lidar_params: {delay_s: -0.05, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
+  lidar_extr_yaw_all_ramp:
+    description: "[NEW, not collected] Ramp: kit yaw 0 -> 5 deg over 60 s, held 30 s, all sensors."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 90, ramp_s: 60}, left: {duration_s: 90, ramp_s: 60}, right: {duration_s: 90, ramp_s: 60}}}}
+  lidar_decim_all_ramp:
+    description: "[NEW, not collected] Ramp: kept fraction 1 -> 0.01 over 60 s, held 30 s, all sensors."
+    goals: [goal_007, goal_012]
+    fault: {lidar_fault: decimate, lidar_params: {frac: 0.01, onset_delay_s: 20, schedule: {top: {duration_s: 90, ramp_s: 60}, left: {duration_s: 90, ramp_s: 60}, right: {duration_s: 90, ramp_s: 60}}}}
+
+  # ── IMU severity sweep (experiment_plan.md "the money plot"). Gyro yaw
+  # rate on imu_data_faulted, as the existing IMU campaigns. Run with Autoware
+  # started WITHOUT --lidar-relay (comparable to the 24 existing trials).
+  # Onset gates: experiments/lib/onset_gates.py (dry run on nominal bags:
+  # experiments/analysis/onset_gate_dry_run/). Needs route_arcs.json.
+  # Proposed extra test goals (calibration split, NOT yet added here):
+  # goal_010, goal_013 (see the runbook); add to `goals` once agreed.
+  imu_sweep_bias_001:
+    description: "[NEW, not collected] Fixed gyro bias 0.01 rad/s, 30 s on, one onset 12 s before a turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.01, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+  imu_sweep_bias_002:
+    description: "[NEW, not collected] Fixed gyro bias 0.02 rad/s, 30 s on, one onset 12 s before a turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.02, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+  imu_sweep_bias_003:
+    description: "[NEW, not collected] Fixed gyro bias 0.03 rad/s, 30 s on, one onset 12 s before a turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.03, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+  imu_sweep_bias_005:
+    description: "[NEW, not collected] Fixed gyro bias 0.05 rad/s, 30 s on, one onset 12 s before a turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.05, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+  imu_sweep_bias_008:
+    description: "[NEW, not collected] Fixed gyro bias 0.08 rad/s, 30 s on, one onset 12 s before a turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.08, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+  imu_sweep_bias_012:
+    description: "[NEW, not collected] Fixed gyro bias 0.12 rad/s, 30 s on, one onset 12 s before a turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.12, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+  # scale: the existing mechanism (on through every turn zone, off 10 s), only the factor varies
+  imu_sweep_scale_11:
+    description: "[NEW, not collected] Gyro scale x1.1 through every turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 1.1, off_seconds: 10}, duration_s: 45}
+  imu_sweep_scale_13:
+    description: "[NEW, not collected] Gyro scale x1.3 through every turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 1.3, off_seconds: 10}, duration_s: 45}
+  imu_sweep_scale_15:
+    description: "[NEW, not collected] Gyro scale x1.5 through every turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 1.5, off_seconds: 10}, duration_s: 45}
+  imu_sweep_scale_18:
+    description: "[NEW, not collected] Gyro scale x1.8 through every turn (same as imu_scale)."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 1.8, off_seconds: 10}, duration_s: 45}
+  imu_sweep_scale_22:
+    description: "[NEW, not collected] Gyro scale x2.2 through every turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 2.2, off_seconds: 10}, duration_s: 45}
+  imu_sweep_scale_straight:
+    description: "[NEW, not collected] Harmless arm: gyro scale x2.2 on a straight (no turn within 20 s), released before the turn, <= 30 s."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 2.2, on_seconds: 30, off_seconds: 10, onset_gate: {mode: none_within, none_s: 20}}, duration_s: 45}
+  imu_sweep_stuck_ttt03:
+    description: "[NEW, not collected] Gyro stuck from 3 s before a turn to the turn's end."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_stuck_at, imu_params: {off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 3}}, duration_s: 45}
+  imu_sweep_stuck_ttt06:
+    description: "[NEW, not collected] Gyro stuck from 6 s before a turn to the turn's end."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_stuck_at, imu_params: {off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 6}}, duration_s: 45}
+  imu_sweep_stuck_ttt12:
+    description: "[NEW, not collected] Gyro stuck from 12 s before a turn to the turn's end."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_stuck_at, imu_params: {off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+  imu_sweep_stuck_straight:
+    description: "[NEW, not collected] Harmless arm: gyro stuck on a straight (no turn within 20 s), released before the turn, <= 30 s."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_stuck_at, imu_params: {on_seconds: 30, off_seconds: 10, onset_gate: {mode: none_within, none_s: 20}}, duration_s: 45}
+  imu_sweep_drift:
+    description: "[NEW, not collected] Slow drift: gyro bias ramps 0 -> 0.05 rad/s over 60 s from runway clear, held to 90 s, then off."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias_ramp, imu_params: {gyro_bias_rate_rads_per_s: 0.000833, max_gyro_bias_rads: 0.05, ramp_log_interval_s: 5.0, off_after_s: 90}, duration_s: 45}
+  imu_sweep_pulse:
+    description: "[NEW, not collected] Pulse and recovery: gyro bias 0.08 rad/s for 8 s from 6 s before a turn, then off (alarm must rise and clear)."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.08, on_seconds: 8, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 6}}, duration_s: 45}
+
+  # ── H2 strata (preregistration_forecaster.md). Bias 0.05 rad/s (mid-sweep)
+  # and stuck; stuck x time-to-turn is shared with imu_sweep_stuck_*.
+  h2_bias005_ttt03:
+    description: "[NEW, not collected] H2: bias 0.05 rad/s, 30 s, onset 3 s before a turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.05, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 3}}, duration_s: 45}
+  h2_bias005_ttt06:
+    description: "[NEW, not collected] H2: bias 0.05 rad/s, 30 s, onset 6 s before a turn."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.05, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 6}}, duration_s: 45}
+  h2_bias005_none20:
+    description: "[NEW, not collected] H2: bias 0.05 rad/s, onset with no turn within 20 s, released before the turn (<= 30 s)."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.05, on_seconds: 30, off_seconds: 10, onset_gate: {mode: none_within, none_s: 20}}, duration_s: 45}
+  h2_bias005_braking:
+    description: "[NEW, not collected] H2: bias 0.05 rad/s, 15 s, onset while braking to a planned stop (not for a turn)."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.05, on_seconds: 15, off_seconds: 10, onset_gate: {mode: braking}}, duration_s: 45}
+  h2_bias005_curve:
+    description: "[NEW, not collected] H2: bias 0.05 rad/s, 15 s, onset at steering onset (curve / turn entry)."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.05, on_seconds: 15, off_seconds: 10, onset_gate: {mode: curve_entry}}, duration_s: 45}
+  h2_stuck_braking:
+    description: "[NEW, not collected] H2: gyro stuck 15 s, onset while braking to a planned stop."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_stuck_at, imu_params: {on_seconds: 15, off_seconds: 10, onset_gate: {mode: braking, end: duration}}, duration_s: 45}
+  h2_stuck_curve:
+    description: "[NEW, not collected] H2: gyro stuck 15 s, onset at steering onset (curve / turn entry)."
+    goals: [goal_007, goal_012]
+    fault: {imu_fault: imu_stuck_at, imu_params: {on_seconds: 15, off_seconds: 10, onset_gate: {mode: curve_entry, end: duration}}, duration_s: 45}

@@ -219,6 +219,20 @@ FaultInjector — ROS2 relay node for RISE sensor fault experiments.
     vehicle actually turns, and the frozen value can't accumulate error
     just from elapsed stopped time the way imu_bias's additive offset can.
 
+  Onset gates (added 2026-11-28, H2 strata; docs/preregistration_forecaster.md)
+    Optional "onset_gate" in --imu-params for imu_bias / imu_scale_factor /
+    imu_stuck_at: the on-window starts when a causal gate fires instead of
+    at a turn / lead-in zone (experiments/lib/onset_gates.py):
+      {"onset_gate": {"mode": "time_to_turn", "ttt_s": 6}}   (s_turn - s)/v crosses 6 s
+      {"onset_gate": {"mode": "none_within", "none_s": 20}}  straight, no turn within 20 s
+      {"onset_gate": {"mode": "braking"}}                    decelerating to a planned stop
+      {"onset_gate": {"mode": "curve_entry"}}                steering onset (turn / curve entry)
+    plus max_cycles (default 1), end (duration | turn_end | before_turn).
+    Needs experiments/configs/route_arcs.json (compute_route_arcs.py).
+    Without "onset_gate" nothing changes. imu_bias_ramp also accepts an
+    optional "off_after_s" (ramp switches off after that long; absent = holds
+    to the end of the trial, as before).
+
   Severity tiers (gyro_bias_rads is the active parameter) — REDESIGNED
   2026-07-23 after old S2 (0.15 rad/s, on=30s) broke localization within ~1s
   of activation (see docs/archive/design_decisions.md item 7 for the root-cause
@@ -849,6 +863,48 @@ class FaultInjector(Node):
         self._in_imu_turn_end_zone: bool = False
         self._in_imu_leadin_zone: bool = False
 
+        # ── H2 onset gates (added 2026-11-28) ─────────────────────────────────
+        # Active ONLY when imu_params carries an 'onset_gate' dict (see
+        # experiments/lib/onset_gates.py and _imu_gated_loop). Without it none
+        # of the subscriptions, files or code paths below are touched, so
+        # every existing campaign runs exactly as before.
+        self._onset_gate_cfg: Optional[Dict[str, Any]] = (
+            imu_params.get('onset_gate') if imu_fault in ('imu_bias', 'imu_scale_factor', 'imu_stuck_at') else None
+        )
+        self._gate = None
+        self._gate_goal: Optional[str] = None
+        self._gate_events: int = 0
+        self._gate_last_snapshot: Dict[str, Any] = {}
+        if self._onset_gate_cfg:
+            import onset_gates as _onset_gates
+            self._G = _onset_gates
+            self._G.gate_config(self._onset_gate_cfg)          # raises on a bad mode, at startup
+            self._route_arcs = self._G.load_route_arcs(zone_goals or _DEFAULT_ZONE_GOALS)
+            missing = [g for g in (zone_goals or _DEFAULT_ZONE_GOALS) if g not in self._route_arcs]
+            if missing:
+                self.get_logger().error(
+                    f'onset_gate configured but route_arcs.json lacks {missing}: time-to-turn / '
+                    f'turn-exclusion gates cannot work there. Run experiments/scripts/compute_route_arcs.py.')
+            _status_qos = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT,
+                                     durability=DurabilityPolicy.VOLATILE,
+                                     history=HistoryPolicy.KEEP_LAST, depth=1)
+            from autoware_vehicle_msgs.msg import SteeringReport, VelocityReport
+            self._vel_sub = self.create_subscription(
+                VelocityReport, '/vehicle/status/velocity_status', self._on_gate_velocity, _status_qos)
+            if self._onset_gate_cfg.get('mode') == 'curve_entry':
+                self._steer_sub = self.create_subscription(
+                    SteeringReport, '/vehicle/status/steering_status', self._on_gate_steering, _status_qos)
+            self._gate_traj_raw: Optional[bytes] = None
+            self._gate_traj_cache: Tuple[Optional[bytes], Any] = (None, None)
+            if self._G.needs_trajectory(self._onset_gate_cfg):
+                from autoware_planning_msgs.msg import Trajectory
+                self._Trajectory = Trajectory
+                self._traj_sub = self.create_subscription(
+                    Trajectory, '/planning/trajectory', self._on_gate_trajectory, _status_qos, raw=True)
+            self.get_logger().info(
+                f'Onset gate {self._onset_gate_cfg} for {imu_fault} '
+                f'(route arcs for {sorted(self._route_arcs)})')
+
         # Sticky, one-shot runway tracking (distinct from the continuous
         # _in_detection_zone the TL fault state machine cycles on all trial
         # long) — "cleared the first real intersection" for THIS trial only.
@@ -1218,6 +1274,10 @@ class FaultInjector(Node):
             self._in_imu_turn_end_zone = in_imu_turn_end_zone
             self._in_imu_leadin_zone = in_imu_leadin_zone
 
+            # H2 onset gate (only if configured; added 2026-11-28)
+            if self._onset_gate_cfg:
+                self._gate_on_pose(now, x, y, speed, reset_detected, active_goal_id)
+
             # ── Runway ───────────────────────────────────────────────────────
             if not self._runway_cleared:
                 if self._tl_zone_points:
@@ -1350,6 +1410,12 @@ class FaultInjector(Node):
         })
         if imu_fault == 'imu_bias_ramp':
             t = threading.Thread(target=self._imu_ramp_log_loop, args=(gen,), daemon=True)
+            # Optional (added 2026-11-28): switch the ramp off after
+            # off_after_s (absent = the original hold-until-trial-end).
+            if 'off_after_s' in self._imu_params:
+                threading.Thread(target=self._imu_ramp_off_timer, args=(gen,), daemon=True).start()
+        elif self._onset_gate_cfg:
+            t = threading.Thread(target=self._imu_gated_loop, args=(gen,), daemon=True)
         else:
             t = threading.Thread(target=self._imu_bias_loop, args=(gen,), daemon=True)
         t.start()
@@ -1812,6 +1878,190 @@ class FaultInjector(Node):
                 'generation':  gen,
             })
             time.sleep(off_sec)
+
+    # ── H2 onset gates (added 2026-11-28; used only with imu_params.onset_gate) ──
+    #
+    # The gate itself (experiments/lib/onset_gates.py) is pure Python, the
+    # same object experiments/scripts/dry_run_onset_gates.py runs on recorded
+    # bags. This node only feeds it (ground-truth pose for route progress,
+    # vehicle-status speed / steering, the planned trajectory for braking)
+    # and turns its firings into on/off windows in _imu_gated_loop. All gate
+    # inputs are timestamped with wall time, like the rest of the IMU timing.
+
+    def _gate_note_fire(self, before: int):
+        """Under self._lock: count a firing as a node-level event (the gate
+        object is rebuilt per goal, so its own counter can restart)."""
+        if self._gate is not None and self._gate.fired > before:
+            self._gate_events += 1
+            self._gate_last_snapshot = dict(self._gate.snapshot)
+
+    def _gate_on_pose(self, now: float, x: float, y: float, speed: float, reset: bool, goal_id: str):
+        """Called from _on_gt_pose under self._lock."""
+        if self._gate is None or goal_id != self._gate_goal or reset:
+            self._gate = self._G.OnsetGate(self._onset_gate_cfg, self._route_arcs.get(goal_id))
+            self._gate.planned_stop = self._gate_planned_stop
+            self._gate_goal = goal_id
+        self._gate_xy = (x, y)
+        before = self._gate.fired
+        self._gate.update_speed_gt(now, speed)
+        if self._runway_cleared:                 # evaluated only once fault arming is possible
+            self._gate.update_pose(now, x, y)
+        elif self._gate.progress is not None:
+            self._gate.progress.update(x, y)     # keep route progress tracking from the start
+        self._gate_note_fire(before)
+
+    def _on_gate_velocity(self, msg):
+        with self._lock:
+            if self._gate is None:
+                return
+            before = self._gate.fired
+            if self._runway_cleared:
+                self._gate.update_velocity_status(time.time(), msg.longitudinal_velocity)
+            else:
+                self._gate.v = msg.longitudinal_velocity
+            self._gate_note_fire(before)
+
+    def _on_gate_steering(self, msg):
+        with self._lock:
+            if self._gate is None:
+                return
+            before = self._gate.fired
+            if self._runway_cleared:
+                self._gate.update_steering(time.time(), msg.steering_tire_angle)
+            self._gate_note_fire(before)
+
+    def _on_gate_trajectory(self, raw: bytes):
+        self._gate_traj_raw = raw            # deserialized lazily, only while braking
+
+    def _gate_planned_stop(self) -> Optional[float]:
+        raw = self._gate_traj_raw
+        if raw is None:
+            return None
+        cached_raw, pts = self._gate_traj_cache
+        if raw is not cached_raw:
+            from rclpy.serialization import deserialize_message
+            m = deserialize_message(raw, self._Trajectory)
+            pts = [(p.pose.position.x, p.pose.position.y, p.longitudinal_velocity_mps) for p in m.points]
+            self._gate_traj_cache = (raw, pts)
+        return self._G.planned_stop_distance(pts, getattr(self, '_gate_xy', (0.0, 0.0)))
+
+    def _imu_ramp_off_timer(self, gen: int):
+        """imu_bias_ramp with off_after_s (added 2026-11-28): the ramp
+        switches off off_after_s after activation (slow-drift row: 0 ->
+        max over the ramp, hold, then off), logged as imu_ramp_off."""
+        off_after = float(self._imu_params['off_after_s'])
+        t_end = time.time() + off_after
+        while time.time() < t_end:
+            with self._lock:
+                if gen != self._trial_generation:
+                    return
+            time.sleep(0.1)
+        with self._lock:
+            if gen != self._trial_generation:
+                return
+            self._imu_bias_active = False
+            elapsed = time.time() - self._imu_ramp_start_time
+            bias = min(self._imu_ramp_max, self._imu_ramp_rate * elapsed)
+        self._log_event('imu_ramp_off', {'elapsed_s': round(elapsed, 1), 'gyro_bias_rads_at_off': round(bias, 4),
+                                         'generation': gen})
+
+    def _imu_gated_loop(self, gen: int):
+        """On/off loop for imu_bias / imu_scale_factor / imu_stuck_at when an
+        onset_gate is configured (replaces _imu_bias_loop's zone wait; that
+        method is untouched and still used otherwise). Each on-window starts
+        at the next gate firing after this loop starts waiting, and ends by
+        `end` (onset_gate.end, default per onset_gates.default_end):
+          duration     on_seconds (imu_params, default 30)
+          turn_end     route progress passes the target turn's end
+          before_turn  next turn < release_m / release_ttt_s away (straight arm)
+        capped at max_on_seconds. max_cycles on-windows per trial (default 1),
+        off_seconds apart. Logs the same imu_bias_on / imu_bias_off events
+        as _imu_bias_loop plus the gate snapshot, so metrics.py's arming
+        check and verify_imu_zone_arming.py both see it."""
+        cfg = self._G.gate_config(self._onset_gate_cfg)
+        mode = cfg['mode']
+        end = cfg.get('end') or self._G.default_end(mode, self._imu_fault_type)
+        on_sec = float(self._imu_params.get('on_seconds', 30))
+        off_sec = float(self._imu_params.get('off_seconds', 30))
+        max_on = float(cfg['max_on_seconds'])
+        max_cycles = int(cfg['max_cycles'])
+        cycles = 0
+
+        def alive():
+            with self._lock:
+                return gen == self._trial_generation
+
+        while alive():
+            with self._lock:
+                seq0 = self._gate_events
+            # wait for the next firing
+            while True:
+                with self._lock:
+                    if gen != self._trial_generation:
+                        return
+                    if self._gate_events > seq0:
+                        snap = dict(self._gate_last_snapshot)
+                        self._imu_bias_active = True
+                        self._imu_bias_on_cycles += 1
+                        cycle = self._imu_bias_on_cycles
+                        arm_xy = self._last_gt_xy
+                        break
+                time.sleep(0.05)
+            on_start_t = time.time()
+            target = snap.get('target_turn', snap.get('next_turn'))
+            self._log_event('imu_bias_on', {
+                'cycle':      cycle,
+                'accel_bias': self._imu_params.get('accel_bias_ms2'),
+                'gyro_bias':  self._imu_params.get('gyro_bias_rads'),
+                'generation': gen,
+                'position':   {'x': arm_xy[0], 'y': arm_xy[1]} if arm_xy else None,
+                'zone_kind':  f'gate_{mode}',
+                'onset_gate': cfg,
+                'end_mode':   end,
+                'gate':       snap,
+                'goal':       self._gate_goal,
+            })
+            # on-window
+            reason = None
+            while reason is None:
+                if not alive():
+                    return
+                el = time.time() - on_start_t
+                if end == 'duration' and el >= on_sec:
+                    reason = 'duration'
+                elif el >= max_on:
+                    reason = 'max_on_seconds'
+                elif end in ('turn_end', 'before_turn'):
+                    with self._lock:
+                        reason = self._gate.end_reached(end, target) if self._gate is not None else None
+                    if end == 'before_turn' and reason is None and el >= on_sec \
+                            and self._imu_params.get('on_seconds') is not None:
+                        reason = 'duration'
+                if reason is None:
+                    time.sleep(0.05)
+            with self._lock:
+                if gen != self._trial_generation:
+                    return
+                self._imu_bias_active = False
+                end_state = self._gate.state() if self._gate is not None else {}
+            self._log_event('imu_bias_off', {
+                'cycle':       cycle,
+                'on_seconds':  round(time.time() - on_start_t, 2),
+                'off_seconds': off_sec,
+                'generation':  gen,
+                'end_reason':  reason,
+                'gate_at_off': {k: (round(v, 3) if isinstance(v, float) and math.isfinite(v) else
+                                    (None if isinstance(v, float) else v)) for k, v in end_state.items()},
+            })
+            cycles += 1
+            if max_cycles and cycles >= max_cycles:
+                self._log_event('imu_gate_cycles_exhausted', {'cycles': cycles, 'generation': gen})
+                return
+            t_off = time.time() + off_sec
+            while time.time() < t_off:
+                if not alive():
+                    return
+                time.sleep(0.1)
 
     # ── Logging ──────────────────────────────────────────────────────────────
 

@@ -3,11 +3,26 @@
 # Autoware Launch Script for AWSIM Labs (HEADLESS MODE)
 # This script launches Autoware WITHOUT RViz for automated experiments.
 #
-# Usage: ./Run_Autoware_Headless.sh
+# Usage: ./Run_Autoware_Headless.sh [--lidar-relay]
 # Must be run after AWSIM is started.
+#
+#   --lidar-relay  LiDAR chain reads /sensing/lidar/*/pointcloud_raw_ex_faulted
+#                  (experiments/lib/lidar_fault_injector.py, which collect.sh
+#                  then starts for EVERY campaign). Needed for LiDAR-fault
+#                  campaigns. Without the relay running, Autoware has no LiDAR.
 #
 # Environment variables:
 #   SET_INITIAL_POSE=true  - Force initial pose setting (default: false, not needed if AWSIM spawns correctly)
+
+LIDAR_RELAY=false
+for arg in "$@"; do
+    [[ "$arg" == "--lidar-relay" ]] && LIDAR_RELAY=true
+done
+if [ "$LIDAR_RELAY" = "true" ]; then
+    export RAC_LIDAR_INPUT_TOPIC=pointcloud_raw_ex_faulted
+else
+    unset RAC_LIDAR_INPUT_TOPIC
+fi
 
 # Colors for output
 GREEN='\033[0;32m'
@@ -94,6 +109,11 @@ echo -e "${BLUE}  Vehicle Model: ${VEHICLE_MODEL}${NC}"
 echo -e "${BLUE}  Sensor Model:  ${SENSOR_MODEL}${NC}"
 echo -e "${BLUE}  Map Path:      ${MAP_PATH}${NC}"
 echo -e "${BLUE}  RViz:          DISABLED${NC}"
+if [ "$LIDAR_RELAY" = "true" ]; then
+    echo -e "${YELLOW}  LiDAR input:   pointcloud_raw_ex_faulted (RELAY MODE: run collect.sh, which starts the relay)${NC}"
+else
+    echo -e "${BLUE}  LiDAR input:   pointcloud_raw_ex (AWSIM direct)${NC}"
+fi
 echo ""
 
 # Launch Autoware without RViz

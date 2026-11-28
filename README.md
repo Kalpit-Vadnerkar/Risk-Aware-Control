@@ -281,6 +281,16 @@ picked up the new values after restart.
   velocity-smoother tuning work to reduce further, treated as future work rather than
   a blocker — data collection works fine as-is (goal reached, 100% MRM recovery).
 
+### 9. LiDAR fault relay input (added 2026-11-28)
+
+`common_awsim_labs_sensor_launch/launch/velodyne_node_container.launch.py`
+(`crop_box_filter_self` remap): `("input", "pointcloud_raw_ex")` became
+`("input", os.environ.get("RAC_LIDAR_INPUT_TOPIC", "pointcloud_raw_ex"))`
+(+ `import os`). Unset (the default) = unchanged. `./Run_Autoware_Headless.sh
+--lidar-relay` sets it to `pointcloud_raw_ex_faulted`, so the LiDAR chain
+reads `experiments/lib/lidar_fault_injector.py`. The runner starts that relay
+whenever Autoware is in this mode. See `docs/lab_runbook_lidar_sweep.md`.
+
 ---
 
 ## Data Collection Campaigns
