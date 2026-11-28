@@ -344,8 +344,11 @@ CONNECTION_THRESHOLD   = 100     # metres. Bumped from 75 (2026-08-05) after
 
 # ── Sequence parameters ────────────────────────────────────────────────────
 
-INPUT_SEQ_LEN  = 30    # 3 seconds of history at 10 Hz
-OUTPUT_SEQ_LEN = 30    # 3 seconds of prediction
+# STGAT_INPUT_SEQ_LEN / STGAT_OUTPUT_SEQ_LEN (2026-11-28): horizon-ablation
+# override; unset = 30/30, i.e. unchanged. Set it for every extraction/
+# training/analysis command of a non-default horizon, like STGAT_GRAPH_FRAME.
+INPUT_SEQ_LEN  = int(os.environ.get('STGAT_INPUT_SEQ_LEN', 30))    # 3 seconds of history at 10 Hz
+OUTPUT_SEQ_LEN = int(os.environ.get('STGAT_OUTPUT_SEQ_LEN', 30))   # 3 seconds of prediction
 STRIDE         = 1
 
 # Horizon-tagged paths (added 2026-08-01 — docs/archive/theoretical_framework.md §4):
