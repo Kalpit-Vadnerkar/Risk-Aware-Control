@@ -262,8 +262,14 @@ plus about 0.4 min per trial for the Autoware restart every 12 trials.
 | Extra goals 010 + 013, sweep scale/stuck rows (proposal) | 10 | 60 | 5 | 96 GB |
 
 Everything together is about 37 h and about 600 GB: more than is free.
-Archive or delete `nominal` `lidar_raw` bags (426 GB) or move data before
-session 2.
+
+**Measured 2026-11-29:** about 2.0 GB and 3.5 min per trial with the new topics.
+
+**Disk plan:** compress the nominal bags (426 GB → about 250 GB, saving
+~170 GB) after the LiDAR block, with the collection stopped:
+- Script: `experiments/scripts/compress_nominal_bags.py`.
+- Safe-access workflow: `.claude/skills/nominal-bags/SKILL.md`.
+- The bags stay directly readable; no analysis code changes.
 
 ## Proposed extra goals (not added; manifest unchanged)
 
