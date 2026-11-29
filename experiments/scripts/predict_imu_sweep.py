@@ -983,6 +983,8 @@ def _gate_key(cfg):
         if set(cfg.get('clear_of', ['turn'])) - {'turn'}:
             return f"clear_{int(cfg.get('none_s', 20))}"
         return f"none_{int(cfg.get('none_s', 20))}"
+    if m == 'curve_entry':                         # dry_run_onset_gates.py default names
+        return 'curve_outside_turns' if cfg.get('where') == 'outside_turns' else 'curve_any'
     return m
 
 
