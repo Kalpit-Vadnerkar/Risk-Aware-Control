@@ -22,7 +22,7 @@
     "cv_dev_error": 10.1,
     "cv_yaw_warn": null,
     "lane_departure": null,
-    "pose_instability": "absent",
+    "pose_instability": 19.3,
     "gyro_validator_warn": null,
     "mrm": null
    },
@@ -35,9 +35,9 @@
   },
   "model": [
    {
-    "peak_psi_deg": 2.07,
-    "peak_lat_err_m": 0.12,
-    "peak_dev_m": 0.46,
+    "peak_psi_deg": 2.08,
+    "peak_lat_err_m": 0.14,
+    "peak_dev_m": 0.48,
     "min_margin_m": -0.12,
     "ndt_lost_s": null,
     "departure_s": 92.8,
@@ -64,9 +64,9 @@
     ]
    },
    {
-    "peak_psi_deg": 2.08,
-    "peak_lat_err_m": 0.14,
-    "peak_dev_m": 0.48,
+    "peak_psi_deg": 2.07,
+    "peak_lat_err_m": 0.12,
+    "peak_dev_m": 0.46,
     "min_margin_m": -0.12,
     "ndt_lost_s": null,
     "departure_s": 92.8,
@@ -146,7 +146,7 @@
     "cv_dev_error": 9.7,
     "cv_yaw_warn": null,
     "lane_departure": null,
-    "pose_instability": "absent",
+    "pose_instability": 19.8,
     "gyro_validator_warn": null,
     "mrm": null
    },
@@ -270,7 +270,7 @@
     "cv_dev_error": 10.0,
     "cv_yaw_warn": null,
     "lane_departure": null,
-    "pose_instability": "absent",
+    "pose_instability": 50.3,
     "gyro_validator_warn": null,
     "mrm": null
    },
@@ -394,7 +394,7 @@
     "cv_dev_error": 42.5,
     "cv_yaw_warn": null,
     "lane_departure": null,
-    "pose_instability": "absent",
+    "pose_instability": null,
     "gyro_validator_warn": null,
     "mrm": null
    },
@@ -522,7 +522,7 @@
     "cv_dev_error": 42.4,
     "cv_yaw_warn": null,
     "lane_departure": null,
-    "pose_instability": "absent",
+    "pose_instability": null,
     "gyro_validator_warn": null,
     "mrm": null
    },
@@ -566,9 +566,9 @@
     ]
    },
    {
-    "peak_psi_deg": 2.08,
-    "peak_lat_err_m": 0.11,
-    "peak_dev_m": 0.38,
+    "peak_psi_deg": 2.07,
+    "peak_lat_err_m": 0.1,
+    "peak_dev_m": 0.36,
     "min_margin_m": 0.22,
     "ndt_lost_s": null,
     "departure_s": null,
@@ -596,9 +596,9 @@
     ]
    },
    {
-    "peak_psi_deg": 2.07,
-    "peak_lat_err_m": 0.1,
-    "peak_dev_m": 0.36,
+    "peak_psi_deg": 2.08,
+    "peak_lat_err_m": 0.11,
+    "peak_dev_m": 0.38,
     "min_margin_m": 0.22,
     "ndt_lost_s": null,
     "departure_s": null,
@@ -650,7 +650,7 @@
     "cv_dev_error": 30.8,
     "cv_yaw_warn": null,
     "lane_departure": null,
-    "pose_instability": "absent",
+    "pose_instability": null,
     "gyro_validator_warn": null,
     "mrm": null
    },
@@ -696,16 +696,16 @@
     ]
    },
    {
-    "peak_psi_deg": 2.07,
-    "peak_lat_err_m": 0.12,
-    "peak_dev_m": 0.39,
-    "min_margin_m": 0.18,
+    "peak_psi_deg": 2.06,
+    "peak_lat_err_m": 0.1,
+    "peak_dev_m": 0.36,
+    "min_margin_m": 0.22,
     "ndt_lost_s": null,
     "departure_s": null,
     "departure": false,
     "graze": false,
     "manifested": true,
-    "t_manifest_s": 0.2,
+    "t_manifest_s": 0.3,
     "monitors": {
      "ekf_warn": null,
      "ekf_error": null,
@@ -727,16 +727,16 @@
     ]
    },
    {
-    "peak_psi_deg": 2.06,
-    "peak_lat_err_m": 0.1,
-    "peak_dev_m": 0.36,
-    "min_margin_m": 0.22,
+    "peak_psi_deg": 2.07,
+    "peak_lat_err_m": 0.12,
+    "peak_dev_m": 0.39,
+    "min_margin_m": 0.18,
     "ndt_lost_s": null,
     "departure_s": null,
     "departure": false,
     "graze": false,
     "manifested": true,
-    "t_manifest_s": 0.3,
+    "t_manifest_s": 0.2,
     "monitors": {
      "ekf_warn": null,
      "ekf_error": null,
@@ -2131,7 +2131,7 @@
     "cv_dev_error": null,
     "cv_yaw_warn": null,
     "lane_departure": null,
-    "pose_instability": "absent",
+    "pose_instability": 26.2,
     "gyro_validator_warn": null,
     "mrm": null
    },

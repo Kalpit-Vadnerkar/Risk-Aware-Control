@@ -126,7 +126,7 @@ DIAG_NAMES = {
     'mpc_state': 'controller_node_exe: control_state',
     'gyro_val': 'gyro_bias_scale_validator: gyro_bias_scale_validator',
 }
-DIAG_PREFIX = {'pid': 'pose_instability_detector'}
+DIAG_PREFIX = {'pid': 'localization: pose_instability_detector'}
 TOPICS = {
     'gt': '/awsim/ground_truth/localization/kinematic_state',
     'est': '/localization/kinematic_state',
@@ -198,7 +198,7 @@ def extract_one(run_dir):
             for s in m.status:
                 lvl = s.level if isinstance(s.level, int) else ord(s.level)
                 dk = names.get(s.name)
-                if dk is None and s.name.startswith('pose_instability_detector'):
+                if dk is None and 'pose_instability_detector' in s.name:   # 'localization: pose_instability_detector'
                     dk = 'pid'
                 if dk is None:
                     continue

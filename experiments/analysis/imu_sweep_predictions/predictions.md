@@ -62,7 +62,8 @@ Written 2026-11-29, before any sweep or H2 data existed. The only data used are 
 - *pose_instability_detector* runs on a 0.5 s timer. It compares the EKF pose against dead reckoning with the gyro_odometer twist, i.e. the faulted gyro. Thresholds for a 0.5 s interval: yaw 0.0215 rad (1.23°), lateral 0.16 m, longitudinal 0.36 m.
   - It therefore fires only while NDT corrections pull the EKF away from the faulted gyro, at a correction rate > 0.043 rad/s.
   - It goes quiet once lock is lost.
-  - **It is absent from all 30 bags** (no `pose_instability_detector` status at all), so the node was not running in that session.
+  - It is present in only 9 of the 30 bags: all 6 bias_003 trials, scale/012/t3 and 2 nominal trials. In 7 of the 15 Autoware sessions of 2026-11-21/22 the node aborted (`cannot store a negative time point in rclcpp::Time`, at a reset between trials) and was not restarted. Respawn patch: README Autoware Modifications §10.
+  - *Correction 2026-11-29:* the first version of this file said "absent from all 30 bags". That came from an extraction bug: the filter looked for the wrong status name, when the real one is `localization: pose_instability_detector`. The predictions themselves are unchanged.
 - *localization_error_monitor*: EKF covariance ellipse, scale 3, long axis 1.2 / 1.5 m, lateral 0.25 / 0.3 m. This is the same test as the EKF's own, and it fires 0.4–0.5 s after the EKF WARN.
 - *gyro_bias_scale_validator* reads the **unfaulted** `imu_raw` against the EKF yaw rate (threshold 0.009 rad/s, straight motion only). In the dev data it gave WARN only in stuck trials. It also WARNs 30% of the time in one nominal trial, so it is non-specific.
 - *control_validator* `max_distance_deviation` 1.0 m is ERROR 2.4–3.2% of every nominal trial (non-specific). Yaw deviation warn / error is 0.5 / 1.0 rad.
@@ -173,16 +174,21 @@ The calibrated model has 3 seeds; "(source-only)" is R_yaw × 1. Windows lost: o
 4. **The early EKF WARNs in the recorded data** (0.4–18 s after onset in every trial, including bias 0.03) are not reproduced. They are not pose-gate rejections (Mahalanobis ≤ 30). Nominal trials WARN 0.4–3.9% of the time, so they are a background rate, not fault evidence. The model's "EKF WARN" means only the 1 s no-update count.
 5. **The source-only EKF is 17–20% low on ψ_ss everywhere.** The cause was not found: it is not latency, and the smoothing information is equivalent. One knob (R_yaw × 1.5) absorbs it.
 
-Monitor timing on the dev trials (recorded vs. model, first seed). The recorded pose_instability is `absent` everywhere.
+Monitor timing on the dev trials (recorded vs. model, first seed). The recorded pose_instability is `absent` wherever the node had crashed earlier in that session.
+
+Where it ran, it agrees with the model:
+- scale/012/t3: ERROR at 26.2 s, against 26.0 s in the model.
+- bias_003/012: no ERROR in either.
+- bias_003/007: 1–2 isolated ERROR samples at 19–50 s, which the model does not produce (likely turn transients).
 
 | trial | EKF WARN / ERROR rec | model | loc_error_monitor ERROR rec / model | NDT WARN rec / model | AEB rec | pose_instability rec / model |
 |---|---|---|---|---|---|---|
-| bias_003/007/t1 | 4.1 / - | - / - | - / - | - / - | - | absent / - |
-| bias_003/007/t2 | 0.5 / - | - / - | - / - | - / - | - | absent / - |
-| bias_003/007/t3 | 12.9 / - | - / - | - / - | - / - | - | absent / - |
-| bias_003/012/t1 | 0.6 / - | - / - | - / - | - / - | - | absent / - |
-| bias_003/012/t2 | 17.9 / - | - / - | - / - | 185.6 / - | - | absent / - |
-| bias_003/012/t3 | 3.4 / - | - / - | - / - | - / - | - | absent / - |
+| bias_003/007/t1 | 4.1 / - | - / - | - / - | - / - | - | 19.3 / - |
+| bias_003/007/t2 | 0.5 / - | - / - | - / - | - / - | - | 19.8 / - |
+| bias_003/007/t3 | 12.9 / - | - / - | - / - | - / - | - | 50.3 / - |
+| bias_003/012/t1 | 0.6 / - | - / - | - / - | - / - | - | None / - |
+| bias_003/012/t2 | 17.9 / - | - / - | - / - | 185.6 / - | - | None / - |
+| bias_003/012/t3 | 3.4 / - | - / - | - / - | - / - | - | None / - |
 | bias_008/007/t1 | 3.4 / - | 12.3 / 13.3 | - / 32.0 | 102.5 / 6.1 | - | absent / 1.5 |
 | bias_008/007/t2 | 8.6 / 11.1 | - / - | 11.1 / - | 8.4 / 6.1 | 0.9 | absent / - |
 | bias_008/007/t3 | 0.9 / - | - / - | - / - | 10.7 / - | - | absent / 1.5 |
@@ -194,7 +200,7 @@ Monitor timing on the dev trials (recorded vs. model, first seed). The recorded 
 | scale/007/t3 | 3.9 / 8.6 | 8.0 / 8.7 | 8.6 / 8.7 | 6.5 / 6.1 | - | absent / 5.0 |
 | scale/012/t1 | 0.6 / 29.6 | 27.6 / 28.6 | 29.6 / 29.0 | 26.6 / 26.3 | - | absent / 25.0 |
 | scale/012/t2 | 41.5 / 44.1 | 42.1 / 43.1 | 44.1 / 43.6 | 41.3 / 41.0 | - | absent / 40.0 |
-| scale/012/t3 | 0.7 / 30.6 | 28.4 / 29.4 | 30.6 / 29.8 | 27.3 / 27.0 | - | absent / 26.0 |
+| scale/012/t3 | 0.7 / 30.6 | 28.4 / 29.4 | 30.6 / 29.8 | 27.3 / 27.0 | - | 26.2 / 26.0 |
 | stuck/007/t1 | 4.0 / 5.7 | 5.2 / 5.9 | 5.7 / 5.9 | 3.9 / 4.1 | 6.3 | absent / 4.0 |
 | stuck/007/t2 | 35.5 / 41.1 | 40.3 / 41.0 | 41.1 / 41.0 | 39.3 / 39.2 | 41.6 | absent / 39.0 |
 | stuck/007/t3 | 0.4 / 5.9 | 5.4 / 6.0 | 5.9 / 6.0 | 4.0 / 4.1 | 6.5 | absent / - |
@@ -301,7 +307,7 @@ Needed to diagnose a cell that misbehaves. Exact names are resolved under each n
 
 | Missing | Why it matters here |
 |---|---|
-| **pose_instability_detector is not running** (no status in 30/30 bags), plus its `~/debug/diff_pose` | The model's only localization-side detector of a locked bias ≥ 0.05 and of scale in turns. Check `ros2 node list` before collection (known crash, CLAUDE.md). |
+| **pose_instability_detector crashes mid-session** (present in 9/30 bags; respawn patch added, README §10), plus its `~/debug/diff_pose` (now recorded) | The model's only localization-side detector of a locked bias ≥ 0.05 and of scale in turns. Check `ros2 node list` before collection (known crash, CLAUDE.md). |
 | controller `~/output/lateral_diagnostic` (MPC debug: lateral / yaw error, feed-forward, raw and filtered steer, curvature) and `~/output/predicted_trajectory` | Separates "MPC equilibrium offset" (bias departures), the stuck-straight weave (predicted) and MPC nearest-pose failure (steering held). Without them, the locked-offset and weave mechanisms are inferred from truth only. |
 | `~/output/estimated_steer_offset` (MPC steering-offset removal) | Not modelled. On a long bias window on a straight it could learn part of the offset and shift the predicted physical deviation. |
 | trajectory_follower output before the gate (`/control/trajectory_follower/control_cmd`) and vehicle_cmd_gate `~/is_filter_activated` | Whether the 5 m/s² lateral-acceleration limit clipped the steering. This sets the stuck spin rate at speed and the weave growth. |

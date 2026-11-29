@@ -303,8 +303,9 @@ whenever Autoware is in this mode. See `docs/lab_runbook_lidar_sweep.md`.
   into the session, in both checked cases during the reset between trials
   (`~/.ros/log/*/launch.log`: `process has died ... exit code -6`).
 - It was never restarted, so `localization: pose_instability_detector` is
-  missing from every bag after the crash. That covers most of the 24 IMU
-  trials and every nominal goal_007/012 trial.
+  missing from every bag after the crash. It is present in only 9 of the 30
+  goal_007/012 bags of 2026-11-21/22: the 6 bias_003 trials, scale/012/t3 and
+  2 of 6 nominal trials.
 - In the sessions without a crash it publishes normally at 2 Hz.
 - The launch is unconditional; no param disables it. The crash itself
   (`clip_out_necessary_twist` / `dead_reckon` timing) is not fixed; respawn
