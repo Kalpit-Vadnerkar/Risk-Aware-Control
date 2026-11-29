@@ -423,6 +423,14 @@ Benchmark table (held-out CAL, every model):
   - **Delay:** 200 ms on all sensors gives 2.3 deg EKF heading error and
     margin 0.07 m (nominal 0.25). 50 ms on the top sensor alone is a top
     dropout instead: the concatenator rejects the late cloud.
+  - **After-effect (goal_012 gated smoke, yaw 2 deg, 1 trial):** when the fault
+    ended, NDT snapped back, but the EKF yaw-bias state flipped the heading
+    error to +0.9 to +1.1 deg. Parked, it cannot re-converge. At the s~998
+    light, traffic-light recognition then read UNKNOWN 97-100 % of the time
+    for 90 s (nominal: red, then green), and the car never moved again
+    (`stuck`, no MRM). The heading-offset -> TL-ROI mechanism is a hypothesis:
+    at the s~890 light the same +1.1 deg still read red/green, and the TL ROI
+    topic is not recorded. Watch the goal_012 replication for it.
   - **Confound:** the time-based onset put 11/26 fault starts at a red light
     with the car parked, so the replication uses a moving onset gate
     (runbook step 5).

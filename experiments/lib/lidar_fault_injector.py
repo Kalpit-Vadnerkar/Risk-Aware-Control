@@ -177,10 +177,18 @@ class LidarFaultInjector(Node):
             self._G = G
             self._gate_goal = None
             self._gate_seen = 0
+            # Vehicle-status speed for EVERY gate mode, as fault_injector.py does. The
+            # GT-position-delta fallback (update_speed_gt) spikes when GT messages
+            # arrive in bursts: the 2026-11-29 goal_012 smoke trial armed a
+            # none_within gate (min 6 m/s) at 21.7 m/s "speed" with the car at 4.25 m/s.
+            from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
+            from autoware_vehicle_msgs.msg import SteeringReport, VelocityReport
+            _status_qos = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT,
+                                     durability=DurabilityPolicy.VOLATILE,
+                                     history=HistoryPolicy.KEEP_LAST, depth=1)
+            self.create_subscription(VelocityReport, VEL_TOPIC, self._on_vel, _status_qos)
             if G.needs_vehicle_status(gcfg):
-                from autoware_vehicle_msgs.msg import SteeringReport, VelocityReport
-                self.create_subscription(VelocityReport, VEL_TOPIC, self._on_vel, 10)
-                self.create_subscription(SteeringReport, STEER_TOPIC, self._on_steer, 10)
+                self.create_subscription(SteeringReport, STEER_TOPIC, self._on_steer, _status_qos)
 
         self._stats = {s: _SensorStats() for s in LF.SENSORS}
         self._pubs = {}
