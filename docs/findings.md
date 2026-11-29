@@ -395,6 +395,40 @@ Benchmark table (held-out CAL, every model):
   `experiments/analysis/tl_severity_sweep/`; goal_026 vs ramp-pilot check
   still open. Severity sweeps use fixed levels: the ramp confounds severity
   with time-in-zone.
+- **LiDAR screen** (2026-11-29, goal_007, 1 trial per cell, 26 faults +
+  relay control; `experiments/analysis/lidar_screen/screen.md`). The relay
+  is transparent, and 26/26 faults were delivered.
+  - Scored against nominal over the same route arc: 3 consequential, 8
+    manifested, 13 injected, 2 uninformative. Every trial reached its goal
+    with no MRM.
+  - **Consequential:** extrinsic yaw 5 deg as a step (all sensors, or top
+    only): departure at 3.4 / 3.9 s, margin -0.35 / -0.38 m. Lateral shift
+    1.0 m: margin -0.75 m once the car pulled away.
+  - **Silent:** yaw 2 deg and the 1 m shift keep NVTL at 2.99 (nominal
+    3.1); only yaw 5 deg drops it to 2.0.
+  - **Yaw is partly absorbed:** NDT holds the full offset (-5.0 deg), yet
+    the EKF settles at -0.9 to -1.5 deg, from -0.3 deg at 2 deg. The EKF's
+    yaw-bias state is enabled (`enable_yaw_bias_estimation: true`): heading
+    versus direction of travel. The 5 deg ramp did not depart (dev 0.68 m);
+    the step did, within the bias filter's transient.
+  - **Translation is not absorbed:** a constant shift is kinematically
+    consistent, so the car drives the offset (1.1 m dev at 1.0 m; 0.37 m at
+    0.3 m).
+  - **Degraded clouds are absorbed:** decimation to 1 %, noise sigma 0.5 m,
+    range 15 m, sector loss, top dropout and 50 ms delay. All sit at nominal
+    path deviation.
+  - **Range 8 m:** NDT published nothing for the whole 60 s. The car
+    dead-reckoned 0.2 m off, stopped by itself after 19 s with no MRM, and
+    went on when the fault ended.
+  - **Delay:** 200 ms on all sensors gives 2.3 deg EKF heading error and
+    margin 0.07 m (nominal 0.25). 50 ms on the top sensor alone is a top
+    dropout instead: the concatenator rejects the late cloud.
+  - **Confound:** the time-based onset put 11/26 fault starts at a red light
+    with the car parked, so the replication uses a moving onset gate
+    (runbook step 5).
+  - The IMU-sweep absolute manifest thresholds (0.34 deg / 0.06 m) label the
+    no-fault control "manifested" on these 500 m windows, so LiDAR tiers use
+    nominal-over-the-same-arc + 0.1 m / 0.5 deg (post hoc).
 - **Injection hazards:** a wrong topic name once made a whole TL campaign a
   silent no-op — verify with `compare_fault_vs_nominal.py`; zone files must be
   regenerated when goals change.

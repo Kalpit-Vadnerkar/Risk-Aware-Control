@@ -110,16 +110,36 @@ with `--lidar-relay` again, then re-run the same command. An invalid trial
 stops the run (moved to `_invalid/`). For a LiDAR fault, the expected
 outcomes "MRM" and "stuck" are valid.
 
-### 5. Complete to 3 trials x 2 goals, most decision-relevant first
+### 5. Replicate the decision-relevant cells (updated after the 2026-11-29 screen)
+
+Screen result: `experiments/analysis/lidar_screen/screen.md`
+(`lidar_screen_report.py`), delivery `verify_lidar_fault_delivery.py`
+(26/26 DELIVERED). In the screen, 11 of 26 faults began with the car parked
+at the s~224 red light: the onset was time-based (150 m runway, then
+onset_delay_s). The two all-sensor dropouts ran entirely while parked. The
+12 replicated cells therefore have a moving onset gate, `onset_gate:
+{mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}`.
+In the dry run it fires at s~300-318 on goal_007 and s~201-205 on goal_012,
+at 6 m/s. Their screen t1 on goal_007 is time-based: analyse the gated trials
+(fault_log `lidar_fault_on` has a `gate` snapshot) and keep t1 as screen only.
 
 ```bash
-./collect.sh lidar_extr_yaw_all_05 lidar_extr_yaw_all_20 lidar_extr_yaw_all_50 lidar_extr_yaw_top_20 \
-  lidar_dropout_all_20 lidar_decim_all_001 lidar_range_all_08 lidar_noise_all_050 \
-  lidar_extr_yaw_all_ramp lidar_relay_nominal
+CELLS="lidar_extr_yaw_all_05 lidar_extr_yaw_all_20 lidar_extr_yaw_all_50 lidar_extr_yaw_top_20 \
+  lidar_extr_yaw_top_50 lidar_extr_yaw_all_ramp lidar_extr_dy_all_03 lidar_extr_dy_all_10 \
+  lidar_delay_all_020 lidar_range_all_08 lidar_dropout_all_20 lidar_dropout_all_05 lidar_relay_nominal"
+./collect.sh lidar_extr_yaw_all_20 --goals goal_012 --trials 1     # gated smoke test on the new goal: check it
+./collect.sh $CELLS --goals goal_012 --trials 3                     # 38 trials, ~3.5 h
+./collect.sh $CELLS --goals goal_007 --trials 4                     # t1 = screen; 39 gated trials, ~3 h
 ```
 
-Then the rest of the LiDAR cells (same command, the full list from step 4,
-without `--goals/--trials`). Run goal_026 nowhere for now (CLAUDE.md).
+Restart Autoware with `--lidar-relay` every 12 trials, as before. That is
+about 77 trials x 1.9 GB, roughly 146 GB of the ~195 GB free, so compress
+the nominal set (nominal-bags skill) before the IMU sweep.
+
+Screen only (absorbed: at nominal over the same arc): decim x4, noise x3,
+range 15/30 m, sector x2, delay_all_005, delay_top_005 (acts as a top
+dropout: the concatenator rejects the late cloud), dropout_top.
+Run goal_026 nowhere for now (CLAUDE.md).
 
 ## Session 2: IMU sweep, then H2 (restart Autoware WITHOUT --lidar-relay)
 

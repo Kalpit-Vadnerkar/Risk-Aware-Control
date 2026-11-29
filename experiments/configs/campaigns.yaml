@@ -166,111 +166,111 @@ campaigns:
   #    node's 10 ms matching window drops it (desync).
   #  ramps: 0 -> 5 deg yaw and 1 -> 0.01 kept over 60 s (slow drift).
   lidar_relay_nominal:
-    description: "[NEW, not collected] Control: relay mode, passthrough, no fault (relay's own effect)."
+    description: "[screened 2026-11-29; control, replicating] Control: relay mode, passthrough, no fault (relay's own effect)."
     goals: [goal_007, goal_012]
     fault: {relay_only: true}
   lidar_extr_yaw_all_05:
-    description: "[NEW, not collected] Kit extrinsic yaw 0.5 deg, all sensors, 60 s."
+    description: "[screened 2026-11-29; replicating with moving onset] Kit extrinsic yaw 0.5 deg, all sensors, 60 s."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 0.5, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 0.5, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_extr_yaw_all_20:
-    description: "[NEW, not collected] Kit extrinsic yaw 2 deg, all sensors, 60 s."
+    description: "[screened 2026-11-29; replicating with moving onset] Kit extrinsic yaw 2 deg, all sensors, 60 s."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 2.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 2.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_extr_yaw_all_50:
-    description: "[NEW, not collected] Kit extrinsic yaw 5 deg, all sensors, 60 s."
+    description: "[screened 2026-11-29; replicating with moving onset] Kit extrinsic yaw 5 deg, all sensors, 60 s."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_extr_dy_all_03:
-    description: "[NEW, not collected] Kit extrinsic lateral 0.3 m, all sensors, 60 s."
+    description: "[screened 2026-11-29; replicating with moving onset] Kit extrinsic lateral 0.3 m, all sensors, 60 s."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: extrinsic, lidar_params: {dy_m: 0.3, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dy_m: 0.3, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_extr_dy_all_10:
-    description: "[NEW, not collected] Kit extrinsic lateral 1.0 m, all sensors, 60 s."
+    description: "[screened 2026-11-29; replicating with moving onset] Kit extrinsic lateral 1.0 m, all sensors, 60 s."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: extrinsic, lidar_params: {dy_m: 1.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dy_m: 1.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_extr_yaw_top_20:
-    description: "[NEW, not collected] Top sensor only, extrinsic yaw 2 deg, 60 s (two good references remain: H3)."
+    description: "[screened 2026-11-29; replicating with moving onset] Top sensor only, extrinsic yaw 2 deg, 60 s (two good references remain: H3)."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 2.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 2.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
   lidar_extr_yaw_top_50:
-    description: "[NEW, not collected] Top sensor only, extrinsic yaw 5 deg, 60 s."
+    description: "[screened 2026-11-29; replicating with moving onset] Top sensor only, extrinsic yaw 5 deg, 60 s."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
   lidar_dropout_top:
-    description: "[NEW, not collected] Top sensor publishes nothing for 60 s."
+    description: "[screened 2026-11-29: injected, screen only] Top sensor publishes nothing for 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: dropout, lidar_params: {onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
   lidar_dropout_all_05:
-    description: "[NEW, not collected] All sensors silent for 5 s."
+    description: "[screened 2026-11-29; replicating with moving onset] All sensors silent for 5 s."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: dropout, lidar_params: {onset_delay_s: 20, schedule: {top: {duration_s: 5}, left: {duration_s: 5}, right: {duration_s: 5}}}}
+    fault: {lidar_fault: dropout, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, onset_delay_s: 20, schedule: {top: {duration_s: 5}, left: {duration_s: 5}, right: {duration_s: 5}}}}
   lidar_dropout_all_20:
-    description: "[NEW, not collected] All sensors silent for 20 s."
+    description: "[screened 2026-11-29; replicating with moving onset] All sensors silent for 20 s."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: dropout, lidar_params: {onset_delay_s: 20, schedule: {top: {duration_s: 20}, left: {duration_s: 20}, right: {duration_s: 20}}}}
+    fault: {lidar_fault: dropout, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, onset_delay_s: 20, schedule: {top: {duration_s: 20}, left: {duration_s: 20}, right: {duration_s: 20}}}}
   lidar_decim_all_030:
-    description: "[NEW, not collected] All sensors keep 30 % of points, 60 s."
+    description: "[screened 2026-11-29: injected, screen only] All sensors keep 30 % of points, 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: decimate, lidar_params: {frac: 0.30, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_decim_all_005:
-    description: "[NEW, not collected] All sensors keep 5 % of points, 60 s."
+    description: "[screened 2026-11-29: injected, screen only] All sensors keep 5 % of points, 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: decimate, lidar_params: {frac: 0.05, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_decim_all_001:
-    description: "[NEW, not collected] All sensors keep 1 % of points, 60 s."
+    description: "[screened 2026-11-29: injected, screen only] All sensors keep 1 % of points, 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: decimate, lidar_params: {frac: 0.01, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_range_all_30:
-    description: "[NEW, not collected] All sensors: points beyond 30 m dropped, 60 s."
+    description: "[screened 2026-11-29: injected, screen only] All sensors: points beyond 30 m dropped, 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: range, lidar_params: {max_range_m: 30.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_range_all_15:
-    description: "[NEW, not collected] All sensors: points beyond 15 m dropped, 60 s."
+    description: "[screened 2026-11-29: injected, screen only] All sensors: points beyond 15 m dropped, 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: range, lidar_params: {max_range_m: 15.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_range_all_08:
-    description: "[NEW, not collected] All sensors: points beyond 8 m dropped, 60 s."
+    description: "[screened 2026-11-29; replicating with moving onset] All sensors: points beyond 8 m dropped, 60 s."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: range, lidar_params: {max_range_m: 8.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    fault: {lidar_fault: range, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, max_range_m: 8.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_sector_top_120:
-    description: "[NEW, not collected] Top sensor: azimuth -60..60 deg (sensor frame) blocked, 60 s."
+    description: "[screened 2026-11-29: injected, screen only] Top sensor: azimuth -60..60 deg (sensor frame) blocked, 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: sector, lidar_params: {az0_deg: -60, az1_deg: 60, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
   lidar_sector_top_240:
-    description: "[NEW, not collected] Top sensor: azimuth -120..120 deg (sensor frame) blocked, 60 s."
+    description: "[screened 2026-11-29: injected, screen only] Top sensor: azimuth -120..120 deg (sensor frame) blocked, 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: sector, lidar_params: {az0_deg: -120, az1_deg: 120, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
   lidar_noise_all_005:
-    description: "[NEW, not collected] All sensors: Gaussian range noise 0.05 m, 60 s."
+    description: "[screened 2026-11-29: injected, screen only] All sensors: Gaussian range noise 0.05 m, 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: noise, lidar_params: {sigma_m: 0.05, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_noise_all_020:
-    description: "[NEW, not collected] All sensors: Gaussian range noise 0.2 m, 60 s."
+    description: "[screened 2026-11-29: injected, screen only] All sensors: Gaussian range noise 0.2 m, 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: noise, lidar_params: {sigma_m: 0.20, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_noise_all_050:
-    description: "[NEW, not collected] All sensors: Gaussian range noise 0.5 m, 60 s."
+    description: "[screened 2026-11-29: injected, screen only] All sensors: Gaussian range noise 0.5 m, 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: noise, lidar_params: {sigma_m: 0.50, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_delay_all_005:
-    description: "[NEW, not collected] All sensors: header stamp 0.05 s older, 60 s."
+    description: "[screened 2026-11-29: injected, screen only] All sensors: header stamp 0.05 s older, 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: delay, lidar_params: {delay_s: -0.05, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_delay_all_020:
-    description: "[NEW, not collected] All sensors: header stamp 0.2 s older, 60 s."
+    description: "[screened 2026-11-29; replicating with moving onset] All sensors: header stamp 0.2 s older, 60 s."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: delay, lidar_params: {delay_s: -0.20, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    fault: {lidar_fault: delay, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, delay_s: -0.20, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
   lidar_delay_top_005:
-    description: "[NEW, not collected] Top sensor only: stamp 0.05 s older (desynced from the other two), 60 s."
+    description: "[screened 2026-11-29: injected, screen only] Top sensor only: stamp 0.05 s older (desynced from the other two), 60 s."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: delay, lidar_params: {delay_s: -0.05, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
   lidar_extr_yaw_all_ramp:
-    description: "[NEW, not collected] Ramp: kit yaw 0 -> 5 deg over 60 s, held 30 s, all sensors."
+    description: "[screened 2026-11-29; replicating with moving onset] Ramp: kit yaw 0 -> 5 deg over 60 s, held 30 s, all sensors."
     goals: [goal_007, goal_012]
-    fault: {lidar_fault: extrinsic, lidar_params: {dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 90, ramp_s: 60}, left: {duration_s: 90, ramp_s: 60}, right: {duration_s: 90, ramp_s: 60}}}}
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 90, ramp_s: 60}, left: {duration_s: 90, ramp_s: 60}, right: {duration_s: 90, ramp_s: 60}}}}
   lidar_decim_all_ramp:
-    description: "[NEW, not collected] Ramp: kept fraction 1 -> 0.01 over 60 s, held 30 s, all sensors."
+    description: "[screened 2026-11-29: injected, screen only] Ramp: kept fraction 1 -> 0.01 over 60 s, held 30 s, all sensors."
     goals: [goal_007, goal_012]
     fault: {lidar_fault: decimate, lidar_params: {frac: 0.01, onset_delay_s: 20, schedule: {top: {duration_s: 90, ramp_s: 60}, left: {duration_s: 90, ramp_s: 60}, right: {duration_s: 90, ramp_s: 60}}}}
 

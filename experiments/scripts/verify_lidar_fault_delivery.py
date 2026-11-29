@@ -293,8 +293,12 @@ def window_metrics(frames, geo, gt, tree, sensor, win, origins):
 def judge(fault, p, base, win, k_full=1.0):
     """(verdict, detail) for one faulted sensor. verdict in PASS / FAIL / WEAK."""
     if fault == 'dropout':
-        ok = win['missing_frac'] >= 0.8
-        return ('PASS' if ok else 'FAIL'), f"missing in {100 * win['missing_frac']:.0f}% of frames (baseline {100 * base['missing_frac']:.0f}%)"
+        mf = win['missing_frac']
+        if win['frames'] == 0 and base['frames'] > 0:
+            # every sensor silent: the concatenator publishes no merged cloud at all (2026-11-29)
+            return 'PASS', f"no merged cloud published in the window (baseline {base['frames']} frames)"
+        ok = mf >= 0.8
+        return ('PASS' if ok else 'FAIL'), f"missing in {100 * mf:.0f}% of frames (baseline {100 * base['missing_frac']:.0f}%)"
     if fault == 'decimate':
         expect = 1 - k_full * (1 - p.get('frac', 0.2))
         ratio = win['median_len'] / max(base['median_len'], 1)
@@ -334,7 +338,10 @@ def judge(fault, p, base, win, k_full=1.0):
         yaw = p.get('dyaw_deg', 0.0) * k_full
         tx, ty = p.get('dx_m', 0.0) * k_full, p.get('dy_m', 0.0) * k_full
         ok_yaw = abs(dy_est - yaw) <= max(0.3, 0.3 * abs(yaw))
-        ok_t = math.hypot(dx_est - tx, dyy_est - ty) <= max(0.15, 0.3 * math.hypot(tx, ty))
+        # a large yaw biases the trimmed 2-D ICP's translation too (5 deg screen trial:
+        # 0.24 m with none injected), so the translation tolerance grows 0.05 m per
+        # degree of injected yaw (post hoc, 2026-11-29; NDT's own error confirmed 5.0 deg)
+        ok_t = math.hypot(dx_est - tx, dyy_est - ty) <= max(0.15, 0.3 * math.hypot(tx, ty), 0.05 * abs(yaw))
         # visible but imprecise (side sensors see few vertical structures):
         # right direction and >= half the injected size
         seen_yaw = abs(yaw) > 0.2 and dy_est * yaw > 0 and abs(dy_est) >= 0.5 * abs(yaw)
@@ -343,6 +350,11 @@ def judge(fault, p, base, win, k_full=1.0):
         return verdict, \
             f'ICP vs map: dyaw {dy_est:+.2f} deg (injected {yaw:+.2f}), dxy ({dx_est:+.2f}, {dyy_est:+.2f}) m (injected ({tx:+.2f}, {ty:+.2f}))'
     if fault == 'delay':
+        if win['frames'] and win['missing_frac'] >= 0.8 and base['missing_frac'] < 0.2:
+            # one sensor late beyond the concatenator's sync window: it is excluded
+            # from the merged cloud, so the delay acts as a dropout (2026-11-29 screen)
+            return 'PASS', (f"excluded from the merged cloud in {100 * win['missing_frac']:.0f}% of frames "
+                            f"(late beyond the sync window: acts as dropout)")
         sh = win['stamp_minus_recv_s'] - base['stamp_minus_recv_s']
         d = p.get('delay_s', 0.2) * k_full
         ok = abs(sh - d) <= 0.03

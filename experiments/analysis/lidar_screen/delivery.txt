@@ -1,0 +1,168 @@
+=== lidar_decim_all_001
+  lidar_decim_all_001/goal_007/t1_20261129_164736: decimate DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS segment size x0.004 (kept fraction 0.01)
+     left  faulted PASS segment size x0.002 (kept fraction 0.01)
+     right faulted PASS segment size x0.002 (kept fraction 0.01)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_decim_all_005
+  lidar_decim_all_005/goal_007/t1_20261129_164337: decimate DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS segment size x0.036 (kept fraction 0.05)
+     left  faulted PASS segment size x0.027 (kept fraction 0.05)
+     right faulted PASS segment size x0.027 (kept fraction 0.05)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_decim_all_030
+  lidar_decim_all_030/goal_007/t1_20261129_163852: decimate DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS segment size x0.283 (kept fraction 0.30)
+     left  faulted PASS segment size x0.273 (kept fraction 0.30)
+     right faulted PASS segment size x0.274 (kept fraction 0.30)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_decim_all_ramp
+  lidar_decim_all_ramp/goal_007/t1_20261129_175238: decimate DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS segment size x0.004 (kept fraction 0.01)
+     left  faulted PASS segment size x0.002 (kept fraction 0.01)
+     right faulted PASS segment size x0.002 (kept fraction 0.01)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_delay_all_005
+  lidar_delay_all_005/goal_007/t1_20261129_173250: delay DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS source stamp shift -0.052 s (injected -0.050)
+     left  faulted PASS source stamp shift -0.052 s (injected -0.050)
+     right faulted PASS source stamp shift -0.052 s (injected -0.050)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_delay_all_020
+  lidar_delay_all_020/goal_007/t1_20261129_173740: delay DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS source stamp shift -0.201 s (injected -0.200)
+     left  faulted PASS source stamp shift -0.201 s (injected -0.200)
+     right faulted PASS source stamp shift -0.201 s (injected -0.200)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_delay_top_005
+  lidar_delay_top_005/goal_007/t1_20261129_174226: delay NOT DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted FAIL source stamp shift +nan s (injected -0.050)
+     left  control PASS control: segment size x0.99, missing 0%
+     right control PASS control: segment size x0.99, missing 0%
+0/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+NOT DELIVERED trials: the fault did not measurably reach Autoware (or the relay wiring check failed). Do not analyse them as faulted.
+=== lidar_dropout_all_05
+  lidar_dropout_all_05/goal_007/t1_20261129_162907: dropout NOT DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted FAIL missing in nan% of frames (baseline 0%)
+     left  faulted FAIL missing in nan% of frames (baseline 0%)
+     right faulted FAIL missing in nan% of frames (baseline 0%)
+0/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+NOT DELIVERED trials: the fault did not measurably reach Autoware (or the relay wiring check failed). Do not analyse them as faulted.
+=== lidar_dropout_all_20
+  lidar_dropout_all_20/goal_007/t1_20261129_163402: dropout NOT DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted FAIL missing in nan% of frames (baseline 0%)
+     left  faulted FAIL missing in nan% of frames (baseline 0%)
+     right faulted FAIL missing in nan% of frames (baseline 0%)
+0/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+NOT DELIVERED trials: the fault did not measurably reach Autoware (or the relay wiring check failed). Do not analyse them as faulted.
+=== lidar_dropout_top
+  lidar_dropout_top/goal_007/t1_20261129_162419: dropout DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS missing in 100% of frames (baseline 0%)
+     left  control PASS control: segment size x1.00, missing 0%
+     right control PASS control: segment size x1.00, missing 0%
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_extr_dy_all_03
+  lidar_extr_dy_all_03/goal_007/t1_20261129_160552: extrinsic DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS ICP vs map: dyaw -0.00 deg (injected +0.00), dxy (+0.01, +0.29) m (injected (+0.00, +0.30))
+     left  faulted PASS ICP vs map: dyaw +0.00 deg (injected +0.00), dxy (+0.02, +0.29) m (injected (+0.00, +0.30))
+     right faulted PASS ICP vs map: dyaw -0.08 deg (injected +0.00), dxy (+0.04, +0.28) m (injected (+0.00, +0.30))
+     union faulted PASS ICP vs map: dyaw -0.00 deg (injected +0.00), dxy (+0.03, +0.29) m (injected (+0.00, +0.30))
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_extr_dy_all_10
+  lidar_extr_dy_all_10/goal_007/t1_20261129_161043: extrinsic DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS ICP vs map: dyaw +0.00 deg (injected +0.00), dxy (+0.03, +0.97) m (injected (+0.00, +1.00))
+     left  faulted PASS ICP vs map: dyaw -0.00 deg (injected +0.00), dxy (+0.04, +0.99) m (injected (+0.00, +1.00))
+     right faulted PASS ICP vs map: dyaw -0.12 deg (injected +0.00), dxy (+0.04, +0.94) m (injected (+0.00, +1.00))
+     union faulted PASS ICP vs map: dyaw +0.00 deg (injected +0.00), dxy (+0.04, +0.97) m (injected (+0.00, +1.00))
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_extr_yaw_all_05
+  lidar_extr_yaw_all_05/goal_007/t1_20261129_155742: extrinsic DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS ICP vs map: dyaw +0.49 deg (injected +0.50), dxy (+0.09, -0.04) m (injected (+0.00, +0.00))
+     left  faulted PASS ICP vs map: dyaw +0.50 deg (injected +0.50), dxy (+0.05, -0.02) m (injected (+0.00, +0.00))
+     right faulted PASS ICP vs map: dyaw +0.37 deg (injected +0.50), dxy (+0.10, -0.02) m (injected (+0.00, +0.00))
+     union faulted PASS ICP vs map: dyaw +0.50 deg (injected +0.50), dxy (+0.08, -0.03) m (injected (+0.00, +0.00))
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_extr_yaw_all_20
+  lidar_extr_yaw_all_20/goal_007/t1_20261129_153000: extrinsic DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS ICP vs map: dyaw +1.99 deg (injected +2.00), dxy (+0.08, -0.09) m (injected (+0.00, +0.00))
+     left  faulted PASS ICP vs map: dyaw +1.96 deg (injected +2.00), dxy (+0.04, -0.04) m (injected (+0.00, +0.00))
+     right faulted WEAK ICP vs map: dyaw +0.62 deg (injected +2.00), dxy (+0.17, +0.02) m (injected (+0.00, +0.00)) (alone; union PASS)
+     union faulted PASS ICP vs map: dyaw +1.99 deg (injected +2.00), dxy (+0.09, -0.08) m (injected (+0.00, +0.00))
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_extr_yaw_all_50
+     top   faulted WEAK ICP vs map: dyaw +4.22 deg (injected +5.00), dxy (-0.17, -0.17) m (injected (+0.00, +0.00))
+     left  faulted FAIL ICP vs map: dyaw +2.28 deg (injected +5.00), dxy (-0.22, -0.14) m (injected (+0.00, +0.00))
+     right faulted FAIL ICP vs map: dyaw +0.93 deg (injected +5.00), dxy (+0.23, +0.41) m (injected (+0.00, +0.00))
+     union faulted WEAK ICP vs map: dyaw +3.96 deg (injected +5.00), dxy (-0.18, -0.16) m (injected (+0.00, +0.00))
+0/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+NOT DELIVERED trials: the fault did not measurably reach Autoware (or the relay wiring check failed). Do not analyse them as faulted.
+=== lidar_extr_yaw_all_ramp
+  lidar_extr_yaw_all_ramp/goal_007/t1_20261129_174631: extrinsic DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS ICP vs map: dyaw +4.96 deg (injected +5.00), dxy (+0.10, -0.06) m (injected (+0.00, +0.00))
+     left  faulted WEAK ICP vs map: dyaw +2.63 deg (injected +5.00), dxy (-0.14, +0.58) m (injected (+0.00, +0.00))
+     right faulted WEAK ICP vs map: dyaw +2.17 deg (injected +5.00), dxy (+0.26, +0.32) m (injected (+0.00, +0.00)) (alone; union PASS)
+     union faulted PASS ICP vs map: dyaw +4.87 deg (injected +5.00), dxy (+0.08, -0.06) m (injected (+0.00, +0.00))
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_extr_yaw_top_20
+  lidar_extr_yaw_top_20/goal_007/t1_20261129_161531: extrinsic DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS ICP vs map: dyaw +1.99 deg (injected +2.00), dxy (+0.06, -0.07) m (injected (+0.00, +0.00))
+     left  control PASS control: segment size x0.99, missing 0%
+     right control PASS control: segment size x0.99, missing 0%
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_extr_yaw_top_50
+  lidar_extr_yaw_top_50/goal_007/t1_20261129_161932: extrinsic DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted WEAK ICP vs map: dyaw +4.34 deg (injected +5.00), dxy (-0.01, -0.16) m (injected (+0.00, +0.00))
+     left  control PASS control: segment size x0.99, missing 0%
+     right control PASS control: segment size x0.99, missing 0%
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_noise_all_005
+  lidar_noise_all_005/goal_007/t1_20261129_171923: noise DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted WEAK surface thickness 0.021 m (baseline 0.015, sigma 0.05)
+     left  faulted PASS surface thickness 0.020 m (baseline 0.009, sigma 0.05)
+     right faulted PASS surface thickness 0.021 m (baseline 0.009, sigma 0.05)
+     union faulted PASS surface thickness 0.022 m (baseline 0.010, sigma 0.05)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_noise_all_020
+  lidar_noise_all_020/goal_007/t1_20261129_172400: noise DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS surface thickness 0.082 m (baseline 0.014, sigma 0.20)
+     left  faulted PASS surface thickness 0.047 m (baseline 0.009, sigma 0.20)
+     right faulted PASS surface thickness 0.051 m (baseline 0.009, sigma 0.20)
+     union faulted PASS surface thickness 0.063 m (baseline 0.010, sigma 0.20)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_noise_all_050
+  lidar_noise_all_050/goal_007/t1_20261129_172807: noise DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS surface thickness 0.164 m (baseline 0.015, sigma 0.50)
+     left  faulted PASS surface thickness 0.100 m (baseline 0.010, sigma 0.50)
+     right faulted PASS surface thickness 0.092 m (baseline 0.009, sigma 0.50)
+     union faulted PASS surface thickness 0.130 m (baseline 0.010, sigma 0.50)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_range_all_08
+  lidar_range_all_08/goal_007/t1_20261129_170341: range DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS p99.5 range 8.0 m (baseline 90.4, cut 8)
+     left  faulted PASS p99.5 range 7.9 m (baseline 78.0, cut 8)
+     right faulted PASS p99.5 range 7.8 m (baseline 76.8, cut 8)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_range_all_15
+  lidar_range_all_15/goal_007/t1_20261129_165904: range DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS p99.5 range 14.9 m (baseline 91.4, cut 15)
+     left  faulted PASS p99.5 range 14.2 m (baseline 77.5, cut 15)
+     right faulted PASS p99.5 range 14.2 m (baseline 79.9, cut 15)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_range_all_30
+  lidar_range_all_30/goal_007/t1_20261129_165417: range DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS p99.5 range 29.6 m (baseline 90.9, cut 30)
+     left  faulted PASS p99.5 range 27.1 m (baseline 77.0, cut 30)
+     right faulted PASS p99.5 range 26.0 m (baseline 82.1, cut 30)
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_sector_top_120
+  lidar_sector_top_120/goal_007/t1_20261129_170841: sector DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS share in sector 0.0% (baseline 36.4%)
+     left  control PASS control: segment size x1.00, missing 0%
+     right control PASS control: segment size x1.00, missing 0%
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
+=== lidar_sector_top_240
+  lidar_sector_top_240/goal_007/t1_20261129_171332: sector DELIVERED (relay self-check at onset: True, wiring errors: 0)
+     top   faulted PASS share in sector 0.0% (baseline 67.0%)
+     left  control PASS control: segment size x0.99, missing 0%
+     right control PASS control: segment size x0.99, missing 0%
+1/1 trials: faulted clouds verified in Autoware's input. Results: /home/kvadner/Desktop/Dissertation/Risk-Aware-Control/experiments/analysis/lidar_fault_delivery.json
