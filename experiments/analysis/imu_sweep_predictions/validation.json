@@ -1,0 +1,2923 @@
+[
+ {
+  "trial": "imu_bias_003__goal_007__t1_20261122_051305",
+  "recorded": {
+   "peak_psi_deg": 2.32,
+   "peak_lat_err_m": 0.15,
+   "peak_dev_m": 0.54,
+   "min_margin_m": 0.05,
+   "ndt_lost_s": null,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.2,
+   "monitors": {
+    "ekf_warn": 4.1,
+    "ekf_error": null,
+    "lem_warn": null,
+    "lem_error": null,
+    "ndt_warn": null,
+    "aeb": null,
+    "cv_dev_error": 10.1,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    false,
+    false,
+    false
+   ],
+   "n_windows": 3
+  },
+  "model": [
+   {
+    "peak_psi_deg": 2.07,
+    "peak_lat_err_m": 0.12,
+    "peak_dev_m": 0.46,
+    "min_margin_m": -0.12,
+    "ndt_lost_s": null,
+    "departure_s": 92.8,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 2.08,
+    "peak_lat_err_m": 0.14,
+    "peak_dev_m": 0.48,
+    "min_margin_m": -0.12,
+    "ndt_lost_s": null,
+    "departure_s": 92.8,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 2.08,
+    "peak_lat_err_m": 0.13,
+    "peak_dev_m": 0.48,
+    "min_margin_m": -0.12,
+    "ndt_lost_s": null,
+    "departure_s": 92.8,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_bias_003__goal_007__t2_20261122_052425",
+  "recorded": {
+   "peak_psi_deg": 2.1,
+   "peak_lat_err_m": 0.15,
+   "peak_dev_m": 0.53,
+   "min_margin_m": 0.05,
+   "ndt_lost_s": null,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.2,
+   "monitors": {
+    "ekf_warn": 0.5,
+    "ekf_error": null,
+    "lem_warn": null,
+    "lem_error": null,
+    "ndt_warn": null,
+    "aeb": null,
+    "cv_dev_error": 9.7,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    false,
+    false,
+    false
+   ],
+   "n_windows": 3
+  },
+  "model": [
+   {
+    "peak_psi_deg": 1.89,
+    "peak_lat_err_m": 0.14,
+    "peak_dev_m": 0.47,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 89.5,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 1.98,
+    "peak_lat_err_m": 0.14,
+    "peak_dev_m": 0.49,
+    "min_margin_m": 0.05,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 1.95,
+    "peak_lat_err_m": 0.14,
+    "peak_dev_m": 0.49,
+    "min_margin_m": 0.05,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_bias_003__goal_007__t3_20261122_053747",
+  "recorded": {
+   "peak_psi_deg": 2.57,
+   "peak_lat_err_m": 0.14,
+   "peak_dev_m": 0.53,
+   "min_margin_m": 0.05,
+   "ndt_lost_s": null,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.2,
+   "monitors": {
+    "ekf_warn": 12.9,
+    "ekf_error": null,
+    "lem_warn": null,
+    "lem_error": null,
+    "ndt_warn": null,
+    "aeb": null,
+    "cv_dev_error": 10.0,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    false,
+    false,
+    false
+   ],
+   "n_windows": 3
+  },
+  "model": [
+   {
+    "peak_psi_deg": 2.13,
+    "peak_lat_err_m": 0.12,
+    "peak_dev_m": 0.47,
+    "min_margin_m": -0.12,
+    "ndt_lost_s": null,
+    "departure_s": 88.8,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 2.1,
+    "peak_lat_err_m": 0.13,
+    "peak_dev_m": 0.47,
+    "min_margin_m": 0.05,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 2.15,
+    "peak_lat_err_m": 0.13,
+    "peak_dev_m": 0.48,
+    "min_margin_m": 0.05,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_bias_003__goal_012__t1_20261122_051725",
+  "recorded": {
+   "peak_psi_deg": 2.15,
+   "peak_lat_err_m": 0.09,
+   "peak_dev_m": 0.39,
+   "min_margin_m": 0.25,
+   "ndt_lost_s": null,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.2,
+   "monitors": {
+    "ekf_warn": 0.6,
+    "ekf_error": null,
+    "lem_warn": null,
+    "lem_error": null,
+    "ndt_warn": null,
+    "aeb": null,
+    "cv_dev_error": 42.5,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "n_windows": 4
+  },
+  "model": [
+   {
+    "peak_psi_deg": 2.04,
+    "peak_lat_err_m": 0.11,
+    "peak_dev_m": 0.36,
+    "min_margin_m": 0.18,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 2.05,
+    "peak_lat_err_m": 0.1,
+    "peak_dev_m": 0.36,
+    "min_margin_m": 0.18,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 2.04,
+    "peak_lat_err_m": 0.11,
+    "peak_dev_m": 0.38,
+    "min_margin_m": 0.18,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_bias_003__goal_012__t2_20261122_052920",
+  "recorded": {
+   "peak_psi_deg": 2.33,
+   "peak_lat_err_m": 0.08,
+   "peak_dev_m": 0.39,
+   "min_margin_m": 0.22,
+   "ndt_lost_s": null,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.2,
+   "monitors": {
+    "ekf_warn": 17.9,
+    "ekf_error": null,
+    "lem_warn": null,
+    "lem_error": null,
+    "ndt_warn": 185.6,
+    "aeb": null,
+    "cv_dev_error": 42.4,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "n_windows": 4
+  },
+  "model": [
+   {
+    "peak_psi_deg": 2.1,
+    "peak_lat_err_m": 0.11,
+    "peak_dev_m": 0.36,
+    "min_margin_m": 0.22,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 2.08,
+    "peak_lat_err_m": 0.11,
+    "peak_dev_m": 0.38,
+    "min_margin_m": 0.22,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 2.07,
+    "peak_lat_err_m": 0.1,
+    "peak_dev_m": 0.36,
+    "min_margin_m": 0.22,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_bias_003__goal_012__t3_20261122_054716",
+  "recorded": {
+   "peak_psi_deg": 2.26,
+   "peak_lat_err_m": 0.09,
+   "peak_dev_m": 0.39,
+   "min_margin_m": 0.25,
+   "ndt_lost_s": null,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.1,
+   "monitors": {
+    "ekf_warn": 3.4,
+    "ekf_error": null,
+    "lem_warn": null,
+    "lem_error": null,
+    "ndt_warn": null,
+    "aeb": null,
+    "cv_dev_error": 30.8,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "n_windows": 8
+  },
+  "model": [
+   {
+    "peak_psi_deg": 2.07,
+    "peak_lat_err_m": 0.11,
+    "peak_dev_m": 0.37,
+    "min_margin_m": 0.22,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 2.07,
+    "peak_lat_err_m": 0.12,
+    "peak_dev_m": 0.39,
+    "min_margin_m": 0.18,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 2.06,
+    "peak_lat_err_m": 0.1,
+    "peak_dev_m": 0.36,
+    "min_margin_m": 0.22,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_bias_008__goal_007__t1_20261122_055545",
+  "recorded": {
+   "peak_psi_deg": 5.43,
+   "peak_lat_err_m": 0.27,
+   "peak_dev_m": 0.9,
+   "min_margin_m": -0.05,
+   "ndt_lost_s": null,
+   "departure_s": 112.9,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.2,
+   "monitors": {
+    "ekf_warn": 3.4,
+    "ekf_error": null,
+    "lem_warn": null,
+    "lem_error": null,
+    "ndt_warn": 102.5,
+    "aeb": null,
+    "cv_dev_error": 81.7,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "n_windows": 5
+  },
+  "model": [
+   {
+    "peak_psi_deg": 161.81,
+    "peak_lat_err_m": 20.37,
+    "peak_dev_m": 104.08,
+    "min_margin_m": -0.23,
+    "ndt_lost_s": 11.1,
+    "departure_s": 95.3,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": 12.3,
+     "ekf_error": 13.3,
+     "lem_warn": 30.6,
+     "lem_error": 32.0,
+     "ndt_warn": 6.1,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 1.5,
+     "cv_dev_error": 72.7,
+     "cv_yaw_warn": 26.8,
+     "mpc_nearest_fail": 33.7
+    },
+    "windows_lost": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 114.77,
+    "peak_lat_err_m": 108.11,
+    "peak_dev_m": 106.3,
+    "min_margin_m": -0.12,
+    "ndt_lost_s": 31.5,
+    "departure_s": 95.5,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": 32.7,
+     "ekf_error": 33.7,
+     "lem_warn": 53.0,
+     "lem_error": 54.5,
+     "ndt_warn": 11.9,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 1.5,
+     "cv_dev_error": 71.3,
+     "cv_yaw_warn": 37.1,
+     "mpc_nearest_fail": 53.9
+    },
+    "windows_lost": [
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 114.42,
+    "peak_lat_err_m": 107.86,
+    "peak_dev_m": 105.21,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": 31.5,
+    "departure_s": 95.4,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": 32.7,
+     "ekf_error": 33.7,
+     "lem_warn": 53.0,
+     "lem_error": 54.5,
+     "ndt_warn": 3.7,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 1.5,
+     "cv_dev_error": 71.3,
+     "cv_yaw_warn": 37.2,
+     "mpc_nearest_fail": 54.0
+    },
+    "windows_lost": [
+     false,
+     true,
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_bias_008__goal_007__t2_20261122_060917",
+  "recorded": {
+   "peak_psi_deg": 25.86,
+   "peak_lat_err_m": 3.99,
+   "peak_dev_m": 3.4,
+   "min_margin_m": -0.15,
+   "ndt_lost_s": 8.3,
+   "departure_s": 12.9,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.2,
+   "monitors": {
+    "ekf_warn": 8.6,
+    "ekf_error": 11.1,
+    "lem_warn": 10.7,
+    "lem_error": 11.1,
+    "ndt_warn": 8.4,
+    "aeb": 0.9,
+    "cv_dev_error": null,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": 1.0
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 6.2,
+    "peak_lat_err_m": 0.25,
+    "peak_dev_m": 0.81,
+    "min_margin_m": 1.02,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.1,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 6.1,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 5.6,
+    "peak_lat_err_m": 0.24,
+    "peak_dev_m": 0.8,
+    "min_margin_m": 1.05,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 5.55,
+    "peak_lat_err_m": 0.25,
+    "peak_dev_m": 0.81,
+    "min_margin_m": 1.05,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_bias_008__goal_007__t3_20261122_062002",
+  "recorded": {
+   "peak_psi_deg": 5.36,
+   "peak_lat_err_m": 0.29,
+   "peak_dev_m": 1.13,
+   "min_margin_m": -0.12,
+   "ndt_lost_s": null,
+   "departure_s": 41.3,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.2,
+   "monitors": {
+    "ekf_warn": 0.9,
+    "ekf_error": null,
+    "lem_warn": null,
+    "lem_error": null,
+    "ndt_warn": 10.7,
+    "aeb": null,
+    "cv_dev_error": 9.5,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    false,
+    false,
+    true
+   ],
+   "n_windows": 3
+  },
+  "model": [
+   {
+    "peak_psi_deg": 5.17,
+    "peak_lat_err_m": 0.28,
+    "peak_dev_m": 1.06,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 40.6,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.1,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": null,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 1.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 5.61,
+    "peak_lat_err_m": 0.28,
+    "peak_dev_m": 1.05,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 40.6,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.1,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 37.6,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 1.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 5.54,
+    "peak_lat_err_m": 0.29,
+    "peak_dev_m": 1.07,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 40.6,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.1,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 39.1,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 1.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_bias_008__goal_012__t1_20261122_060329",
+  "recorded": {
+   "peak_psi_deg": 179.85,
+   "peak_lat_err_m": 1.71,
+   "peak_dev_m": 0.97,
+   "min_margin_m": 0.39,
+   "ndt_lost_s": 89.5,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.1,
+   "monitors": {
+    "ekf_warn": 85.5,
+    "ekf_error": 92.6,
+    "lem_warn": 110.9,
+    "lem_error": 112.6,
+    "ndt_warn": 85.4,
+    "aeb": null,
+    "cv_dev_error": 27.7,
+    "cv_yaw_warn": 95.1,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "n_windows": 6
+  },
+  "model": [
+   {
+    "peak_psi_deg": 6.27,
+    "peak_lat_err_m": 0.28,
+    "peak_dev_m": 0.98,
+    "min_margin_m": 0.32,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.1,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 85.5,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 6.76,
+    "peak_lat_err_m": 0.27,
+    "peak_dev_m": 0.98,
+    "min_margin_m": 0.32,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 11.9,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 160.31,
+    "peak_lat_err_m": 0.28,
+    "peak_dev_m": 0.99,
+    "min_margin_m": 0.32,
+    "ndt_lost_s": 120.3,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": 121.5,
+     "ekf_error": 122.5,
+     "lem_warn": 139.8,
+     "lem_error": 141.2,
+     "ndt_warn": 89.7,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": 135.1,
+     "mpc_nearest_fail": 141.9
+    },
+    "windows_lost": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_bias_008__goal_012__t2_20261122_061346",
+  "recorded": {
+   "peak_psi_deg": 179.93,
+   "peak_lat_err_m": 2.13,
+   "peak_dev_m": 1.03,
+   "min_margin_m": 0.33,
+   "ndt_lost_s": 107.1,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.1,
+   "monitors": {
+    "ekf_warn": 5.5,
+    "ekf_error": 109.8,
+    "lem_warn": 127.5,
+    "lem_error": 128.9,
+    "ndt_warn": 100.5,
+    "aeb": null,
+    "cv_dev_error": 42.1,
+    "cv_yaw_warn": 108.9,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "n_windows": 6
+  },
+  "model": [
+   {
+    "peak_psi_deg": 6.78,
+    "peak_lat_err_m": 0.28,
+    "peak_dev_m": 0.98,
+    "min_margin_m": 0.32,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.1,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 105.3,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 7.13,
+    "peak_lat_err_m": 0.27,
+    "peak_dev_m": 0.98,
+    "min_margin_m": 0.32,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 11.9,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 7.01,
+    "peak_lat_err_m": 0.28,
+    "peak_dev_m": 0.99,
+    "min_margin_m": 0.32,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.2,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 110.6,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_bias_008__goal_012__t3_20261122_062630",
+  "recorded": {
+   "peak_psi_deg": 179.92,
+   "peak_lat_err_m": 2.85,
+   "peak_dev_m": 0.98,
+   "min_margin_m": 0.33,
+   "ndt_lost_s": 108.0,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 0.1,
+   "monitors": {
+    "ekf_warn": 11.3,
+    "ekf_error": 110.7,
+    "lem_warn": 128.5,
+    "lem_error": 129.9,
+    "ndt_warn": 101.3,
+    "aeb": null,
+    "cv_dev_error": 43.3,
+    "cv_yaw_warn": 109.7,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "n_windows": 6
+  },
+  "model": [
+   {
+    "peak_psi_deg": 6.78,
+    "peak_lat_err_m": 0.28,
+    "peak_dev_m": 0.98,
+    "min_margin_m": 0.32,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.1,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 105.3,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 1.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 7.12,
+    "peak_lat_err_m": 0.27,
+    "peak_dev_m": 0.98,
+    "min_margin_m": 0.32,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.1,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 11.9,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 1.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "peak_psi_deg": 6.97,
+    "peak_lat_err_m": 0.28,
+    "peak_dev_m": 0.99,
+    "min_margin_m": 0.32,
+    "ndt_lost_s": null,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 0.1,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 110.6,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 1.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_scale__goal_007__t1_20261122_063255",
+  "recorded": {
+   "peak_psi_deg": 23.17,
+   "peak_lat_err_m": 3.58,
+   "peak_dev_m": 3.02,
+   "min_margin_m": -0.1,
+   "ndt_lost_s": 7.5,
+   "departure_s": 11.1,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 4.2,
+   "monitors": {
+    "ekf_warn": 2.2,
+    "ekf_error": 9.6,
+    "lem_warn": 9.2,
+    "lem_error": 9.6,
+    "ndt_warn": 7.6,
+    "aeb": null,
+    "cv_dev_error": null,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": 11.4
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 21.81,
+    "peak_lat_err_m": 3.08,
+    "peak_dev_m": 2.69,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": 8.0,
+    "departure_s": 11.0,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 3.7,
+    "monitors": {
+     "ekf_warn": 9.2,
+     "ekf_error": 9.9,
+     "lem_warn": 9.5,
+     "lem_error": 9.9,
+     "ndt_warn": 7.9,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 6.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 22.6,
+    "peak_lat_err_m": 3.23,
+    "peak_dev_m": 2.83,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": 7.7,
+    "departure_s": 11.0,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 3.7,
+    "monitors": {
+     "ekf_warn": 8.9,
+     "ekf_error": 9.7,
+     "lem_warn": 9.3,
+     "lem_error": 9.7,
+     "ndt_warn": 7.8,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 6.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 23.19,
+    "peak_lat_err_m": 3.37,
+    "peak_dev_m": 2.96,
+    "min_margin_m": -0.1,
+    "ndt_lost_s": 7.7,
+    "departure_s": 11.0,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 3.8,
+    "monitors": {
+     "ekf_warn": 8.9,
+     "ekf_error": 9.5,
+     "lem_warn": 9.1,
+     "lem_error": 9.5,
+     "ndt_warn": 7.4,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 6.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_scale__goal_007__t2_20261122_064105",
+  "recorded": {
+   "peak_psi_deg": 23.95,
+   "peak_lat_err_m": 3.65,
+   "peak_dev_m": 3.22,
+   "min_margin_m": -0.23,
+   "ndt_lost_s": 6.0,
+   "departure_s": 10.5,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 2.8,
+   "monitors": {
+    "ekf_warn": 6.2,
+    "ekf_error": 8.3,
+    "lem_warn": 7.8,
+    "lem_error": 8.3,
+    "ndt_warn": 6.1,
+    "aeb": null,
+    "cv_dev_error": null,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": 10.7
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 23.05,
+    "peak_lat_err_m": 3.25,
+    "peak_dev_m": 2.97,
+    "min_margin_m": -0.1,
+    "ndt_lost_s": 6.3,
+    "departure_s": 10.4,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 2.8,
+    "monitors": {
+     "ekf_warn": 7.5,
+     "ekf_error": 8.5,
+     "lem_warn": 7.9,
+     "lem_error": 8.5,
+     "ndt_warn": 6.0,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 5.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 22.46,
+    "peak_lat_err_m": 3.11,
+    "peak_dev_m": 2.84,
+    "min_margin_m": -0.23,
+    "ndt_lost_s": 6.4,
+    "departure_s": 10.4,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 2.8,
+    "monitors": {
+     "ekf_warn": 7.6,
+     "ekf_error": 8.6,
+     "lem_warn": 8.2,
+     "lem_error": 8.7,
+     "ndt_warn": 6.3,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 5.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 22.51,
+    "peak_lat_err_m": 3.12,
+    "peak_dev_m": 2.85,
+    "min_margin_m": -0.23,
+    "ndt_lost_s": 6.3,
+    "departure_s": 10.4,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 2.9,
+    "monitors": {
+     "ekf_warn": 7.5,
+     "ekf_error": 8.5,
+     "lem_warn": 8.2,
+     "lem_error": 8.7,
+     "ndt_warn": 6.4,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 5.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_scale__goal_007__t3_20261122_064958",
+  "recorded": {
+   "peak_psi_deg": 23.48,
+   "peak_lat_err_m": 3.53,
+   "peak_dev_m": 2.99,
+   "min_margin_m": -0.1,
+   "ndt_lost_s": 6.4,
+   "departure_s": 10.0,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 3.5,
+   "monitors": {
+    "ekf_warn": 3.9,
+    "ekf_error": 8.6,
+    "lem_warn": 8.2,
+    "lem_error": 8.6,
+    "ndt_warn": 6.5,
+    "aeb": null,
+    "cv_dev_error": null,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": 10.2
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 22.63,
+    "peak_lat_err_m": 3.25,
+    "peak_dev_m": 2.86,
+    "min_margin_m": -0.23,
+    "ndt_lost_s": 6.8,
+    "departure_s": 10.0,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 3.2,
+    "monitors": {
+     "ekf_warn": 8.0,
+     "ekf_error": 8.7,
+     "lem_warn": 8.3,
+     "lem_error": 8.7,
+     "ndt_warn": 6.1,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 5.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 22.35,
+    "peak_lat_err_m": 3.19,
+    "peak_dev_m": 2.81,
+    "min_margin_m": -0.23,
+    "ndt_lost_s": 6.9,
+    "departure_s": 10.0,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 3.3,
+    "monitors": {
+     "ekf_warn": 8.1,
+     "ekf_error": 8.8,
+     "lem_warn": 8.4,
+     "lem_error": 8.8,
+     "ndt_warn": 6.5,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 5.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 22.22,
+    "peak_lat_err_m": 3.15,
+    "peak_dev_m": 2.77,
+    "min_margin_m": -0.32,
+    "ndt_lost_s": 6.9,
+    "departure_s": 10.0,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 3.4,
+    "monitors": {
+     "ekf_warn": 8.1,
+     "ekf_error": 8.8,
+     "lem_warn": 8.4,
+     "lem_error": 8.8,
+     "ndt_warn": 6.8,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 5.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_scale__goal_012__t1_20261122_063652",
+  "recorded": {
+   "peak_psi_deg": 27.83,
+   "peak_lat_err_m": 3.44,
+   "peak_dev_m": 2.86,
+   "min_margin_m": 0.58,
+   "ndt_lost_s": 27.6,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 20.2,
+   "monitors": {
+    "ekf_warn": 0.6,
+    "ekf_error": 29.6,
+    "lem_warn": 29.2,
+    "lem_error": 29.6,
+    "ndt_warn": 26.6,
+    "aeb": null,
+    "cv_dev_error": null,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 25.96,
+    "peak_lat_err_m": 3.47,
+    "peak_dev_m": 3.18,
+    "min_margin_m": 0.49,
+    "ndt_lost_s": 26.4,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 21.6,
+    "monitors": {
+     "ekf_warn": 27.6,
+     "ekf_error": 28.6,
+     "lem_warn": 28.6,
+     "lem_error": 29.0,
+     "ndt_warn": 26.3,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 25.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 25.26,
+    "peak_lat_err_m": 3.34,
+    "peak_dev_m": 3.07,
+    "min_margin_m": 0.49,
+    "ndt_lost_s": 26.6,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 21.9,
+    "monitors": {
+     "ekf_warn": 27.8,
+     "ekf_error": 28.8,
+     "lem_warn": 28.8,
+     "lem_error": 29.2,
+     "ndt_warn": 26.5,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 25.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 26.0,
+    "peak_lat_err_m": 3.47,
+    "peak_dev_m": 3.18,
+    "min_margin_m": 0.49,
+    "ndt_lost_s": 26.4,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 21.0,
+    "monitors": {
+     "ekf_warn": 27.6,
+     "ekf_error": 28.6,
+     "lem_warn": 28.6,
+     "lem_error": 29.0,
+     "ndt_warn": 26.3,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 25.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_scale__goal_012__t2_20261122_064449",
+  "recorded": {
+   "peak_psi_deg": 27.53,
+   "peak_lat_err_m": 3.38,
+   "peak_dev_m": 2.89,
+   "min_margin_m": 0.58,
+   "ndt_lost_s": 41.2,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 34.8,
+   "monitors": {
+    "ekf_warn": 41.5,
+    "ekf_error": 44.1,
+    "lem_warn": 43.6,
+    "lem_error": 44.1,
+    "ndt_warn": 41.3,
+    "aeb": null,
+    "cv_dev_error": null,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 26.43,
+    "peak_lat_err_m": 3.49,
+    "peak_dev_m": 3.2,
+    "min_margin_m": 0.49,
+    "ndt_lost_s": 40.9,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 36.5,
+    "monitors": {
+     "ekf_warn": 42.1,
+     "ekf_error": 43.1,
+     "lem_warn": 43.1,
+     "lem_error": 43.6,
+     "ndt_warn": 41.0,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 40.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 27.22,
+    "peak_lat_err_m": 3.65,
+    "peak_dev_m": 3.34,
+    "min_margin_m": 0.49,
+    "ndt_lost_s": 40.7,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 36.9,
+    "monitors": {
+     "ekf_warn": 41.9,
+     "ekf_error": 42.9,
+     "lem_warn": 42.9,
+     "lem_error": 43.4,
+     "ndt_warn": 40.5,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 40.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 25.55,
+    "peak_lat_err_m": 3.34,
+    "peak_dev_m": 3.07,
+    "min_margin_m": 0.49,
+    "ndt_lost_s": 41.3,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 36.2,
+    "monitors": {
+     "ekf_warn": 42.5,
+     "ekf_error": 43.5,
+     "lem_warn": 43.4,
+     "lem_error": 43.9,
+     "ndt_warn": 41.0,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 40.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_scale__goal_012__t3_20261122_070401",
+  "recorded": {
+   "peak_psi_deg": 27.91,
+   "peak_lat_err_m": 3.32,
+   "peak_dev_m": 2.77,
+   "min_margin_m": 0.58,
+   "ndt_lost_s": 27.2,
+   "departure_s": null,
+   "departure": false,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 21.0,
+   "monitors": {
+    "ekf_warn": 0.7,
+    "ekf_error": 30.6,
+    "lem_warn": 30.1,
+    "lem_error": 30.6,
+    "ndt_warn": 27.3,
+    "aeb": null,
+    "cv_dev_error": null,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 26.02,
+    "peak_lat_err_m": 3.48,
+    "peak_dev_m": 3.19,
+    "min_margin_m": 0.49,
+    "ndt_lost_s": 27.2,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 22.5,
+    "monitors": {
+     "ekf_warn": 28.4,
+     "ekf_error": 29.4,
+     "lem_warn": 29.3,
+     "lem_error": 29.8,
+     "ndt_warn": 27.0,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 26.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 26.79,
+    "peak_lat_err_m": 3.62,
+    "peak_dev_m": 3.31,
+    "min_margin_m": 0.49,
+    "ndt_lost_s": 26.9,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 22.7,
+    "monitors": {
+     "ekf_warn": 28.1,
+     "ekf_error": 29.1,
+     "lem_warn": 29.1,
+     "lem_error": 29.6,
+     "ndt_warn": 26.8,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 26.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 25.3,
+    "peak_lat_err_m": 3.36,
+    "peak_dev_m": 3.08,
+    "min_margin_m": 0.49,
+    "ndt_lost_s": 27.2,
+    "departure_s": null,
+    "departure": false,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 22.2,
+    "monitors": {
+     "ekf_warn": 28.4,
+     "ekf_error": 29.4,
+     "lem_warn": 29.5,
+     "lem_error": 29.9,
+     "ndt_warn": 27.3,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 26.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_stuck__goal_007__t1_20261122_070856",
+  "recorded": {
+   "peak_psi_deg": 99.05,
+   "peak_lat_err_m": 6.15,
+   "peak_dev_m": 4.15,
+   "min_margin_m": -0.15,
+   "ndt_lost_s": 3.8,
+   "departure_s": 7.0,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 2.5,
+   "monitors": {
+    "ekf_warn": 4.0,
+    "ekf_error": 5.7,
+    "lem_warn": 5.3,
+    "lem_error": 5.7,
+    "ndt_warn": 3.9,
+    "aeb": 6.3,
+    "cv_dev_error": 5.0,
+    "cv_yaw_warn": 7.0,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": 6.5
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 97.29,
+    "peak_lat_err_m": 5.87,
+    "peak_dev_m": 3.94,
+    "min_margin_m": -0.23,
+    "ndt_lost_s": 4.0,
+    "departure_s": 7.0,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 2.4,
+    "monitors": {
+     "ekf_warn": 5.2,
+     "ekf_error": 5.9,
+     "lem_warn": 5.5,
+     "lem_error": 5.9,
+     "ndt_warn": 4.1,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 4.0,
+     "cv_dev_error": 5.8,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 93.91,
+    "peak_lat_err_m": 5.65,
+    "peak_dev_m": 3.78,
+    "min_margin_m": -0.32,
+    "ndt_lost_s": 4.2,
+    "departure_s": 7.1,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 1.4,
+    "monitors": {
+     "ekf_warn": 5.4,
+     "ekf_error": 6.1,
+     "lem_warn": 5.7,
+     "lem_error": 6.1,
+     "ndt_warn": 4.3,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 4.0,
+     "cv_dev_error": 5.9,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 98.23,
+    "peak_lat_err_m": 6.01,
+    "peak_dev_m": 4.06,
+    "min_margin_m": -0.15,
+    "ndt_lost_s": 3.9,
+    "departure_s": 6.9,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 2.3,
+    "monitors": {
+     "ekf_warn": 5.1,
+     "ekf_error": 5.7,
+     "lem_warn": 5.2,
+     "lem_error": 5.7,
+     "ndt_warn": 3.7,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 4.0,
+     "cv_dev_error": 5.6,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_stuck__goal_007__t2_20261122_071728",
+  "recorded": {
+   "peak_psi_deg": 94.65,
+   "peak_lat_err_m": 5.72,
+   "peak_dev_m": 3.72,
+   "min_margin_m": -0.35,
+   "ndt_lost_s": 39.2,
+   "departure_s": 42.2,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 37.4,
+   "monitors": {
+    "ekf_warn": 35.5,
+    "ekf_error": 41.1,
+    "lem_warn": 40.7,
+    "lem_error": 41.1,
+    "ndt_warn": 39.3,
+    "aeb": 41.6,
+    "cv_dev_error": 40.3,
+    "cv_yaw_warn": 42.2,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": 0.0,
+    "mrm": 41.8
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 94.96,
+    "peak_lat_err_m": 5.72,
+    "peak_dev_m": 3.71,
+    "min_margin_m": -0.12,
+    "ndt_lost_s": 39.1,
+    "departure_s": 42.1,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 36.6,
+    "monitors": {
+     "ekf_warn": 40.3,
+     "ekf_error": 41.0,
+     "lem_warn": 40.6,
+     "lem_error": 41.0,
+     "ndt_warn": 39.2,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 39.0,
+     "cv_dev_error": 40.9,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 92.08,
+    "peak_lat_err_m": 5.55,
+    "peak_dev_m": 3.64,
+    "min_margin_m": -0.35,
+    "ndt_lost_s": 39.4,
+    "departure_s": 42.2,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 1.2,
+    "monitors": {
+     "ekf_warn": 40.6,
+     "ekf_error": 41.2,
+     "lem_warn": 40.8,
+     "lem_error": 41.2,
+     "ndt_warn": 39.3,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 39.0,
+     "cv_dev_error": 41.1,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 90.51,
+    "peak_lat_err_m": 5.37,
+    "peak_dev_m": 3.46,
+    "min_margin_m": -0.15,
+    "ndt_lost_s": 39.4,
+    "departure_s": 42.2,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 37.3,
+    "monitors": {
+     "ekf_warn": 40.6,
+     "ekf_error": 41.3,
+     "lem_warn": 40.9,
+     "lem_error": 41.3,
+     "ndt_warn": 39.5,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 39.0,
+     "cv_dev_error": 41.1,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_stuck__goal_007__t3_20261122_072607",
+  "recorded": {
+   "peak_psi_deg": 99.66,
+   "peak_lat_err_m": 6.12,
+   "peak_dev_m": 4.16,
+   "min_margin_m": -0.15,
+   "ndt_lost_s": 3.9,
+   "departure_s": 7.1,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 2.6,
+   "monitors": {
+    "ekf_warn": 0.4,
+    "ekf_error": 5.9,
+    "lem_warn": 5.4,
+    "lem_error": 5.9,
+    "ndt_warn": 4.0,
+    "aeb": 6.5,
+    "cv_dev_error": 5.1,
+    "cv_yaw_warn": 7.1,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": 0.0,
+    "mrm": 6.7
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 96.32,
+    "peak_lat_err_m": 5.75,
+    "peak_dev_m": 3.91,
+    "min_margin_m": -0.23,
+    "ndt_lost_s": 4.2,
+    "departure_s": 7.1,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 2.2,
+    "monitors": {
+     "ekf_warn": 5.4,
+     "ekf_error": 6.0,
+     "lem_warn": 5.6,
+     "lem_error": 6.0,
+     "ndt_warn": 4.1,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": 5.9,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 92.78,
+    "peak_lat_err_m": 5.41,
+    "peak_dev_m": 3.63,
+    "min_margin_m": -0.15,
+    "ndt_lost_s": 4.3,
+    "departure_s": 7.2,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 1.1,
+    "monitors": {
+     "ekf_warn": 5.5,
+     "ekf_error": 6.2,
+     "lem_warn": 5.8,
+     "lem_error": 6.2,
+     "ndt_warn": 4.4,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": 6.1,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 95.09,
+    "peak_lat_err_m": 5.79,
+    "peak_dev_m": 3.92,
+    "min_margin_m": -0.15,
+    "ndt_lost_s": 4.1,
+    "departure_s": 7.0,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 2.5,
+    "monitors": {
+     "ekf_warn": 5.3,
+     "ekf_error": 5.9,
+     "lem_warn": 5.4,
+     "lem_error": 5.9,
+     "ndt_warn": 4.0,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": 5.8,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_stuck__goal_012__t1_20261122_071259",
+  "recorded": {
+   "peak_psi_deg": 25.27,
+   "peak_lat_err_m": 0.79,
+   "peak_dev_m": 0.48,
+   "min_margin_m": -0.05,
+   "ndt_lost_s": null,
+   "departure_s": 26.9,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 22.6,
+   "monitors": {
+    "ekf_warn": 26.1,
+    "ekf_error": null,
+    "lem_warn": null,
+    "lem_error": null,
+    "ndt_warn": 26.0,
+    "aeb": null,
+    "cv_dev_error": null,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": null,
+    "mrm": null
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 22.05,
+    "peak_lat_err_m": 0.83,
+    "peak_dev_m": 0.63,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": 25.3,
+    "departure_s": 26.5,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 3.6,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 24.7,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 24.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 18.64,
+    "peak_lat_err_m": 0.64,
+    "peak_dev_m": 0.59,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 26.7,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 22.3,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 25.7,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 25.0,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 17.63,
+    "peak_lat_err_m": 0.61,
+    "peak_dev_m": 0.59,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 26.5,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 1.6,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 25.6,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": 24.5,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_stuck__goal_012__t2_20261122_072140",
+  "recorded": {
+   "peak_psi_deg": 29.02,
+   "peak_lat_err_m": 0.99,
+   "peak_dev_m": 0.53,
+   "min_margin_m": -0.05,
+   "ndt_lost_s": null,
+   "departure_s": 26.7,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 22.8,
+   "monitors": {
+    "ekf_warn": 9.4,
+    "ekf_error": null,
+    "lem_warn": null,
+    "lem_error": null,
+    "ndt_warn": 25.6,
+    "aeb": null,
+    "cv_dev_error": null,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": 25.2,
+    "mrm": null
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 16.28,
+    "peak_lat_err_m": 0.47,
+    "peak_dev_m": 0.53,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 26.5,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 1.6,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 25.8,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 18.05,
+    "peak_lat_err_m": 0.64,
+    "peak_dev_m": 0.56,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 26.3,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 2.0,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 25.4,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 16.21,
+    "peak_lat_err_m": 0.51,
+    "peak_dev_m": 0.54,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 26.3,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 7.8,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 25.6,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "trial": "imu_stuck__goal_012__t3_20261122_072938",
+  "recorded": {
+   "peak_psi_deg": 27.29,
+   "peak_lat_err_m": 1.04,
+   "peak_dev_m": 0.52,
+   "min_margin_m": -0.05,
+   "ndt_lost_s": null,
+   "departure_s": 25.9,
+   "departure": true,
+   "graze": false,
+   "manifested": true,
+   "t_manifest_s": 22.0,
+   "monitors": {
+    "ekf_warn": 12.8,
+    "ekf_error": null,
+    "lem_warn": null,
+    "lem_error": null,
+    "ndt_warn": 24.9,
+    "aeb": null,
+    "cv_dev_error": null,
+    "cv_yaw_warn": null,
+    "lane_departure": null,
+    "pose_instability": "absent",
+    "gyro_validator_warn": 24.5,
+    "mrm": null
+   },
+   "windows_lost": [
+    true
+   ],
+   "n_windows": 1
+  },
+  "model": [
+   {
+    "peak_psi_deg": 17.91,
+    "peak_lat_err_m": 0.58,
+    "peak_dev_m": 0.52,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 25.8,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 1.6,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 25.0,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 15.26,
+    "peak_lat_err_m": 0.5,
+    "peak_dev_m": 0.51,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 25.5,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 2.0,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 24.6,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   },
+   {
+    "peak_psi_deg": 14.13,
+    "peak_lat_err_m": 0.42,
+    "peak_dev_m": 0.5,
+    "min_margin_m": -0.05,
+    "ndt_lost_s": null,
+    "departure_s": 25.5,
+    "departure": true,
+    "graze": false,
+    "manifested": true,
+    "t_manifest_s": 7.7,
+    "monitors": {
+     "ekf_warn": null,
+     "ekf_error": null,
+     "lem_warn": null,
+     "lem_error": null,
+     "ndt_warn": 24.6,
+     "maha_gate_reject": null,
+     "pose_instability_yaw": null,
+     "cv_dev_error": null,
+     "cv_yaw_warn": null,
+     "mpc_nearest_fail": null
+    },
+    "windows_lost": [
+     true
+    ]
+   }
+  ]
+ }
+]
