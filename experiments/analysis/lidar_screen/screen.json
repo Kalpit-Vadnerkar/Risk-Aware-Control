@@ -1,5 +1,1284 @@
 [
  {
+  "campaign": "lidar_decim_all_001",
+  "goal": "goal_007",
+  "trial": "lidar_decim_all_001__goal_007__t1_20261129_164736",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "decimate",
+   "lidar_params": {
+    "frac": 0.01,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.62,
+  "peak_lat_err_m": 0.11,
+  "peak_dev_m": 0.08,
+  "min_margin_m": 0.27,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 24.5,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 2.5,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": 40.1,
+   "aeb": null,
+   "cv_dev_error": 29.4,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": 1.64,
+  "ndt_err_lat_m": -0.43,
+  "ndt_err_pos_m": 0.68,
+  "ndt_err_yaw_late_deg": 0.01,
+  "est_err_yaw_deg": 0.57,
+  "est_err_lat_m": 0.11,
+  "est_err_pos_m": 0.29,
+  "est_err_yaw_late_deg": 0.07,
+  "nvtl_n": 700,
+  "nvtl_min": 3.0,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [
+   {
+    "t_s": 0.0,
+    "dur_s": 16.6,
+    "s_m": 223.8,
+    "tl_ahead_m": 44.2
+   }
+  ],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 0.601,
+   "left": 0.519,
+   "right": 0.503
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.62,
+  "full_peak_lat_err_m": 0.11,
+  "full_peak_dev_m": 0.08,
+  "full_min_margin_m": 0.27,
+  "arc_m": [
+   224,
+   515
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.06,
+   "dev_max_m": 0.06,
+   "margin_min_m": 0.25
+  },
+  "onset_speed_mps": 0.0,
+  "parked_onset": true,
+  "parked_s": 16.6,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_decim_all_005",
+  "goal": "goal_007",
+  "trial": "lidar_decim_all_005__goal_007__t1_20261129_164337",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "decimate",
+   "lidar_params": {
+    "frac": 0.05,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.61,
+  "peak_lat_err_m": 0.06,
+  "peak_dev_m": 0.05,
+  "min_margin_m": 0.22,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 6.4,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 2.6,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": 16.9,
+   "aeb": null,
+   "cv_dev_error": null,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -0.26,
+  "ndt_err_lat_m": 0.13,
+  "ndt_err_pos_m": 0.3,
+  "ndt_err_yaw_late_deg": -0.0,
+  "est_err_yaw_deg": -0.24,
+  "est_err_lat_m": 0.06,
+  "est_err_pos_m": 0.22,
+  "est_err_yaw_late_deg": 0.05,
+  "nvtl_n": 701,
+  "nvtl_min": 2.93,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 0.601,
+   "left": 0.67,
+   "right": 0.652
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.61,
+  "full_peak_lat_err_m": 0.06,
+  "full_peak_dev_m": 0.05,
+  "full_min_margin_m": 0.22,
+  "arc_m": [
+   285,
+   778
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 6.04,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_decim_all_030",
+  "goal": "goal_007",
+  "trial": "lidar_decim_all_030__goal_007__t1_20261129_163852",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "decimate",
+   "lidar_params": {
+    "frac": 0.3,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.33,
+  "peak_lat_err_m": 0.04,
+  "peak_dev_m": 0.05,
+  "min_margin_m": 0.25,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": false,
+  "t_manifest_s": null,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.1,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 24.7,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -0.1,
+  "ndt_err_lat_m": 0.07,
+  "ndt_err_pos_m": 0.1,
+  "ndt_err_yaw_late_deg": -0.01,
+  "est_err_yaw_deg": 0.22,
+  "est_err_lat_m": -0.05,
+  "est_err_pos_m": 0.22,
+  "est_err_yaw_late_deg": 0.06,
+  "nvtl_n": 701,
+  "nvtl_min": 2.99,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 1.586,
+   "left": 1.748,
+   "right": 1.85
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.33,
+  "full_peak_lat_err_m": 0.04,
+  "full_peak_dev_m": 0.05,
+  "full_min_margin_m": 0.25,
+  "arc_m": [
+   284,
+   763
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 5.86,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "injected",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_decim_all_ramp",
+  "goal": "goal_007",
+  "trial": "lidar_decim_all_ramp__goal_007__t1_20261129_175238",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "decimate",
+   "lidar_params": {
+    "frac": 0.01,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 90,
+      "ramp_s": 60
+     },
+     "left": {
+      "duration_s": 90,
+      "ramp_s": 60
+     },
+     "right": {
+      "duration_s": 90,
+      "ramp_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.54,
+  "peak_lat_err_m": 0.08,
+  "peak_dev_m": 0.08,
+  "min_margin_m": 0.25,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 18.7,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 13.9,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": 18.0,
+   "aeb": null,
+   "cv_dev_error": 81.5,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -2.11,
+  "ndt_err_lat_m": 0.73,
+  "ndt_err_pos_m": 0.83,
+  "ndt_err_yaw_late_deg": 0.01,
+  "est_err_yaw_deg": 0.44,
+  "est_err_lat_m": -0.09,
+  "est_err_pos_m": 0.19,
+  "est_err_yaw_late_deg": 0.12,
+  "nvtl_n": 1001,
+  "nvtl_min": 2.92,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 90.1,
+  "relay_p99_ms": {
+   "top": 2.754,
+   "left": 2.74,
+   "right": 2.898
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.54,
+  "full_peak_lat_err_m": 0.08,
+  "full_peak_dev_m": 0.08,
+  "full_min_margin_m": 0.25,
+  "arc_m": [
+   280,
+   908
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.75,
+   "lat_err_max_m": 0.06,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 5.48,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_delay_all_005",
+  "goal": "goal_007",
+  "trial": "lidar_delay_all_005__goal_007__t1_20261129_173250",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "delay",
+   "lidar_params": {
+    "delay_s": -0.05,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.75,
+  "peak_lat_err_m": 0.05,
+  "peak_dev_m": 0.09,
+  "min_margin_m": 0.25,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 28.5,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 55.0,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 32.6,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -0.38,
+  "ndt_err_lat_m": 0.05,
+  "ndt_err_pos_m": 0.38,
+  "ndt_err_yaw_late_deg": -0.0,
+  "est_err_yaw_deg": 0.5,
+  "est_err_lat_m": -0.05,
+  "est_err_pos_m": 0.54,
+  "est_err_yaw_late_deg": 0.12,
+  "nvtl_n": 700,
+  "nvtl_min": 2.99,
+  "nvtl_pre_median": 3.09,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [
+   {
+    "t_s": 0.0,
+    "dur_s": 19.8,
+    "s_m": 223.7,
+    "tl_ahead_m": 44.3
+   }
+  ],
+  "window_s": 60.0,
+  "relay_p99_ms": {
+   "top": 2.526,
+   "left": 1.516,
+   "right": 1.72
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.75,
+  "full_peak_lat_err_m": 0.05,
+  "full_peak_dev_m": 0.09,
+  "full_min_margin_m": 0.25,
+  "arc_m": [
+   224,
+   486
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.06,
+   "dev_max_m": 0.06,
+   "margin_min_m": 0.25
+  },
+  "onset_speed_mps": -0.0,
+  "parked_onset": true,
+  "parked_s": 19.8,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_delay_all_020",
+  "goal": "goal_007",
+  "trial": "lidar_delay_all_020__goal_007__t1_20261129_173740",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "delay",
+   "lidar_params": {
+    "delay_s": -0.2,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 2.32,
+  "peak_lat_err_m": 0.06,
+  "peak_dev_m": 0.26,
+  "min_margin_m": 0.07,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 27.3,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.1,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 33.0,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -2.11,
+  "ndt_err_lat_m": 0.06,
+  "ndt_err_pos_m": 1.93,
+  "ndt_err_yaw_late_deg": 0.0,
+  "est_err_yaw_deg": -1.96,
+  "est_err_lat_m": -0.09,
+  "est_err_pos_m": 2.02,
+  "est_err_yaw_late_deg": 0.14,
+  "nvtl_n": 699,
+  "nvtl_min": 2.98,
+  "nvtl_pre_median": 3.1,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [
+   {
+    "t_s": 0.0,
+    "dur_s": 20.8,
+    "s_m": 223.9,
+    "tl_ahead_m": 44.1
+   }
+  ],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 2.238,
+   "left": 1.654,
+   "right": 2.401
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 2.32,
+  "full_peak_lat_err_m": 0.06,
+  "full_peak_dev_m": 0.26,
+  "full_min_margin_m": 0.07,
+  "arc_m": [
+   224,
+   482
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.06,
+   "dev_max_m": 0.06,
+   "margin_min_m": 0.25
+  },
+  "onset_speed_mps": 0.0,
+  "parked_onset": true,
+  "parked_s": 20.8,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "manifested"
+ },
+ {
+  "campaign": "lidar_delay_top_005",
+  "goal": "goal_007",
+  "trial": "lidar_delay_top_005__goal_007__t1_20261129_174226",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "delay",
+   "lidar_params": {
+    "delay_s": -0.05,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.34,
+  "peak_lat_err_m": 0.11,
+  "peak_dev_m": 0.11,
+  "min_margin_m": 0.25,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 3.9,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.1,
+   "ekf_error": 4.0,
+   "lem_warn": 3.7,
+   "lem_error": 4.0,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 23.6,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": 0.23,
+  "ndt_err_lat_m": 0.16,
+  "ndt_err_pos_m": 0.17,
+  "ndt_err_yaw_late_deg": 0.0,
+  "est_err_yaw_deg": -0.43,
+  "est_err_lat_m": 0.12,
+  "est_err_pos_m": 0.25,
+  "est_err_yaw_late_deg": 0.07,
+  "nvtl_n": 454,
+  "nvtl_min": 3.07,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 1.885,
+   "left": 0.0,
+   "right": 0.0
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.34,
+  "full_peak_lat_err_m": 0.11,
+  "full_peak_dev_m": 0.11,
+  "full_min_margin_m": 0.25,
+  "arc_m": [
+   284,
+   748
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 5.85,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_dropout_all_05",
+  "goal": "goal_007",
+  "trial": "lidar_dropout_all_05__goal_007__t1_20261129_162907",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "dropout",
+   "lidar_params": {
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 5
+     },
+     "left": {
+      "duration_s": 5
+     },
+     "right": {
+      "duration_s": 5
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.04,
+  "peak_lat_err_m": 0.01,
+  "peak_dev_m": 0.0,
+  "min_margin_m": 3.18,
+  "ndt_lost_s": 0.0,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": false,
+  "t_manifest_s": null,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.2,
+   "ekf_error": 2.6,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": null,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": 0.02,
+  "ndt_err_lat_m": 0.02,
+  "ndt_err_pos_m": 0.03,
+  "ndt_err_yaw_late_deg": 0.01,
+  "est_err_yaw_deg": 0.04,
+  "est_err_lat_m": 0.01,
+  "est_err_pos_m": 0.02,
+  "est_err_yaw_late_deg": 0.04,
+  "nvtl_n": 101,
+  "nvtl_min": 3.05,
+  "nvtl_pre_median": 3.1,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [
+   {
+    "t_s": 0.0,
+    "dur_s": 15.0,
+    "s_m": 223.7,
+    "tl_ahead_m": 44.3
+   }
+  ],
+  "window_s": 5.1,
+  "relay_p99_ms": {
+   "top": 0.003,
+   "left": 0.006,
+   "right": 0.007
+  },
+  "relay_dropped": 150,
+  "full_peak_psi_deg": 0.04,
+  "full_peak_lat_err_m": 0.01,
+  "full_peak_dev_m": 0.0,
+  "full_min_margin_m": 3.18,
+  "arc_m": [
+   224,
+   224
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.06,
+   "lat_err_max_m": 0.01,
+   "dev_max_m": 0.01,
+   "margin_min_m": 3.23
+  },
+  "onset_speed_mps": 0.0,
+  "parked_onset": true,
+  "parked_s": 15.0,
+  "parked_whole_fault": true,
+  "tier_imu_rule": "injected",
+  "tier": "uninformative"
+ },
+ {
+  "campaign": "lidar_dropout_all_20",
+  "goal": "goal_007",
+  "trial": "lidar_dropout_all_20__goal_007__t1_20261129_163402",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "dropout",
+   "lidar_params": {
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 20
+     },
+     "left": {
+      "duration_s": 20
+     },
+     "right": {
+      "duration_s": 20
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.23,
+  "peak_lat_err_m": 0.03,
+  "peak_dev_m": 0.01,
+  "min_margin_m": 3.18,
+  "ndt_lost_s": -0.1,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": false,
+  "t_manifest_s": null,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.1,
+   "ekf_error": 2.7,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": null,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": 0.03,
+  "ndt_err_lat_m": 0.02,
+  "ndt_err_pos_m": 0.05,
+  "ndt_err_yaw_late_deg": 0.01,
+  "est_err_yaw_deg": 0.35,
+  "est_err_lat_m": -0.04,
+  "est_err_pos_m": 0.07,
+  "est_err_yaw_late_deg": 0.05,
+  "nvtl_n": 100,
+  "nvtl_min": 3.03,
+  "nvtl_pre_median": 3.1,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [
+   {
+    "t_s": 0.0,
+    "dur_s": 20.9,
+    "s_m": 223.8,
+    "tl_ahead_m": 44.2
+   }
+  ],
+  "window_s": 20.0,
+  "relay_p99_ms": {
+   "top": 0.004,
+   "left": 0.006,
+   "right": 0.005
+  },
+  "relay_dropped": 600,
+  "full_peak_psi_deg": 0.23,
+  "full_peak_lat_err_m": 0.03,
+  "full_peak_dev_m": 0.01,
+  "full_min_margin_m": 3.18,
+  "arc_m": [
+   224,
+   246
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.27,
+   "lat_err_max_m": 0.03,
+   "dev_max_m": 0.06,
+   "margin_min_m": 3.13
+  },
+  "onset_speed_mps": 0.0,
+  "parked_onset": true,
+  "parked_s": 20.9,
+  "parked_whole_fault": true,
+  "tier_imu_rule": "injected",
+  "tier": "uninformative"
+ },
+ {
+  "campaign": "lidar_dropout_top",
+  "goal": "goal_007",
+  "trial": "lidar_dropout_top__goal_007__t1_20261129_162419",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "dropout",
+   "lidar_params": {
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.49,
+  "peak_lat_err_m": 0.13,
+  "peak_dev_m": 0.12,
+  "min_margin_m": 0.39,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 32.4,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.1,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 33.8,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": 0.23,
+  "ndt_err_lat_m": 0.2,
+  "ndt_err_pos_m": 0.22,
+  "ndt_err_yaw_late_deg": 0.0,
+  "est_err_yaw_deg": 0.52,
+  "est_err_lat_m": 0.13,
+  "est_err_pos_m": 0.28,
+  "est_err_yaw_late_deg": 0.11,
+  "nvtl_n": 698,
+  "nvtl_min": 3.01,
+  "nvtl_pre_median": 3.1,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [
+   {
+    "t_s": 0.0,
+    "dur_s": 19.4,
+    "s_m": 223.7,
+    "tl_ahead_m": 44.3
+   }
+  ],
+  "window_s": 60.0,
+  "relay_p99_ms": {
+   "top": 0.008,
+   "left": 0.0,
+   "right": 0.0
+  },
+  "relay_dropped": 600,
+  "full_peak_psi_deg": 0.49,
+  "full_peak_lat_err_m": 0.13,
+  "full_peak_dev_m": 0.12,
+  "full_min_margin_m": 0.39,
+  "arc_m": [
+   224,
+   476
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.06,
+   "dev_max_m": 0.06,
+   "margin_min_m": 0.25
+  },
+  "onset_speed_mps": 0.0,
+  "parked_onset": true,
+  "parked_s": 19.4,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_extr_dy_all_03",
+  "goal": "goal_007",
+  "trial": "lidar_extr_dy_all_03__goal_007__t1_20261129_160552",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "extrinsic",
+   "lidar_params": {
+    "dy_m": 0.3,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.85,
+  "peak_lat_err_m": 0.36,
+  "peak_dev_m": 0.37,
+  "min_margin_m": 0.05,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 4.4,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.1,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 35.9,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -0.07,
+  "ndt_err_lat_m": -0.33,
+  "ndt_err_pos_m": 0.33,
+  "ndt_err_yaw_late_deg": -0.01,
+  "est_err_yaw_deg": 0.41,
+  "est_err_lat_m": -0.36,
+  "est_err_pos_m": 0.37,
+  "est_err_yaw_late_deg": 0.06,
+  "nvtl_n": 701,
+  "nvtl_min": 2.96,
+  "nvtl_pre_median": 3.1,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [
+   {
+    "t_s": 0.0,
+    "dur_s": 22.4,
+    "s_m": 223.7,
+    "tl_ahead_m": 44.3
+   }
+  ],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 4.642,
+   "left": 4.975,
+   "right": 5.152
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.85,
+  "full_peak_lat_err_m": 0.36,
+  "full_peak_dev_m": 0.37,
+  "full_min_margin_m": 0.05,
+  "arc_m": [
+   224,
+   468
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.06,
+   "dev_max_m": 0.06,
+   "margin_min_m": 0.25
+  },
+  "onset_speed_mps": -0.0,
+  "parked_onset": true,
+  "parked_s": 22.4,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "manifested"
+ },
+ {
+  "campaign": "lidar_extr_dy_all_10",
+  "goal": "goal_007",
+  "trial": "lidar_extr_dy_all_10__goal_007__t1_20261129_161043",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "extrinsic",
+   "lidar_params": {
+    "dy_m": 1.0,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 2.64,
+  "peak_lat_err_m": 1.05,
+  "peak_dev_m": 1.03,
+  "min_margin_m": -0.05,
+  "ndt_lost_s": null,
+  "departure_s": 33.6,
+  "departure": true,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 23.4,
+  "lane_intrusion": true,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.1,
+   "ekf_error": 2.4,
+   "lem_warn": 23.3,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 33.5,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": 23.7,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -0.07,
+  "ndt_err_lat_m": -1.04,
+  "ndt_err_pos_m": 1.04,
+  "ndt_err_yaw_late_deg": -0.01,
+  "est_err_yaw_deg": -2.75,
+  "est_err_lat_m": -1.06,
+  "est_err_pos_m": 1.07,
+  "est_err_yaw_late_deg": 0.04,
+  "nvtl_n": 701,
+  "nvtl_min": 2.99,
+  "nvtl_pre_median": 3.1,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [
+   {
+    "t_s": 0.0,
+    "dur_s": 20.4,
+    "s_m": 223.7,
+    "tl_ahead_m": 44.3
+   }
+  ],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 4.609,
+   "left": 4.983,
+   "right": 4.865
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 2.64,
+  "full_peak_lat_err_m": 1.06,
+  "full_peak_dev_m": 1.12,
+  "full_min_margin_m": -0.75,
+  "arc_m": [
+   224,
+   481
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.06,
+   "dev_max_m": 0.06,
+   "margin_min_m": 0.25
+  },
+  "onset_speed_mps": 0.0,
+  "parked_onset": true,
+  "parked_s": 20.4,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "consequential",
+  "tier": "consequential"
+ },
+ {
+  "campaign": "lidar_extr_yaw_all_05",
+  "goal": "goal_007",
+  "trial": "lidar_extr_yaw_all_05__goal_007__t1_20261129_155742",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "extrinsic",
+   "lidar_params": {
+    "dyaw_deg": 0.5,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.47,
+  "peak_lat_err_m": 0.06,
+  "peak_dev_m": 0.12,
+  "min_margin_m": 0.22,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 20.2,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": null,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": null,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -0.57,
+  "ndt_err_lat_m": 0.06,
+  "ndt_err_pos_m": 0.1,
+  "ndt_err_yaw_late_deg": -0.49,
+  "est_err_yaw_deg": -0.46,
+  "est_err_lat_m": -0.06,
+  "est_err_pos_m": 0.24,
+  "est_err_yaw_late_deg": -0.02,
+  "nvtl_n": 701,
+  "nvtl_min": 2.99,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 60.0,
+  "relay_p99_ms": {
+   "top": 4.588,
+   "left": 4.783,
+   "right": 5.078
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.47,
+  "full_peak_lat_err_m": 0.06,
+  "full_peak_dev_m": 0.12,
+  "full_min_margin_m": 0.22,
+  "arc_m": [
+   282,
+   763
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 5.87,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
   "campaign": "lidar_extr_yaw_all_20",
   "goal": "goal_007",
   "trial": "lidar_extr_yaw_all_20__goal_007__t1_20261129_153000",
@@ -204,5 +1483,1227 @@
   "parked_whole_fault": false,
   "tier_imu_rule": "manifested",
   "tier": "manifested"
+ },
+ {
+  "campaign": "lidar_extr_yaw_all_50",
+  "goal": "goal_007",
+  "trial": "lidar_extr_yaw_all_50__goal_007__t1_20261129_160151",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "extrinsic",
+   "lidar_params": {
+    "dyaw_deg": 5.0,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 2.4,
+  "peak_lat_err_m": 0.39,
+  "peak_dev_m": 0.75,
+  "min_margin_m": -0.05,
+  "ndt_lost_s": null,
+  "departure_s": 3.4,
+  "departure": true,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 0.3,
+  "lane_intrusion": true,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.3,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": 0.1,
+   "aeb": null,
+   "cv_dev_error": null,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -5.13,
+  "ndt_err_lat_m": 0.11,
+  "ndt_err_pos_m": 0.14,
+  "ndt_err_yaw_late_deg": -4.99,
+  "est_err_yaw_deg": -2.75,
+  "est_err_lat_m": -0.39,
+  "est_err_pos_m": 0.44,
+  "est_err_yaw_late_deg": -0.92,
+  "nvtl_n": 701,
+  "nvtl_min": 2.01,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.001,
+  "stops": [],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 4.517,
+   "left": 4.81,
+   "right": 4.994
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 2.4,
+  "full_peak_lat_err_m": 0.39,
+  "full_peak_dev_m": 1.03,
+  "full_min_margin_m": -0.35,
+  "arc_m": [
+   286,
+   775
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 6.15,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "consequential",
+  "tier": "consequential"
+ },
+ {
+  "campaign": "lidar_extr_yaw_all_ramp",
+  "goal": "goal_007",
+  "trial": "lidar_extr_yaw_all_ramp__goal_007__t1_20261129_174631",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "extrinsic",
+   "lidar_params": {
+    "dyaw_deg": 5.0,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 90,
+      "ramp_s": 60
+     },
+     "left": {
+      "duration_s": 90,
+      "ramp_s": 60
+     },
+     "right": {
+      "duration_s": 90,
+      "ramp_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 2.65,
+  "peak_lat_err_m": 0.28,
+  "peak_dev_m": 0.68,
+  "min_margin_m": 0.27,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 14.3,
+  "lane_intrusion": true,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.6,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 26.5,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": 90.5,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -5.05,
+  "ndt_err_lat_m": 0.1,
+  "ndt_err_pos_m": 0.12,
+  "ndt_err_yaw_late_deg": -5.0,
+  "est_err_yaw_deg": -2.07,
+  "est_err_lat_m": -0.29,
+  "est_err_pos_m": 0.33,
+  "est_err_yaw_late_deg": -1.54,
+  "nvtl_n": 1001,
+  "nvtl_min": 2.97,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 90.1,
+  "relay_p99_ms": {
+   "top": 4.439,
+   "left": 4.801,
+   "right": 4.897
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 2.65,
+  "full_peak_lat_err_m": 0.28,
+  "full_peak_dev_m": 0.68,
+  "full_min_margin_m": 0.27,
+  "arc_m": [
+   268,
+   912
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.75,
+   "lat_err_max_m": 0.06,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 4.02,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "manifested"
+ },
+ {
+  "campaign": "lidar_extr_yaw_top_20",
+  "goal": "goal_007",
+  "trial": "lidar_extr_yaw_top_20__goal_007__t1_20261129_161531",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "extrinsic",
+   "lidar_params": {
+    "dyaw_deg": 2.0,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 1.06,
+  "peak_lat_err_m": 0.16,
+  "peak_dev_m": 0.38,
+  "min_margin_m": 0.25,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 0.5,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 23.5,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 23.8,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -2.05,
+  "ndt_err_lat_m": 0.08,
+  "ndt_err_pos_m": 0.14,
+  "ndt_err_yaw_late_deg": -1.93,
+  "est_err_yaw_deg": -1.25,
+  "est_err_lat_m": -0.17,
+  "est_err_pos_m": 0.26,
+  "est_err_yaw_late_deg": -0.29,
+  "nvtl_n": 700,
+  "nvtl_min": 2.82,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 60.0,
+  "relay_p99_ms": {
+   "top": 5.462,
+   "left": 0.0,
+   "right": 0.0
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 1.06,
+  "full_peak_lat_err_m": 0.16,
+  "full_peak_dev_m": 0.38,
+  "full_min_margin_m": 0.25,
+  "arc_m": [
+   283,
+   770
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 5.47,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "manifested"
+ },
+ {
+  "campaign": "lidar_extr_yaw_top_50",
+  "goal": "goal_007",
+  "trial": "lidar_extr_yaw_top_50__goal_007__t1_20261129_161932",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "extrinsic",
+   "lidar_params": {
+    "dyaw_deg": 5.0,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 2.95,
+  "peak_lat_err_m": 0.41,
+  "peak_dev_m": 0.66,
+  "min_margin_m": -0.15,
+  "ndt_lost_s": -0.1,
+  "departure_s": 3.9,
+  "departure": true,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 1.2,
+  "lane_intrusion": true,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.1,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": 0.0,
+   "aeb": null,
+   "cv_dev_error": null,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": 1.4,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -5.06,
+  "ndt_err_lat_m": 0.13,
+  "ndt_err_pos_m": 0.14,
+  "ndt_err_yaw_late_deg": -4.99,
+  "est_err_yaw_deg": -2.96,
+  "est_err_lat_m": -0.43,
+  "est_err_pos_m": 0.44,
+  "est_err_yaw_late_deg": -1.05,
+  "nvtl_n": 701,
+  "nvtl_min": 2.13,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.014,
+  "stops": [],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 4.691,
+   "left": 0.0,
+   "right": 0.0
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 2.95,
+  "full_peak_lat_err_m": 0.42,
+  "full_peak_dev_m": 1.09,
+  "full_min_margin_m": -0.38,
+  "arc_m": [
+   274,
+   754
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 4.58,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "consequential",
+  "tier": "consequential"
+ },
+ {
+  "campaign": "lidar_noise_all_005",
+  "goal": "goal_007",
+  "trial": "lidar_noise_all_005__goal_007__t1_20261129_171923",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "noise",
+   "lidar_params": {
+    "sigma_m": 0.05,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.76,
+  "peak_lat_err_m": 0.05,
+  "peak_dev_m": 0.04,
+  "min_margin_m": 0.22,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 18.0,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 18.0,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": 56.1,
+   "aeb": null,
+   "cv_dev_error": null,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -0.08,
+  "ndt_err_lat_m": 0.06,
+  "ndt_err_pos_m": 0.11,
+  "ndt_err_yaw_late_deg": -0.01,
+  "est_err_yaw_deg": -0.24,
+  "est_err_lat_m": 0.05,
+  "est_err_pos_m": 0.26,
+  "est_err_yaw_late_deg": 0.05,
+  "nvtl_n": 701,
+  "nvtl_min": 2.99,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 4.123,
+   "left": 4.798,
+   "right": 4.661
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.76,
+  "full_peak_lat_err_m": 0.05,
+  "full_peak_dev_m": 0.04,
+  "full_min_margin_m": 0.22,
+  "arc_m": [
+   283,
+   768
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 5.74,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_noise_all_020",
+  "goal": "goal_007",
+  "trial": "lidar_noise_all_020__goal_007__t1_20261129_172400",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "noise",
+   "lidar_params": {
+    "sigma_m": 0.2,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.67,
+  "peak_lat_err_m": 0.05,
+  "peak_dev_m": 0.05,
+  "min_margin_m": 0.25,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 17.7,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 23.0,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 23.2,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -0.12,
+  "ndt_err_lat_m": 0.06,
+  "ndt_err_pos_m": 0.1,
+  "ndt_err_yaw_late_deg": -0.0,
+  "est_err_yaw_deg": -0.22,
+  "est_err_lat_m": 0.05,
+  "est_err_pos_m": 0.22,
+  "est_err_yaw_late_deg": 0.05,
+  "nvtl_n": 700,
+  "nvtl_min": 2.97,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 4.2,
+   "left": 4.935,
+   "right": 4.666
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.67,
+  "full_peak_lat_err_m": 0.05,
+  "full_peak_dev_m": 0.05,
+  "full_min_margin_m": 0.25,
+  "arc_m": [
+   286,
+   778
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 6.05,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_noise_all_050",
+  "goal": "goal_007",
+  "trial": "lidar_noise_all_050__goal_007__t1_20261129_172807",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "noise",
+   "lidar_params": {
+    "sigma_m": 0.5,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.49,
+  "peak_lat_err_m": 0.06,
+  "peak_dev_m": 0.08,
+  "min_margin_m": 0.22,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 23.8,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 3.5,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 1.2,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -0.18,
+  "ndt_err_lat_m": 0.07,
+  "ndt_err_pos_m": 0.2,
+  "ndt_err_yaw_late_deg": -0.01,
+  "est_err_yaw_deg": 0.41,
+  "est_err_lat_m": -0.06,
+  "est_err_pos_m": 0.23,
+  "est_err_yaw_late_deg": 0.06,
+  "nvtl_n": 700,
+  "nvtl_min": 2.68,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 60.0,
+  "relay_p99_ms": {
+   "top": 4.168,
+   "left": 4.919,
+   "right": 4.605
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.49,
+  "full_peak_lat_err_m": 0.06,
+  "full_peak_dev_m": 0.08,
+  "full_min_margin_m": 0.22,
+  "arc_m": [
+   258,
+   741
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.06,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 2.98,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_range_all_08",
+  "goal": "goal_007",
+  "trial": "lidar_range_all_08__goal_007__t1_20261129_170341",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "range",
+   "lidar_params": {
+    "max_range_m": 8.0,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.53,
+  "peak_lat_err_m": 0.2,
+  "peak_dev_m": 0.21,
+  "min_margin_m": 0.47,
+  "ndt_lost_s": -0.0,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 5.1,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.1,
+   "ekf_error": 1.2,
+   "lem_warn": 1.0,
+   "lem_error": 1.2,
+   "ndt_warn": 0.1,
+   "aeb": null,
+   "cv_dev_error": null,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": 60.3,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": 0.04,
+  "ndt_err_lat_m": -0.02,
+  "ndt_err_pos_m": 0.03,
+  "ndt_err_yaw_late_deg": 0.01,
+  "est_err_yaw_deg": 0.22,
+  "est_err_lat_m": 0.2,
+  "est_err_pos_m": 0.33,
+  "est_err_yaw_late_deg": 0.17,
+  "nvtl_n": 100,
+  "nvtl_min": 2.98,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [
+   {
+    "t_s": 18.8,
+    "dur_s": 44.2,
+    "s_m": 416.5,
+    "tl_ahead_m": null
+   }
+  ],
+  "window_s": 60.0,
+  "relay_p99_ms": {
+   "top": 0.958,
+   "left": 3.258,
+   "right": 3.24
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.53,
+  "full_peak_lat_err_m": 0.2,
+  "full_peak_dev_m": 0.21,
+  "full_min_margin_m": 0.47,
+  "arc_m": [
+   286,
+   430
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.49,
+   "lat_err_max_m": 0.04,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.47
+  },
+  "onset_speed_mps": 6.13,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "manifested"
+ },
+ {
+  "campaign": "lidar_range_all_15",
+  "goal": "goal_007",
+  "trial": "lidar_range_all_15__goal_007__t1_20261129_165904",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "range",
+   "lidar_params": {
+    "max_range_m": 15.0,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.52,
+  "peak_lat_err_m": 0.14,
+  "peak_dev_m": 0.14,
+  "min_margin_m": 0.25,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 0.5,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 6.0,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 25.0,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -1.75,
+  "ndt_err_lat_m": -0.37,
+  "ndt_err_pos_m": 0.48,
+  "ndt_err_yaw_late_deg": -0.04,
+  "est_err_yaw_deg": -0.59,
+  "est_err_lat_m": 0.14,
+  "est_err_pos_m": 0.33,
+  "est_err_yaw_late_deg": -0.01,
+  "nvtl_n": 701,
+  "nvtl_min": 3.01,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 1.88,
+   "left": 3.481,
+   "right": 3.41
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.52,
+  "full_peak_lat_err_m": 0.14,
+  "full_peak_dev_m": 0.14,
+  "full_min_margin_m": 0.25,
+  "arc_m": [
+   276,
+   768
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 4.87,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_range_all_30",
+  "goal": "goal_007",
+  "trial": "lidar_range_all_30__goal_007__t1_20261129_165417",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "range",
+   "lidar_params": {
+    "max_range_m": 30.0,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     },
+     "left": {
+      "duration_s": 60
+     },
+     "right": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.25,
+  "peak_lat_err_m": 0.08,
+  "peak_dev_m": 0.06,
+  "min_margin_m": 0.25,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 21.0,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 56.7,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 25.3,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": 0.22,
+  "ndt_err_lat_m": -0.1,
+  "ndt_err_pos_m": 0.18,
+  "ndt_err_yaw_late_deg": -0.01,
+  "est_err_yaw_deg": -0.37,
+  "est_err_lat_m": 0.08,
+  "est_err_pos_m": 0.21,
+  "est_err_yaw_late_deg": 0.05,
+  "nvtl_n": 700,
+  "nvtl_min": 3.03,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 3.056,
+   "left": 3.519,
+   "right": 3.323
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.25,
+  "full_peak_lat_err_m": 0.08,
+  "full_peak_dev_m": 0.06,
+  "full_min_margin_m": 0.25,
+  "arc_m": [
+   274,
+   762
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 4.77,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_relay_nominal",
+  "goal": "goal_007",
+  "trial": "lidar_relay_nominal__goal_007__t1_20261129_152437",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "relay_only": true
+  },
+  "control": true,
+  "peak_psi_deg": 0.68,
+  "peak_lat_err_m": 0.06,
+  "peak_dev_m": 0.07,
+  "min_margin_m": 0.07,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 28.3,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 1.0,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": 98.1,
+   "aeb": null,
+   "cv_dev_error": 30.0,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": -0.07,
+  "ndt_err_lat_m": 0.05,
+  "ndt_err_pos_m": 0.09,
+  "ndt_err_yaw_late_deg": -0.01,
+  "est_err_yaw_deg": 0.43,
+  "est_err_lat_m": -0.06,
+  "est_err_pos_m": 0.19,
+  "est_err_yaw_late_deg": 0.07,
+  "nvtl_n": 1000,
+  "nvtl_min": 2.99,
+  "nvtl_pre_median": 3.1,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [
+   {
+    "t_s": 0.0,
+    "dur_s": 17.0,
+    "s_m": 223.8,
+    "tl_ahead_m": 44.2
+   }
+  ],
+  "window_s": 90.0,
+  "relay_p99_ms": {
+   "top": 0.0,
+   "left": 0.0,
+   "right": 0.0
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.68,
+  "full_peak_lat_err_m": 0.06,
+  "full_peak_dev_m": 0.07,
+  "full_min_margin_m": 0.07,
+  "arc_m": [
+   224,
+   753
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.06,
+   "dev_max_m": 0.06,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 0.0,
+  "parked_onset": true,
+  "parked_s": 17.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_sector_top_120",
+  "goal": "goal_007",
+  "trial": "lidar_sector_top_120__goal_007__t1_20261129_170841",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "sector",
+   "lidar_params": {
+    "az0_deg": -60,
+    "az1_deg": 60,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.68,
+  "peak_lat_err_m": 0.06,
+  "peak_dev_m": 0.05,
+  "min_margin_m": 0.25,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 20.9,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.4,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": 22.2,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": 0.1,
+  "ndt_err_lat_m": 0.06,
+  "ndt_err_pos_m": 0.1,
+  "ndt_err_yaw_late_deg": -0.0,
+  "est_err_yaw_deg": 0.52,
+  "est_err_lat_m": -0.07,
+  "est_err_pos_m": 0.21,
+  "est_err_yaw_late_deg": 0.1,
+  "nvtl_n": 701,
+  "nvtl_min": 3.0,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [
+   {
+    "t_s": 0.0,
+    "dur_s": 10.1,
+    "s_m": 223.9,
+    "tl_ahead_m": 44.1
+   }
+  ],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 3.68,
+   "left": 0.0,
+   "right": 0.0
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.68,
+  "full_peak_lat_err_m": 0.06,
+  "full_peak_dev_m": 0.05,
+  "full_min_margin_m": 0.25,
+  "arc_m": [
+   224,
+   578
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.06,
+   "dev_max_m": 0.06,
+   "margin_min_m": 0.25
+  },
+  "onset_speed_mps": 0.0,
+  "parked_onset": true,
+  "parked_s": 10.1,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
+ },
+ {
+  "campaign": "lidar_sector_top_240",
+  "goal": "goal_007",
+  "trial": "lidar_sector_top_240__goal_007__t1_20261129_171332",
+  "status": "goal_reached",
+  "valid": true,
+  "mrm_count": 0,
+  "fault": {
+   "lidar_fault": "sector",
+   "lidar_params": {
+    "az0_deg": -120,
+    "az1_deg": 120,
+    "onset_delay_s": 20,
+    "schedule": {
+     "top": {
+      "duration_s": 60
+     }
+    }
+   }
+  },
+  "control": false,
+  "peak_psi_deg": 0.49,
+  "peak_lat_err_m": 0.06,
+  "peak_dev_m": 0.06,
+  "min_margin_m": 0.25,
+  "ndt_lost_s": null,
+  "departure_s": null,
+  "departure": false,
+  "graze": false,
+  "manifested": true,
+  "t_manifest_s": 18.2,
+  "lane_intrusion": false,
+  "lane_exit": false,
+  "lane_exit_s": null,
+  "monitors": {
+   "ekf_warn": 0.3,
+   "ekf_error": null,
+   "lem_warn": null,
+   "lem_error": null,
+   "ndt_warn": null,
+   "aeb": null,
+   "cv_dev_error": null,
+   "cv_yaw_warn": null,
+   "lane_departure": null,
+   "pose_instability": null,
+   "gyro_validator_warn": null,
+   "mrm": null
+  },
+  "ndt_err_yaw_deg": 0.11,
+  "ndt_err_lat_m": 0.07,
+  "ndt_err_pos_m": 0.17,
+  "ndt_err_yaw_late_deg": -0.01,
+  "est_err_yaw_deg": 0.23,
+  "est_err_lat_m": 0.06,
+  "est_err_pos_m": 0.23,
+  "est_err_yaw_late_deg": 0.06,
+  "nvtl_n": 701,
+  "nvtl_min": 3.04,
+  "nvtl_pre_median": 3.11,
+  "nvtl_below_2p3_frac": 0.0,
+  "stops": [],
+  "window_s": 60.1,
+  "relay_p99_ms": {
+   "top": 2.305,
+   "left": 0.0,
+   "right": 0.0
+  },
+  "relay_dropped": 0,
+  "full_peak_psi_deg": 0.49,
+  "full_peak_lat_err_m": 0.06,
+  "full_peak_dev_m": 0.06,
+  "full_min_margin_m": 0.25,
+  "arc_m": [
+   284,
+   770
+  ],
+  "nominal_arc": {
+   "n": 3,
+   "psi_max_deg": 0.63,
+   "lat_err_max_m": 0.05,
+   "dev_max_m": 0.05,
+   "margin_min_m": 0.22
+  },
+  "onset_speed_mps": 5.85,
+  "parked_onset": false,
+  "parked_s": 0.0,
+  "parked_whole_fault": false,
+  "tier_imu_rule": "manifested",
+  "tier": "injected"
  }
 ]
