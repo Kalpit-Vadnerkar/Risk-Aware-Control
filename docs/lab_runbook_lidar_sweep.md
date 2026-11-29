@@ -156,13 +156,26 @@ Then the rest: stuck rows (H1 / H2 time to turn), then scale rows, then bias
 rows, then drift and pulse, then `h2_*`:
 
 ```bash
-./collect.sh imu_sweep_stuck_ttt03 imu_sweep_stuck_ttt06 imu_sweep_stuck_ttt12 imu_sweep_stuck_straight \
-  imu_sweep_scale_11 imu_sweep_scale_13 imu_sweep_scale_15 imu_sweep_scale_18 imu_sweep_scale_22 imu_sweep_scale_straight \
+./collect.sh imu_sweep_stuck_ttt03 imu_sweep_stuck_ttt06 imu_sweep_stuck_ttt12 \
+  imu_sweep_scale_11 imu_sweep_scale_13 imu_sweep_scale_15 imu_sweep_scale_18 imu_sweep_scale_22 \
   imu_sweep_bias_001 imu_sweep_bias_002 imu_sweep_bias_003 imu_sweep_bias_005 imu_sweep_bias_008 imu_sweep_bias_012 \
   imu_sweep_drift imu_sweep_pulse
-./collect.sh h2_bias005_ttt03 h2_bias005_ttt06 h2_bias005_none20 h2_bias005_braking h2_bias005_curve \
+./collect.sh imu_sweep_stuck_clear imu_sweep_scale_clear h2_bias005_clear      # goal_012 only (campaign goals)
+./collect.sh h2_bias005_none20_long                                             # goal_007 only
+./collect.sh h2_bias005_ttt03 h2_bias005_ttt06 h2_bias005_braking h2_bias005_curve \
   h2_stuck_braking h2_stuck_curve
 ```
+
+Changed 2026-11-29 after the surprise cells (see the pre-registration change log):
+- `imu_sweep_stuck_straight` and `h2_bias005_none20` are done (goal_007 ×3) and
+  superseded. `imu_sweep_scale_straight` is retired.
+- The `*_clear` cells are the harmless arms: clear of turns, curves and light
+  approaches.
+- A `stuck_ttt*` trial can end with `end_reason=max_on_seconds` when the car
+  leaves the road in the turn and never reaches its end (smoke trial
+  2026-11-29). That is a valid trial, not a gate failure.
+- Check the "stops" field in the scoring: a red light inside the fault window
+  changes the outcome.
 
 The braking gate did not fire in 1 of 12 nominal dry-run trials. On
 such a trial the fault never arms and the trial is invalid; the runner

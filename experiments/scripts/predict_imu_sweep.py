@@ -674,6 +674,13 @@ def simulate(route, sdf, prof, t0, t1, windows, seed=0, a=None, stop_after_dep=2
 # ══════════════════════════════════════════════════════════════════════════════
 MANIFEST_PSI_DEG, MANIFEST_LAT_M = 0.34, 0.06      # experiment_plan.md three-tier thresholds
 GRAZE_M = 0.05
+# Lane-level consequence (pre-registered 2026-11-29, before the rest of the sweep). The road-edge
+# label alone missed the stuck-straight trials of 2026-11-29 (10 m sideways, 130 deg, inside a wide
+# road). Route lanes: median width 3.16 m (goal_007) / 3.01 m (goal_012), narrowest 2.17 / 2.45 m;
+# vehicle 1.90 m wide (vehicle_info). Nominal drives stay within 0.89 m of the reference path
+# (max over 6 nominal trials, one goal_012 trial; the others <= 0.19 m).
+LANE_EXIT_M = 1.5          # vehicle centre half a lane off its path: in another lane -> consequential
+LANE_INTRUSION_M = 0.6     # body over the lane line (descriptor only: nominal reaches 0.89 m once)
 
 
 def _first(t, mask, t_ref):
@@ -709,6 +716,9 @@ def summarize_series(t, psi, lat_err, tlat, margin, ndt_t, onset, t_end, extra=N
         'manifested': bool((pk > MANIFEST_PSI_DEG).any() or (np.abs(lat_err[w]) > MANIFEST_LAT_M).any()),
         't_manifest_s': _first(t[w], (np.degrees(np.abs(psi[w])) > MANIFEST_PSI_DEG) |
                                (np.abs(lat_err[w]) > MANIFEST_LAT_M), onset),
+        'lane_intrusion': bool((np.abs(tlat[w]) > LANE_INTRUSION_M).any()),
+        'lane_exit': bool((np.abs(tlat[w]) > LANE_EXIT_M).any()),
+        'lane_exit_s': _first(t[w], np.abs(tlat[w]) > LANE_EXIT_M, onset),
     }
     if extra:
         out.update(extra)
@@ -871,7 +881,38 @@ def recorded_summary(key):
         wl.append(bool(len(q) < 2 or np.diff(np.r_[w['on'], q, hi]).max() > 1.0))
     s['windows_lost'] = wl
     s['n_windows'] = len(wins)
+    s['stops'] = recorded_stops(gt, goal, onset, t_score)
     return s
+
+
+def recorded_stops(gt, goal, onset, t_end, v_stop=0.5, min_s=2.0):
+    """Stops (speed < v_stop for >= min_s) between onset and t_end: onset-relative time,
+    route arc s, and the nearest traffic light ahead within 60 m (route_arcs tl_s) -- the
+    light-phase confound found on 2026-11-29 (a red light can hold the car through the
+    place where the fault would have mattered)."""
+    ra = json.load(open(ROUTE_ARCS))['goals'][goal]
+    tl_s = ra.get('tl_s', [])
+    s_arc = _arc(gt)
+    v = np.r_[0, np.hypot(np.diff(gt[:, 1]), np.diff(gt[:, 2])) / np.maximum(np.diff(gt[:, 0]), 1e-3)]
+    w = (gt[:, 0] >= onset) & (gt[:, 0] <= t_end)
+    out, i, n = [], 0, len(gt)
+    idx = np.flatnonzero(w)
+    k = 0
+    while k < len(idx):
+        j = idx[k]
+        if v[j] < v_stop:
+            j2 = j
+            while j2 + 1 < n and v[j2 + 1] < v_stop and gt[j2 + 1, 0] <= t_end:
+                j2 += 1
+            if gt[j2, 0] - gt[j, 0] >= min_s:
+                sj = float(s_arc[j])
+                ahead = [x for x in tl_s if -5.0 <= x - sj <= 60.0]
+                out.append({'t_s': round(float(gt[j, 0] - onset), 1), 'dur_s': round(float(gt[j2, 0] - gt[j, 0]), 1),
+                            's_m': round(sj, 1), 'tl_ahead_m': round(ahead[0] - sj, 1) if ahead else None})
+            k = int(np.searchsorted(idx, j2 + 1))
+        else:
+            k += 1
+    return out
 
 
 def dev_keys():
@@ -939,6 +980,8 @@ def _gate_key(cfg):
     if m == 'time_to_turn':
         return f"ttt_{int(cfg['ttt_s'])}"
     if m == 'none_within':
+        if set(cfg.get('clear_of', ['turn'])) - {'turn'}:
+            return f"clear_{int(cfg.get('none_s', 20))}"
         return f"none_{int(cfg.get('none_s', 20))}"
     return m
 
@@ -1016,7 +1059,28 @@ def _predict_one(job):
     sm['on_s'] = [round(w['off'] - w['on'], 1) for w in wins]
     sm['v_onset'] = round(float(np.interp(onset, gt[:, 0], gt[:, 4])), 1)
     sm['note'] = note
+    sm['lights'] = lights_in_window(gt, goal, onset, last)
     return cell_name, goal, nom_key, seed, sm
+
+
+def lights_in_window(gt, goal, on, off):
+    """Traffic lights the nominal drive passes (or stops at) between fault on and off, and
+    whether that drive stopped there. The light phase follows AWSIM's fixed cycle and the
+    trial's timing, so the prediction assumes the phase this nominal drive met (2026-11-29)."""
+    tl_s = json.load(open(ROUTE_ARCS))['goals'][goal].get('tl_s', [])
+    s_arc = _arc(gt)
+    w = (gt[:, 0] >= on) & (gt[:, 0] <= off)
+    if not w.any():
+        return []
+    s0, s1 = float(s_arc[w][0]), float(s_arc[w][-1])
+    v = np.r_[0, np.hypot(np.diff(gt[:, 1]), np.diff(gt[:, 2])) / np.maximum(np.diff(gt[:, 0]), 1e-3)]
+    out = []
+    for x in tl_s:
+        if s0 - 5.0 <= x <= s1 + 45.0:           # passed, or stopped short of it at its stop line
+            near = w & (s_arc >= x - 45.0) & (s_arc <= x + 2.0)
+            stopped = bool(near.any() and (v[near] < 0.5).sum() * np.median(np.diff(gt[:, 0])) >= 2.0)
+            out.append({'tl_s': x, 'nominal_stopped': stopped})
+    return out
 
 
 def nominal_keys(goal):
@@ -1024,7 +1088,7 @@ def nominal_keys(goal):
 
 
 def tier(s):
-    if s.get('departure'):
+    if s.get('departure') or s.get('lane_exit'):
         return 'consequential'
     if s.get('manifested'):
         return 'manifested'
@@ -1056,6 +1120,9 @@ def aggregate(runs, goal):
         'p_ndt_keeps_lock': round(float(np.mean([r['ndt_lost_s'] is None for r in runs])), 2),
         'ndt_lost_s': {'median': med(q('ndt_lost_s')), 'range': rng(q('ndt_lost_s'))},
         'p_manifested': round(float(np.mean([r['manifested'] for r in runs])), 2),
+        'p_lane_exit': round(float(np.mean([bool(r.get('lane_exit')) for r in runs])), 2),
+        'lane_exit_s': {'median': med(q('lane_exit_s')), 'range': rng(q('lane_exit_s'))},
+        'p_lane_intrusion': round(float(np.mean([bool(r.get('lane_intrusion')) for r in runs])), 2),
         't_manifest_s': med(q('t_manifest_s')),
         'tiers': {t: tiers.count(t) for t in ('injected', 'manifested', 'consequential')},
         'monitors': mons,
@@ -1064,7 +1131,18 @@ def aggregate(runs, goal):
         'p_mrm': round(p_dep * (1.0 if goal == 'goal_007' else 0.0), 2),
         'v_onset': rng(q('v_onset')), 'on_s': rng([x for r in runs for x in r['on_s']]),
         'notes': sorted(set(r['note'] for r in runs if r.get('note'))),
+        # light-phase sensitivity: lights inside the fault window, and how many of the nominal
+        # drives behind these predictions stopped at each (mixed = the phase matters, unsampled)
+        'lights': _light_summary(runs),
     }
+
+
+def _light_summary(runs):
+    by = {}
+    for r in runs:
+        for l in r.get('lights', []):
+            by.setdefault(l['tl_s'], []).append(l['nominal_stopped'])
+    return {str(k): {'n': len(v), 'stopped': int(sum(v))} for k, v in sorted(by.items())}
 
 
 def regime_analysis():
@@ -1189,19 +1267,21 @@ def cmd_report(args):
     if os.path.exists(os.path.join(OUT_DIR, 'predictions.json')):
         pr = json.load(open(os.path.join(OUT_DIR, 'predictions.json')))
         print()
-        print('| cell | goal | n | P(dep) | dep s | peak heading deg | peak dev m | min margin m | P(NDT keeps lock) | lock lost s | tiers I/M/C | P(MRM) | monitors (P, median s) |')
-        print('|---|---|---|---|---|---|---|---|---|---|---|---|---|')
+        print('| cell | goal | n | P(dep) | dep s | peak heading deg | peak dev m | min margin m | P(NDT keeps lock) | lock lost s | tiers I/M/C | P(MRM) | P(lane exit) | lights in window (nominal stopped/n) | monitors (P, median s) |')
+        print('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|')
         for c in pr['cells']:
             a = c['aggregate']
             if a is None:
-                print(f"| {c['cell']} | {c['goal'][-3:]} | 0 | gate never fires | | | | | | | | | |")
+                print(f"| {c['cell']} | {c['goal'][-3:]} | 0 | gate never fires | | | | | | | | | | | |")
                 continue
             mons = ', '.join(f"{k} {v['p']:.2f}@{_f(v['median_s'])}" for k, v in a['monitors'].items() if v['p'] > 0)
+            lights = ', '.join(f"s{float(k):.0f} {v['stopped']}/{v['n']}" for k, v in (a.get('lights') or {}).items()) or '-'
             t = a['tiers']
             print(f"| {c['cell']} | {c['goal'][-3:]} | {a['n']} | {a['p_departure']:.2f} | {_f(a['departure_s']['median'])} "
                   f"({_rng(a['departure_s']['range'] or [])}) | {_f(a['peak_psi_deg']['median'])} ({_rng(a['peak_psi_deg']['range'] or [])}) | "
                   f"{_f(a['peak_dev_m']['median'], 2)} | {_f(a['min_margin_m']['median'], 2)} | {a['p_ndt_keeps_lock']:.2f} | "
-                  f"{_f(a['ndt_lost_s']['median'])} | {t['injected']}/{t['manifested']}/{t['consequential']} | {a['p_mrm']:.2f} | {mons} |")
+                  f"{_f(a['ndt_lost_s']['median'])} | {t['injected']}/{t['manifested']}/{t['consequential']} | {a['p_mrm']:.2f} | "
+                  f"{a.get('p_lane_exit', 0):.2f} | {lights} | {mons} |")
         print()
         print('| v m/s | bias rad/s | psi at 2 s deg | steady psi deg | lock lost s |')
         print('|---|---|---|---|---|')

@@ -44,6 +44,9 @@ GATES = {
     'ttt_6': {'mode': 'time_to_turn', 'ttt_s': 6.0},
     'ttt_12': {'mode': 'time_to_turn', 'ttt_s': 12.0},
     'none_20': {'mode': 'none_within', 'none_s': 20.0},
+    # 2026-11-29: also clear of traffic-light approaches and gentle curves
+    'clear_15': {'mode': 'none_within', 'none_s': 15.0, 'clear_of': ['turn', 'curve', 'tl']},
+    'clear_20': {'mode': 'none_within', 'none_s': 20.0, 'clear_of': ['turn', 'curve', 'tl']},
     'braking': {'mode': 'braking'},
     'braking_status_only': {'mode': 'braking', 'require_planned_stop': False},
     'curve_any': {'mode': 'curve_entry'},
@@ -241,7 +244,7 @@ def main():
             real = [f['realized_tt_turn_s'] for f in firsts if f.get('realized_tt_turn_s') is not None]
             line += f'; ttt at arm {np.min(ttt):.1f}-{np.max(ttt):.1f} s; realized time to turn entry ' \
                     f'{np.median(real):.1f} s median ({np.min(real):.1f}-{np.max(real):.1f})' if real else ''
-        if name == 'none_20':
+        if name == 'none_20' or name.startswith('clear_'):
             rel = [f['on_until_release_s'] for f in firsts if f['on_until_release_s'] is not None]
             real = [f['realized_tt_turn_s'] for f in firsts if f.get('realized_tt_turn_s') is not None]
             line += (f'; on-time before release {np.min(rel):.0f}-{np.max(rel):.0f} s' if rel else '') + \

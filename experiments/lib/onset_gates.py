@@ -31,6 +31,19 @@ Gate modes (the `onset_gate` dict in a campaign's imu_params / lidar_params):
       it the 2026-11-28 dry run armed once with only 15 s to the turn. Default end: before_turn (release when the next turn is
       < release_ttt_s away at current speed or < release_m along the route),
       so the "harmless" arm is released before the road curves.
+      clear_of (added 2026-11-29): which route features count, default
+      ["turn"] (the original behaviour, used by the cells collected on
+      2026-11-29). ["turn", "curve", "tl"] also treats the gentle
+      curved-road zones (s .. s+20 m, from 10 m before) and each traffic
+      light's approach (TL_APPROACH_M before the light to 5 m past it) as
+      features: the gate fires only with none of them within none_s, and
+      before_turn releases before whichever comes first (reason
+      before_turn / before_curve / before_tl, in_<kind> if inside one).
+      Why: on goal_007 the 2026-11-29 straight arm met a red light and the
+      s~615 curve 14-18 s after onset; the light phase, not the fault,
+      decided the outcome. The longest clear stretch is then 152 m on
+      goal_007 (about 14 s at 11 m/s, so the gate never fires there with
+      none_s 20) and 235 m on goal_012.
   braking       {"mode": "braking", "decel_mps2": 0.8, "hold_s": 0.5,
                  "min_speed_mps": 3, "turn_exclusion_m": 40,
                  "require_planned_stop": true, "stop_within_m": 40}
@@ -71,10 +84,13 @@ import numpy as np
 _REPO_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_ROUTE_ARCS_FILE = os.path.join(_REPO_DIR, 'experiments', 'configs', 'route_arcs.json')
 GATE_MODES = ('time_to_turn', 'none_within', 'braking', 'curve_entry')
+HAZARD_KINDS = ('turn', 'curve', 'tl')
+TL_APPROACH_M = 45.0     # stop line ~33 m before the light position on goal_007 (s 595 vs 628) + margin
+CURVE_BEFORE_M, CURVE_AFTER_M = 10.0, 20.0
 
 GATE_DEFAULTS = {
     'time_to_turn': {'ttt_s': 6.0, 'tol_s': 1.5, 'min_speed_mps': 1.0},
-    'none_within': {'none_s': 20.0, 'min_speed_mps': 6.0, 'speed_floor_mps': 11.11},
+    'none_within': {'none_s': 20.0, 'min_speed_mps': 6.0, 'speed_floor_mps': 11.11, 'clear_of': ['turn']},
     'braking': {'decel_mps2': 0.8, 'hold_s': 0.5, 'min_speed_mps': 3.0, 'turn_exclusion_m': 40.0,
                 'require_planned_stop': True, 'stop_within_m': 40.0},
     'curve_entry': {'steer_rad': 0.04, 'rate_rad_s': 0.02, 'min_speed_mps': 2.0, 'where': 'any'},
@@ -87,7 +103,11 @@ def gate_config(cfg: dict) -> dict:
     mode = cfg.get('mode')
     if mode not in GATE_MODES:
         raise ValueError(f'onset_gate mode {mode!r} not in {GATE_MODES}')
-    return {**COMMON_DEFAULTS, **GATE_DEFAULTS[mode], **cfg}
+    out = {**COMMON_DEFAULTS, **GATE_DEFAULTS[mode], **cfg}
+    bad = set(out.get('clear_of', ())) - set(HAZARD_KINDS)
+    if bad or (mode == 'none_within' and 'turn' not in out['clear_of']):
+        raise ValueError(f'onset_gate clear_of {out.get("clear_of")!r}: kinds from {HAZARD_KINDS}, must include "turn"')
+    return out
 
 
 def default_end(mode: str, fault: str) -> str:
@@ -126,11 +146,27 @@ def planned_stop_distance(points_xyv, ego_xy, max_m: float = 200.0) -> Optional[
 class RouteGeometry:
     """Arc-length polyline of one goal's planned route plus its turns."""
 
-    def __init__(self, xy, step_m: float, turns: List[dict]):
+    def __init__(self, xy, step_m: float, turns: List[dict], curved_s=(), tl_s=()):
         self.xy = np.asarray(xy, dtype=float)
         self.step_m = float(step_m)
         self.turns = sorted(turns, key=lambda t: t['s_start'])
         self.length_m = (len(self.xy) - 1) * self.step_m
+        hz = [{'kind': 'turn', 'idx': t['idx'], 's_start': t['s_start'], 's_end': t['s_end']} for t in self.turns]
+        hz += [{'kind': 'curve', 's': s, 's_start': s - CURVE_BEFORE_M, 's_end': s + CURVE_AFTER_M} for s in curved_s]
+        hz += [{'kind': 'tl', 's': s, 's_start': s - TL_APPROACH_M, 's_end': s + 5.0} for s in tl_s]
+        self.hazards = sorted(hz, key=lambda h: h['s_start'])
+
+    def next_hazard(self, s: float, kinds=('turn',)) -> Optional[dict]:
+        for h in self.hazards:
+            if h['kind'] in kinds and h['s_start'] > s:
+                return h
+        return None
+
+    def in_hazard(self, s: float, kinds=('turn',)) -> Optional[dict]:
+        for h in self.hazards:
+            if h['kind'] in kinds and h['s_start'] <= s <= h['s_end']:
+                return h
+        return None
 
     def next_turn(self, s: float) -> Optional[dict]:
         for t in self.turns:
@@ -157,7 +193,8 @@ def load_route_arcs(goal_ids: Optional[List[str]] = None,
     for gid, g in data.get('goals', {}).items():
         if goal_ids and gid not in goal_ids:
             continue
-        out[gid] = RouteGeometry(g['xy'], data.get('step_m', 1.0), g['turns'])
+        out[gid] = RouteGeometry(g['xy'], data.get('step_m', 1.0), g['turns'],
+                                 g.get('curved_road_s', ()), g.get('tl_s', ()))
     return out
 
 
@@ -283,8 +320,14 @@ class OnsetGate:
         d = (nt['s_start'] - s) if nt else None
         ttt = (d / self.v) if (d is not None and self.v > 0.3) else (None if d is None else float('inf'))
         cur = self.geom.in_turn(s) if (self.geom and s is not None) else None
+        kinds = tuple(self.cfg.get('clear_of', ('turn',)))
+        nh = self.geom.next_hazard(s, kinds) if (self.geom and s is not None) else None
+        ih = self.geom.in_hazard(s, kinds) if (self.geom and s is not None) else None
+        dh = (nh['s_start'] - s) if nh else None
         return {'s_m': s, 'dist_to_turn_m': d, 'ttt_s': ttt, 'speed_mps': self.v,
                 'next_turn': nt['idx'] if nt else None, 'in_turn': cur['idx'] if cur else None,
+                'dist_to_hazard_m': dh, 'next_hazard': nh['kind'] if nh else None,
+                'in_hazard': ih['kind'] if ih else None,
                 'accel_mps2': self.accel, 'steer_rad': self.steer, 'steer_rate_rad_s': self.steer_rate,
                 'off_route': bool(self.progress.off_route) if self.progress else None}
 
@@ -315,8 +358,8 @@ class OnsetGate:
     def _eval_straight(self, t):
         st = self.state()
         c = self.cfg
-        d = st['dist_to_turn_m']
-        ok = (st['s_m'] is not None and not st['off_route'] and st['in_turn'] is None
+        d = st['dist_to_hazard_m']
+        ok = (st['s_m'] is not None and not st['off_route'] and st['in_hazard'] is None
               and self.v >= c['min_speed_mps']
               and (d is None or d / max(self.v, c['speed_floor_mps']) >= c['none_s']))
         if ok and not self._straight_latched:
@@ -380,9 +423,11 @@ class OnsetGate:
             turn = next(tt for tt in self.geom.turns if tt['idx'] == tgt)
             return 'turn_end' if st['s_m'] >= turn['s_end'] else None
         if end == 'before_turn':
-            d, ttt = st['dist_to_turn_m'], st['ttt_s']
-            if st['in_turn'] is not None:
-                return 'in_turn'
+            # the next route feature in clear_of (default: turns only, as before)
+            d = st['dist_to_hazard_m']
+            ttt = (d / self.v) if (d is not None and self.v > 0.3) else (None if d is None else float('inf'))
+            if st['in_hazard'] is not None:
+                return f"in_{st['in_hazard']}"
             if d is not None and (d <= self.cfg['release_m'] or (ttt is not None and ttt <= self.cfg['release_ttt_s'])):
-                return 'before_turn'
+                return f"before_{st['next_hazard']}"
         return None

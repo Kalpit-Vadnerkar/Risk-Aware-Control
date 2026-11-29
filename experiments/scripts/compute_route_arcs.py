@@ -38,6 +38,36 @@ from compute_turn_zones import (  # noqa: E402
 
 TURN_ZONES_FILE = os.path.join(REPO_DIR, 'experiments', 'configs', 'turn_zones.json')
 OUTPUT = os.path.join(REPO_DIR, 'experiments', 'configs', 'route_arcs.json')
+TL_ZONES_FILE = os.path.join(REPO_DIR, 'experiments', 'configs', 'tl_zones.json')
+TL_MATCH_M = 15.0     # a light whose position is farther than this from the route is not on it
+
+
+def tl_arc_positions(xy, step_m, tl_goal):
+    """Route arc length of each traffic light in tl_zones.json for this goal
+    (nearest route point, kept if within TL_MATCH_M). Added 2026-11-29 for the
+    onset gates' clear_of ["tl"] (onset_gates.py)."""
+    xy = np.asarray(xy, dtype=float)
+    out = []
+    for z in (tl_goal or {}).get('tl_zones', []):
+        d = np.hypot(xy[:, 0] - z['x'], xy[:, 1] - z['y'])
+        i = int(d.argmin())
+        if d[i] <= TL_MATCH_M:
+            out.append(round(i * step_m, 1))
+    return sorted(out)
+
+
+def add_tl_only(path):
+    """Add tl_s to an existing route_arcs.json without the bags or the map."""
+    data = json.load(open(path))
+    tl = json.load(open(TL_ZONES_FILE))
+    tl = tl.get('goals', tl)
+    for gid, g in data['goals'].items():
+        g['tl_s'] = tl_arc_positions(g['xy'], data.get('step_m', 1.0), tl.get(gid))
+        print(gid, 'tl_s', g['tl_s'])
+    data['tl_zones_sha256'] = hashlib.sha256(open(TL_ZONES_FILE, 'rb').read()).hexdigest()
+    with open(path, 'w') as f:
+        json.dump(data, f)
+    print(f'Updated {path}')
 
 
 def read_route_ids_filtered(bag_dir, goal_xy, tol=ROUTE_GOAL_MATCH_TOL_M):
@@ -79,13 +109,20 @@ def main():
     ap.add_argument('--nominal-campaign', default='nominal')
     ap.add_argument('--step-m', type=float, default=1.0)
     ap.add_argument('--output', default=OUTPUT)
+    ap.add_argument('--add-tl-only', action='store_true',
+                    help='only add tl_s (traffic-light arc positions) to the existing --output file')
     a = ap.parse_args()
+    if a.add_tl_only:
+        add_tl_only(a.output)
+        return
 
     tz_bytes = open(TURN_ZONES_FILE, 'rb').read()
     tz = json.loads(tz_bytes)
     goals = a.goals.split(',') if a.goals else sorted(tz['goals'])
     goals_by_id = {g['id']: g for g in json.load(open(DEFAULT_GOALS_FILE))['goals']}
     map_data = load_map(DEFAULT_MAP_FILE)
+    tl_all = json.load(open(TL_ZONES_FILE))
+    tl_all = tl_all.get('goals', tl_all)
 
     result, rows = {}, []
     for gid in goals:
@@ -121,14 +158,16 @@ def main():
             last = max(last, b1)
         edges.append(length - last)
         result[gid] = {'xy': [[round(float(x), 2), round(float(y), 2)] for x, y in xy], 'turns': turns,
-                       'curved_road_s': curved, 'lane_change_s': lanechg, 'length_m': round(length, 1)}
+                       'curved_road_s': curved, 'lane_change_s': lanechg, 'length_m': round(length, 1),
+                       'tl_s': tl_arc_positions(xy, a.step_m, tl_all.get(gid))}
         n_reach = sum(t['reachable'] for t in turns)
         rows.append((gid, length, len(turns), n_reach, max(edges), len(curved), len(lanechg), worst))
 
     with open(a.output, 'w') as f:
         json.dump({'step_m': a.step_m, 'source': 'planned route (nominal bag) + turn_zones.json',
                    'source_campaign': a.nominal_campaign,
-                   'turn_zones_sha256': hashlib.sha256(tz_bytes).hexdigest(), 'goals': result}, f)
+                   'turn_zones_sha256': hashlib.sha256(tz_bytes).hexdigest(),
+                   'tl_zones_sha256': hashlib.sha256(open(TL_ZONES_FILE, 'rb').read()).hexdigest(), 'goals': result}, f)
     print(f"{'goal':<9} {'len_m':>6} {'turns':>5} {'reach':>5} {'max_straight_m':>14} {'curved':>6} {'lanechg':>7} {'proj_err_m':>10}")
     for r in rows:
         print(f'{r[0]:<9} {r[1]:6.0f} {r[2]:5d} {r[3]:5d} {r[4]:14.0f} {r[5]:6d} {r[6]:7d} {r[7]:10.2f}')

@@ -122,6 +122,45 @@ def test_none_within_conservative_and_release():
     assert g3.end_reached('before_turn', None) == 'before_turn'   # 79 m at 10 m/s < 8 s
 
 
+def test_none_within_clear_of_lights_and_curves():
+    """clear_of ["turn", "curve", "tl"] (2026-11-29): a light at s 450 (approach
+    from 405) and a curve at s 150 count as features; the default stays turns only."""
+    base = l_route()
+    geom = G.RouteGeometry(base.xy, 1.0, base.turns, curved_s=[150.0], tl_s=[450.0])
+    assert [h['kind'] for h in geom.hazards] == ['curve', 'tl', 'turn']
+    cfg = {'mode': 'none_within', 'none_s': 15.0, 'clear_of': ['turn', 'curve', 'tl']}
+    # before the curve (140..170) only 140 m is clear (< 15 s * 11.11 = 167 m); the
+    # light approach 405..455 leaves 170..405 clear (235 m), so one firing in it
+    fires = drive(G.OnsetGate(cfg, geom), geom, lambda s: 10.0, until_s=480)
+    assert len(fires) == 1
+    _, s_fire, snap = fires[0]
+    assert 170.0 <= s_fire <= 405.0 - 15.0 * 11.11 + 1.0
+    assert snap['next_hazard'] == 'tl'
+    g = G.OnsetGate(cfg, geom)
+    drive(g, geom, lambda s: 10.0, until_s=300)
+    assert g.end_reached('before_turn', None) is None
+    g = G.OnsetGate(cfg, geom)
+    drive(g, geom, lambda s: 10.0, until_s=330)
+    assert g.end_reached('before_turn', None) == 'before_tl'     # 75 m at 10 m/s < 8 s
+    g = G.OnsetGate(cfg, geom)
+    drive(g, geom, lambda s: 10.0, until_s=420)
+    assert g.end_reached('before_turn', None) == 'in_tl'
+    # default clear_of: the light and curve are ignored, exactly as before
+    g = G.OnsetGate({'mode': 'none_within'}, geom)
+    drive(g, geom, lambda s: 10.0, until_s=330)
+    assert g.end_reached('before_turn', None) is None
+    with pytest.raises(ValueError):
+        G.gate_config({'mode': 'none_within', 'clear_of': ['tl']})
+    with pytest.raises(ValueError):
+        G.gate_config({'mode': 'none_within', 'clear_of': ['turn', 'npc']})
+
+
+def test_route_arcs_has_tl_positions():
+    arcs = G.load_route_arcs(['goal_007', 'goal_012'])
+    assert [h['s'] for h in arcs['goal_007'].hazards if h['kind'] == 'tl'] == [48.0, 268.0, 628.0, 827.0]
+    assert any(h['kind'] == 'curve' for h in arcs['goal_007'].hazards)
+
+
 def test_turn_end():
     geom = l_route()
     g = G.OnsetGate({'mode': 'time_to_turn', 'ttt_s': 6.0}, geom)

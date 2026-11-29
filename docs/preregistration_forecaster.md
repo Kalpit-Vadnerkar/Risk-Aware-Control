@@ -27,7 +27,16 @@ Rules:
    reported separately from consequence).
 5. Three-tier labels (`experiment_plan.md`). The thresholds are unchanged from
    the gate ablation: manifested is |ψ|>0.34° or |lat|>0.06 m. A departure is
-   the existing road-margin label with the 5 cm graze rule.
+   the existing road-margin label with the 5 cm graze rule. **Consequential**
+   (from 2026-11-29) is a road departure **or a lane exit**: the vehicle
+   centre more than 1.5 m from its reference path, i.e. in another lane.
+   - Route lanes have a median width of 3.0–3.2 m; the vehicle is 1.90 m wide.
+   - Nominal drives stay within 0.89 m of the path.
+   - |dev| > 0.6 m (body over the lane line) is reported as a descriptor only,
+     because nominal driving reaches it once.
+6. Stops during the fault window (where, and the light ahead) are reported
+   with every trial. The light phase is a confound, not a stratum: AWSIM's
+   lights run on a fixed cycle, so it follows the trial's timing.
 
 Comparators, always the same set:
 - ST-GAT
@@ -164,3 +173,26 @@ here when frozen.
   dev-data stuck rollout. Horizon models trained (2/4/6 s, nominal accuracy
   only, see `experiments/analysis/horizon_ablation/summary.md`); still no
   horizon hypothesis on fault data.
+- 2026-11-29, after the first 7 sweep trials (stuck_ttt06 goal_012 ×1,
+  stuck_straight and h2_bias005_none20 goal_007 ×3) and before the rest:
+  - **Lane exit** (|dev| > 1.5 m) added to the consequential tier (metric 5).
+    The stuck-straight trials went 5–10 m into another lane at 88–129° of
+    heading error and stopped, with a positive road margin (wide road). The
+    road-edge label alone scored them "manifested".
+  - **Light-phase confound.** Two of the three cells met a red light inside
+    the fault window, and so did the smoke trial. The h2 car stopped at s≈595
+    before the curve its departure prediction depended on. Stops are now
+    reported (metric 6), and predictions list the lights in each window and
+    whether the nominal drive behind them stopped.
+  - **Onset gates.** The straight / no-turn gate (`none_within`) also has to
+    be clear of traffic-light approaches and gentle curves:
+    `clear_of: [turn, curve, tl]`. Default behaviour is unchanged for the
+    cells already collected.
+    - New harmless arms on goal_012 only (no clear stretch is long enough on
+      goal_007): `imu_sweep_stuck_clear`, `imu_sweep_scale_clear`,
+      `h2_bias005_clear`.
+    - `h2_bias005_none20_long` (60 s) re-tests the locked-offset mechanism at
+      the goal_007 curve.
+    - `imu_sweep_scale_straight` is retired uncollected.
+  - The 7 trials stay evaluation data for their cells, scored with these
+    labels.
