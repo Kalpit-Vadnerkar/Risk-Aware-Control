@@ -291,6 +291,29 @@ picked up the new values after restart.
 reads `experiments/lib/lidar_fault_injector.py`. The runner starts that relay
 whenever Autoware is in this mode. See `docs/lab_runbook_lidar_sweep.md`.
 
+### 10. pose_instability_detector respawn (added 2026-11-29)
+
+`autoware_pose_instability_detector`'s `launch/pose_instability_detector.launch.xml`
+(`src/universe/autoware_universe/localization/...`, symlinked into `install/`):
+`respawn="true" respawn_delay="2.0"` on the `<node>`.
+
+**Why:**
+- The node aborts with `cannot store a negative time point in rclcpp::Time`.
+  This happened in 7 of the 15 Autoware sessions of 2026-11-21/22, 7–20 min
+  into the session, in both checked cases during the reset between trials
+  (`~/.ros/log/*/launch.log`: `process has died ... exit code -6`).
+- It was never restarted, so `localization: pose_instability_detector` is
+  missing from every bag after the crash. That covers most of the 24 IMU
+  trials and every nominal goal_007/012 trial.
+- In the sessions without a crash it publishes normally at 2 Hz.
+- The launch is unconditional; no param disables it. The crash itself
+  (`clip_out_necessary_twist` / `dead_reckon` timing) is not fixed; respawn
+  only bounds the gap to about 2 s.
+
+**Requires an Autoware restart.** Check: `ros2 node list | grep pose_instability_detector`.
+Its liveness is also visible in the bag as
+`/localization/pose_twist_fusion_filter/pose_instability_detector/debug/diff_pose`.
+
 ---
 
 ## Data Collection Campaigns
@@ -337,7 +360,9 @@ python3 experiments/scripts/manage_goal_split.py verify
 `experiments/lib/config.py` `RECORDING_PROFILES`; reasons per topic in
 `docs/data_inventory.md`. `base` (~1.7 GB per trial, mostly the merged LiDAR
 cloud) on every campaign; `lidar_raw` adds the three per-sensor raw clouds
-(~4.5 GB more) on `nominal` and future LiDAR-fault campaigns.
+(~4.5 GB more) on `nominal` and future LiDAR-fault campaigns. Since 2026-11-29 `base` also carries the
+controller / EKF / AEB / diagnostic-graph topics needed to diagnose the IMU
+sweep (about +0.6–1.0 MB/s; list in `docs/data_inventory.md`).
 
 ---
 

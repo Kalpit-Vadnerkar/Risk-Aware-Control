@@ -79,6 +79,19 @@ _BELIEF = [
     # NDT's correction of the EKF prior (initial pose -> result)
     '/localization/pose_estimator/initial_to_result_relative_pose',
     '/localization/pose_estimator/initial_to_result_distance',
+    # Fault diagnosis (added 2026-11-29, imu_sweep_predictions/predictions.md section 6).
+    # NDT before/after scores (nearest_voxel_transformation_likelihood_before, ..._diff,
+    # transform_probability_before) are already in /diagnostics (scan_matching_status).
+    # The EKF prior NDT started from (interpolated biased pose, 10 Hz)
+    '/localization/pose_estimator/initial_pose_with_covariance',
+    # EKF yaw WITHOUT the yaw_bias state (what NDT is seeded with), 50 Hz
+    '/localization/pose_twist_fusion_filter/biased_pose_with_covariance',
+    # pose_instability_detector: EKF pose vs twist dead reckoning (2 Hz); also a
+    # liveness signal for the node (it can crash, README Autoware Modifications 10)
+    '/localization/pose_twist_fusion_filter/pose_instability_detector/debug/diff_pose',
+    # gyro_bias_scale_validator estimates (unfaulted imu_raw vs EKF; sparse)
+    '/sensing/imu/gyro_bias',
+    '/sensing/imu/gyro_scale',
     # The exact scan NDT matched (cropped, downsampled)
     '/localization/util/downsample/pointcloud',
     # Perception: both detectors, tracker, prediction, and the copy planning reads
@@ -107,11 +120,32 @@ _BELIEF = [
     '/system/operation_mode/state',
     '/system/fail_safe/mrm_state',
     '/diagnostics',
+    # Which diagnostic-graph leaf made a mode unavailable (MRM attribution).
+    # struct is latched (transient local), published once at startup.
+    '/diagnostics_graph/status',
+    '/diagnostics_graph/struct',
+    '/system/operation_mode/availability',
 ]
 
 _OUTPUTS = [
     '/control/command/control_cmd',
     '/control/command/actuation_cmd',
+    # Controller internals (added 2026-11-29, imu_sweep_predictions/predictions.md section 6)
+    # trajectory_follower output BEFORE vehicle_cmd_gate, and whether the gate's
+    # limits (lateral acceleration 5 m/s^2, steer rate) changed it
+    '/control/trajectory_follower/control_cmd',
+    '/control/vehicle_cmd_gate/is_filter_activated',
+    # MPC: predicted trajectory (50 points, 33 Hz), debug values (lateral / yaw
+    # error, feed-forward, raw and filtered steer), steering-offset estimate
+    '/control/trajectory_follower/lateral/predicted_trajectory',
+    '/control/trajectory_follower/lateral/diagnostic',
+    '/control/trajectory_follower/controller_node_exe/output/estimated_steer_offset',
+    # control_validator values (not just its diagnostic level)
+    '/control/control_validator/validation_status',
+    # AEB: which path / obstacle triggered it (debug pointcloud stays off:
+    # publish_debug_pointcloud false, heavy)
+    '/control/autonomous_emergency_braking/debug/markers',
+    '/control/autonomous_emergency_braking/metrics',
 ]
 
 _TRUTH = [

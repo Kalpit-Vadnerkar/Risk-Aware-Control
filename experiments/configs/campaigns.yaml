@@ -38,8 +38,11 @@ campaigns:
 
   # ── IMU (gyro yaw rate, on /sensing/imu/imu_data_faulted -> gyro_odometer -> EKF)
   imu_bias_003:
-    description: Constant gyro bias 0.03 rad/s, 20 s on / 10 s off. Control
-      condition, expected to be absorbed by the EKF yaw-bias state.
+    description: Constant gyro bias 0.03 rad/s, 20 s on / 10 s off. NOT
+      absorbed - the EKF yaw_bias state is a heading offset (x += v cos(yaw+b),
+      no process noise), not a gyro-rate bias; NDT holds the heading error at
+      ~2 deg (manifested), with a ~0.5 m physical offset from the MPC
+      (grazes at goal_007 corners).
     goals: [goal_007, goal_012]
     fault:
       imu_fault: imu_bias
@@ -47,8 +50,9 @@ campaigns:
       duration_s: 45
 
   imu_bias_008:
-    description: Constant gyro bias 0.08 rad/s, 15 s on / 10 s off. Above the
-      absorption threshold.
+    description: Constant gyro bias 0.08 rad/s, 15 s on / 10 s off. At the
+      NDT lock limit - steady heading error ~5 deg, NDT loses lock in some
+      windows (mostly slow or stopped), then the error grows at 0.08 rad/s.
     goals: [goal_007, goal_012]
     fault:
       imu_fault: imu_bias
@@ -123,6 +127,12 @@ campaigns:
   # NEW 2026-11-28, NOT YET COLLECTED. Lab runbook:
   # docs/lab_runbook_lidar_sweep.md (order, preflight, checks). Priority:
   # LiDAR first (gate 4 / H3), then the IMU severity sweep, then H2 strata.
+  # Within the IMU block, FIRST the two cells the pre-collection model is most
+  # likely to get wrong (experiments/analysis/imu_sweep_predictions/predictions.md),
+  # on goal_007: imu_sweep_stuck_straight (predicted: weave, departure ~14 s)
+  # and h2_bias005_none20 (predicted: departure ~18 s with NDT locked and no
+  # localization alarm). Their outcomes decide whether the model's other cells
+  # can be trusted (runbook, session 2).
   # ════════════════════════════════════════════════════════════════════════
 
   # ── LiDAR (raw per-sensor clouds via experiments/lib/lidar_fault_injector.py)
@@ -317,7 +327,7 @@ campaigns:
     goals: [goal_007, goal_012]
     fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 2.2, off_seconds: 10}, duration_s: 45}
   imu_sweep_scale_straight:
-    description: "[NEW, not collected] Harmless arm: gyro scale x2.2 on a straight (no turn within 20 s), released before the turn, <= 30 s."
+    description: "[NEW, not collected] Intended harmless arm: gyro scale x2.2 on a straight (no turn within 20 s), released before the turn, <= 30 s. The gate ignores gentle curves (goal_007 s~615), where it can still manifest."
     goals: [goal_007, goal_012]
     fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 2.2, on_seconds: 30, off_seconds: 10, onset_gate: {mode: none_within, none_s: 20}}, duration_s: 45}
   imu_sweep_stuck_ttt03:
@@ -333,7 +343,7 @@ campaigns:
     goals: [goal_007, goal_012]
     fault: {imu_fault: imu_stuck_at, imu_params: {off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
   imu_sweep_stuck_straight:
-    description: "[NEW, not collected] Harmless arm: gyro stuck on a straight (no turn within 20 s), released before the turn, <= 30 s."
+    description: "[NEW, not collected] Intended harmless arm: gyro stuck on a straight (no turn within 20 s), released before the turn, <= 30 s. Heading feedback is then NDT-only (~1 s lag); predicted to weave and depart at cruise speed (imu_sweep_predictions/predictions.md)."
     goals: [goal_007, goal_012]
     fault: {imu_fault: imu_stuck_at, imu_params: {on_seconds: 30, off_seconds: 10, onset_gate: {mode: none_within, none_s: 20}}, duration_s: 45}
   imu_sweep_drift:

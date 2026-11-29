@@ -125,7 +125,8 @@ without `--goals/--trials`). Run goal_026 nowhere for now (CLAUDE.md).
 
 ```bash
 ./Run_Autoware_Headless.sh                    # "LiDAR input: pointcloud_raw_ex (AWSIM direct)"
-./collect.sh imu_sweep_stuck_ttt06 --goals goal_012 --trials 1      # smoke test
+ros2 node list | grep pose_instability_detector   # must be listed (respawn patch, README Autoware Modifications 10)
+./collect.sh imu_sweep_stuck_ttt06 --goals goal_012 --trials 1      # smoke test, then run check 8 below on it
 T=$(ls -d experiments/data/imu_sweep_stuck_ttt06/goal_012/t1_*)
 grep -E '"imu_bias_(on|off)"' $T/fault_log.jsonl | cut -c1-300
 #   imu_bias_on zone_kind=gate_time_to_turn, gate.ttt_s ~6.0;
@@ -133,8 +134,26 @@ grep -E '"imu_bias_(on|off)"' $T/fault_log.jsonl | cut -c1-300
 python3 experiments/scripts/verify_imu_zone_arming.py --campaign imu_sweep_stuck_ttt06
 ```
 
-Order: stuck rows (H1 / H2 time to turn), then scale rows, then bias rows,
-then drift and pulse, then `h2_*`:
+**First, the two surprise cells on goal_007** (3 trials each, before
+anything else). These are the cells where the pre-collection model
+(`experiments/analysis/imu_sweep_predictions/predictions.md`) is least tested.
+Neither regime occurs in the 24 dev trials.
+
+```bash
+./collect.sh imu_sweep_stuck_straight h2_bias005_none20 --goals goal_007 --trials 3
+```
+
+- `imu_sweep_stuck_straight`. Prediction: with the gyro frozen, the heading feedback is NDT-only (~1 s lag). The MPC weaves with a period of ~4.5 s and growing amplitude, then departs ~14 s after onset.
+  - **Departs with a growing weave:** the closed-loop model holds in a new regime. The "harmless" straight arm is not harmless. Report it as consequential and keep it in H5 as a closed-loop-only case.
+  - **No weave (steering stays small, lateral < 0.3 m):** the model's plant / steering-lag or NDT-gain assumption is wrong at cruise speed. Distrust its stuck-straight timing and the other high-speed stuck predictions. Diagnose from `lateral/diagnostic`, `predicted_trajectory` and `is_filter_activated`.
+  - **Departs without a weave** (e.g. a slow drift off): a mechanism the model lacks. Look at `estimated_steer_offset` and `diagnostics_graph`.
+- `h2_bias005_none20`. Prediction: NDT keeps lock and ψ ≈ 2.7°. The MPC's equilibrium offset (~0.85 m) meets the narrow gentle curve near s ≈ 615 (nominal margin 0.22 m), giving a departure ~18 s in. Only pose_instability_detector fires; the EKF, localization_error_monitor and NDT stay quiet.
+  - **Departs this way:** the locked-offset mechanism is real. Bias 0.03–0.05 is consequential on goal_007 with every localization monitor quiet. This is the key Layer-2 case.
+  - **No departure but a deviation of ~0.8 m:** the mechanism is right, but the margin or SDF is off. Check the nominal margin at that curve.
+  - **Deviation < 0.3 m:** the MPC offset gain (K_ψ/K_y) or the steering-offset removal differs from the model. Distrust all bias consequence predictions until `lateral/diagnostic` explains it.
+
+Then the rest: stuck rows (H1 / H2 time to turn), then scale rows, then bias
+rows, then drift and pulse, then `h2_*`:
 
 ```bash
 ./collect.sh imu_sweep_stuck_ttt03 imu_sweep_stuck_ttt06 imu_sweep_stuck_ttt12 imu_sweep_stuck_straight \
@@ -166,6 +185,54 @@ The standing checklist (`experiment_plan.md`), plus the new checks:
 6. Regenerate `turn_zones.json` / `tl_zones.json` / `route_arcs.json` when goals change.
 7. Three-tier labels (injected / manifested / consequential) from AWSIM truth,
    reported for every campaign, including the ones where nothing happened.
+8. **New diagnosis topics (since 2026-11-29): present, with non-zero counts.**
+   Run on the first trial of a session, and again whenever a trial misbehaves:
+
+   ```bash
+   T=$(ls -d experiments/data/X/goal_*/t* | tail -1)
+   python3 - "$T/rosbag/metadata.yaml" <<'EOF'
+   import sys, yaml
+   m = yaml.safe_load(open(sys.argv[1]))['rosbag2_bagfile_information']
+   n = {t['topic_metadata']['name']: t['message_count'] for t in m['topics_with_message_count']}
+   dur = m['duration']['nanoseconds'] / 1e9
+   new = ['/control/trajectory_follower/lateral/predicted_trajectory',
+          '/control/trajectory_follower/lateral/diagnostic',
+          '/control/trajectory_follower/controller_node_exe/output/estimated_steer_offset',
+          '/control/trajectory_follower/control_cmd',
+          '/control/vehicle_cmd_gate/is_filter_activated',
+          '/control/control_validator/validation_status',
+          '/control/autonomous_emergency_braking/debug/markers',
+          '/control/autonomous_emergency_braking/metrics',
+          '/localization/pose_twist_fusion_filter/biased_pose_with_covariance',
+          '/localization/pose_estimator/initial_pose_with_covariance',
+          '/localization/pose_twist_fusion_filter/pose_instability_detector/debug/diff_pose',
+          '/diagnostics_graph/status', '/diagnostics_graph/struct',
+          '/system/operation_mode/availability',
+          '/sensing/imu/gyro_bias', '/sensing/imu/gyro_scale']
+   for t in new:
+       c = n.get(t, 0)
+       print(f'{t:85s} {c:7d} {c / dur:6.1f} Hz {"MISSING" if c == 0 else ""}')
+   EOF
+   du -sh $T/rosbag
+   ```
+
+   **Expected rates:**
+   - predicted_trajectory, diagnostic, steer_offset and pre-gate control_cmd: about 33 Hz each.
+   - is_filter_activated and validation_status: at the command rate.
+   - AEB markers: 10 Hz.
+   - biased_pose: about 50 Hz.
+   - initial_pose: 10 Hz.
+   - diff_pose: 2 Hz.
+   - diagnostics_graph/status: 10 Hz.
+   - operation_mode/availability: on change, so a few messages are fine.
+
+   **Counts that can be small without a problem:**
+   - `diagnostics_graph/struct`: latched, 1 message.
+   - `gyro_bias` / `gyro_scale`: published only once the validator has an estimate, so sparse.
+
+   **Investigate, not ignore:**
+   - **`diff_pose` at 0, or stopping partway through:** pose_instability_detector is down. The respawn patch (README Autoware Modifications 10) should bring it back within ~2 s. Check `grep "pose_instability.*died" ~/.ros/log/latest/launch.log`.
+   - **The bag grows by more than ~10% against an equal-length pre-change trial** (IMU trials were ~9 MB/s): look at AEB markers and `diagnostics_graph/status` first (estimated ~2–5% each). Drop the offender from `config.py` and note it here.
 
 ## Budget
 

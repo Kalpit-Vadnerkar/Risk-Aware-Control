@@ -39,6 +39,7 @@ is the one large new stream.
 | Road-departure / speed safe sets, labels | AWSIM truth kinematic state; lanelet map (on disk) | recorded |
 | Layer 3 / closed loop | control_cmd, actuation_cmd, actuation status, max velocity | recorded |
 | Run validity | autoware state, MRM, operation mode, routing state | recorded |
+| IMU-sweep fault diagnosis (`experiments/analysis/imu_sweep_predictions/predictions.md` §6) | MPC `lateral/predicted_trajectory`, `lateral/diagnostic`, `controller_node_exe/output/estimated_steer_offset`; pre-gate `/control/trajectory_follower/control_cmd`, `vehicle_cmd_gate/is_filter_activated`; EKF `biased_pose_with_covariance`; NDT `initial_pose_with_covariance` (before / after scores are already in `/diagnostics`); pose_instability_detector `debug/diff_pose`; AEB `debug/markers`, `metrics`; `control_validator/validation_status`; `/diagnostics_graph/status`, `struct`, `/system/operation_mode/availability`; `/sensing/imu/gyro_bias`, `gyro_scale` | added 2026-11-29 (about +0.6–1.0 MB/s, 7–11% of `base`) |
 
 Remove from `RECORDING_TOPICS`: `/perception/traffic_light_recognition/traffic_light_states`
 and `/planning/remaining_distance_time_calculator/output/mission_remaining_distance_time`
