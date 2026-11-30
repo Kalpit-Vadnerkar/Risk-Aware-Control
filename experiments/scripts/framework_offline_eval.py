@@ -28,6 +28,13 @@ NDT pose, gyro, diagnostics), run the chain the dissertation claims, causally:
                         is tracked with the 2 s evidence lag)
                stop     2.5 m/s^2 deceleration from det + 2.3 s, fault as injected
              choose: correct if it is predicted safe, else stop.
+             (2026-11-30, frozen: docs/framework_eval_freeze.md) a gyro scale fit needs k > 0.1,
+             corr(gyro, NDT rate) > 0.5 and an identifiable yaw rate (mean |w| > 0.02 rad/s or
+             std > 0.3 mean); at low yaw rate a bias call needs a steady residual; a stuck gyro is
+             the raw gyro frozen over the last 1 s while moving; an alarm whose accumulated
+             residual falls back under the floor is 'unconfirmed' (monitor only).
+             REFERENCE LOST: NDT silent > 0.5 s while moving (twist speed) -> nothing to size or
+             correct; predict dead reckoning (surrogate window 'ndt_lost'); monitor or stop.
   5 AUTOWARE what actually happened in the trial (recorded), and its first
              error-level monitor (EKF / localization-error / pose-instability /
              NDT / AEB / MRM) relative to onset.
@@ -40,7 +47,7 @@ Caveats (stated in the report): the speed profile is the trial's own recorded on
 from 6 nominal trials; "correct" is applied to the measurements only, Autoware's
 EKF state is not reset; the surrogate is the plant for steps 3-4.
 
-  python3 experiments/scripts/framework_offline_eval.py [--jobs 4] [--families imu,lidar]
+  python3 experiments/scripts/framework_offline_eval.py [--jobs 4] [--families imu,lidar] [--split dev|heldout|all]
 Writes experiments/analysis/framework_eval/{eval.json, eval.md}. Cache only:
 run predict_imu_sweep / lidar_screen_report extraction first for new trials.
 """
@@ -110,23 +117,43 @@ def signals(z):
     w_ndt = W(n[:, 3] - n[ih, 3]) / dt5
     g_at = (gi - gi[ih]) / dt5                   # gyro averaged over the same 0.5 s
     v = np.interp(t, z['est'][:, 0], np.abs(z['est'][:, 4]))
-    return {'t': t, 'C': C, 'R1': R1, 'L1': L1, 'beta': beta, 'w_ndt': w_ndt, 'g': g_at, 'v': v}
+    return {'t': t, 'C': C, 'R1': R1, 'L1': L1, 'beta': beta, 'w_ndt': w_ndt, 'g': g_at, 'v': v,
+            'graw': g, 'v_of': lambda tq: np.interp(tq, z['est'][:, 0], np.abs(z['est'][:, 4]))}
 
 
 _FLOOR = None
+LOST_S, LOST_X = 0.5, 3.0
 
 
-def floors():
+FLOOR_FILE = os.path.join(REPO, 'experiments', 'configs', 'framework_eval_floors.json')
+
+
+def floors(recompute=False):
+    """Nominal floors. Frozen in FLOOR_FILE (2026-11-30, from the 6 nominal trials then cached),
+    so nominal trials added to the cache later cannot move them; --refloor recomputes."""
     global _FLOOR
+    if _FLOOR is None and not recompute and os.path.exists(FLOOR_FILE):
+        _FLOOR = json.load(open(FLOOR_FILE))
     if _FLOOR is None:
-        R, L, B = [], [], []
-        for k in sorted(glob.glob(os.path.join(P.CACHE_DIR, 'nominal__*.npz'))):
+        keys = sorted(glob.glob(os.path.join(P.CACHE_DIR, 'nominal__*.npz')))
+        R, L, B, G, S = [], [], [], [], []
+        for k in keys:
             s = signals(P.load_cache(os.path.basename(k)[:-4]))
             m = s['t'] > s['t'][0] + 5
             R.append(np.abs(s['R1'][m]).max()); L.append(np.abs(s['L1'][m]).max())
             B.append(np.nanmax(np.abs(s['beta'][m])))
+            mv = s['v'][1:] > 1.0
+            G.append(float(np.diff(s['t'])[mv & m[1:]].max()))
+            g = s['graw']
+            vg = s['v_of'](g[:, 0])
+            S.append(min(np.std(g[i:i + 30, 1]) for i in range(0, len(g) - 30, 15) if vg[i:i + 30].min() > 1))
         _FLOOR = {'n': len(R), 'R1_deg': 1.2 * max(R), 'L1_m': 1.2 * max(L), 'beta_deg': 1.2 * max(B),
-                  'R1_nom_max': max(R), 'L1_nom_max': max(L), 'beta_nom_max': max(B)}
+                  'R1_nom_max': max(R), 'L1_nom_max': max(L), 'beta_nom_max': max(B),
+                  # reference lost: NDT silent while moving for longer than LOST_S (nominal max gap
+                  # while moving x LOST_X); a frozen gyro: raw 1 s std below 1 % of the nominal minimum
+                  'gap_nom_max': max(G), 'lost_s': max(LOST_S, LOST_X * max(G)),
+                  'gyro_sd_nom_min': min(S), 'frozen_sd': 0.01 * min(S),
+                  'trials': [os.path.basename(k)[:-4] for k in keys]}
     return _FLOOR
 
 
@@ -155,18 +182,43 @@ def lidar_truth(run_dir, z):
 
 
 # ── detection / attribution / sizing ─────────────────────────────────────────
+def lost_alarms(s):
+    """Times the reference-lost channel fires: NDT silent for lost_s while the car moves
+    (speed from the twist, which does not depend on NDT). Returns [(t_alarm, t_gap_start, t_gap_end)]."""
+    F = floors()
+    t = s['t']
+    out = []
+    for i in np.flatnonzero(np.diff(t) > F['lost_s']):
+        ta = t[i] + F['lost_s']
+        if s['v_of'](ta) > 1.0:
+            out.append((float(ta), float(t[i]), float(t[i + 1])))
+    return out
+
+
 def detect(s, onset, end):
+    """First alarm in [onset - 0.2, end] from either channel: consistency (R1 / L1) or
+    reference lost. Returns (t, channel, pre-onset false alarm)."""
     F = floors()
     t = s['t']
     m = (t >= onset - 0.2) & (t <= end)
     hit = m & ((np.abs(s['R1']) > F['R1_deg']) | (np.abs(s['L1']) > F['L1_m']))
     pre = (t >= onset - 60) & (t < onset - 0.2)
-    pre_fa = bool(((np.abs(s['R1'][pre]) > F['R1_deg']) | (np.abs(s['L1'][pre]) > F['L1_m'])).any())
+    lost = lost_alarms(s)
+    pre_fa = bool(((np.abs(s['R1'][pre]) > F['R1_deg']) | (np.abs(s['L1'][pre]) > F['L1_m'])).any()
+                  or any(onset - 60 <= a < onset - 0.2 for a, _, _ in lost))
     i = np.flatnonzero(hit)
-    return (None if not len(i) else float(t[i[0]])), pre_fa
+    cands = [(float(t[i[0]]), 'consistency')] if len(i) else []
+    cands += [(a, 'lost') for a, _, _ in lost if onset - 0.2 <= a <= end][:1]
+    if not cands:
+        return None, None, pre_fa
+    d, ch = min(cands)
+    return d, ch, pre_fa
 
 
 MAX_EVID_S = 6.0      # longest the framework waits to attribute / size
+K_MIN = 0.1           # smallest scale factor fitted (a sign flip is a mounting fault, not modelled)
+CORR_MIN = 0.5        # a scale fit needs the gyro to follow NDT's rotation
+STEADY_FRAC = 0.3     # a bias residual: spread < 30 % of its level
 
 
 def _seg(s, a, b):
@@ -215,19 +267,47 @@ def classify(s, det, te):
         return info, {'kind': 'ndt', 'dyaw': 0.0, 'dlat': lat_jump, 'ramp_s': 0.0}, True
     # gyro side: a heading residual that keeps growing while NDT stays self-consistent
     g, w = s['g'][m], s['w_ndt'][m]
+    if abs(dC) <= F['R1_deg'] and not (np.std(s['graw'][(s['graw'][:, 0] >= te - 1.0) & (s['graw'][:, 0] <= te), 1])
+                                        < F['frozen_sd']):
+        # the alarm was not confirmed: the accumulated residual is back under the floor (a noisy
+        # NDT, e.g. 5 % decimation, against which a scale fit of c * w finds k ~ 0.1). No action.
+        info.update(kind='unconfirmed', via='residual under the floor')
+        return info, {'kind': 'unconfirmed'}, te - det >= MAX_EVID_S
     e = g - w
     moving = float(np.median(s['v'][m])) > 1.0
-    if np.std(g) < 1e-4 and moving:              # frozen while driving (parked, the gyro reads 0)
-        info.update(kind='stuck', stuck_rads=round(float(np.mean(g)), 4), via='gyro frozen')
+    # frozen while driving (parked, the gyro reads 0): the raw gyro over the last 1 s (the 0.5 s
+    # averages at the window start still mix in pre-fault samples)
+    gr = s['graw']
+    gl = gr[(gr[:, 0] >= te - 1.0) & (gr[:, 0] <= te), 1]
+    if len(gl) >= 10 and np.std(gl) < F['frozen_sd'] and moving and s['v_of'](te - 1.0) > 1.0:
+        info.update(kind='stuck', stuck_rads=round(float(np.mean(gl)), 4), via='gyro frozen')
         return info, {'kind': 'stuck'}, True
     sse_b = float(((e - np.median(e)) ** 2).sum())
     ww = float((w * w).sum())
-    if np.mean(np.abs(w)) > 0.02 and ww > 0:
+    # bias: e constant; scale: e proportional to the yaw rate. The two are identifiable only if w
+    # varies: at a near-constant yaw rate c * w mimics a constant. So the scale fit needs either
+    # |w| > 0.02 rad/s on average or w varying (std > 0.3 x mean |w|: goal_012 pulling away from a
+    # light, w rising from 0.002 to 0.01 rad/s with the residual rising in proportion). Otherwise
+    # only a bias is fitted, and a bias call is conclusive only if the residual after detection
+    # is steady.
+    mw = float(np.mean(np.abs(w)))
+    ident = mw > 0.02 or float(np.std(w)) > 0.3 * mw
+    # A gain fault keeps the sign (k = 1 + c > 0). Under a bias the closed loop steers against
+    # the drifting EKF heading, so the true yaw rate becomes anti-correlated with the residual
+    # and an unconstrained fit reads it as k < 0 (seen on every bias trial).
+    # The gyro must also see NDT's rotation pattern (corr(g, w) > CORR_MIN): with a noisy NDT
+    # (decimation) the regression of e = g - w on a noisy w is pulled to c = -1 (errors in
+    # variables) although the gyro is fine.
+    corr = float(np.corrcoef(g, w)[0, 1]) if np.std(g) > 0 and np.std(w) > 0 else 0.0
+    info['corr_gw'] = round(corr, 2)
+    if ident and ww > 0 and corr > CORR_MIN and 1 + float((e * w).sum() / ww) > K_MIN:
         c = float((e * w).sum() / ww)
         sse_c = float(((e - c * w) ** 2).sum())
     else:
         c, sse_c = 0.0, float('inf')
-    separable = (sse_c < 0.5 * sse_b) or (sse_b < 0.5 * sse_c) or np.mean(np.abs(w)) <= 0.02
+    ep = e[tt >= det + 0.5]                      # 0.5 s averages fully after detection
+    steady = len(ep) >= 5 and np.std(ep) < STEADY_FRAC * abs(float(np.median(ep)))
+    separable = (sse_c < 0.5 * sse_b) or (sse_b < 0.5 * sse_c) or (not ident and steady)
     conclusive = te - det >= EVID_S and (separable or te - det >= MAX_EVID_S)
     if not sse_c < sse_b and te - det < MAX_EVID_S:
         # a bias is a steady residual rate: still accelerating -> wait for more evidence
@@ -257,6 +337,8 @@ def decide(s, det):
 
 # ── surrogate runs ───────────────────────────────────────────────────────────
 def est_windows(est, on, off):
+    if est['kind'] == 'unconfirmed':
+        return []
     w = dict(est)
     w.update(on=on, off=off)
     if w['kind'] == 'bias':
@@ -275,6 +357,8 @@ def corrected_windows(true_wins, est, t_r):
     subtracted (a ramp is tracked with the evidence lag when attributed as a heading offset).
     A wrong attribution corrects nothing."""
     pose_est = est['kind'] == 'ndt'
+    if est['kind'] in ('ndt_lost', 'unconfirmed'):
+        return list(true_wins)               # nothing to correct: the reference is absent
     out = []
     for w in true_wins:
         if w['kind'] == 'ndt':
@@ -369,14 +453,26 @@ def evaluate(key):
     rec = recorded_outcome(key, onset, t_end_rec)
     res['autoware'] = rec
     s = signals(z)
-    det, pre_fa = detect(s, onset, off)
+    det, chan, pre_fa = detect(s, onset, off)
     res['pre_onset_false_alarm'] = pre_fa
     res['detect_s'] = None if det is None else round(det - onset, 2)
+    res['channel'] = chan
     rec_t = first_t(rec)
     if det is None:
         res['verdict'] = 'not detected'
         return res
-    est_info, est_win, t_ev = decide(s, det)
+    if chan == 'lost':
+        # the reference is gone: nothing to size or correct. Predict dead reckoning (NDT silent,
+        # assumed to persist); the truth is the observed silence.
+        gap = next(g for g in lost_alarms(s) if g[0] == det)
+        est_info = {'kind': 'ndt_lost', 'via': 'NDT silent while moving', 'evidence_s': 0.0}
+        est_win = {'kind': 'ndt_lost'}
+        t_ev = det
+        if true_wins is None:
+            true_wins = [{'on': gap[1], 'off': gap[2], 'kind': 'ndt_lost'}]
+            res['truth']['observed_silence_s'] = round(gap[2] - gap[1], 1)
+    else:
+        est_info, est_win, t_ev = decide(s, det)
     res['estimate'] = est_info
     t_r = t_ev + ACT_S
     res['decision_s'] = round(t_r - onset, 2)
@@ -400,7 +496,7 @@ def evaluate(key):
     res['predicted_correct'], res['predicted_stop'] = p_corr, p_stop
     if not pred['consequential']:
         choice = 'monitor'
-    elif not p_corr['consequential']:
+    elif not p_corr['consequential'] and est_win['kind'] != 'ndt_lost':
         choice = 'correct'
     else:
         choice = 'stop'
@@ -450,13 +546,14 @@ def est_str(e):
         return '–'
     k = e['kind']
     return {'ndt_yaw': f"NDT yaw {e.get('dyaw_deg')}°", 'ndt_lat': f"NDT lat {e.get('dlat_m')} m",
-            'stuck': 'gyro stuck', 'scale': f"scale x{e.get('k')}",
+            'stuck': 'gyro stuck', 'scale': f"scale x{e.get('k')}", 'ndt_lost': 'NDT lost',
+            'unconfirmed': 'unconfirmed',
             'bias': f"bias {e.get('b_rads')} rad/s"}[k]
 
 
-def report(rows):
+def report(rows, controls=(), split='dev'):
     F = floors()
-    L = [f"# Framework vs Autoware, offline (generated by framework_offline_eval.py)\n",
+    L = [f"# Framework vs Autoware, offline: {split} split (generated by framework_offline_eval.py)\n",
          f"Nominal floors ({F['n']} trials): |R1| max {F['R1_nom_max']:.2f}°, |L1| max {F['L1_nom_max']:.2f} m, "
          f"|beta| max {F['beta_nom_max']:.2f}°; thresholds x1.2. Times in s after fault onset. "
          f"Horizon: detection + {HORIZON_S:.0f} s. Response acts {ACT_S:.1f} s after the evidence window "
@@ -477,6 +574,13 @@ def report(rows):
                  f"{tag(r.get('cf_correct'))} | {tag(r.get('cf_stop'))} | "
                  f"{r.get('choice', '–')} -> {tag(r.get('chosen_outcome'))} |")
     L += ['', summary(rows)]
+    if controls:
+        n_c = sum(c['consistency_alarms'] for c in controls)
+        n_l = sum(c['lost_alarms'] for c in controls)
+        hrs = sum(c['drive_s'] for c in controls) / 3600
+        L += [f"**Controls** (fault-free drives through the same pipeline, not used for the floors): "
+              f"{len(controls)} trials, {hrs:.2f} h; consistency alarms {n_c}, reference-lost alarms {n_l}; "
+              f"trials with any alarm: {sum(1 for c in controls if c['consistency_alarms'] or c['lost_alarms'])}", '']
     return '\n'.join(L) + '\n'
 
 
@@ -499,6 +603,10 @@ def summary(rows):
                  if r['autoware_horizon']['consequential'] and first_t(r['autoware_horizon']) is not None]
         aw_first = [r['autoware']['aw_first_error_s'] for r in R if r['autoware'].get('aw_first_error_s') is not None]
         pre_fa = sum(1 for r in R if r.get('pre_onset_false_alarm'))
+        n_lost = sum(1 for r in det if r.get('channel') == 'lost')
+        harmless = [r for r in det if not r['autoware_horizon']['consequential']]
+        acted = [r for r in harmless if r.get('choice') in ('correct', 'stop')]
+        stops = [r for r in harmless if r.get('choice') == 'stop']
         choices = {}
         for r in ch:
             choices[r['choice']] = choices.get(r['choice'], 0) + 1
@@ -516,20 +624,58 @@ def summary(rows):
                 f"- predicted consequential yes/no (ESTIMATED fault) matches the trial: {len(pred_ok)}/{len(fid_ok)}",
                 f"- chosen responses: {choices}; consequences prevented {len(prevented)}/{len(conseq_ch)}, "
                 f"caused {len(caused)}",
+                f"- detected by the reference-lost channel: {n_lost}",
+                f"- detected but harmless in the trial ({len(harmless)}): acted on {len(acted)} "
+                f"(correct {len(acted) - len(stops)}, stop {len(stops)}); stopping a harmless drive is "
+                f"the disruption cost",
                 f"- false alarms in the 60 s before onset: {pre_fa}/{len(R)} trials", '']
     return '\n'.join(out)
 
 
-def keys_for(families):
-    ks = []
+HELDOUT = os.path.join(REPO, 'experiments', 'configs', 'framework_eval_heldout.json')
+CONTROL_CAMPAIGNS = ('lidar_relay_nominal', 'imu_sweep_nominal')
+
+
+def heldout_keys():
+    return set(json.load(open(HELDOUT))['lidar_trials'])
+
+
+def keys_for(families, split='dev'):
+    """split: dev (the trials the rules were developed on), heldout (the manifest + the IMU
+    sweep), all. Controls (fault-free drives) come back separately."""
+    held = heldout_keys()
+    ks, ctrl = [], []
     for p in sorted(glob.glob(os.path.join(P.CACHE_DIR, '*__*__*.npz'))):
         k = os.path.basename(p)[:-4]
         c = k.split('__')[0]
-        if 'imu' in families and c in IMU_CAMPAIGNS:
-            ks.append(k)
-        if 'lidar' in families and c.startswith('lidar_') and c not in LIDAR_SKIP and trial_dir(k):
-            ks.append(k)
-    return ks
+        if c.startswith('lidar_'):
+            if 'lidar' not in families or not trial_dir(k):
+                continue
+            is_held = k in held
+        elif c.startswith('imu_') or c.startswith('h2_'):
+            if 'imu' not in families:
+                continue
+            is_held = c not in IMU_CAMPAIGNS
+        else:
+            continue
+        if split != 'all' and is_held != (split == 'heldout'):
+            continue
+        (ctrl if c in CONTROL_CAMPAIGNS or c in LIDAR_SKIP else ks).append(k)
+    return ks, ctrl
+
+
+def control_alarms(key):
+    """A fault-free drive: every alarm either channel raises after the first 5 s."""
+    z = P.load_cache(key)
+    s = signals(z)
+    F = floors()
+    t = s['t']
+    m = t > t[0] + 5
+    hit = m & ((np.abs(s['R1']) > F['R1_deg']) | (np.abs(s['L1']) > F['L1_m']))
+    lost = [a for a, _, _ in lost_alarms(s) if a > t[0] + 5]
+    return {'trial': key, 'consistency_alarms': int(np.sum(np.diff(np.r_[0, hit.astype(int)]) == 1)),
+            'lost_alarms': len(lost), 'drive_s': round(float(t[-1] - t[0]), 1),
+            'first_alarm_t': (float(t[hit][0] - t[0]) if hit.any() else None)}
 
 
 def main():
@@ -537,10 +683,15 @@ def main():
     ap.add_argument('--jobs', type=int, default=4)
     ap.add_argument('--families', default='imu,lidar')
     ap.add_argument('--only', default=None, help='substring filter on trial keys')
+    ap.add_argument('--split', default='dev', choices=('dev', 'heldout', 'all'))
+    ap.add_argument('--refloor', action='store_true', help='recompute the nominal floors and rewrite FLOOR_FILE')
     a = ap.parse_args()
-    ks = keys_for(a.families.split(','))
+    if a.refloor:
+        json.dump(floors(recompute=True), open(FLOOR_FILE, 'w'), indent=1)
+    ks, ctrl = keys_for(a.families.split(','), a.split)
     if a.only:
         ks = [k for k in ks if a.only in k]
+        ctrl = [k for k in ctrl if a.only in k]
     floors()
     P._sdf()
     with Pool(a.jobs) as pool:
@@ -548,10 +699,12 @@ def main():
         for r in pool.imap(evaluate, ks):
             rows.append(r)
             print(r['trial'], r.get('detect_s'), est_str(r.get('estimate')), flush=True)
+        ctl = list(pool.imap(control_alarms, ctrl))
     os.makedirs(OUT, exist_ok=True)
-    tag_ = '' if not a.only else '_' + a.only
-    json.dump(rows, open(os.path.join(OUT, f'eval{tag_}.json'), 'w'), indent=1, default=P._json)
-    md = report(rows)
+    tag_ = ('' if a.split == 'dev' else '_' + a.split) + ('' if not a.only else '_' + a.only)
+    json.dump({'split': a.split, 'rows': rows, 'controls': ctl},
+              open(os.path.join(OUT, f'eval{tag_}.json'), 'w'), indent=1, default=P._json)
+    md = report(rows, ctl, a.split)
     open(os.path.join(OUT, f'eval{tag_}.md'), 'w').write(md)
     print(md)
 

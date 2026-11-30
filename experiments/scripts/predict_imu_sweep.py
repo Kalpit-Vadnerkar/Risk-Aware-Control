@@ -522,6 +522,12 @@ def ndt_offset(t, windows):
     return oy, ol
 
 
+def ndt_lost(t, windows):
+    """NDT silent at t (window kind 'ndt_lost', added 2026-11-30): a LiDAR dropout, a range cut
+    or a delay large enough that NDT stops publishing. The EKF then dead-reckons on the twist."""
+    return any(w.get('kind') == 'ndt_lost' and w['on'] <= t < w['off'] for w in windows)
+
+
 def lock_prob(psi_deg, pos_err, a):
     if pos_err > a['lock_pos_m']:
         return 0.0
@@ -591,6 +597,9 @@ def simulate(route, sdf, prof, t0, t1, windows, seed=0, a=None, stop_after_dep=2
             twist_hist.append((t, vx, wz))
             next_tw += 1 / P['twist_rate']
         # NDT 10 Hz, initial guess = EKF pose
+        if t >= next_ndt and ndt_lost(t, windows):
+            ndt_pub = 0                            # LiDAR reference lost: no NDT output
+            next_ndt += 1 / P['ndt_rate']
         if t >= next_ndt:
             # NDT converges to the true pose, or to the offset pose under a LiDAR pose fault
             oy, ol = ndt_offset(t, windows) if has_ndt_fault else (0.0, 0.0)
