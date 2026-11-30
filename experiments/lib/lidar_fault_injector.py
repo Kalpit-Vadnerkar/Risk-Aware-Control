@@ -291,12 +291,16 @@ class LidarFaultInjector(Node):
     def _on_vel(self, msg):
         if self._gate is not None:
             with self._lock:
-                self._gate.update_velocity_status(time.time(), msg.longitudinal_velocity)
+                if self._runway:          # gate evaluated only once arming is possible
+                    self._gate.update_velocity_status(time.time(), msg.longitudinal_velocity)
+                else:
+                    self._gate.v = msg.longitudinal_velocity
 
     def _on_steer(self, msg):
         if self._gate is not None:
             with self._lock:
-                self._gate.update_steering(time.time(), msg.steering_tire_angle)
+                if self._runway:
+                    self._gate.update_steering(time.time(), msg.steering_tire_angle)
 
     def _on_gt(self, msg: Odometry):
         x, y = msg.pose.pose.position.x, msg.pose.pose.position.y
@@ -319,6 +323,7 @@ class LidarFaultInjector(Node):
                     self._ended = set()
                     if self._gate is not None:
                         self._gate.reset()
+                    self._gate_seen = 0
             self._last_xy, self._last_t = (x, y), t
             if not self._runway and self._origin is not None:
                 if math.hypot(x - self._origin[0], y - self._origin[1]) >= self._min_runway_m \
@@ -343,7 +348,15 @@ class LidarFaultInjector(Node):
             self._gate_goal = gid
             self._gate_seen = 0
         self._gate.update_speed_gt(t, speed)
-        self._gate.update_pose(t, x, y)
+        # Evaluate the gate only once the runway has cleared, as fault_injector.py
+        # does; before that, only track route progress. Otherwise a firing before
+        # the runway (2026-11-29 goal_012 t1: fired at s~61, runway cleared 13 s
+        # later) is consumed late and arms the fault at a position the gate never
+        # approved (s~152, inside a traffic-light approach).
+        if self._runway:
+            self._gate.update_pose(t, x, y)
+        elif self._gate.progress is not None:
+            self._gate.progress.update(x, y)
 
     # ── episode control ─────────────────────────────────────────────────────
     def _maybe_arm_or_end(self):
