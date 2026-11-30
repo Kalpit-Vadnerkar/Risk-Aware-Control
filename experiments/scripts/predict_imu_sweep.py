@@ -497,6 +497,31 @@ def faulted_gyro(w, t, windows, state):
     return w
 
 
+def ndt_offset(t, windows):
+    """NDT pose-fault offset at t (added 2026-11-29 for LiDAR faults): sum over windows of
+    kind 'ndt' of (dyaw rad, dlat m), scaled by a linear ramp over ramp_s. A window may carry
+    a framework correction: from corr_t on, ratio * offset(t - corr_lag_s) is subtracted (the
+    estimate, tracked with a lag)."""
+    def f(win, tt):
+        if not (win['on'] <= tt < win['off']):
+            return 0.0, 0.0
+        r = win.get('ramp_s', 0.0)
+        k = 1.0 if r <= 0 else min(1.0, max(0.0, (tt - win['on']) / r))
+        return win.get('dyaw', 0.0) * k, win.get('dlat', 0.0) * k
+    oy = ol = 0.0
+    for win in windows:
+        if win.get('kind') != 'ndt':
+            continue
+        y_, l_ = f(win, t)
+        if win.get('corr_t') is not None and t >= win['corr_t']:
+            yc, lc = f(win, t - win.get('corr_lag_s', 0.0))
+            y_ -= win.get('corr_ratio_yaw', 1.0) * yc
+            l_ -= win.get('corr_ratio_lat', 1.0) * lc
+        oy += y_
+        ol += l_
+    return oy, ol
+
+
 def lock_prob(psi_deg, pos_err, a):
     if pos_err > a['lock_pos_m']:
         return 0.0
@@ -524,6 +549,7 @@ def simulate(route, sdf, prof, t0, t1, windows, seed=0, a=None, stop_after_dep=2
     cmd = 0.0; u_raw_prev = 0.0; u_lpf = 0.0
     in_buf = [0.0] * int(round(P['input_delay'] / P['ctrl_period']))
     stuck_state = {}
+    has_ndt_fault = any(w.get('kind') == 'ndt' for w in windows)
     gyro_last = 0.0
     imu_acc = []
     lpf_a = 1 - math.exp(-2 * math.pi * 3.0 * P['ctrl_period'])
@@ -566,11 +592,14 @@ def simulate(route, sdf, prof, t0, t1, windows, seed=0, a=None, stop_after_dep=2
             next_tw += 1 / P['twist_rate']
         # NDT 10 Hz, initial guess = EKF pose
         if t >= next_ndt:
-            psi = wrap(ekf.yaw_out() - th)
-            perr = math.hypot(ekf.X[0] - x, ekf.X[1] - y)
+            # NDT converges to the true pose, or to the offset pose under a LiDAR pose fault
+            oy, ol = ndt_offset(t, windows) if has_ndt_fault else (0.0, 0.0)
+            tx_, ty_, tth_ = x - math.sin(th) * ol, y + math.cos(th) * ol, th + oy
+            psi = wrap(ekf.yaw_out() - tth_)
+            perr = math.hypot(ekf.X[0] - tx_, ekf.X[1] - ty_)
             if rng.random() < lock_prob(math.degrees(psi), perr, a):
-                z = np.array([x + rng.normal(0, a['ndt_sd_xy']), y + rng.normal(0, a['ndt_sd_xy']),
-                              th + rng.normal(0, a['ndt_sd_yaw'])])
+                z = np.array([tx_ + rng.normal(0, a['ndt_sd_xy']), ty_ + rng.normal(0, a['ndt_sd_xy']),
+                              tth_ + rng.normal(0, a['ndt_sd_yaw'])])
                 # the measurement is of the biased yaw state: EKF compares NDT yaw with X[YAW]
                 z[2] = ekf.X[2] + wrap(z[2] - ekf.X[2])
                 ndt_pending.append((t + a['ndt_latency'], z, ekf.X.copy()))

@@ -441,6 +441,44 @@ Benchmark table (held-out CAL, every model):
   silent no-op — verify with `compare_fault_vs_nominal.py`; zone files must be
   regenerated when goals change.
 
+- **Framework vs Autoware, offline** (2026-11-29, `framework_offline_eval.py`;
+  `experiments/analysis/framework_eval/eval.md`). The chain is detect →
+  attribute and size → predict → choose a response:
+  - Detect and size by consistency between independent sources: the NDT heading
+    change against the gyro integral, NDT sideways motion, and NDT heading against
+    its own direction of travel.
+  - Predict with the surrogate (Autoware's EKF incl. the yaw-bias state, MPC,
+    NDT lock) driven by the ESTIMATED fault.
+  - Choose the least disruptive of monitor / correct / stop that is predicted
+    safe, then score that choice against the TRUE fault in the surrogate.
+  - **IMU (31 trials, 18 consequential):**
+    - All 31 detected; median 1.2 s after onset, with a median lead of 10 s
+      (min 3.4 s) before the consequence.
+    - Sizing: bias within 1 %, scale x1.81 for x1.8, stuck identified in 9/10.
+    - Autoware's first error-level monitor came at a median 19.8 s; it raised an
+      MRM before 1 of the 18 consequences.
+    - Predicted consequential yes/no matched 27/30 trials. Responses prevented
+      14/17 consequences and caused none; the misses are misattributions
+      (scale on goal_012 ×2, a stuck gyro on a straight read as a bias).
+  - **LiDAR (27 screen trials):**
+    - Pose faults sized within 0.06° / 0.01 m; the 5° and 1 m predictions within
+      0.1–0.4 s of the real departure.
+    - 2/3 consequences prevented. Top-only 5° was missed: NDT went silent for
+      1.2 s at onset, so the decision (2.3 s) came too late, though a stop would
+      have worked.
+    - Degraded-cloud faults are detected or not, but always predicted
+      harmless, so the framework only monitors.
+    - NDT dropout / range 8 m give no residual: a reference-availability channel
+      is still missing.
+  - **Caveats:**
+    - Counterfactuals use the surrogate as the plant, and only rows where it
+      reproduces the trial count (IMU 30/31, LiDAR pose 8/9).
+    - Corrections are idealised: gyro → NDT-derived yaw rate; NDT minus the
+      estimated offset.
+    - The speed profile is the recorded one.
+    - The detection thresholds come from the max over 6 nominal trials; 0/58
+      false alarms in the 60 s before each onset.
+
 ## 6. Superseded (don't revive without a new reason)
 
 | Idea | Why dropped |
