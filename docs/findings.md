@@ -478,6 +478,60 @@ Benchmark table (held-out CAL, every model):
     - The speed profile is the recorded one.
     - The detection thresholds come from the max over 6 nominal trials; 0/58
       false alarms in the 60 s before each onset.
+  - **Frozen version** (2026-11-30, commit 8ccdd11, `docs/framework_eval_freeze.md`).
+    - Changes:
+      - stuck = the raw gyro frozen over the last 1 s;
+      - a scale fit needs k > 0, corr(gyro, NDT rate) > 0.5 and an identifiable
+        yaw rate (under a bias the closed loop makes the yaw rate anti-correlated
+        with the residual; a noisy NDT pulls the fit to k ≈ 0.1);
+      - unconfirmed alarms → monitor only;
+      - new reference-lost channel (NDT silent > 0.5 s while moving).
+    - Floors frozen to a file, plus a held-out manifest.
+    - Dev results:
+
+      | | IMU | LiDAR |
+      |---|---|---|
+      | Prediction matches the trial | 30/30 | 10/10 |
+      | Consequences prevented | 17/17 | 3/3 |
+      | Caused | 0 | 0 |
+      | Acted on a harmless trial | 0 | 1 (a real 0.3 m offset corrected) |
+
+  - **Held-out LiDAR replication** (29 fault trials with a moving onset at
+    6+ m/s, plus 6 relay-nominal controls; `eval_heldout.md`; scored once):
+    - **Detection generalises:** 29/29, median 0.04 s after onset. The controls,
+      0.36 h of fault-free drives never used for the floors, raised 0 alarms.
+      Autoware raised an MRM before 0 of the 13 consequences.
+    - **Prediction:** 23/26.
+    - **Prevention: 1/10.** At speed the consequence comes 2–3 s after onset (it
+      came at 33 s in the parked-onset screen), and the response acts at 1.3 s.
+      Correcting with the right estimate, or stopping at up to 6 m/s² from the
+      decision time, is still too late for a 1 m jump or a 5° step at 9–11 m/s
+      (`interaction.md`).
+    - **Misattribution:** on goal_007 the 1 m lateral jump at speed reads as a
+      5.5° NDT yaw step.
+    - Lesson: waiting 1.3 s for attribution costs more than the lead time at
+      speed. The response has to start at detection with something that needs no
+      attribution, such as holding NDT out of the EKF (dead reckoning), and refine
+      after. That is a design change, to be scored on new data.
+  - **Interaction-aware choice** (2026-11-30, `framework_interaction_eval.py`,
+    post-freeze exploratory):
+    - The world model (`scene_baselines` lane+IDM, ego-conditioned) predicts each
+      agent in the ego's corridor under the candidate ego futures (continue, or
+      stop at 1.5 / 2.5 / 4 / 6 m/s²). A stop is chosen at the gentlest
+      deceleration that is both consequence-safe (surrogate) and rear-safe
+      (predicted gap ≥ 2 m).
+    - Only 3 of 69 decision frames had a vehicle in the corridor, all behind and
+      none needing a stop, so **the world model changed no decision on the
+      recorded faults.**
+    - Predicted versus real min gap (n = 3): lane+IDM −1.6 m, Autoware's
+      prediction −4.0 m, CV −3.9 m. The last two predicted collisions that did
+      not happen.
+    - The IDM world model is collision-free by construction (−9 m/s² clip, no
+      reaction lag). Under a stop it puts the follower farther away. It needs
+      the measured NPC reaction lag (0.2 s) and a deceleration cap before it can
+      flag a rear-end risk.
+    - Showing the world model's value needs scenarios with an agent in the
+      corridor at the decision (the injected-scenario step).
 
 ## 6. Superseded (don't revive without a new reason)
 
