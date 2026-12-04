@@ -1,0 +1,42 @@
+{
+ "frozen": "2026-12-04",
+ "commit": "ae439d2",
+ "files": {
+  "experiments/scripts/framework_eval_v2.py": "3b07a129f4df137b557e0455c3a8a7810a4fed269e8228418e0335eea1bf72c0",
+  "experiments/scripts/framework_offline_eval.py": "2e660a9f57f81201eda39633378cb842b0ab27e4e2354a608f3c9a4348e48378",
+  "experiments/scripts/predict_imu_sweep.py": "382b946c6f7da086f77aa3c9ebc43d6be2cd3c4e87f6f2299d55b792496718d3",
+  "experiments/configs/framework_eval_v2_noise.json": "10f2d8b7cde3b7a05115d491a8bc896a4ac370cd936c27d1b93f17509054e5d3",
+  "experiments/configs/framework_eval_floors.json": "1f278709cc49b8c9141820d32fb3a17d07830445dc400c6c7b825b61cb45eeb1",
+  "experiments/configs/framework_eval_heldout.json": "f2b3268f01a11fa4585ede5cd2df6138e0763c26ead6c0891c5d91da31d67dc1"
+ },
+ "rule": "framework_eval_v2 is frozen for the IMU sweep. Score the sweep once with imu_sweep_pipeline.py score; no setting changes after this date. Any later change gets a new version name and is reported beside, not instead of, the frozen score.",
+ "campaigns": [
+  "imu_sweep_nominal",
+  "imu_sweep_stuck_ttt03",
+  "imu_sweep_stuck_ttt06",
+  "imu_sweep_stuck_ttt12",
+  "imu_sweep_scale_11",
+  "imu_sweep_scale_13",
+  "imu_sweep_scale_15",
+  "imu_sweep_scale_18",
+  "imu_sweep_scale_22",
+  "imu_sweep_bias_001",
+  "imu_sweep_bias_002",
+  "imu_sweep_bias_003",
+  "imu_sweep_bias_005",
+  "imu_sweep_bias_008",
+  "imu_sweep_bias_012",
+  "imu_sweep_drift",
+  "imu_sweep_pulse",
+  "imu_sweep_stuck_clear",
+  "imu_sweep_scale_clear",
+  "h2_bias005_clear",
+  "h2_bias005_none20_long",
+  "h2_bias005_ttt03",
+  "h2_bias005_ttt06",
+  "h2_bias005_braking",
+  "h2_bias005_curve",
+  "h2_stuck_braking",
+  "h2_stuck_curve"
+ ]
+}
