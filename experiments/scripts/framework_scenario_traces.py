@@ -14,6 +14,8 @@ series the summary rows throw away:
              estimation error)
   response   the twin under the chosen response with the TRUE fault (the counterfactual)
              and, for contrast, under a stop
+  map        bird's-eye positions and headings of all of the above, in a local frame (u along the
+             lane at the decision time, v to the left, metres), plus the nearby lanelet polygons
 Times are seconds from fault onset. Writes experiments/analysis/framework_eval/scenarios.json.
 
   python3 experiments/scripts/framework_scenario_traces.py
@@ -28,6 +30,39 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import framework_offline_eval as E  # noqa: E402
 
 P = E.P
+sys.path.insert(0, os.path.join(E.REPO, 'experiments', 'lib'))
+_MAP = None
+
+
+def lanelet_map():
+    global _MAP
+    if _MAP is None:
+        from plotting import load_map   # needs ROS + Autoware + venv (lanelet2, MGRS projector)
+        _MAP = load_map(P.MAP_FILE)
+    return _MAP
+
+
+def map_patch(series, x0, y0, yaw0, pad=8.0):
+    """Rotate every (x, y, yaw) series into (u, v) about (x0, y0), u along yaw0; return the
+    rotated series, their bounding box (+pad) and the lanelet polygons that reach into it."""
+    c, s_ = np.cos(yaw0), np.sin(yaw0)
+    rot = lambda x, y: (c * (x - x0) + s_ * (y - y0), -s_ * (x - x0) + c * (y - y0))
+    out, us, vs = {}, [], []
+    for k, (x, y, th, keep) in series.items():
+        u, v = rot(np.asarray(x, float), np.asarray(y, float))
+        h = P.wrap(np.asarray(th, float) - yaw0)
+        out[k] = [[None if not (np.isfinite(a) and m) else round(float(a), 2) for a, m in zip(arr, keep)]
+                  for arr in (u, v, np.degrees(h))]
+        us += list(u[keep & np.isfinite(u)]); vs += list(v[keep & np.isfinite(v)])
+    box = [min(us) - pad, max(us) + pad, min(vs) - pad, max(vs) + pad]
+    polys = []
+    for ll in lanelet_map().laneletLayer:
+        pts = [(q.x, q.y) for q in ll.leftBound] + [(q.x, q.y) for q in reversed(list(ll.rightBound))]
+        U, V = rot(np.array([q[0] for q in pts]), np.array([q[1] for q in pts]))
+        if (U.max() < box[0] - 30 or U.min() > box[1] + 30 or V.max() < box[2] - 30 or V.min() > box[3] + 30):
+            continue
+        polys.append([[round(float(a), 2), round(float(b), 2)] for a, b in zip(U, V)])
+    return out, [round(b, 2) for b in box], polys
 SCENARIOS = [
     ('imu_scale__goal_007__t2_20261122_064105', 'dev'),
     ('imu_bias_003__goal_007__t1_20261122_051305', 'dev'),
@@ -105,6 +140,27 @@ def trace(key, split):
             'stop': sim_series(key, true_wins, onset, t_h, prof=E.stop_profile(gt, t_r))}
     if row['choice'] == 'correct':
         runs['correct'] = sim_series(key, E.corrected_windows(true_wins, est_win, t_r), onset, t_h)
+    # bird's-eye view: positions on the same 0.1 s grid, shown from 1 s before the decision
+    g = np.array(grid)
+    t_show = max(row['decision_s'] - 1.0, 0.0)
+    xy = {}
+    gt_t = gt[:, 0] - onset
+    xy['truth'] = [np.interp(g, gt_t, gt[:, i], left=np.nan, right=np.nan) for i in (1, 2)] + \
+                  [np.interp(g, gt_t, np.unwrap(gt[:, 3]), left=np.nan, right=np.nan)]
+    et = est[:, 0] - onset
+    xy['belief'] = [np.interp(g, et, est[:, i], left=np.nan, right=np.nan) for i in (1, 2)] + \
+                   [np.interp(g, et, np.unwrap(est[:, 3]), left=np.nan, right=np.nan)]
+    resp_name = 'correct' if 'correct' in runs else 'stop'
+    for name, key2 in (('pred', 'pred'), ('resp', resp_name)):
+        L = runs[key2]
+        xy[name] = [np.interp(g, L['t'] - onset, L[c], left=np.nan, right=np.nan) for c in ('x', 'y')] + \
+                   [np.interp(g, L['t'] - onset, np.unwrap(L['th']), left=np.nan, right=np.nan)]
+    i_d = int(np.argmin(np.abs(g - row['decision_s'])))
+    x0, y0 = xy['truth'][0][i_d], xy['truth'][1][i_d]
+    _, _, _, yaw0 = route.nearest(x0, y0, int(route.s_of_xy(x0, y0) / route.ds))
+    keep = {'truth': g >= t_show - 3, 'belief': g >= t_show - 3, 'pred': g >= t_show, 'resp': g >= t_show}
+    mp, box, polys = map_patch({k: (*v, keep[k]) for k, v in xy.items()}, x0, y0, yaw0)
+
     twin = {}
     for name, L in runs.items():
         _, d = cut(L['t'] - onset, {'lat': L['tlat'], 'psi_deg': np.degrees(L['psi'])}, a, b)
@@ -129,6 +185,7 @@ def trace(key, split):
         'floors': {'R1_deg': F['R1_deg'], 'L1_m': F['L1_m']},
         'lane_exit_m': P.LANE_EXIT_M, 'track_rms_m': None if rms is None else round(rms, 3),
         't': grid, 'rec': rec, 'res': res, 'twin': twin,
+        'map': {'paths': mp, 'box': box, 'lanelets': polys, 't_show': t_show},
     }
 
 

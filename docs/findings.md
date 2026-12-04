@@ -533,6 +533,39 @@ Benchmark table (held-out CAL, every model):
     - Showing the world model's value needs scenarios with an agent in the
       corridor at the decision (the injected-scenario step).
 
+- **Autoware response interfaces** (2026-12-03, read-only source review; paths and lines
+  in the session report, summarised here):
+  - **Stop:**
+    - `/api/fail_safe/mrm_request/send` (DELEGATE) triggers MRM in both arms. The
+      emergency stop is −2.5 m/s² reached via a −1.5 m/s³ jerk ramp (1.7 s); the
+      comfortable stop is −1.0 m/s².
+    - The gate's external emergency gives an immediate −2.4 m/s² in ≤ 0.1 s, unfiltered.
+    - `set_stop` / `set_pause` give −1.5 m/s².
+    - A VelocityLimit on `/planning/scenario_planning/max_velocity_default` gives a
+      jerk-limited slow-down.
+    - Stops harder than 5 m/s² need a changed parameter: the gate filter caps |a| at 5,
+      the planner at 2.5.
+  - **The twin's stop is optimistic.** A step to −2.5 m/s² sheds 4.2 m/s in the first
+    1.67 s, against 2.1 m/s for the real MRM ramp (stopping distance from 10 m/s: 20 m
+    versus 28 m). Model the jerk ramp before any live comparison.
+  - **Correct:**
+    - Gyro substitution: in the existing IMU relay.
+    - NDT offset subtraction: an NDT-pose relay inserted at launch, because the EKF
+      gate passes steady offsets.
+    - `/initialpose3d` re-seeds the EKF.
+  - **Hold out:**
+    - NDT: `/localization/pose_estimator/trigger_node` false makes the EKF
+      dead-reckon. In Arm B the pose-timeout ERROR then raises Autoware's own MRM
+      about 2 s later; in Arm A nothing happens.
+    - Dropping the gyro needs the relay.
+  - **The planner ignores localization uncertainty.**
+    - Boundary-departure prevention calls its covariance margin with scale 0.
+    - The lane-departure checker only reports.
+    - In Arm A, localization, planning and lane departure are outside the
+      autonomous-mode MRM set. In Arm B too, every monitor measures the believed
+      pose.
+    - This is why monitors fired with no MRM in the fault trials.
+
 ## 6. Superseded (don't revive without a new reason)
 
 | Idea | Why dropped |

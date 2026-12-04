@@ -34,6 +34,37 @@ source: they show something is abnormal, not by how much (measured:
 `findings.md` §3.4). Size and direction need two independent measurements of
 the same quantity.
 
+## Background: how Autoware localizes (what the approach rides on)
+
+Condensed four-stage view of the current framework (compare, explain, predict
+with the twin, respond), with five plotted trials:
+https://claude.ai/artifact/VytzfgMUAm9A6yDRhK6Raj
+
+- **NDT scan matching** (`ndt_scan_matcher`, 10 Hz): aligns each LiDAR scan to
+  the prebuilt point-cloud map, starting from the EKF's current pose, and
+  outputs an absolute pose (x, y, yaw) with a fixed covariance. It publishes only
+  if the match converges (NVTL > 2.3 within 30 iterations); otherwise it is
+  silent. Lock fails for heading guesses more than about 6–7° off (fitted lock
+  curve: 95 % at 5.5°, 44 % at 7°). A LiDAR extrinsic error shifts the matched
+  pose by the same offset and NDT still reports full confidence.
+- **EKF** (`ekf_localizer`, 50 Hz): state x, y, yaw, yaw-bias (a heading
+  offset, not a rate bias), vx, wz. Predicts with wheel speed and the gyro (via
+  `gyro_odometer`) and corrects with NDT poses. The Mahalanobis gate is 49.5, so a
+  steady pose offset passes. The yaw-bias state slowly absorbs a constant
+  heading-versus-travel disagreement. With no NDT pose it dead-reckons, giving a
+  WARN after 1 s and an ERROR after 2 s of no update.
+- **How a fault reaches the road:** planning and the MPC lateral controller see
+  only the EKF output (the belief) and steer the believed pose onto the path, so
+  the true car is off by the belief error.
+  - A gyro fault bends the belief between NDT corrections.
+  - A frozen gyro outruns NDT: once past about 6°, NDT stops matching and the car
+    spins out.
+  - A LiDAR offset corrupts NDT itself, and the EKF follows it.
+- **The framework** treats the gyro integral and the NDT heading change as two
+  independent witnesses of the same quantity (stage 1). It explains their
+  disagreement with a fault model (stage 2). It replays this EKF–NDT–MPC loop
+  in the twin (`predict_imu_sweep.simulate`) to get the true path (stages 3–4).
+
 ## Layer 1 — multi-source predictor and calibrated scores
 
 One ST-GAT, trained on nominal driving only, predicts 3 s at 10 Hz from the
