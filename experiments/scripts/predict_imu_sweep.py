@@ -262,7 +262,7 @@ def build_sdf():
 
 def cmd_extract(args):
     runs = []
-    for c in DEV_CAMPAIGNS:
+    for c in (args.campaigns.split(',') if args.campaigns else DEV_CAMPAIGNS):
         runs += sorted(glob.glob(os.path.join(DATA_DIR, c, 'goal_0*', 't*')))
     for g in GOALS:
         runs += sorted(glob.glob(os.path.join(DATA_DIR, 'nominal', g, 't*')))
@@ -1335,6 +1335,8 @@ def main():
     ap.add_argument('cmd', choices=['extract', 'validate', 'predict', 'all', 'report'])
     ap.add_argument('--jobs', type=int, default=6)
     ap.add_argument('--seeds', type=int, default=3)
+    ap.add_argument('--campaigns', default=None,
+                    help='extract: these campaigns (comma-separated) instead of the dev IMU set; cached trials are skipped')
     ap.add_argument('--source-only', action='store_true', help='r_yaw_scale = 1 (no dev calibration)')
     args = ap.parse_args()
     if args.source_only:

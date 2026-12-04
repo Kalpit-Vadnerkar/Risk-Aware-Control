@@ -586,7 +586,8 @@ def model_right(r):
     tr = r['truth']
     k = (r.get('estimate') or {}).get('kind')
     if r['family'] == 'imu':
-        want = {'imu_bias': 'bias', 'imu_scale_factor': 'scale', 'imu_stuck_at': 'frozen'}.get(tr.get('fault'))
+        want = {'imu_bias': 'bias', 'imu_scale_factor': 'scale', 'imu_stuck_at': 'frozen',
+                'imu_bias_ramp': 'bias'}.get(tr.get('fault'))   # drift: no ramp model, bias is right (set 2026-12-04, before the sweep)
     elif tr.get('fault') == 'extrinsic':
         want = 'ndt_yaw' if tr.get('dyaw_deg') else 'ndt_lat'
     else:

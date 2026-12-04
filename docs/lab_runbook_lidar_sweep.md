@@ -143,6 +143,32 @@ Run goal_026 nowhere for now (CLAUDE.md).
 
 ## Session 2: IMU sweep, then H2 (restart Autoware WITHOUT --lidar-relay)
 
+**Since 2026-12-04, one wrapper runs the blocks in order** (it resumes, and refuses to
+start before the evaluator is frozen or while the LiDAR relay runs):
+
+```bash
+experiments/scripts/collect_imu_sweep.sh --status     # per block: valid / extracted / dev
+experiments/scripts/collect_imu_sweep.sh              # next block with missing trials
+experiments/scripts/collect_imu_sweep.sh scale        # or one block: control stuck scale bias drift_pulse harmless h2
+```
+
+Blocks: `control` (new `imu_sweep_nominal`, fault-free, same launch) first, then
+stuck, scale, bias, drift_pulse, harmless (`*_clear`, goal_012), h2. After the session
+(sim stopped):
+
+```bash
+python3 experiments/scripts/imu_sweep_pipeline.py extract --jobs 3   # ROS + Autoware sourced
+python3 experiments/scripts/imu_sweep_pipeline.py verify
+python3 experiments/scripts/imu_sweep_pipeline.py score              # once, with the frozen v2
+```
+
+`score` refuses to run if any frozen file changed since
+`experiments/configs/framework_eval_v2_freeze.json`. The dev/held-out split is now by
+trial (`imu_dev_trials` in `framework_eval_heldout.json`): new `imu_sweep_stuck_ttt06`
+trials are held out, the existing goal_012 t1 stays dev.
+
+The manual commands below still work and show what each block does.
+
 ```bash
 ./Run_Autoware_Headless.sh                    # "LiDAR input: pointcloud_raw_ex (AWSIM direct)"
 ros2 node list | grep pose_instability_detector   # must be listed (respawn patch, README Autoware Modifications 10)

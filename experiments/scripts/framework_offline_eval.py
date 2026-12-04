@@ -640,10 +640,20 @@ def heldout_keys():
     return set(json.load(open(HELDOUT))['lidar_trials'])
 
 
+def imu_dev_keys():
+    """The IMU trials the rules were developed on, listed by trial (2026-12-04). Before that
+    the split was by campaign (IMU_CAMPAIGNS), which would put new imu_sweep_stuck_ttt06
+    trials in dev; the list holds exactly the IMU trials that existed then, so the dev split
+    is unchanged."""
+    d = json.load(open(HELDOUT))
+    return set(d['imu_dev_trials']) if 'imu_dev_trials' in d else None
+
+
 def keys_for(families, split='dev'):
     """split: dev (the trials the rules were developed on), heldout (the manifest + the IMU
     sweep), all. Controls (fault-free drives) come back separately."""
     held = heldout_keys()
+    imu_dev = imu_dev_keys()
     ks, ctrl = [], []
     for p in sorted(glob.glob(os.path.join(P.CACHE_DIR, '*__*__*.npz'))):
         k = os.path.basename(p)[:-4]
@@ -655,7 +665,7 @@ def keys_for(families, split='dev'):
         elif c.startswith('imu_') or c.startswith('h2_'):
             if 'imu' not in families:
                 continue
-            is_held = c not in IMU_CAMPAIGNS
+            is_held = (k not in imu_dev) if imu_dev is not None else (c not in IMU_CAMPAIGNS)
         else:
             continue
         if split != 'all' and is_held != (split == 'heldout'):

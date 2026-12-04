@@ -281,6 +281,12 @@ campaigns:
   # experiments/analysis/onset_gate_dry_run/). Needs route_arcs.json.
   # Proposed extra test goals (calibration split, NOT yet added here):
   # goal_010, goal_013 (see the runbook); add to `goals` once agreed.
+  # Fault-free control in the same session and launch (no relay): the cost of the
+  # supervisor on clean drives (alarms, hold-outs per hour) and a check that the
+  # frozen channel noise still holds. Counted as a control, never as a fault trial.
+  imu_sweep_nominal:
+    description: "[NEW 2026-12-04, not collected] Control: no fault, same launch as the IMU sweep (no --lidar-relay). Run one per goal at the start of each IMU session, the rest interleaved."
+    goals: [goal_007, goal_012]
   imu_sweep_bias_001:
     description: "[NEW, not collected] Fixed gyro bias 0.01 rad/s, 30 s on, one onset 12 s before a turn."
     goals: [goal_007, goal_012]
