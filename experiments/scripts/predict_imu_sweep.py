@@ -490,7 +490,7 @@ def faulted_gyro(w, t, windows, state):
                 return w * win['k']
             if kind == 'stuck':
                 if state.get(k) is None:
-                    state[k] = w
+                    state[k] = win.get('value', w)     # 'value': a fitted frozen level (v2 evaluator)
                 return state[k]
             if kind == 'ramp':
                 return w + min(win['max'], win['rate'] * (t - win['on']))

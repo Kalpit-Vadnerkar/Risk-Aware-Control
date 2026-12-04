@@ -533,6 +533,13 @@ Benchmark table (held-out CAL, every model):
     - Showing the world model's value needs scenarios with an agent in the
       corridor at the decision (the injected-scenario step).
 
+- **Evaluator v2: one model-selection test, hold-out at the alarm** (2026-12-03,
+  `docs/framework_eval_v2.md`):
+  - Held-out LiDAR prevention went from 1/10 to 8/10, with 0 caused.
+  - The right source is found in 29/29 trials, median 0.06 s after onset.
+  - A stop alone at the same time prevents only 4/10 (gate) or 2/10 (MRM ramp).
+  - This held-out result is semi-held-out: v1's failure on this set motivated v2. The IMU
+    sweep is the clean test.
 - **Autoware response interfaces** (2026-12-03, read-only source review; paths and lines
   in the session report, summarised here):
   - **Stop:**
