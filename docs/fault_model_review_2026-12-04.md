@@ -123,11 +123,61 @@ would pay for that with extra stops. That has not been measured: it needs the tw
 | dev LiDAR | 11/14 | 13/15 | 2.17 s | 4.31 s |
 | held-out LiDAR | 29/29 | 29/29 | 0.71 s | 0.70 s |
 
+## 4. The per-sensor model in the twin (2026-12-05)
+
+`framework_eval_v3.py`: v2's response stage (hold-out at the side, then monitor / correct /
+stop, the least disruptive predicted safe under every hypothesis, 60 s horizon) driven by
+`explain_v3s`. v2 and the twin's source are not edited; the twin's two fault hooks are wrapped
+so a fitted sensor-error curve becomes a fault window (`gyro_gen`: b + d t + c w_twin + spline;
+`ndt_gen`: the fitted offset, continued at its last rate). Same trials as v2.
+
+Three fixes were needed before the comparison was fair (found on dev trials, so the numbers
+below are development evidence, not held-out):
+- **Gyro gain bound** (`explain_v3.C_MAX = 1`, gain 0-2). One sample after a change the scale
+  term is not identified (c = -103 on a straight); in the twin's closed loop it spins the car,
+  and the early check stopped harmless drives. v2 had the equivalent bound (k > 0.1); v3's was
+  dead code.
+- **Early check uses v2's level models only** (gyro b, gyro c, NDT heading a, NDT lateral a):
+  drift, two-component and spline fits are not identified at the hold-out.
+- **Correction tracks.** After "correct" each NDT hypothesis is subtracted by its own estimate,
+  re-fitted continuously and following with a 2 s lag (v2's lag for a ramp). Subtracting the
+  decision-time extrapolation instead made every plausible drift fail "correct" over 60 s.
+  The counterfactual against the true fault still subtracts the best estimate, untracked.
+
+| | dev IMU | dev LiDAR | held-out LiDAR |
+|---|---|---|---|
+| right side v2 / v3 | 31/31 / 31/31 | 11/14 / 13/15 | 29/29 / 29/29 |
+| prevented v2 / v3 | 16/17 / 16/17 | 3/3 / 2/3 | 8/10 / 7/10 |
+| caused | 0 / 0 | 0 / 0 | 0 / 0 |
+| harmless: monitor / correct / stop, v2 | 13 / 0 / 0 | 14 / 1 / 0 | 15 / 1 / 0 |
+| harmless: monitor / correct / stop, v3 | 3 / 10 / 0 | 7 / 7 / 1 | 12 / 4 / 0 |
+
+- **Both losses are the same fault**, a 5 deg LiDAR yaw on goal_007 (dev t1, held-out t3).
+  v3's best model is `ndt_both:a`: -5.03 deg plus a 0.06 m lateral part (plausibly real: the
+  LiDAR rotates about its own mount, which moves base_link sideways). With it the twin
+  predicts the car stays on the road under monitor; with the true (yaw-only) window it leaves
+  at 4.4 s. A 6 cm difference flips the verdict: the response is safe under every plausible
+  *model* but not under each model's *parameter* uncertainty.
+- **Harmless trials end in "correct" more often**, mostly gyro bias 0.03 kept substituted (a
+  real fault, the car drives on without it). Not a stop. One harmless stop: a 30 % LiDAR range
+  cut explained by an NDT spline.
+- **The futures band** (dev, `--no-futures` run): changes 2 of 58 choices and prevents
+  nothing more. It causes the one harmless stop (range cut 30 %: stop instead of monitor) and
+  one monitor -> correct (LiDAR yaw ramp). On these trials it is cost without benefit; its
+  case rests on the open-loop coverage of unmodelled faults (98 % vs 26 %).
+- **Reading.** On library faults the per-sensor model equals v2 at isolation and is slightly
+  worse at prevention (25/30 vs 27/30), from one borderline fault. Its advantage is on faults
+  outside the library (section 3), which the recorded trials do not contain. Closed-loop
+  evidence for it needs new recordings with unmodelled faults (steering offset, NDT drift or
+  oscillation, gyro drift).
+
 ## Not done yet
 
-- **Response stage for v3.** Map each sensor error model to twin fault windows, add a
-  steering hold-out (use the gyro), and re-score prevention and availability with the futures
-  band.
+- **Parameter uncertainty in the response.** Add each plausible model's confidence interval
+  (e.g. +-2 sigma on theta) as hypotheses; the one v3 loss is a 6 cm parameter question.
+- **Closed-loop unmodelled faults.** Record steering offset, NDT drift / oscillation and gyro
+  drift trials; the twin cannot simulate a steering-sensor fault yet (MPC reads the measured
+  steer).
 - **Section 2: continuous fitting.** It needs its own false-alarm calibration first.
 - **Fix the futures band.** Make it state-dependent: a scale error's future depends on the
   route curvature, not on the recent rate.

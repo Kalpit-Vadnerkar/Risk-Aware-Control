@@ -29,6 +29,7 @@ P, E, W = V.P, V.E, V.P.wrap
 DELTA = V.DELTA_BIC
 KNOT_S = 1.0
 FLOOR_K = None
+C_MAX = None      # bound on the gyro scale term |c| (None = unbounded, as in the 2026-12-04 review runs)
 
 GYRO_SETS = (('b',), ('b', 'd'), ('c',), ('b', 'c'), ('b', 'd', 'c'))
 LEVEL_SETS = (('a',), ('d',), ('a', 'd'))
@@ -226,13 +227,14 @@ def fit_all(ch, ws, te, det):
             Xw = np.c_[X * wv[:, None], off]
             bb, *_ = np.linalg.lstsq(Xw, y, rcond=None)
             J = float(np.sum((y - Xw @ bb) ** 2))
+            if C_MAX is not None and sensor == 'gyro' and 'c' in terms and \
+                    abs(bb[list(terms).index('c')]) > C_MAX:
+                continue          # gyro gain outside [1 - C_MAX, 1 + C_MAX]: not a physical scale error
             if best is None or J < best['J']:
                 k = X.shape[1]
                 best = {'J': J, 'theta': [float(v) for v in bb[:k]], 'tau': float(tau),
                         'p': k + (0 if terms == 'spline' else 1), 'sensor': sensor, 'terms': terms}
         if best is not None:
-            if sensor == 'gyro' and 'c' in terms and len(terms) == 1 and 1 + best['theta'][0] <= -0.05:
-                pass              # a pure gain may reach -1 (frozen); below that is a sign flip
             res[name(sensor, terms)] = best
     return res, 3 * n
 

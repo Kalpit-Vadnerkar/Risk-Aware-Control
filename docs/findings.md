@@ -588,7 +588,16 @@ Benchmark table (held-out CAL, every model):
     - steering faults are now detected and isolated (v2: never detected).
 
     On the real trials it is equal or better (31/31, 13/15, 29/29) with the same IMU
-    decision time. Not yet run through the twin.
+    decision time.
+  - **In the twin (2026-12-05, `framework_eval_v3.py`, section 4 of the review doc).** Same
+    trials, v2's response rules. Prevented 16/17, 2/3, 7/10 (v2 16/17, 3/3, 8/10), 0 caused.
+    Both losses are one borderline fault (5 deg LiDAR yaw, goal_007): a 6 cm lateral term in
+    the estimate flips the twin's verdict, so the response needs parameter uncertainty, not
+    only model uncertainty. Harmless trials: 1 stop, 21 kept corrections, 22 released of 44
+    (v2: 0 / 2 / 42); the stop comes from the futures band, which otherwise changes nothing.
+    Needed a gyro gain bound (gain 0-2), level-only models at the early check, and a tracked
+    NDT correction. Development evidence; the per-sensor model's advantage (unmodelled
+    faults) needs closed-loop recordings of them.
 
 ## 6. Superseded (don't revive without a new reason)
 
