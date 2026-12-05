@@ -572,6 +572,23 @@ Benchmark table (held-out CAL, every model):
       autonomous-mode MRM set. In Arm B too, every monitor measures the believed
       pose.
     - This is why monitors fired with no MRM in the fault trials.
+- **Fault-model review checks (2026-12-04, details `docs/fault_model_review_2026-12-04.md`).**
+  - **Twin horizon:** keep 60 s. Violations reach 39.5 s after the decision (slow drift
+    under monitor). With H = 10 s prevention drops from 27/30 to 17/30.
+  - **Kinematic witnesses degrade in turns, even below 0.9 m/s^2.**
+    - K: bicycle-model yaw rate over-predicts by 0.75 deg/s per m/s^2.
+    - Y: AWSIM's rear axle slips by -0.96 deg per m/s^2.
+    - A slip-aware K, (A + B v^2) w, fitted on nominal and tested on relay-nominal, halves
+      sigma_K (0.210 to 0.111 deg).
+  - **Per-sensor error model (`explain_v3s.py`, prototype) vs v2's six named models.**
+    On 871 open-loop injections of unmodelled faults:
+    - right side 94 % vs 84 %;
+    - wrong side 42 vs 105;
+    - the 10 s-ahead band covers truth 98 % vs 26 %;
+    - steering faults are now detected and isolated (v2: never detected).
+
+    On the real trials it is equal or better (31/31, 13/15, 29/29) with the same IMU
+    decision time. Not yet run through the twin.
 
 ## 6. Superseded (don't revive without a new reason)
 
