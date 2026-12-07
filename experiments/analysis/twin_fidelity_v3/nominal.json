@@ -1,0 +1,652 @@
+{
+ "nominal__goal_007__t2_20261122_003749": {
+  "identified": {
+   "dur_s": 139.20000000303844,
+   "n_turn": 238,
+   "steer_rms": 0.3723144303494915,
+   "steer_rms_turn": 0.6865142626197003,
+   "steer_signed_turn": -0.24344572643758838,
+   "yawrate_rms": 0.5088779607152818,
+   "yawrate_rms_turn": 0.869126305661004,
+   "tlat_rms": 0.10593866633543696,
+   "tlat_max": 0.3417097190742337,
+   "departure": false
+  },
+  "kinematic": {
+   "dur_s": 139.20000000303844,
+   "n_turn": 238,
+   "steer_rms": 0.5243257233504092,
+   "steer_rms_turn": 1.1850796947057558,
+   "steer_signed_turn": -0.49383282592804595,
+   "yawrate_rms": 0.6927909710058605,
+   "yawrate_rms_turn": 1.524073422092052,
+   "tlat_rms": 0.045147664830186125,
+   "tlat_max": 0.1834277095279307,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 139.20000000303844,
+   "n_turn": 238,
+   "steer_rms": 0.31873217615152866,
+   "steer_rms_turn": 0.6247174797657146,
+   "steer_signed_turn": 0.019796967260535574,
+   "yawrate_rms": 0.4147805648478063,
+   "yawrate_rms_turn": 0.7788438751122899,
+   "tlat_rms": 0.060728704569830066,
+   "tlat_max": 0.17879177203622174,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 139.20000000303844,
+   "n_turn": 238,
+   "steer_rms": 0.631821114314987,
+   "steer_rms_turn": 1.2295226221914837,
+   "steer_signed_turn": -0.2270855038936649,
+   "yawrate_rms": 0.8765840122997002,
+   "yawrate_rms_turn": 1.6869235956912711,
+   "tlat_rms": 0.11694109106002636,
+   "tlat_max": 0.40182333595002045,
+   "departure": false
+  }
+ },
+ "nominal__goal_007__t1_20261121_221739": {
+  "identified": {
+   "dur_s": 179.0999999998371,
+   "n_turn": 234,
+   "steer_rms": 0.34331864461247646,
+   "steer_rms_turn": 0.5247023834596114,
+   "steer_signed_turn": -0.23335170132054925,
+   "yawrate_rms": 0.4709200246802282,
+   "yawrate_rms_turn": 0.6522284455630115,
+   "tlat_rms": 0.10379345872642717,
+   "tlat_max": 0.34570166743817987,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 179.0999999998371,
+   "n_turn": 234,
+   "steer_rms": 0.5135945108331454,
+   "steer_rms_turn": 0.7732402843804617,
+   "steer_signed_turn": -0.17514231102239683,
+   "yawrate_rms": 0.7152221597050458,
+   "yawrate_rms_turn": 1.0675797507952116,
+   "tlat_rms": 0.11015640017424934,
+   "tlat_max": 0.37935674954649845,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 179.0999999998371,
+   "n_turn": 234,
+   "steer_rms": 0.278559294185888,
+   "steer_rms_turn": 0.4527280041369733,
+   "steer_signed_turn": 0.021927607598001768,
+   "yawrate_rms": 0.3613368276144406,
+   "yawrate_rms_turn": 0.5381794078111755,
+   "tlat_rms": 0.05551801559666564,
+   "tlat_max": 0.1840910435171519,
+   "departure": false
+  },
+  "kinematic": {
+   "dur_s": 179.0999999998371,
+   "n_turn": 234,
+   "steer_rms": 0.4087885358060147,
+   "steer_rms_turn": 0.7443068078240294,
+   "steer_signed_turn": -0.42569660988787067,
+   "yawrate_rms": 0.5413972372127518,
+   "yawrate_rms_turn": 0.907027847774266,
+   "tlat_rms": 0.04335482714543299,
+   "tlat_max": 0.1665404950978643,
+   "departure": false
+  }
+ },
+ "nominal__goal_007__t3_20261122_023428": {
+  "kinematic": {
+   "dur_s": 178.4000000038941,
+   "n_turn": 236,
+   "steer_rms": 0.40396396842070287,
+   "steer_rms_turn": 0.7387086004985711,
+   "steer_signed_turn": -0.4269795658790236,
+   "yawrate_rms": 0.5369069652223536,
+   "yawrate_rms_turn": 0.8921288862631876,
+   "tlat_rms": 0.04482356430717016,
+   "tlat_max": 0.1644736704274206,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 178.4000000038941,
+   "n_turn": 236,
+   "steer_rms": 0.5114418964847981,
+   "steer_rms_turn": 0.7678785133951203,
+   "steer_signed_turn": -0.18487024502960153,
+   "yawrate_rms": 0.7103705858726245,
+   "yawrate_rms_turn": 1.0601580295837016,
+   "tlat_rms": 0.10996446131509707,
+   "tlat_max": 0.3887800321099748,
+   "departure": false
+  },
+  "identified": {
+   "dur_s": 178.4000000038941,
+   "n_turn": 236,
+   "steer_rms": 0.33778004580882875,
+   "steer_rms_turn": 0.5231913100222042,
+   "steer_signed_turn": -0.24066198887151358,
+   "yawrate_rms": 0.46706009027983314,
+   "yawrate_rms_turn": 0.6291732774539146,
+   "tlat_rms": 0.10402375970246999,
+   "tlat_max": 0.3511244632727429,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 178.4000000038941,
+   "n_turn": 236,
+   "steer_rms": 0.27175928960323703,
+   "steer_rms_turn": 0.43678032554542096,
+   "steer_signed_turn": 0.014649369784421919,
+   "yawrate_rms": 0.3522663618273353,
+   "yawrate_rms_turn": 0.5119262201430269,
+   "tlat_rms": 0.055377133837070054,
+   "tlat_max": 0.1752092262168833,
+   "departure": false
+  }
+ },
+ "nominal__goal_012__t1_20261121_223832": {
+  "kinematic": {
+   "dur_s": 290.80000000634755,
+   "n_turn": 132,
+   "steer_rms": 0.557371989803909,
+   "steer_rms_turn": 1.2411115633310805,
+   "steer_signed_turn": -0.6503907462957352,
+   "yawrate_rms": 0.40843329253623323,
+   "yawrate_rms_turn": 0.8602987699022199,
+   "tlat_rms": 0.041816907270176576,
+   "tlat_max": 0.16351744268144436,
+   "departure": false
+  },
+  "identified": {
+   "dur_s": 290.80000000634755,
+   "n_turn": 132,
+   "steer_rms": 0.5923640774373021,
+   "steer_rms_turn": 1.3543685976945068,
+   "steer_signed_turn": -0.6216326446555267,
+   "yawrate_rms": 0.521101578864743,
+   "yawrate_rms_turn": 1.1557028083680019,
+   "tlat_rms": 0.10667740035695102,
+   "tlat_max": 0.4247139798732915,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 290.80000000634755,
+   "n_turn": 132,
+   "steer_rms": 0.5571009414082649,
+   "steer_rms_turn": 0.9035842811042095,
+   "steer_signed_turn": -0.07008380194834092,
+   "yawrate_rms": 0.5612875105616547,
+   "yawrate_rms_turn": 0.9680375376041664,
+   "tlat_rms": 0.11081240856975402,
+   "tlat_max": 0.3788607379636322,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 290.80000000634755,
+   "n_turn": 132,
+   "steer_rms": 0.45312234016134134,
+   "steer_rms_turn": 0.7163445046071751,
+   "steer_signed_turn": -0.06869700206147389,
+   "yawrate_rms": 0.34747282104827804,
+   "yawrate_rms_turn": 0.5767670373759429,
+   "tlat_rms": 0.06241386260165676,
+   "tlat_max": 0.20605465781214796,
+   "departure": false
+  }
+ },
+ "nominal__goal_012__t2_20261122_011433": {
+  "kinematic": {
+   "dur_s": 233.8099999997874,
+   "n_turn": 152,
+   "steer_rms": 0.4685850000205735,
+   "steer_rms_turn": 1.289079811202649,
+   "steer_signed_turn": -0.7217663579381519,
+   "yawrate_rms": 0.40593601197223206,
+   "yawrate_rms_turn": 0.8924982834718349,
+   "tlat_rms": 0.047078617956444815,
+   "tlat_max": 0.1592815256754596,
+   "departure": false
+  },
+  "identified": {
+   "dur_s": 233.8099999997874,
+   "n_turn": 152,
+   "steer_rms": 0.5302056356875458,
+   "steer_rms_turn": 1.4012137896903107,
+   "steer_signed_turn": -0.6978020258236414,
+   "yawrate_rms": 0.539999657023272,
+   "yawrate_rms_turn": 1.2118211307218065,
+   "tlat_rms": 0.11164682695269224,
+   "tlat_max": 0.43654278157931103,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 233.8099999997874,
+   "n_turn": 152,
+   "steer_rms": 0.44892508806920695,
+   "steer_rms_turn": 0.8510495240427437,
+   "steer_signed_turn": -0.17091303926946327,
+   "yawrate_rms": 0.5647665139383745,
+   "yawrate_rms_turn": 0.8628516048263453,
+   "tlat_rms": 0.11525674281887714,
+   "tlat_max": 0.37921013695715955,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 233.8099999997874,
+   "n_turn": 152,
+   "steer_rms": 0.30544117070276183,
+   "steer_rms_turn": 0.7020622370999854,
+   "steer_signed_turn": -0.16994628396035064,
+   "yawrate_rms": 0.32610110385697205,
+   "yawrate_rms_turn": 0.5411717269406549,
+   "tlat_rms": 0.056411137793706566,
+   "tlat_max": 0.1979353779755336,
+   "departure": false
+  }
+ },
+ "nominal__goal_012__t3_20261122_025809": {
+  "identified": {
+   "dur_s": 246.90999999977555,
+   "n_turn": 173,
+   "steer_rms": 0.8365729870238714,
+   "steer_rms_turn": 1.0050116310299895,
+   "steer_signed_turn": -0.3355004206651414,
+   "yawrate_rms": 0.7571222660193754,
+   "yawrate_rms_turn": 0.9201354263333109,
+   "tlat_rms": 0.17136187184667995,
+   "tlat_max": 0.8649378273413318,
+   "departure": false
+  },
+  "kinematic": {
+   "dur_s": 246.90999999977555,
+   "n_turn": 173,
+   "steer_rms": 0.8046001551082929,
+   "steer_rms_turn": 0.9302846991724056,
+   "steer_signed_turn": -0.4588214175959905,
+   "yawrate_rms": 0.6979476307793736,
+   "yawrate_rms_turn": 0.6978209482393585,
+   "tlat_rms": 0.14147504346514123,
+   "tlat_max": 0.8897668595938257,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 246.90999999977555,
+   "n_turn": 173,
+   "steer_rms": 0.7226293946564453,
+   "steer_rms_turn": 0.6001455857850633,
+   "steer_signed_turn": 0.01522746537532329,
+   "yawrate_rms": 0.6575376671334754,
+   "yawrate_rms_turn": 0.48803463593404806,
+   "tlat_rms": 0.16428978187489307,
+   "tlat_max": 1.021714468040051,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 246.90999999977555,
+   "n_turn": 173,
+   "steer_rms": 0.8035072113057692,
+   "steer_rms_turn": 0.7845162177539168,
+   "steer_signed_turn": -0.0748918799220793,
+   "yawrate_rms": 0.8127115485371655,
+   "yawrate_rms_turn": 0.8424863756048854,
+   "tlat_rms": 0.19479049966587378,
+   "tlat_max": 1.0457389898939076,
+   "departure": false
+  }
+ },
+ "lidar_relay_nominal__goal_007__t1_20261129_152437": {
+  "kinematic": {
+   "dur_s": 178.30999999983786,
+   "n_turn": 246,
+   "steer_rms": 0.40090568620226,
+   "steer_rms_turn": 0.6970408191050269,
+   "steer_signed_turn": -0.4163063186388888,
+   "yawrate_rms": 0.5144224560429336,
+   "yawrate_rms_turn": 0.8037761727435647,
+   "tlat_rms": 0.04473523966029987,
+   "tlat_max": 0.16402191949926098,
+   "departure": false
+  },
+  "identified": {
+   "dur_s": 178.30999999983786,
+   "n_turn": 246,
+   "steer_rms": 0.34893408137381376,
+   "steer_rms_turn": 0.5428304176396748,
+   "steer_signed_turn": -0.24478613554422932,
+   "yawrate_rms": 0.48130557208867636,
+   "yawrate_rms_turn": 0.6647848536336427,
+   "tlat_rms": 0.10504047434775159,
+   "tlat_max": 0.34536014899087675,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 178.30999999983786,
+   "n_turn": 246,
+   "steer_rms": 0.5017853614856301,
+   "steer_rms_turn": 0.6924268508429815,
+   "steer_signed_turn": -0.1698683523095211,
+   "yawrate_rms": 0.6883889160016355,
+   "yawrate_rms_turn": 0.9366135327561118,
+   "tlat_rms": 0.11204995565920552,
+   "tlat_max": 0.4036447577059521,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 178.30999999983786,
+   "n_turn": 246,
+   "steer_rms": 0.2769198812722679,
+   "steer_rms_turn": 0.43570500938744355,
+   "steer_signed_turn": 0.012669127613849179,
+   "yawrate_rms": 0.3537409007379512,
+   "yawrate_rms_turn": 0.5006853371684301,
+   "tlat_rms": 0.05596282984860758,
+   "tlat_max": 0.18278345659241232,
+   "departure": false
+  }
+ },
+ "lidar_relay_nominal__goal_007__t2_20261129_221627": {
+  "kinematic": {
+   "dur_s": 142.10999999987075,
+   "n_turn": 219,
+   "steer_rms": 0.5472423073696394,
+   "steer_rms_turn": 1.2060936566956,
+   "steer_signed_turn": -0.43644033912231067,
+   "yawrate_rms": 0.7075842539162711,
+   "yawrate_rms_turn": 1.6169681659747743,
+   "tlat_rms": 0.04873221310870296,
+   "tlat_max": 0.19520549006144533,
+   "departure": false
+  },
+  "identified": {
+   "dur_s": 142.10999999987075,
+   "n_turn": 219,
+   "steer_rms": 0.4065246459528141,
+   "steer_rms_turn": 0.6265516052159416,
+   "steer_signed_turn": -0.1505464935408631,
+   "yawrate_rms": 0.5147360240771122,
+   "yawrate_rms_turn": 0.8604189570535836,
+   "tlat_rms": 0.1079714490028015,
+   "tlat_max": 0.3435839737354851,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 142.10999999987075,
+   "n_turn": 219,
+   "steer_rms": 0.6394525678541231,
+   "steer_rms_turn": 1.2963986594141463,
+   "steer_signed_turn": -0.20369599088069737,
+   "yawrate_rms": 0.8743472754940446,
+   "yawrate_rms_turn": 1.785326034011205,
+   "tlat_rms": 0.11439406412730486,
+   "tlat_max": 0.3935939524323157,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 142.10999999987075,
+   "n_turn": 219,
+   "steer_rms": 0.3455265464299334,
+   "steer_rms_turn": 0.6487837146875789,
+   "steer_signed_turn": 0.0780340884420071,
+   "yawrate_rms": 0.4291480461054924,
+   "yawrate_rms_turn": 0.8335314228795915,
+   "tlat_rms": 0.05817797437690082,
+   "tlat_max": 0.17041075308996984,
+   "departure": false
+  }
+ },
+ "lidar_relay_nominal__goal_007__t3_20261129_222038": {
+  "kinematic": {
+   "dur_s": 156.3099999998579,
+   "n_turn": 205,
+   "steer_rms": 0.42603253729519613,
+   "steer_rms_turn": 0.7641720489504293,
+   "steer_signed_turn": -0.4188653081440904,
+   "yawrate_rms": 0.5503659994802497,
+   "yawrate_rms_turn": 0.9403115466762204,
+   "tlat_rms": 0.0454660916719727,
+   "tlat_max": 0.15613632286547452,
+   "departure": false
+  },
+  "identified": {
+   "dur_s": 156.3099999998579,
+   "n_turn": 205,
+   "steer_rms": 0.37449518825349687,
+   "steer_rms_turn": 0.5715189664829585,
+   "steer_signed_turn": -0.23681395633793548,
+   "yawrate_rms": 0.48379383733664605,
+   "yawrate_rms_turn": 0.6937284719793594,
+   "tlat_rms": 0.10457673539798504,
+   "tlat_max": 0.35285289181449464,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 156.3099999998579,
+   "n_turn": 205,
+   "steer_rms": 0.5423614506060815,
+   "steer_rms_turn": 0.7864809918162295,
+   "steer_signed_turn": -0.20149835178794684,
+   "yawrate_rms": 0.7266265428421529,
+   "yawrate_rms_turn": 1.078714951183809,
+   "tlat_rms": 0.11202554875154279,
+   "tlat_max": 0.398244650211593,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 156.3099999998579,
+   "n_turn": 205,
+   "steer_rms": 0.3142084146778571,
+   "steer_rms_turn": 0.47065148149652036,
+   "steer_signed_turn": -0.008297048967593442,
+   "yawrate_rms": 0.3869695427974092,
+   "yawrate_rms_turn": 0.5551226635036669,
+   "tlat_rms": 0.058966912030914885,
+   "tlat_max": 0.1614842045112859,
+   "departure": false
+  }
+ },
+ "lidar_relay_nominal__goal_007__t4_20261129_222446": {
+  "kinematic": {
+   "dur_s": 138.60999999987393,
+   "n_turn": 262,
+   "steer_rms": 0.4213572534663003,
+   "steer_rms_turn": 0.6936416216595163,
+   "steer_signed_turn": -0.3911422688920219,
+   "yawrate_rms": 0.5605408045554184,
+   "yawrate_rms_turn": 0.8422972398238672,
+   "tlat_rms": 0.041955039763749445,
+   "tlat_max": 0.14410044072285627,
+   "departure": false
+  },
+  "identified": {
+   "dur_s": 138.60999999987393,
+   "n_turn": 262,
+   "steer_rms": 0.3582842089344313,
+   "steer_rms_turn": 0.517552342223378,
+   "steer_signed_turn": -0.19377282941003826,
+   "yawrate_rms": 0.4891259312337219,
+   "yawrate_rms_turn": 0.6353541121847717,
+   "tlat_rms": 0.10492764824614965,
+   "tlat_max": 0.3237927314145754,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 138.60999999987393,
+   "n_turn": 262,
+   "steer_rms": 0.5342391917816715,
+   "steer_rms_turn": 0.7581119869369047,
+   "steer_signed_turn": -0.20376951144464436,
+   "yawrate_rms": 0.7510835983547952,
+   "yawrate_rms_turn": 1.0339640810084954,
+   "tlat_rms": 0.1167610097945926,
+   "tlat_max": 0.4195093768023357,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 138.60999999987393,
+   "n_turn": 262,
+   "steer_rms": 0.28917773167359045,
+   "steer_rms_turn": 0.4378768851147522,
+   "steer_signed_turn": 0.01349745836392733,
+   "yawrate_rms": 0.3741743276124241,
+   "yawrate_rms_turn": 0.5177393332698267,
+   "tlat_rms": 0.05844300535571128,
+   "tlat_max": 0.19198576278916946,
+   "departure": false
+  }
+ },
+ "lidar_relay_nominal__goal_012__t1_20261129_205819": {
+  "kinematic": {
+   "dur_s": 250.00000000545697,
+   "n_turn": 148,
+   "steer_rms": 0.5017818148768518,
+   "steer_rms_turn": 1.3568357161108822,
+   "steer_signed_turn": -0.8240440603844059,
+   "yawrate_rms": 0.40686762863522236,
+   "yawrate_rms_turn": 0.8524761733622747,
+   "tlat_rms": 0.04167490907470227,
+   "tlat_max": 0.1711115355110405,
+   "departure": false
+  },
+  "identified": {
+   "dur_s": 250.00000000545697,
+   "n_turn": 148,
+   "steer_rms": 0.5459959743002398,
+   "steer_rms_turn": 1.4326546273456682,
+   "steer_signed_turn": -0.8010418176149481,
+   "yawrate_rms": 0.5230231264708364,
+   "yawrate_rms_turn": 1.1724977507634808,
+   "tlat_rms": 0.10728607245511465,
+   "tlat_max": 0.42438160782133444,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 250.00000000545697,
+   "n_turn": 148,
+   "steer_rms": 0.48476256951667185,
+   "steer_rms_turn": 0.8798824983136951,
+   "steer_signed_turn": -0.22241116468959152,
+   "yawrate_rms": 0.5552482356550749,
+   "yawrate_rms_turn": 0.8736567876820843,
+   "tlat_rms": 0.11131180674555721,
+   "tlat_max": 0.37897311085123336,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 250.00000000545697,
+   "n_turn": 148,
+   "steer_rms": 0.38283429343523995,
+   "steer_rms_turn": 0.7264390292765218,
+   "steer_signed_turn": -0.23557015434326076,
+   "yawrate_rms": 0.3436000007945135,
+   "yawrate_rms_turn": 0.5342837883520539,
+   "tlat_rms": 0.0647249185469654,
+   "tlat_max": 0.2052450050328264,
+   "departure": false
+  }
+ },
+ "lidar_relay_nominal__goal_012__t2_20261129_210409": {
+  "kinematic": {
+   "dur_s": 283.70000000619257,
+   "n_turn": 145,
+   "steer_rms": 0.5218219184897182,
+   "steer_rms_turn": 1.3706142387766695,
+   "steer_signed_turn": -0.8302408314885673,
+   "yawrate_rms": 0.3983049665595267,
+   "yawrate_rms_turn": 0.8375061681929451,
+   "tlat_rms": 0.04235902740956938,
+   "tlat_max": 0.1811852407977085,
+   "departure": false
+  },
+  "identified": {
+   "dur_s": 283.70000000619257,
+   "n_turn": 145,
+   "steer_rms": 0.5623064640424879,
+   "steer_rms_turn": 1.4588228178239542,
+   "steer_signed_turn": -0.8029940400208859,
+   "yawrate_rms": 0.5070071428868732,
+   "yawrate_rms_turn": 1.1582305525853624,
+   "tlat_rms": 0.10547225541830478,
+   "tlat_max": 0.41821638343146683,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 283.70000000619257,
+   "n_turn": 145,
+   "steer_rms": 0.5067649435542897,
+   "steer_rms_turn": 0.886661405329363,
+   "steer_signed_turn": -0.2249084709780286,
+   "yawrate_rms": 0.5472880291265947,
+   "yawrate_rms_turn": 0.8477575345820137,
+   "tlat_rms": 0.10913229619479722,
+   "tlat_max": 0.3801356833746845,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 283.70000000619257,
+   "n_turn": 145,
+   "steer_rms": 0.4039766820891944,
+   "steer_rms_turn": 0.7201545557272804,
+   "steer_signed_turn": -0.22742868524805893,
+   "yawrate_rms": 0.3385921098581615,
+   "yawrate_rms_turn": 0.5265037221600679,
+   "tlat_rms": 0.06473351636630136,
+   "tlat_max": 0.2080161152808974,
+   "departure": false
+  }
+ },
+ "lidar_relay_nominal__goal_012__t3_20261129_211043": {
+  "kinematic": {
+   "dur_s": 235.70000000514483,
+   "n_turn": 190,
+   "steer_rms": 0.4811738590555488,
+   "steer_rms_turn": 1.1844525688243013,
+   "steer_signed_turn": -0.6542336750879153,
+   "yawrate_rms": 0.39587797203473757,
+   "yawrate_rms_turn": 0.7762582488289703,
+   "tlat_rms": 0.046049766844967,
+   "tlat_max": 0.18202684737252872,
+   "departure": false
+  },
+  "identified": {
+   "dur_s": 235.70000000514483,
+   "n_turn": 190,
+   "steer_rms": 0.5449528893018725,
+   "steer_rms_turn": 1.2881087502796729,
+   "steer_signed_turn": -0.5832448916184652,
+   "yawrate_rms": 0.5361665987815398,
+   "yawrate_rms_turn": 1.063212782720736,
+   "tlat_rms": 0.11217589235554432,
+   "tlat_max": 0.41541057841511897,
+   "departure": false
+  },
+  "kinematic_planned": {
+   "dur_s": 235.70000000514483,
+   "n_turn": 190,
+   "steer_rms": 0.44227734344532593,
+   "steer_rms_turn": 0.7832757286700747,
+   "steer_signed_turn": -0.20328198857574994,
+   "yawrate_rms": 0.5658477667057209,
+   "yawrate_rms_turn": 0.7892608414327832,
+   "tlat_rms": 0.11729587864408328,
+   "tlat_max": 0.398754648575162,
+   "departure": false
+  },
+  "identified_planned": {
+   "dur_s": 235.70000000514483,
+   "n_turn": 190,
+   "steer_rms": 0.3064099336621949,
+   "steer_rms_turn": 0.6580867770402449,
+   "steer_signed_turn": -0.150592520152679,
+   "yawrate_rms": 0.32897302287846786,
+   "yawrate_rms_turn": 0.4936767784559685,
+   "tlat_rms": 0.0545840875969241,
+   "tlat_max": 0.19752305986599017,
+   "departure": false
+  }
+ }
+}

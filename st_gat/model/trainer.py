@@ -25,7 +25,7 @@ adapts to however long training actually runs instead of assuming a duration
 upfront.
 
 Two-phase training added 2026-08-07 (see
-docs/research_notes/calibration_training_literature_2026-08-07.md and
+docs/archive/research_notes/calibration_training_literature_2026-08-07.md and
 loss.py's module docstring point 1): the Gaussian->Student-t retrain gave a
 MIXED calibration result, traced to joint mean+scale+dof optimization from a
 cold start being fragile (Stirn et al., AISTATS 2023) -- fixing the mean
@@ -198,6 +198,27 @@ class Trainer:
 
         epoch_bar = tqdm(range(1, num_epochs + 1), desc=f'{phase_name} epochs', unit='ep', dynamic_ncols=True)
         epoch_times = []
+        # 'normalized' selection (2026-10-05): the legacy criterion is the raw
+        # sum of every head's val loss, which the traffic-light/acceleration
+        # heads dominate by ~20x over position -- and they start overfitting
+        # within a few epochs, so the selected checkpoint was "whenever the TL
+        # heads peaked" (ego_v3: epoch ~3, before position had learned to use
+        # the route at all). Normalized = mean over heads of the val loss's
+        # relative change from that head's epoch-1 value: every head votes by
+        # its own relative improvement.
+        sel_mode = self.config.get('selection', 'total')
+        normalized = sel_mode in ('normalized', 'kinematic')
+        # 'kinematic' (2026-10-07): same normalized mean, but only over the
+        # heads Layer 2 consumes (position, velocity, steering, acceleration,
+        # consistency). The traffic-light heads overfit within a few epochs
+        # and their noise picked ego_v4's epoch while position was still
+        # under-trained (val position 0.0072 at the kept epoch vs 0.0054 ten
+        # epochs later; turns predicted at 38% of their real heading change).
+        # TL heads still train; their val loss is still logged.
+        sel_keys = [k for k in breakdown_keys if not (sel_mode == 'kinematic' and k.startswith('traffic_light'))]
+        if normalized:
+            print(f"  (normalized over heads: {sel_keys})")
+        ref = None
 
         for epoch in epoch_bar:
             t0 = time.time()
@@ -210,6 +231,14 @@ class Trainer:
             self.history[phase_name]['val'].append(val_losses)
 
             v_sel = val_losses.get(selection_key, val_losses.get('total_loss', 0.0))
+            if normalized:
+                # Relative change from epoch 1. Not val / ref: these are NLLs,
+                # which go negative (a negative ref was clamped to 1e-12 and
+                # that head's ratio, ~-1e12, decided the selection alone).
+                if ref is None:
+                    ref = {k: val_losses[k] for k in sel_keys}
+                v_sel = sum((val_losses[k] - ref[k]) / max(abs(ref[k]), 1e-12)
+                            for k in sel_keys) / len(sel_keys)
             self.scheduler.step(v_sel)
             lr = self.optimizer.param_groups[0]['lr']
             improved = '★' if v_sel < best_val else ' '
@@ -283,6 +312,8 @@ class Trainer:
             warmup_keys = ['position_raw', 'velocity_raw', 'steering_raw', 'acceleration_raw',
                            'traffic_light_color_raw', 'traffic_light_confidence_raw',
                            'traffic_light_discrepancy_loss']
+            if 'consistency' in self.config.get('feature_sizes', {}):
+                warmup_keys.append('consistency_raw')
             # warmup_only (2026-08-20, per Kalpit): when there's no Phase 2
             # to hand off to, the original "fixed duration, no early
             # stopping" design (see this method's original docstring

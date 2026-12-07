@@ -32,7 +32,7 @@ Each processed_timestep (12 flat features + object set):
         'objects_set':              (K, OBJECT_FEATURE_DIM) array, per-object
                                      [rel_x, rel_y, speed, *class_onehot] — NOT
                                      collapsed to a nearest-object scalar (see
-                                     docs/stgat_pipeline_plan.md Stage 0's
+                                     docs/archive/stgat_pipeline_plan.md Stage 0's
                                      entity-collapse warning; model.py's
                                      ObjectSetEncoder does the pooling, not
                                      this preprocessing step).
@@ -63,31 +63,27 @@ def _load_map_processor():
 
 def extract_route_from_bag(bag_dir: str) -> List[int]:
     """
-    Read the first LaneletRoute message from the bag and return its lanelet IDs.
-    Falls back to [] if the topic is absent (graph nodes will have path_node=0).
+    The bag's planned route as lanelet IDs ([] if never published; graph
+    nodes then have path_node=0).
+
+    The LAST route message: the first one can be a stale route left over
+    from the previous goal (the real route arrives ~1.2 s later, and later
+    messages repeat it), which put the ego 200-400 m from "its route" for
+    whole trials (found 2026-10-05).
     """
-    from rosbag2_py import SequentialReader, StorageOptions, ConverterOptions
+    from rosbag2_py import SequentialReader, StorageOptions, ConverterOptions, StorageFilter
     from rclpy.serialization import deserialize_message
+    from autoware_planning_msgs.msg import LaneletRoute
 
-    try:
-        from autoware_planning_msgs.msg import LaneletRoute
-    except ImportError:
-        return []
-
-    storage_options   = StorageOptions(uri=bag_dir, storage_id='sqlite3')
-    converter_options = ConverterOptions(
-        input_serialization_format='cdr',
-        output_serialization_format='cdr',
-    )
+    topic = '/planning/mission_planning/route'
     reader = SequentialReader()
-    reader.open(storage_options, converter_options)
-
+    reader.open(StorageOptions(uri=bag_dir, storage_id=''), ConverterOptions('cdr', 'cdr'))
+    reader.set_filter(StorageFilter(topics=[topic]))
+    last = []
     while reader.has_next():
-        topic, data, _ = reader.read_next()
-        if topic == '/planning/mission_planning/route':
-            msg = deserialize_message(data, LaneletRoute)
-            return [seg.preferred_primitive.id for seg in msg.segments]
-    return []
+        _, data, _ = reader.read_next()
+        last = [seg.preferred_primitive.id for seg in deserialize_message(data, LaneletRoute).segments]
+    return last
 
 
 # ── Feature scaling helpers ────────────────────────────────────────────────
@@ -171,7 +167,7 @@ def _object_class_onehot(label: int) -> List[float]:
 def _build_object_set(ego_pos_raw: dict, objects_raw: list) -> Tuple['np.ndarray', 'np.ndarray']:
     """
     Per-object feature set for this timestep, NOT collapsed to a
-    nearest-object scalar (see docs/stgat_pipeline_plan.md Stage 0's
+    nearest-object scalar (see docs/archive/stgat_pipeline_plan.md Stage 0's
     entity-collapse warning — the same pattern already found and fixed once
     for traffic lights, §1.11). Padded/masked to cfg.MAX_TRACKED_OBJECTS so
     every timestep has a fixed-shape (K, F) tensor regardless of how many
@@ -226,7 +222,7 @@ def _traffic_light_reading(traffic_lights: list) -> Tuple[float, float]:
     kept self-consistent — both values describe the SAME physical reading,
     not independently maxed across elements (redesigned 2026-08-05,
     replacing the old traffic_light_state's color*confidence collapse — see
-    docs/research_notes/ablation_study_2026.md). Reporting color and
+    docs/archive/research_notes/ablation_study_2026.md). Reporting color and
     confidence as two separate features lets the model distinguish a pure
     confidence-degradation fault (tl_confidence — fault_injector.py) from a
     color-changing one, which the old multiplied scalar could not: halving
@@ -265,7 +261,7 @@ class LaneletAdjacencyChecker:
     audited 2026-08-05: even after fixing the ~60x per-frame call
     redundancy from STRIDE=1 windowing, this linear scan alone was ~24s of a
     106s trial's total extraction time, see
-    docs/research_notes/ablation_study_2026.md).
+    docs/archive/research_notes/ablation_study_2026.md).
 
     Coordinate frame: this map is loaded via MGRSProjector (MapProcessor.py),
     the same bag/MGRS frame ego and object positions from the rosbag are
@@ -400,7 +396,7 @@ def _process_frame_static(
     it can be computed exactly once per unique frame instead of once per
     overlapping window.
 
-    Added 2026-08-05 (see docs/research_notes/ablation_study_2026.md's
+    Added 2026-08-05 (see docs/archive/research_notes/ablation_study_2026.md's
     runtime audit): previously this all lived in one _process_frame() called
     once per (window, frame-in-window) pair — at STRIDE=1 with a
     60-frame window, ~60x redundant per unique frame. That redundancy used
@@ -438,7 +434,59 @@ def _process_frame_static(
         'uncertainty':              _scale_uncertainty(unc['x_var'], unc['y_var']),
         'objects_set':              obj_feats,
         'objects_mask':             obj_mask,
+        **(_multi_source_feats(frame) if cfg.MULTI_SOURCE else {}),
     }
+
+
+def _multi_source_feats(frame: dict) -> dict:
+    """ego_v4: two independent measurements of the same quantity, and their
+    gap in PHYSICAL units (not rescaled to [0,1] -- the size of the gap is
+    the information). Nominal: both near 0. Under an IMU fault the EKF's
+    estimate (IMU-fused) departs from the vehicle's own reports.
+    loc_quality: 0 until the first diagnostics message arrives."""
+    ego = frame['ego']
+    tw = ego.get('ekf_twist', {'speed': 0.0, 'yaw_rate': 0.0})
+    d = frame.get('loc_diag', {})
+    return {
+        'consistency': [tw['yaw_rate'] - ego['velocity']['yaw_rate'],
+                        tw['speed'] - ego['velocity']['longitudinal']],
+        'loc_quality': [math.log1p(max(d.get('ekf_mahalanobis', 0.0), 0.0)),
+                        d.get('ndt_transform_probability', 0.0) / 10.0],
+    }
+
+
+def _add_pose_consistency(frames: List[dict], static_feats: List[dict],
+                          yaw_lag: int = 5, pos_lag: int = 10) -> None:
+    """ego_v5: append pose-based consistency to each frame's 'consistency'
+    (causal backward differences on the frame list): estimated-pose yaw change
+    over yaw_lag frames vs the vehicle's yaw rate, and estimated-pose
+    displacement over pos_lag frames (1 s: single frames jitter ~1 m at 11 m/s
+    because pose is forward-filled onto the object clock) vs wheel speed.
+    Integrated over time these give estimated-minus-true heading / along-track
+    error INCLUDING the LiDAR scan-match corrections the EKF twist never shows."""
+    n = len(frames)
+    t = np.array([f['t_sim'] for f in frames])
+    yaw = np.unwrap(np.array([_yaw(f['ego']['orientation']) for f in frames]))
+    xy = np.array([[f['ego']['position']['x'], f['ego']['position']['y']] for f in frames])
+    for j in range(n):
+        a, b = max(0, j - yaw_lag), max(0, j - pos_lag)
+        dt_y, dt_p = t[j] - t[a], t[j] - t[b]
+        pose_rate = (yaw[j] - yaw[a]) / dt_y if dt_y > 0.05 else 0.0
+        vel = frames[j]['ego']['velocity']
+        if cfg.POSE_PLANAR:
+            # pose velocity in the estimate's own heading frame (mid-window
+            # heading): along-track and lateral components, each compared with
+            # the vehicle's own report. Integrated, they give the estimated-
+            # minus-true along-track / lateral error, LiDAR corrections included.
+            d = (xy[j] - xy[b]) / dt_p if dt_p > 0.05 else np.zeros(2)
+            hm = 0.5 * (yaw[j] + yaw[b])
+            along = d[0] * math.cos(hm) + d[1] * math.sin(hm)
+            lat = -d[0] * math.sin(hm) + d[1] * math.cos(hm)
+            extra = [pose_rate - vel['yaw_rate'], along - vel['longitudinal'], lat - vel['lateral']]
+        else:
+            pose_speed = float(np.hypot(*(xy[j] - xy[b]))) / dt_p if dt_p > 0.05 else 0.0
+            extra = [pose_rate - vel['yaw_rate'], pose_speed - vel['longitudinal']]
+        static_feats[j] = dict(static_feats[j], consistency=list(static_feats[j]['consistency']) + extra)
 
 
 def _with_position(static_feats: dict, frame: dict, ref_x: float, ref_y: float) -> dict:
@@ -456,7 +504,61 @@ def _with_position(static_feats: dict, frame: dict, ref_x: float, ref_y: float) 
     ego_point = Point(frame['ego']['position']['x'], frame['ego']['position']['y'])
     out = dict(static_feats)
     out['position'] = _scale_position_relative(ego_point, ref_x, ref_y, cfg.POSITION_DISPLACEMENT_RANGE_M)
+    if cfg.EGO_FRAME:
+        # Map-frame yaw (rad) of the localized pose -- the model rotates its
+        # history/map into the ego frame with the CURRENT frame's yaw (see
+        # config.py's GRAPH_FRAME note). Not a model input feature itself.
+        out['yaw'] = _yaw(frame['ego']['orientation'])
     return out
+
+
+def _route_polyline(map_data, route: List[int]):
+    """Planned route as one centerline polyline (raw metres) + cumulative
+    arclength, chaining the route's preferred lanelets in segment order.
+    None if there's no route (bag without /planning/mission_planning/route)."""
+    pts = []
+    for lid in route:
+        try:
+            ll = map_data.laneletLayer[lid]
+        except Exception:
+            continue
+        for p in ll.centerline:
+            if not pts or math.hypot(p.x - pts[-1][0], p.y - pts[-1][1]) > 0.1:
+                pts.append((p.x, p.y))
+    if len(pts) < 2:
+        return None
+    xy = np.array(pts)
+    s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(xy, axis=0), axis=1))])
+    return xy, s
+
+
+def _route_ahead(poly, x: float, y: float, s_prev):
+    """Project (x, y) onto the route polyline and sample ROUTE_AHEAD_POINTS
+    points every ROUTE_AHEAD_SPACING_M from that projection onward (clamped
+    at the route's end). After the first window the search is restricted to
+    [s_prev - 20m, s_prev + 80m] so a route passing near itself can't snap
+    to a later (or earlier) pass. Returns ((K, 2) raw metres, s0)."""
+    xy, s = poly
+    a, b = xy[:-1], xy[1:]
+    d = b - a
+    L2 = np.maximum((d ** 2).sum(1), 1e-9)
+    u = np.clip(((x - a[:, 0]) * d[:, 0] + (y - a[:, 1]) * d[:, 1]) / L2, 0.0, 1.0)
+    proj = a + u[:, None] * d
+    dist = np.hypot(proj[:, 0] - x, proj[:, 1] - y)
+    seg_s = s[:-1] + u * np.sqrt(L2)
+    if s_prev is not None:
+        dist = np.where((seg_s >= s_prev - 20.0) & (seg_s <= s_prev + 80.0), dist, np.inf)
+        if not np.isfinite(dist).any():
+            dist = np.hypot(proj[:, 0] - x, proj[:, 1] - y)
+    k = int(np.argmin(dist))
+    s0 = float(seg_s[k])
+    q = np.minimum(s0 + cfg.ROUTE_AHEAD_SPACING_M * np.arange(cfg.ROUTE_AHEAD_POINTS), s[-1])
+    return np.stack([np.interp(q, s, xy[:, 0]), np.interp(q, s, xy[:, 1])], axis=1), s0
+
+
+def _yaw(q: dict) -> float:
+    return math.atan2(2.0 * (q['w'] * q['z'] + q['x'] * q['y']),
+                      1.0 - 2.0 * (q['y'] ** 2 + q['z'] ** 2))
 
 
 # ── Main builder ───────────────────────────────────────────────────────────
@@ -478,7 +580,7 @@ class SequenceBuilder:
         # (added 2026-08-05) — routing_graph only depends on map_data, which
         # never changes across trials, so constructing it twice per trial
         # (each class used to build its own) was pure waste. See
-        # docs/research_notes/ablation_study_2026.md.
+        # docs/archive/research_notes/ablation_study_2026.md.
         routing_graph = None
         try:
             import lanelet2
@@ -582,16 +684,20 @@ class SequenceBuilder:
 
         # Static (window-independent) per-frame features, computed ONCE per
         # unique frame instead of once per overlapping window (added
-        # 2026-08-05 — see docs/research_notes/ablation_study_2026.md's
+        # 2026-08-05 — see docs/archive/research_notes/ablation_study_2026.md's
         # runtime audit: at STRIDE=1 with a 60-frame window, the old
         # per-(window, frame) call pattern recomputed every frame's features
         # ~60x redundantly; profiled at ~31s of a 106s trial before this
         # fix, mostly LaneletAdjacencyChecker.query()).
         static_feats = [_process_frame_static(f, self._adj_checker, self._tl_checker)
                         for f in frames]
+        if cfg.POSE_CONSISTENCY:
+            _add_pose_consistency(frames, static_feats)
 
         sequences   = []
         n_windows   = 0
+        route_poly  = _route_polyline(self.map_data, self.route) if cfg.ROUTE_AHEAD else None
+        route_s     = None
         n_rebuilds  = 0
         n_gap_rejected = 0
 
@@ -615,6 +721,8 @@ class SequenceBuilder:
 
             init_frame = window[0]['ego']
             last_frame  = window[-1]['ego']
+            now_frame   = window[cfg.INPUT_SEQ_LEN - 1]['ego']
+            now_pt = Point(now_frame['position']['x'], now_frame['position']['y'])
 
             # Raw bag-frame Points (see _process_frame_static's fix comment) —
             # this center_position feeds GraphBuilder._get_sorted_lanelets,
@@ -624,21 +732,34 @@ class SequenceBuilder:
             init_pt = Point(init_frame['position']['x'], init_frame['position']['y'])
             last_pt = Point(last_frame['position']['x'], last_frame['position']['y'])
 
-            # Rebuild graph only if window centre shifted significantly
+            # Rebuild graph only if window centre shifted significantly.
+            # ego_v2: the centre is the CURRENT ("now") position -- past-only,
+            # unlike bbox_v1's midpoint of the window's first frame and its
+            # last FUTURE frame, which leaked the 3s-ahead endpoint into
+            # which part of the map the graph covers.
+            anchor = now_pt if cfg.EGO_FRAME else init_pt
             rebuild = (
                 G_cached is None
                 or math.sqrt(
-                    (init_pt.x - last_init_pt.x) ** 2 +
-                    (init_pt.y - last_init_pt.y) ** 2
+                    (anchor.x - last_init_pt.x) ** 2 +
+                    (anchor.y - last_init_pt.y) ** 2
                 ) > self._GRAPH_CACHE_DIST
             )
 
             if rebuild:
                 import copy
-                G_raw = self.graph_builder.create_expanded_graph(init_pt, last_pt)
-                G_cached, x_min, x_max, y_min, y_max = _scale_graph(G_raw)
+                if cfg.EGO_FRAME:
+                    # Raw metres kept; dataset._build_graph_tensors converts to
+                    # the window's own ego frame (position_ref/heading_ref).
+                    G_cached = self.graph_builder.build_graph(now_pt)
+                    xs = [d['x'] for _, d in G_cached.nodes(data=True)] or [now_pt.x]
+                    ys = [d['y'] for _, d in G_cached.nodes(data=True)] or [now_pt.y]
+                    x_min, x_max, y_min, y_max = min(xs), max(xs), min(ys), max(ys)
+                else:
+                    G_raw = self.graph_builder.create_expanded_graph(init_pt, last_pt)
+                    G_cached, x_min, x_max, y_min, y_max = _scale_graph(G_raw)
                 bounds_cache  = (x_min, x_max, y_min, y_max)
-                last_init_pt  = init_pt
+                last_init_pt  = anchor
                 last_last_pt  = last_pt
                 n_rebuilds   += 1
                 # Deep-copy once per rebuild, not once per window (added
@@ -660,6 +781,9 @@ class SequenceBuilder:
             current_frame = window[cfg.INPUT_SEQ_LEN - 1]['ego']
             ref_x, ref_y = current_frame['position']['x'], current_frame['position']['y']
 
+            route_pts = None
+            if route_poly is not None:
+                route_pts, route_s = _route_ahead(route_poly, ref_x, ref_y, route_s)
             past_seq   = [_with_position(static_feats[j], frames[j], ref_x, ref_y)
                           for j in range(i, i + cfg.INPUT_SEQ_LEN)]
             future_seq = [_with_position(static_feats[j], frames[j], ref_x, ref_y)
@@ -677,6 +801,8 @@ class SequenceBuilder:
                 # can reconstruct them without separately tracking raw
                 # frame indices: real = ref + scaled * POSITION_DISPLACEMENT_RANGE_M.
                 'position_ref': [ref_x, ref_y],
+                **({'heading_ref': past_seq[-1]['yaw']} if cfg.EGO_FRAME else {}),
+                **({'route_ahead': route_pts} if cfg.ROUTE_AHEAD else {}),
             })
             n_windows += 1
 

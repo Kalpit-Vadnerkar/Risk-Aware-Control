@@ -1,0 +1,1341 @@
+[
+{
+"trial": "h2_bias005_none20__goal_007__t1_20261129_141236",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.14,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.34,
+"decision_s": 1.44,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "h2_bias005_none20__goal_007__t2_20261129_141732",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.14,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.34,
+"decision_s": 1.64,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "h2_bias005_none20__goal_007__t3_20261129_142222",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.1,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.3,
+"decision_s": 0.8,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_003__goal_007__t1_20261122_051305",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.25,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.45,
+"decision_s": 0.95,
+"best": "gyro:b",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_003__goal_007__t2_20261122_052425",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.24,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.44,
+"decision_s": 0.94,
+"best": "gyro:b",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_003__goal_007__t3_20261122_053747",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.2,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.4,
+"decision_s": 0.9,
+"best": "gyro:b",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_003__goal_012__t1_20261122_051725",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.22,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.42,
+"decision_s": 0.92,
+"best": "gyro:b",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_003__goal_012__t2_20261122_052920",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.22,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.42,
+"decision_s": 0.92,
+"best": "gyro:b",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_003__goal_012__t3_20261122_054716",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.21,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.41,
+"decision_s": 0.91,
+"best": "gyro:b",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_008__goal_007__t1_20261122_055545",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.14,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.14,
+"decision_s": 1.64,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_008__goal_007__t2_20261122_060917",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.13,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.13,
+"decision_s": 1.53,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_008__goal_007__t3_20261122_062002",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.05,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.25,
+"decision_s": 1.45,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_008__goal_012__t1_20261122_060329",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.1,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.3,
+"decision_s": 1.1,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_008__goal_012__t2_20261122_061346",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.14,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.34,
+"decision_s": 1.14,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_bias_008__goal_012__t3_20261122_062630",
+"family": "imu",
+"truth": "imu_bias",
+"detect_s": 0.11,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 0.31,
+"decision_s": 1.01,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_scale__goal_007__t1_20261122_063255",
+"family": "imu",
+"truth": "imu_scale_factor",
+"detect_s": 3.82,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 4.02,
+"decision_s": 4.52,
+"best": "gyro:c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d+c",
+"gyro:c"
+]
+},
+{
+"trial": "imu_scale__goal_007__t2_20261122_064105",
+"family": "imu",
+"truth": "imu_scale_factor",
+"detect_s": 2.76,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 2.76,
+"decision_s": 3.26,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d+c",
+"gyro:c",
+"gyro:spline"
+]
+},
+{
+"trial": "imu_scale__goal_007__t3_20261122_064958",
+"family": "imu",
+"truth": "imu_scale_factor",
+"detect_s": 3.24,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 3.24,
+"decision_s": 3.74,
+"best": "gyro:c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d+c",
+"gyro:c"
+]
+},
+{
+"trial": "imu_scale__goal_012__t1_20261122_063652",
+"family": "imu",
+"truth": "imu_scale_factor",
+"detect_s": 20.5,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 20.5,
+"decision_s": 21.0,
+"best": "gyro:c",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c",
+"gyro:c"
+]
+},
+{
+"trial": "imu_scale__goal_012__t2_20261122_064449",
+"family": "imu",
+"truth": "imu_scale_factor",
+"detect_s": 35.23,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 35.23,
+"decision_s": 36.23,
+"best": "gyro:b+d+c",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_scale__goal_012__t3_20261122_070401",
+"family": "imu",
+"truth": "imu_scale_factor",
+"detect_s": 21.21,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 21.41,
+"decision_s": 21.91,
+"best": "gyro:b",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_stuck__goal_007__t1_20261122_070856",
+"family": "imu",
+"truth": "imu_stuck_at",
+"detect_s": 2.51,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 2.51,
+"decision_s": 3.01,
+"best": "gyro:b+d+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_stuck__goal_007__t2_20261122_071728",
+"family": "imu",
+"truth": "imu_stuck_at",
+"detect_s": 37.34,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 37.34,
+"decision_s": 38.04,
+"best": "gyro:b+d+c",
+"plausible": [
+"gyro:b+d+c",
+"gyro:spline"
+]
+},
+{
+"trial": "imu_stuck__goal_007__t3_20261122_072607",
+"family": "imu",
+"truth": "imu_stuck_at",
+"detect_s": 1.31,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 1.31,
+"decision_s": 1.81,
+"best": "gyro:c",
+"plausible": [
+"gyro:b",
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c",
+"gyro:c",
+"gyro:spline"
+]
+},
+{
+"trial": "imu_stuck__goal_012__t1_20261122_071259",
+"family": "imu",
+"truth": "imu_stuck_at",
+"detect_s": 6.6,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 7.2,
+"decision_s": 7.7,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "imu_stuck__goal_012__t2_20261122_072140",
+"family": "imu",
+"truth": "imu_stuck_at",
+"detect_s": 6.8,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 7.0,
+"decision_s": 7.5,
+"best": "gyro:b+d",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c",
+"gyro:spline"
+]
+},
+{
+"trial": "imu_stuck__goal_012__t3_20261122_072938",
+"family": "imu",
+"truth": "imu_stuck_at",
+"detect_s": 7.21,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 7.21,
+"decision_s": 8.11,
+"best": "gyro:c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d+c",
+"gyro:c"
+]
+},
+{
+"trial": "imu_sweep_stuck_straight__goal_007__t1_20261129_135734",
+"family": "imu",
+"truth": "imu_stuck_at",
+"detect_s": 1.21,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 1.41,
+"decision_s": 1.91,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c",
+"gyro:spline"
+]
+},
+{
+"trial": "imu_sweep_stuck_straight__goal_007__t2_20261129_140259",
+"family": "imu",
+"truth": "imu_stuck_at",
+"detect_s": 1.35,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 1.35,
+"decision_s": 1.85,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c",
+"gyro:spline"
+]
+},
+{
+"trial": "imu_sweep_stuck_straight__goal_007__t3_20261129_140737",
+"family": "imu",
+"truth": "imu_stuck_at",
+"detect_s": 1.32,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 1.52,
+"decision_s": 2.02,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c",
+"gyro:spline"
+]
+},
+{
+"trial": "imu_sweep_stuck_ttt06__goal_012__t1_20261129_134730",
+"family": "imu",
+"truth": "imu_stuck_at",
+"detect_s": 7.9,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 7.9,
+"decision_s": 8.4,
+"best": "gyro:b+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d",
+"gyro:b+d+c",
+"gyro:spline"
+]
+},
+{
+"trial": "lidar_decim_all_001__goal_007__t1_20261129_164736",
+"family": "lidar",
+"truth": "decimate",
+"detect_s": 0.26,
+"channel": "consistency",
+"pre_fa": false,
+"side": "none",
+"side_s": 0.56,
+"decision_s": 6.26,
+"best": "none",
+"plausible": [
+"gyro:b",
+"ndt_yaw:d",
+"none"
+]
+},
+{
+"trial": "lidar_decim_all_005__goal_007__t1_20261129_164337",
+"family": "lidar",
+"truth": "decimate",
+"detect_s": 3.9,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 6.6,
+"decision_s": 7.3,
+"best": "ndt_lat:d",
+"plausible": [
+"ndt_both:a",
+"ndt_lat:a",
+"ndt_lat:a+d",
+"ndt_lat:d",
+"ndt_yaw:a",
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_decim_all_030__goal_007__t1_20261129_163852",
+"family": "lidar",
+"truth": "decimate",
+"detect_s": null,
+"channel": null,
+"pre_fa": false
+},
+{
+"trial": "lidar_decim_all_ramp__goal_007__t1_20261129_175238",
+"family": "lidar",
+"truth": "decimate",
+"detect_s": 63.08,
+"channel": "consistency",
+"pre_fa": false,
+"side": "gyro",
+"side_s": 64.58,
+"decision_s": 66.38,
+"best": "gyro:b+d+c",
+"plausible": [
+"gyro:b+c",
+"gyro:b+d+c"
+]
+},
+{
+"trial": "lidar_delay_all_005__goal_007__t1_20261129_173250",
+"family": "lidar",
+"truth": "delay",
+"detect_s": null,
+"channel": null,
+"pre_fa": false
+},
+{
+"trial": "lidar_delay_all_020__goal_007__t1_20261129_173740",
+"family": "lidar",
+"truth": "delay",
+"detect_s": 26.11,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 26.31,
+"decision_s": 27.01,
+"best": "ndt_yaw:spline",
+"plausible": [
+"ndt_yaw:spline"
+]
+},
+{
+"trial": "lidar_delay_top_005__goal_007__t1_20261129_174226",
+"family": "lidar",
+"truth": "delay",
+"detect_s": 3.52,
+"channel": "lost",
+"pre_fa": false
+},
+{
+"trial": "lidar_dropout_all_05__goal_007__t1_20261129_162907",
+"family": "lidar",
+"truth": "dropout",
+"detect_s": null,
+"channel": null,
+"pre_fa": false
+},
+{
+"trial": "lidar_dropout_all_20__goal_007__t1_20261129_163402",
+"family": "lidar",
+"truth": "dropout",
+"detect_s": null,
+"channel": null,
+"pre_fa": false
+},
+{
+"trial": "lidar_dropout_top__goal_007__t1_20261129_162419",
+"family": "lidar",
+"truth": "dropout",
+"detect_s": 30.63,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 30.63,
+"decision_s": 31.33,
+"best": "ndt_yaw:a+d",
+"plausible": [
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_extr_dy_all_03__goal_007__t1_20261129_160552",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.01,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.01,
+"decision_s": 0.71,
+"best": "ndt_lat:a",
+"plausible": [
+"ndt_both:a",
+"ndt_lat:a",
+"ndt_lat:a+d"
+]
+},
+{
+"trial": "lidar_extr_dy_all_10__goal_007__t1_20261129_161043",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.01,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.01,
+"decision_s": 0.51,
+"best": "ndt_lat:a",
+"plausible": [
+"ndt_both:a",
+"ndt_lat:a",
+"ndt_lat:a+d"
+]
+},
+{
+"trial": "lidar_extr_dy_all_10__goal_007__t2_20261129_215510",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.04,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.04,
+"decision_s": 0.54,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a",
+"ndt_lat:a",
+"ndt_lat:a+d"
+]
+},
+{
+"trial": "lidar_extr_dy_all_10__goal_007__t3_20261129_215854",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.01,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.01,
+"decision_s": 0.51,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a",
+"ndt_lat:a",
+"ndt_lat:a+d"
+]
+},
+{
+"trial": "lidar_extr_dy_all_10__goal_007__t4_20261129_220238",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.0,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.0,
+"decision_s": 0.7,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a",
+"ndt_lat:a"
+]
+},
+{
+"trial": "lidar_extr_dy_all_10__goal_012__t1_20261129_204029",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.06,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.06,
+"decision_s": 0.56,
+"best": "ndt_lat:a",
+"plausible": [
+"ndt_both:a",
+"ndt_lat:a",
+"ndt_lat:a+d"
+]
+},
+{
+"trial": "lidar_extr_dy_all_10__goal_012__t2_20261129_204624",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.01,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.01,
+"decision_s": 0.51,
+"best": "ndt_lat:a",
+"plausible": [
+"ndt_both:a",
+"ndt_lat:a",
+"ndt_lat:a+d"
+]
+},
+{
+"trial": "lidar_extr_dy_all_10__goal_012__t3_20261129_205211",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.09,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.09,
+"decision_s": 0.59,
+"best": "ndt_lat:a",
+"plausible": [
+"ndt_both:a",
+"ndt_lat:a",
+"ndt_lat:a+d"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_05__goal_007__t1_20261129_155742",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.02,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.22,
+"decision_s": 0.72,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_05__goal_012__t2_20261129_190022",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.03,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.33,
+"decision_s": 0.83,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_05__goal_012__t3_20261129_190625",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.02,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.22,
+"decision_s": 0.72,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a",
+"ndt_yaw:a",
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_20__goal_007__t1_20261129_153000",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.03,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.03,
+"decision_s": 0.53,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_20__goal_007__t2_20261129_211839",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.01,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.01,
+"decision_s": 0.51,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a",
+"ndt_yaw:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_20__goal_007__t3_20261129_212251",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.0,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.0,
+"decision_s": 0.5,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_20__goal_007__t4_20261129_212645",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.01,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.01,
+"decision_s": 0.71,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_20__goal_012__t1_20261129_182901",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.03,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.03,
+"decision_s": 0.73,
+"best": "ndt_yaw:a",
+"plausible": [
+"ndt_both:a",
+"ndt_yaw:a",
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_20__goal_012__t3_20261129_191736",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.06,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.06,
+"decision_s": 0.56,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_20__goal_012__t5_20261129_201015",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.01,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.01,
+"decision_s": 0.51,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_50__goal_007__t1_20261129_160151",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.03,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.03,
+"decision_s": 0.53,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_50__goal_007__t2_20261129_213057",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.32,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.32,
+"decision_s": 0.82,
+"best": "ndt_yaw:a",
+"plausible": [
+"ndt_both:a",
+"ndt_yaw:a",
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_50__goal_007__t3_20261129_213443",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.0,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.0,
+"decision_s": 0.5,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_50__goal_007__t4_20261129_213831",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.06,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.06,
+"decision_s": 0.56,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a",
+"ndt_yaw:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_50__goal_012__t1_20261129_192353",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.09,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.09,
+"decision_s": 0.59,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_50__goal_012__t2_20261129_192821",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.03,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.03,
+"decision_s": 0.53,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_50__goal_012__t3_20261129_193218",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.02,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.02,
+"decision_s": 0.52,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_ramp__goal_007__t1_20261129_174631",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 7.17,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 7.17,
+"decision_s": 7.67,
+"best": "ndt_yaw:a+d",
+"plausible": [
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_ramp__goal_007__t2_20261129_214234",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 8.24,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 8.24,
+"decision_s": 8.74,
+"best": "ndt_yaw:a+d",
+"plausible": [
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_ramp__goal_007__t3_20261129_214615",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 7.6,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 7.6,
+"decision_s": 8.1,
+"best": "ndt_yaw:a+d",
+"plausible": [
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_ramp__goal_007__t4_20261129_215108",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 5.36,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 5.36,
+"decision_s": 5.86,
+"best": "ndt_yaw:a+d",
+"plausible": [
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_ramp__goal_012__t1_20261129_201647",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 8.5,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 8.5,
+"decision_s": 9.0,
+"best": "ndt_yaw:a+d",
+"plausible": [
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_ramp__goal_012__t2_20261129_202443",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 7.14,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 7.14,
+"decision_s": 7.64,
+"best": "ndt_yaw:a+d",
+"plausible": [
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_extr_yaw_all_ramp__goal_012__t3_20261129_203216",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 8.41,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 8.41,
+"decision_s": 8.91,
+"best": "ndt_yaw:a+d",
+"plausible": [
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_extr_yaw_top_20__goal_007__t1_20261129_161531",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.03,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.03,
+"decision_s": 0.53,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_top_20__goal_012__t1_20261129_193627",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.06,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.06,
+"decision_s": 0.56,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a",
+"ndt_yaw:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_top_20__goal_012__t2_20261129_194311",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.06,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.06,
+"decision_s": 0.76,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_top_20__goal_012__t3_20261129_194951",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.02,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.02,
+"decision_s": 0.52,
+"best": "ndt_both:a",
+"plausible": [
+"ndt_both:a"
+]
+},
+{
+"trial": "lidar_extr_yaw_top_50__goal_007__t1_20261129_161932",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.41,
+"channel": "lost",
+"pre_fa": false
+},
+{
+"trial": "lidar_extr_yaw_top_50__goal_012__t1_20261129_195547",
+"family": "lidar",
+"truth": "extrinsic",
+"detect_s": 0.01,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.21,
+"decision_s": 2.21,
+"best": "ndt_yaw:a",
+"plausible": [
+"ndt_both:a",
+"ndt_yaw:a",
+"ndt_yaw:a+d"
+]
+},
+{
+"trial": "lidar_noise_all_005__goal_007__t1_20261129_171923",
+"family": "lidar",
+"truth": "noise",
+"detect_s": null,
+"channel": null,
+"pre_fa": false
+},
+{
+"trial": "lidar_noise_all_020__goal_007__t1_20261129_172400",
+"family": "lidar",
+"truth": "noise",
+"detect_s": null,
+"channel": null,
+"pre_fa": false
+},
+{
+"trial": "lidar_noise_all_050__goal_007__t1_20261129_172807",
+"family": "lidar",
+"truth": "noise",
+"detect_s": null,
+"channel": null,
+"pre_fa": false
+},
+{
+"trial": "lidar_range_all_08__goal_007__t1_20261129_170341",
+"family": "lidar",
+"truth": "range",
+"detect_s": 0.45,
+"channel": "lost",
+"pre_fa": false
+},
+{
+"trial": "lidar_range_all_15__goal_007__t1_20261129_165904",
+"family": "lidar",
+"truth": "range",
+"detect_s": 0.01,
+"channel": "consistency",
+"pre_fa": false,
+"side": "ndt",
+"side_s": 0.01,
+"decision_s": 4.31,
+"best": "ndt_yaw:spline",
+"plausible": [
+"ndt_yaw:spline"
+]
+},
+{
+"trial": "lidar_range_all_30__goal_007__t1_20261129_165417",
+"family": "lidar",
+"truth": "range",
+"detect_s": 48.79,
+"channel": "consistency",
+"pre_fa": false,
+"side": "steer",
+"side_s": 48.99,
+"decision_s": 51.79,
+"best": "steer:c",
+"plausible": [
+"steer:b",
+"steer:b+c",
+"steer:c"
+]
+},
+{
+"trial": "lidar_sector_top_120__goal_007__t1_20261129_170841",
+"family": "lidar",
+"truth": "sector",
+"detect_s": null,
+"channel": null,
+"pre_fa": false
+},
+{
+"trial": "lidar_sector_top_240__goal_007__t1_20261129_171332",
+"family": "lidar",
+"truth": "sector",
+"detect_s": null,
+"channel": null,
+"pre_fa": false
+}
+]

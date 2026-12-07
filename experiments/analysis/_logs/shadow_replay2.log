@@ -1,0 +1,112 @@
+h2_bias005_none20__goal_007__t2_20261129_141732 0.14 gyro correct 4.89 ok (0.08 m) 22.0
+h2_bias005_none20__goal_007__t3_20261129_142222 0.1 gyro correct 4.83 ok (0.08 m) 23.7
+h2_bias005_none20__goal_007__t1_20261129_141236 0.14 gyro correct 4.92 ok (0.07 m) 24.4
+imu_bias_003__goal_007__t2_20261122_052425 0.24 gyro correct 5.36 ok (0.18 m) 24.1
+imu_bias_003__goal_007__t3_20261122_053747 0.2 gyro correct 5.42 ok (0.19 m) 24.3
+imu_bias_003__goal_007__t1_20261122_051305 0.25 gyro correct 5.38 ok (0.16 m) 24.3
+imu_bias_008__goal_007__t2_20261122_060917 0.13 gyro correct 4.63 ok (0.22 m) 18.9
+imu_bias_008__goal_007__t1_20261122_055545 0.14 gyro correct 4.71 ok (0.12 m) 21.4
+imu_bias_008__goal_007__t3_20261122_062002 0.05 gyro correct 4.91 ok (0.27 m) 20.1
+imu_bias_003__goal_012__t1_20261122_051725 0.22 gyro correct 5.73 ok (0.15 m) 27.5
+imu_bias_003__goal_012__t3_20261122_054716 0.21 gyro correct 5.56 ok (0.15 m) 25.2
+imu_bias_003__goal_012__t2_20261122_052920 0.22 gyro correct 5.66 ok (0.16 m) 26.4
+imu_scale__goal_007__t1_20261122_063255 3.82 gyro correct 4.95 ok (0.37 m) 19.7
+imu_bias_008__goal_012__t1_20261122_060329 0.1 gyro correct 5.21 ok (0.22 m) 23.8
+imu_scale__goal_007__t3_20261122_064958 3.24 gyro correct 4.72 ok (0.11 m) 19.1
+imu_scale__goal_007__t2_20261122_064105 2.76 gyro correct 4.79 ok (0.38 m) 21.4
+imu_bias_008__goal_012__t3_20261122_062630 0.11 gyro correct 5.17 ok (0.22 m) 24.5
+imu_bias_008__goal_012__t2_20261122_061346 0.14 gyro correct 5.23 ok (0.20 m) 25.3
+imu_stuck__goal_007__t1_20261122_070856 2.51 gyro correct 2.33 ok (0.29 m) 15.0
+imu_stuck__goal_007__t2_20261122_071728 37.34 gyro correct 2.28 ok (0.30 m) 15.9
+imu_scale__goal_012__t1_20261122_063652 20.5 gyro correct 5.15 ok (0.13 m) 21.1
+imu_scale__goal_012__t3_20261122_070401 21.21 gyro correct 4.89 ok (0.14 m) 23.3
+imu_scale__goal_012__t2_20261122_064449 35.23 gyro correct 4.99 ok (0.15 m) 23.1
+imu_sweep_stuck_straight__goal_007__t1_20261129_135734 -44.09 steer none None ok (0.36 m) 0.7
+imu_stuck__goal_007__t3_20261122_072607 1.31 gyro correct 5.05 ok (0.29 m) 29.0
+imu_stuck__goal_012__t1_20261122_071259 6.6 gyro correct 5.16 ok (0.28 m) 21.9
+imu_stuck__goal_012__t2_20261122_072140 6.8 gyro correct 5.17 ok (0.45 m) 22.0
+lidar_decim_all_001__goal_007__t1_20261129_164736 0.26 ndt None None – 4.5
+imu_stuck__goal_012__t3_20261122_072938 7.21 gyro correct 5.0 ok (0.46 m) 25.2
+imu_sweep_stuck_straight__goal_007__t2_20261129_140259 1.35 gyro correct 5.34 ok (0.08 m) 25.7
+imu_sweep_stuck_straight__goal_007__t3_20261129_140737 1.32 gyro correct 5.38 ok (0.12 m) 25.9
+lidar_decim_all_030__goal_007__t1_20261129_163852 None None None None – 9.2
+imu_sweep_stuck_ttt06__goal_012__t1_20261129_134730 7.9 gyro correct 5.62 ok (0.46 m) 21.0
+lidar_delay_top_005__goal_007__t1_20261129_174226 3.52 ndt monitor 1.4 ok (0.11 m) 2.2
+lidar_dropout_all_05__goal_007__t1_20261129_162907 None None None None – 10.8
+lidar_delay_all_005__goal_007__t1_20261129_173250 60.05 ndt None None – 16.0
+lidar_dropout_all_20__goal_007__t1_20261129_163402 None None None None – 10.4
+lidar_decim_all_ramp__goal_007__t1_20261129_175238 63.08 gyro None None – 26.6
+lidar_dropout_top__goal_007__t1_20261129_162419 30.63 ndt None None – 9.8
+lidar_delay_all_020__goal_007__t1_20261129_173740 26.11 ndt None None – 28.5
+lidar_extr_dy_all_03__goal_007__t1_20261129_160552 0.01 ndt monitor 2.58 ok (0.43 m) 11.5
+lidar_decim_all_005__goal_007__t1_20261129_164337 3.9 ndt None None – 51.5
+lidar_extr_dy_all_10__goal_007__t1_20261129_161043 0.01 ndt correct 3.43 ok (0.17 m) 31.9
+lidar_extr_dy_all_10__goal_007__t2_20261129_215510 0.04 ndt correct 3.67 CONSEQ@3.0 33.4
+lidar_extr_dy_all_10__goal_007__t3_20261129_215854 0.01 ndt correct 3.7 CONSEQ@2.8 33.6
+lidar_extr_dy_all_10__goal_007__t4_20261129_220238 0.0 ndt correct 1.84 CONSEQ@2.8 31.8
+lidar_extr_dy_all_10__goal_012__t1_20261129_204029 0.06 ndt correct 3.67 CONSEQ@2.4 32.6
+lidar_extr_yaw_all_05__goal_007__t1_20261129_155742 0.02 ndt monitor 1.46 ok (0.20 m) 9.9
+lidar_extr_yaw_all_05__goal_012__t2_20261129_190022 0.03 ndt monitor 1.44 ok (0.16 m) 9.5
+lidar_extr_dy_all_10__goal_012__t2_20261129_204624 0.01 ndt correct 3.63 CONSEQ@2.1 32.1
+lidar_extr_yaw_all_20__goal_007__t1_20261129_153000 0.03 ndt monitor 1.46 ok (0.26 m) 10.1
+lidar_extr_dy_all_10__goal_012__t3_20261129_205211 0.09 ndt correct 3.65 CONSEQ@2.1 30.0
+lidar_extr_yaw_all_05__goal_012__t3_20261129_190625 0.02 ndt monitor 2.94 ok (0.18 m) 17.2
+lidar_extr_yaw_all_20__goal_007__t3_20261129_212251 0.0 ndt monitor 1.46 ok (0.32 m) 10.2
+lidar_extr_yaw_all_20__goal_007__t2_20261129_211839 0.01 ndt monitor 1.48 ok (0.31 m) 11.9
+lidar_extr_yaw_all_20__goal_007__t4_20261129_212645 0.01 ndt monitor 1.45 ok (0.28 m) 10.1
+lidar_extr_yaw_all_20__goal_012__t3_20261129_191736 0.06 ndt monitor 1.45 ok (0.31 m) 9.5
+lidar_extr_yaw_all_50__goal_007__t1_20261129_160151 0.03 ndt monitor 1.45 CONSEQ@6.1 9.7
+lidar_extr_yaw_all_20__goal_012__t5_20261129_201015 0.01 ndt monitor 1.45 ok (0.31 m) 9.6
+lidar_extr_yaw_all_20__goal_012__t1_20261129_182901 0.03 ndt monitor 2.91 ok (0.34 m) 13.6
+lidar_extr_yaw_all_50__goal_007__t3_20261129_213443 0.0 ndt monitor 1.44 CONSEQ@6.1 10.0
+lidar_extr_yaw_all_50__goal_012__t1_20261129_192353 0.09 ndt monitor 1.47 CONSEQ@6.5 9.3
+lidar_extr_yaw_all_50__goal_012__t2_20261129_192821 0.03 ndt monitor 1.44 ok (0.77 m) 9.4
+lidar_extr_yaw_all_50__goal_012__t3_20261129_193218 0.02 ndt monitor 1.44 ok (0.75 m) 9.2
+lidar_extr_yaw_all_50__goal_007__t2_20261129_213057 0.32 ndt correct 3.79 CONSEQ@4.0 32.9
+lidar_extr_yaw_all_50__goal_007__t4_20261129_213831 0.06 ndt correct 1.9 ok (0.33 m) 32.1
+lidar_extr_yaw_all_ramp__goal_012__t1_20261129_201647 8.5 ndt monitor 1.46 ok (0.12 m) 9.2
+lidar_extr_yaw_all_ramp__goal_007__t1_20261129_174631 7.17 ndt correct 2.91 ok (0.19 m) 35.6
+lidar_extr_yaw_all_ramp__goal_012__t2_20261129_202443 7.14 ndt monitor 1.47 ok (0.11 m) 8.4
+lidar_extr_yaw_all_ramp__goal_007__t2_20261129_214234 8.24 ndt correct 2.9 ok (0.16 m) 34.3
+lidar_extr_yaw_all_ramp__goal_012__t3_20261129_203216 8.41 ndt monitor 1.45 ok (0.12 m) 9.2
+lidar_extr_yaw_all_ramp__goal_007__t3_20261129_214615 7.6 ndt correct 2.89 ok (0.15 m) 34.1
+lidar_extr_yaw_all_ramp__goal_007__t4_20261129_215108 5.36 ndt correct 2.89 ok (0.14 m) 34.0
+lidar_extr_yaw_top_50__goal_007__t1_20261129_161932 0.41 ndt monitor 1.42 CONSEQ@3.9 2.7
+lidar_extr_yaw_top_20__goal_007__t1_20261129_161531 0.03 ndt monitor 1.44 ok (0.31 m) 8.4
+lidar_noise_all_005__goal_007__t1_20261129_171923 None None None None – 5.5
+lidar_noise_all_050__goal_007__t1_20261129_172807 -7.56 steer None None – 0.8
+lidar_noise_all_020__goal_007__t1_20261129_172400 None None None None – 7.5
+lidar_extr_yaw_top_20__goal_012__t3_20261129_194951 0.02 ndt monitor 1.45 ok (0.30 m) 9.4
+lidar_extr_yaw_top_20__goal_012__t2_20261129_194311 0.06 ndt monitor 1.45 ok (0.33 m) 12.1
+lidar_extr_yaw_top_50__goal_012__t1_20261129_195547 0.01 ndt monitor 2.84 CONSEQ@3.6 14.3
+lidar_range_all_08__goal_007__t1_20261129_170341 0.45 ndt stop 2.7 ok (0.19 m) 6.4
+lidar_sector_top_240__goal_007__t1_20261129_171332 None None None None – 9.2
+lidar_sector_top_120__goal_007__t1_20261129_170841 None None None None – 11.4
+lidar_range_all_30__goal_007__t1_20261129_165417 48.79 gyro None None – 14.6
+lidar_relay_nominal__goal_007__t1_20261129_152437 None None None None – 11.2
+lidar_relay_nominal__goal_007__t2_20261129_221627 None None None None – 8.6
+lidar_relay_nominal__goal_007__t4_20261129_222446 None None None None – 7.1
+lidar_relay_nominal__goal_007__t3_20261129_222038 None None None None – 8.6
+lidar_extr_yaw_top_20__goal_012__t1_20261129_193627 0.06 ndt correct 5.52 ok (0.52 m) 40.9
+nominal__goal_007__t1_20261121_221739 None None None None – 11.0
+nominal__goal_007__t2_20261122_003749 None None None None – 9.0
+lidar_range_all_15__goal_007__t1_20261129_165904 0.01 ndt None None – 37.1
+lidar_relay_nominal__goal_012__t1_20261129_205819 None None None None – 19.7
+lidar_relay_nominal__goal_012__t3_20261129_211043 None None None None – 18.6
+nominal__goal_007__t3_20261122_023428 None None None None – 11.1
+lidar_relay_nominal__goal_012__t2_20261129_210409 None None None None – 25.0
+nominal__goal_012__t2_20261122_011433 None None None None – 17.4
+nominal__goal_012__t3_20261122_025809 None None None None – 19.1
+nominal__goal_012__t1_20261121_223832 None None None None – 25.4
+## Summary
+
+- offline timing: prevented 26/29, caused 0 (of 38 harmless), on the 67 trials where the twin reproduces Autoware
+- live timing: prevented 18/29, caused 0 (of 38 harmless), on the 67 trials where the twin reproduces Autoware
+- choices: {'correct': 44, 'none': 17, 'monitor': 25, 'stop': 1}
+- decision compute latency with 6 workers: median 3.5 s, max 5.7 s
+- same choice as offline v3: 0/0
+- false alarms before onset (whole trial, armed after 20 s of driving): 2/87
+- fault-free drives with any alarm: 0/13 (none)
+- replay wall time per trial: median 19 s
+
+SHADOW_DONE

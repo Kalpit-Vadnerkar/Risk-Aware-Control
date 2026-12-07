@@ -43,3 +43,27 @@ experiments/analysis/fault_prediction_inspection/fault_prediction_summary.json
 *~
 *.swp
 *.swo
+
+# Layer 2 v2 regenerable caches/logs (2026-10-04): calibration-pool inference
+# caches are ~63MB each; per-window per-trial JSON grows with every fault
+# trial. The plots and summary JSONs are what's worth tracking.
+experiments/analysis/**/layer2_consequence_estimation/**/*.npz
+experiments/analysis/**/layer2_consequence_estimation/**/*.npy
+experiments/analysis/**/layer2_consequence_estimation/**/*.log
+experiments/analysis/**/layer2_consequence_estimation/**/trial_*.json
+# Same per-window fault-inspection dump, under any schema's analysis subtree (2026-10-05)
+experiments/analysis/**/fault_prediction_inspection/fault_prediction_summary.json
+experiments/analysis/**/layer2_envelope/*.npz
+experiments/analysis/**/layer2_envelope/series_*.npz
+experiments/analysis/**/layer2_envelope/series_*.pkl
+experiments/analysis/**/layer2_envelope/pose_traces.pkl
+experiments/analysis/**/layer2_envelope_filter/*.npz
+experiments/analysis/**/layer2_envelope_filter/series_*.pkl
+
+# Scene caches (2026-11-30): regenerable from the bags (extract_scene_tracks.py, scene_baselines.py prep)
+experiments/analysis/scene_cache/
+experiments/analysis/scene_baselines/cache/
+
+# Downloaded reference papers (copyright; REPORT.md files are tracked)
+docs/references/**/*.pdf
+docs/references/**/*.txt

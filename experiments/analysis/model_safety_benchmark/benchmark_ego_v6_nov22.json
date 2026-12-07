@@ -1,0 +1,54 @@
+{
+  "n_windows": 7218,
+  "n_moving": 5128,
+  "ade": 0.5173787209682802,
+  "fde_p50": 0.4739663263403067,
+  "fde_p90": 2.6820039692197297,
+  "lat_err_1s_p50": 0.13358646673841276,
+  "lat_err_2s_p50": 0.1060633635201247,
+  "lat_err_3s_p50": 0.11403314087024763,
+  "lat_err_3s_p90": 0.5889306649520258,
+  "lon_err_3s_p50": 0.5957911720320659,
+  "lon_err_3s_p90": 3.3395519589298477,
+  "offroad_rate": 0.01856469936270435,
+  "offroad_rate_realized_future": 0.0,
+  "offroad_rate_moving": 0.02613104524180967,
+  "phantom_turn_rate": 0.03924756154203437,
+  "n_turns": 354,
+  "wrong_direction_rate": 0.0,
+  "under_turn_rate": 0.09322033898305085,
+  "map_reliance_fde_delta_graph_swap": 0.4885464882986416,
+  "route_reliance_fde_delta_zero_path_node": 0.0029422555444755805,
+  "offroad_rate_by_group": {
+    "curved_road_zones": 0.018823529411764704,
+    "open_road": 0.017297650130548303,
+    "tl_zones": 0.0703125,
+    "turn": 0.011501398818775257
+  },
+  "gate": {
+    "offroad_rate": {
+      "threshold": "<= 0.02",
+      "value": 0.01856469936270435,
+      "pass": true
+    },
+    "lat_err_3s_p50": {
+      "threshold": "<= 0.5",
+      "value": 0.11403314087024763,
+      "pass": true
+    },
+    "phantom_turn_rate": {
+      "threshold": "<= 0.05",
+      "value": 0.03924756154203437,
+      "pass": true
+    },
+    "wrong_direction_rate": {
+      "threshold": "<= 0.05",
+      "value": 0.0,
+      "pass": true
+    }
+  },
+  "gate_pass": true,
+  "model": "st_gat/checkpoints/h30_30_ego6_nov22/best_model.pth",
+  "tag": "ego_v6_nov22",
+  "date": "2026-11-22T20:01:42"
+}

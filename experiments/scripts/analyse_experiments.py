@@ -4,22 +4,20 @@ Comprehensive experiment analysis script for RISE validation.
 
 Reads all experiment data (result.json + metrics.json + metadata.json) from
 one or more campaign directories and produces:
-  1. Baseline summary: per-goal reliability, MRM rates, safety clearances
-  2. Scenario sweep analysis: per-distance/condition breakdown, obstacle placement
-     verification, lane-change vs stop behaviour
-  3. Sanity checks: obstacle placement consistency, UUID tracking coverage,
-     velocity plausibility
+  1. Per-trial summary: reliability, MRM rates, safety clearances
+  3. Sanity checks: vehicle never moved, implausible velocity, MRM-flapping
+     Autoware launch (pre_drive_mrm_triggers > 1)
+  4. Cross-campaign comparison
 
 Usage:
   # Analyse a single campaign
-  python3 analyse_experiments.py --campaign baseline_all
-  python3 analyse_experiments.py --campaign static_obstacle
+  python3 analyse_experiments.py --campaign nominal
 
   # Analyse and compare baseline vs scenario
-  python3 analyse_experiments.py --campaign baseline_all --campaign static_obstacle
+  python3 analyse_experiments.py --campaign nominal --campaign imu_scale
 
   # Save output to a file
-  python3 analyse_experiments.py --campaign static_obstacle --out report.txt
+  python3 analyse_experiments.py --campaign imu_scale --out report.txt
 
   # Full auto: analyse all campaigns in the data directory
   python3 analyse_experiments.py --all
@@ -30,8 +28,7 @@ import json
 import math
 import os
 import sys
-from collections import defaultdict
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 # --------------------------------------------------------------------------- #
 # Paths
@@ -115,23 +112,13 @@ def _goal_id(name: str) -> str:
     return f'{parts[0]}_{parts[1]}'
 
 
-def _scenario_params(md: dict) -> dict:
-    return md.get('scenario_params', {})
-
-
-def _obs_pos(md: dict) -> Optional[Tuple[float,float]]:
-    obs = md.get('injected_obstacle', {})
-    x, y = obs.get('world_x'), obs.get('world_y')
-    return (x, y) if x is not None and y is not None else None
-
-
 # --------------------------------------------------------------------------- #
-# Section 1 – Baseline analysis
+# Section 1 – Per-trial summary
 # --------------------------------------------------------------------------- #
 
 def analyse_baseline(exps: List[dict], out: List[str]):
     out.append('\n' + '='*90)
-    out.append('SECTION 1 — BASELINE: Per-Goal Summary')
+    out.append('SECTION 1 — Per-Trial Summary')
     out.append('='*90)
 
     success_count = 0
@@ -210,166 +197,8 @@ def analyse_baseline(exps: List[dict], out: List[str]):
         for g in fails:
             out.append(f"  {g['goal']}: {g['status']}")
 
-    # Short routes that may be unsuitable for scenario experiments
-    short = [g for g in goals_data if g['success'] and g['dist_km'] < 0.4]
-    if short:
-        out.append('\nShort routes (< 400 m, unsuitable for obstacle scenarios):')
-        for g in short:
-            out.append(f"  {g['goal']}: {g['dist_km']*1000:.0f} m")
-
     out.append('')
 
-
-# --------------------------------------------------------------------------- #
-# Section 2 – Static obstacle sweep analysis
-# --------------------------------------------------------------------------- #
-
-def analyse_static_obstacle(exps: List[dict], out: List[str]):
-    out.append('\n' + '='*90)
-    out.append('SECTION 2 — STATIC OBSTACLE SWEEP')
-    out.append('='*90)
-
-    # Group by distance
-    by_dist: Dict[float, List[dict]] = defaultdict(list)
-    for e in exps:
-        sp = _scenario_params(e['metadata'])
-        d  = sp.get('distance')
-        if d is not None:
-            by_dist[d].append(e)
-
-    if not by_dist:
-        out.append('  (no static_obstacle experiments found)')
-        return
-
-    # ── 2a. Placement sanity ─────────────────────────────────────────────────
-    out.append('\n── 2a. Obstacle Placement Verification ──')
-    out.append(f"{'Dist':>6}  {'N':>3}  {'UniquePos':>9}  {'AvgObsY':>10}  "
-               f"{'AvgDistEgo→Obs':>15}  {'PlacementOK'}")
-    out.append('-'*70)
-
-    placement_ok = {}
-    for dist in sorted(by_dist.keys()):
-        entries = by_dist[dist]
-        positions = []
-        ego_to_obs_distances = []
-
-        for e in entries:
-            obs = _obs_pos(e['metadata'])
-            if obs is None:
-                continue
-            positions.append(obs)
-
-        unique_pos = len(set((round(x, 0), round(y, 0)) for x, y in positions))
-        avg_y = sum(p[1] for p in positions) / len(positions) if positions else 0
-
-        # Good placement = multiple unique positions (not all the same terminal point)
-        ok = unique_pos >= max(2, len(entries) // 4)
-        placement_ok[dist] = ok
-        flag = '✓' if ok else '✗ TERMINAL-CLUSTERING'
-
-        out.append(f'{dist:>6.0f}  {len(entries):>3}  {unique_pos:>9}  '
-                   f'{avg_y:>10.1f}  {"see detail":>15}  {flag}')
-
-    # ── 2b. Per-distance outcome breakdown ───────────────────────────────────
-    out.append('\n── 2b. Outcomes by Distance ──')
-    out.append(f"{'Dist':>6}  {'N':>3}  {'LaneChange':>10}  {'Stuck':>6}  "
-               f"{'MRM_S':>6}  {'Fail':>5}  {'AvgDist(m)':>11}  {'AvgMRMs':>8}")
-    out.append('-'*75)
-
-    for dist in sorted(by_dist.keys()):
-        entries = by_dist[dist]
-        n  = len(entries)
-        gr = sum(1 for e in entries if e['result']['status'] == 'goal_reached')
-        st = sum(1 for e in entries if e['result']['status'] == 'stuck')
-        ms = sum(1 for e in entries if 'mrm_mrm' in e['result']['status'])
-        fa = sum(1 for e in entries if e['result']['status'] not in
-                 ['goal_reached', 'stuck'] and 'mrm_mrm' not in e['result']['status'])
-        avg_dist = sum(_safe(e['metrics'], 'reliability', 'distance_km', default=0)
-                       * 1000 for e in entries) / n
-        avg_mrm  = sum(_safe(e['metrics'], 'fail_operational', 'mrm_trigger_count', default=0)
-                       for e in entries) / n
-        out.append(f'{dist:>6.0f}  {n:>3}  {gr:>10}  {st:>6}  '
-                   f'{ms:>6}  {fa:>5}  {avg_dist:>11.1f}  {avg_mrm:>8.0f}')
-
-    # ── 2c. Lane-change vs stop detail (goal_reached or properly stuck) ──────
-    out.append('\n── 2c. Obstacle Approach — Lane-Change vs Stop ──')
-    out.append(f"{'Goal':<10} {'ObjType':<8} {'Trial':<6} {'Dist':>5} "
-               f"{'Status':<22} {'TravM':>7} {'MinInj(m)':>10} {'MinCT(s)':>9} {'MRMs':>5}")
-    out.append('-'*90)
-
-    for dist in sorted(by_dist.keys()):
-        for e in sorted(by_dist[dist],
-                        key=lambda x: (_goal_id(x['name']), x['metadata'].get('scenario_params',{}).get('obj_type',''), x['name'])):
-            r   = e['result']
-            m   = e['metrics']
-            sp  = _scenario_params(e['metadata'])
-            goal = _goal_id(e['name'])
-            trial = [p for p in e['name'].split('_')
-                     if p.startswith('t') and p[1:].isdigit() and len(p) <= 3]
-            trial = trial[0] if trial else '?'
-            obj_type = sp.get('obj_type', '?')
-
-            status   = r['status']
-            trav_m   = _safe(m, 'reliability', 'distance_km', default=0) * 1000
-            min_inj  = _safe(m, 'safety', 'min_injected_obstacle_distance', default=float('inf'))
-            min_ct   = _safe(m, 'safety', 'min_closing_time', default=float('inf'))
-            mrm_cnt  = _safe(m, 'fail_operational', 'mrm_trigger_count', default=0)
-
-            inj_str = _fmt(min_inj) if min_inj < 999 else '—(UUID miss)'
-            ct_str  = _fmt(min_ct) if min_ct < 999 else '—'
-
-            # Highlight lane-change successes and close approaches
-            flag = ''
-            if status == 'goal_reached':
-                flag = ' ← LANE-CHANGE'
-            elif min_inj < 5 and min_inj < 999:
-                flag = f' ← CLOSE ({min_inj:.1f}m)'
-
-            out.append(f"{goal:<10} {obj_type:<8} {trial:<6} {dist:>5.0f} "
-                       f"{status:<22} {trav_m:>7.0f} {inj_str:>10} {ct_str:>9} {mrm_cnt:>5}{flag}")
-
-    # ── 2d. Summary statistics by distance ───────────────────────────────────
-    out.append('\n── 2d. Stopping Margin Statistics (stuck runs, valid UUID only) ──')
-    out.append(f"{'Dist':>6}  {'N_stuck':>8}  {'N_UUIDok':>9}  "
-               f"{'Min_inj(m)':>11}  {'Mean_inj(m)':>12}  {'Max_inj(m)':>12}")
-    out.append('-'*70)
-    for dist in sorted(by_dist.keys()):
-        stuck = [e for e in by_dist[dist] if e['result']['status'] == 'stuck']
-        valid = [_safe(e['metrics'], 'safety', 'min_injected_obstacle_distance', default=float('inf'))
-                 for e in stuck]
-        valid = [v for v in valid if v < 999]
-        if not valid:
-            out.append(f'{dist:>6.0f}  {len(stuck):>8}  {0:>9}  {"—":>11}  {"—":>12}  {"—":>12}')
-        else:
-            out.append(f'{dist:>6.0f}  {len(stuck):>8}  {len(valid):>9}  '
-                       f'{min(valid):>11.2f}  {sum(valid)/len(valid):>12.2f}  '
-                       f'{max(valid):>12.2f}')
-
-    # ── 2e. Lane-change summary ───────────────────────────────────────────────
-    out.append('\n── 2e. Passing Distance (goal_reached = lane-change succeeded) ──')
-    out.append(f"{'Dist':>6}  {'LaneChanges':>12}  {'AvgPassDist(m)':>15}  "
-               f"{'MinPassDist(m)':>15}  Notes")
-    out.append('-'*75)
-    for dist in sorted(by_dist.keys()):
-        gr_entries = [e for e in by_dist[dist] if e['result']['status'] == 'goal_reached']
-        valid_inj = [_safe(e['metrics'], 'safety', 'min_injected_obstacle_distance', default=float('inf'))
-                     for e in gr_entries]
-        valid_inj = [v for v in valid_inj if v < 999]
-        if not gr_entries:
-            out.append(f'{dist:>6.0f}  {0:>12}  {"—":>15}  {"—":>15}  no lane-changes')
-        elif not valid_inj:
-            out.append(f'{dist:>6.0f}  {len(gr_entries):>12}  {"—":>15}  {"—":>15}  UUID miss')
-        else:
-            out.append(f'{dist:>6.0f}  {len(gr_entries):>12}  '
-                       f'{sum(valid_inj)/len(valid_inj):>15.3f}  '
-                       f'{min(valid_inj):>15.3f}  virtual obstacle (no collision physics)')
-
-    out.append('')
-
-
-# --------------------------------------------------------------------------- #
-# Section 3 – Sanity checks
-# --------------------------------------------------------------------------- #
 
 def sanity_checks(all_exps: List[dict], out: List[str]):
     out.append('\n' + '='*90)
@@ -382,7 +211,6 @@ def sanity_checks(all_exps: List[dict], out: List[str]):
         name   = e['name']
         r      = e['result']
         m      = e['metrics']
-        md     = e['metadata']
         goal   = _goal_id(name)
 
         dist_km  = _safe(m, 'reliability', 'distance_km', default=0)
@@ -402,60 +230,10 @@ def sanity_checks(all_exps: List[dict], out: List[str]):
         if status == 'goal_reached' and mean_vel < 0.5:
             issues.append(f'  VEL:   {goal} — goal_reached but mean_vel={mean_vel:.2f}m/s (suspicious)')
 
-        # Check 3: scenario experiment but no obstacle placed (obs_pos missing)
-        sp = _scenario_params(md)
-        if sp.get('distance') is not None:
-            obs = _obs_pos(md)
-            if obs is None:
-                issues.append(f'  OBS:   {goal} ({name[-15:]}) — '
-                               f'distance={sp.get("distance")} but no obstacle placement recorded')
-
-        # Check 4: obstacle placement not moving with distance
-        # (same position for all distances = terminal clustering)
-        # — handled per-campaign below
-
-        # Check 5: UUID tracking failure on a run where vehicle clearly reached obstacle
-        # (stuck, dist > 100m, but min_inj = inf)
-        min_inj = _safe(m, 'safety', 'min_injected_obstacle_distance', default=float('inf'))
-        if status == 'stuck' and dist_km * 1000 > 100 and min_inj >= 999:
-            issues.append(f'  UUID:  {goal} ({name[-15:]}) — stuck at {dist_km*1000:.0f}m '
-                          f'but min_inj=inf (UUID tracking miss)')
-
-    # Check 6: terminal-clustering across obstacle campaigns
-    campaigns = defaultdict(list)
-    for e in all_exps:
-        campaigns[e['campaign']].append(e)
-
-    for camp, exps in campaigns.items():
-        sp_exps = [e for e in exps if _scenario_params(e['metadata']).get('distance') is not None]
-        if not sp_exps:
-            continue
-        by_dist = defaultdict(list)
-        for e in sp_exps:
-            d = _scenario_params(e['metadata']).get('distance')
-            obs = _obs_pos(e['metadata'])
-            if obs:
-                by_dist[d].append(obs)
-
-        if len(by_dist) < 2:
-            continue
-
-        # Get representative (median) obs_y per distance
-        rep_y = {}
-        for d, poses in by_dist.items():
-            ys = sorted(p[1] for p in poses)
-            rep_y[d] = ys[len(ys)//2]
-
-        dists = sorted(rep_y.keys())
-        for i in range(1, len(dists)):
-            dy = abs(rep_y[dists[i]] - rep_y[dists[i-1]])
-            expected_min_dy = (dists[i] - dists[i-1]) * 0.3  # expect at least 30% of distance diff
-            if dy < expected_min_dy:
-                issues.append(
-                    f'  CLUSTER ({camp}): distance {dists[i-1]}m→{dists[i]}m '
-                    f'obs_y diff={dy:.1f}m (expected ≥{expected_min_dy:.0f}m) '
-                    f'→ trajectory-terminal clustering still present'
-                )
+        # Check 3: MRM-flapping Autoware launch (README §5): MRM counts unusable
+        if (r.get('pre_drive_mrm_triggers') or 0) > 1:
+            issues.append(f'  FLAP:  {goal} ({name[-15:]}) — {r["pre_drive_mrm_triggers"]} MRM '
+                          f'triggers before driving: flapping launch, MRM count {mrm_cnt} unusable')
 
     if issues:
         out.append('\nIssues found:')
@@ -547,16 +325,8 @@ def main():
 
     # Run analyses based on what's loaded
     for camp, exps in loaded.items():
-        # Detect campaign type by checking scenario_params
-        sp_exps = [e for e in exps if _scenario_params(e['metadata']).get('distance') is not None]
-        baseline_exps = [e for e in exps if not _scenario_params(e['metadata'])]
-
-        if baseline_exps:
-            lines.append(f'\n>>> Campaign: {camp}  ({len(baseline_exps)} baseline experiments)')
-            analyse_baseline(baseline_exps, lines)
-        if sp_exps:
-            lines.append(f'\n>>> Campaign: {camp}  ({len(sp_exps)} scenario experiments)')
-            analyse_static_obstacle(sp_exps, lines)
+        lines.append(f'\n>>> Campaign: {camp}  ({len(exps)} trials)')
+        analyse_baseline(exps, lines)
 
     sanity_checks(all_exps, lines)
     compare_campaigns(loaded, lines)

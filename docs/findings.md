@@ -1,0 +1,859 @@
+# Findings — what we know (as of 2026-10-07)
+
+One place for current conclusions and their numbers. Design: `architecture.md`.
+Next experiments: `experiment_plan.md`. Dated narratives behind these lines
+are in `docs/archive/` (historical, not maintained — read only to trace a
+decision). When a finding changes, edit it here; don't add a new dated note.
+
+## 1. Data, simulation, ground truth
+
+- **Ground truth in every bag.** AWSIM true pose
+  (`/awsim/ground_truth/localization/kinematic_state`), unfaulted and faulted
+  traffic-light topics, `/diagnostics` (EKF gate Mahalanobis, NDT match
+  probability, Autoware's gyro-bias and pose-instability monitors), vehicle
+  speed / yaw rate / tire angle. Raw unfaulted IMU is recorded too but counts
+  only as ground truth (a real car wouldn't have it).
+- **Stale route (fixed for ego schemas, 2026-10-05).** In 38/45 nominal bags
+  and ~half the fault bags the first route message is the previous goal's;
+  the real one arrives ~1.2 s later and repeats unchanged. bbox_v1 data (the
+  canonical model) still uses the stale route — path flags and the TL
+  expectation input were wrong for those trials.
+- **Frame timing.** Pose is forward-filled onto the ~10 Hz object clock; a
+  one-frame slip is ~1.1 m at 11 m/s. Anything differentiating positions
+  needs ≥ 1 s windows (0.3 s windows read ~9 m/s² of phantom acceleration).
+- **Held-out means "the deployed model never trained on it",** anchored to
+  the model's training date, not today's CAL_DIR membership (bug found and
+  fixed 2026-10-04 in the TL severity analysis).
+- **Operating envelope of all data so far:** one speed (11.11 m/s map limit),
+  one traffic density (10 NPCs), Arm A (Autoware safety gate relaxed) only.
+- **Arm A config:** the MRM wedge (emergency state never clearing after a
+  stop) is avoided by dropping perception/planning from the autonomous-mode
+  requirement (`autoware-awsim.yaml` override). Arm B (stock gate, the
+  intended oracle) has never been run with fault injection.
+- **Collection hazards:** every 2026-10-03/04 failure was at goal_026 (not
+  root-caused; may just be batch order); AWSIM can freeze in Park while
+  Autoware reports healthy (restart AWSIM, not only Autoware).
+- **Pipeline fixes still in force** (2026-08): frame-gap contiguity gate,
+  stopped-period filter removed (it deleted fault signatures), graph node cap
+  1024, extraction 47x faster, training ~19x faster (cached graph tensors).
+
+## 2. The predictor (ST-GAT)
+
+Benchmark table (held-out CAL, every model):
+`experiments/analysis/model_safety_benchmark/benchmark_table.md`.
+
+| Model | 3 s error p50 | 3 s lateral p50 / p90 | Off-road forecasts | Wrong-direction turns | Map reliance |
+|---|---|---|---|---|---|
+| bbox_v1 (canonical) | 1.60 m | 0.98 / 4.04 m | 18.6% | 21.7% | +0.19 m |
+| ego_v3 | 0.63 m | 0.13 / 0.71 m | 3.3% | 0% | +0.54 m |
+| ego_v4 (sign-bug inputs), kinematic selection — first to pass the gate | 0.58 m | 0.11 m (p50) | 1.7% | 0% | — |
+
+- **Why bbox_v1 failed:** graph nodes normalized to each graph's own box,
+  no link to the ego's position, graph centred on a future point — the model
+  couldn't place itself on the map (random-location graph barely changed it).
+- **What fixed it:** ego-frame map, past-only graph centre, lane direction,
+  route fix, route-ahead polyline, normalized checkpoint selection (the old
+  criterion was dominated by the traffic-light heads, ~20x position's scale,
+  which overfit within a few epochs).
+- **ego_v4 (2026-10-07):** + redundant ego-state inputs and a consistency
+  head (EKF − vehicle yaw rate / speed). **First version had a sign bug:**
+  AWSIM's `heading_rate` has the opposite sign to ROS (corr −0.998 with the
+  pose-derived yaw rate), so the "gap" was EKF + true yaw rate ≈ 2x the yaw
+  rate in every turn; the head's 0.97 correlation was it predicting that.
+  Its benchmark numbers (below) are still valid for forecasting; its
+  consistency evidence is not. Fixed in `bag_reader.py`; retrained model
+  pending. Selection must ignore the traffic-light heads
+  (`--selection kinematic`): with them in, the kept epoch had under-trained
+  position (under-turn 93%); without, 20%. Single seed each.
+- **Remaining forecast error** is footprint clipping by ~0.3 m at 13 tight
+  traffic-light-zone spots (real clearance 0.33–0.75 m); single-seed runs
+  vary ±0.5–1 pp off-road.
+- **Distributional heads don't calibrate.** Jointly trained Student-t / NLL
+  heads never converged (coverage max-gap 0.066–0.376 vs 0.004–0.011 for
+  conformal); the NLL machinery is paused, not deleted.
+- **Epistemic disagreement** between independently trained predictors
+  widens with horizon only for position (partly acceleration).
+
+## 3. Layer 1 — calibration and detection
+
+1. **Leave-one-trial-out cross-conformal** (windows overlap 59/60 frames, so
+   a per-window split leaks). Coverage 0.896–0.900 for every feature and
+   horizon (ego_v3, 17 CAL trials).
+2. **Pooled coverage hides per-scenario gaps** — always run
+   `audit_minority_scenarios.py`. ego_v3 steering: 0.80 in turns, 0.99 on
+   open road. **Mondrian (zone-grouped) closes it:** every group x feature
+   0.885–0.914. Embedding k-NN (k = 150) adapts the right way (steering in
+   turns 0.68 → 0.92) but under-covers overall (0.857) — revisit k.
+3. **Width vs the canonical model** (same 17 trials): position −47% at 3 s
+   (5.25 → 2.79 m), steering −23%, longitudinal velocity +27%, acceleration
+   +14% (canonical is favoured: it trained on some of these trials).
+4. **Fault visibility** (active vs before-first-fault exceedance, 8 original
+   campaigns): ego_v3 position 28x (IMU) / 75x (TL); canonical 7x / 4x. The
+   August "13.66x acceleration" headline used a "clean" baseline that counted
+   post-fault stuck periods.
+5. **Behavioral residuals give WHEN, not how much / which way.** Recent
+   residuals turn significant 2.1–4.1 s before real departures (within
+   ~0.5–1 s of a physics check), but underestimate the pose error ~10x
+   (heading +8° vs true −60°) and their sign relation to the truth flips
+   between trials. The estimated trajectory cannot reveal its own error.
+6. **Redundant sources carry the size.** Before the imu_fault_stuck
+   departure (60.0 s): EKF gate Mahalanobis 7.0 (nominal ~0.5–1), NDT match
+   2.3 (nominal ~6). Estimated vs physical (bicycle-model) heading change
+   correlate 0.999 nominally. (A "0.35 rad/s yaw-rate gap" reported earlier
+   was contaminated by the heading_rate sign bug, §2.)
+7. **Sign/units of every redundant source must be checked against the
+   pose** before use: AWSIM `heading_rate` is sign-flipped vs ROS.
+
+## 4. Layer 2 — consequence
+
+- **Safe sets must pass the realized-nominal test.** The first lane margin
+  flagged 48.6% of real nominal driving (its 0.84 nominal P(violation) was the
+  definition, not risk). Drivable-area SDF: 0%; object footprints: 0.1%.
+- **Bootstrap in the ego heading frame** (map-frame residuals turned
+  along-track errors into lateral ones).
+- **Open-loop tail.** Normal driving at tight spots gives P ≈ 1 because
+  counterfactuals ignore lane-keeping; it sets every 1%-false-alarm threshold
+  (~0.82–0.93). Fix planned: lane-keeping prior under trust.
+- **Coupling Layer 1 into the envelope** (4 real IMU departures, alarms at a
+  1% nominal false-alarm rate; earlier couplings, ego_v3):
+
+| Coupling | Uses | Departures caught | Lead |
+|---|---|---|---|
+| Static (none) | — | 0/4 | — |
+| Multiply motion residuals by anomaly | behavioral | 0/4 | — (trimmed as infeasible; 10x0 = 0 when stopped) |
+| Residual-triggered trust region (omega 0.03–0.15 rad/s) | behavioral | 0/4 | — (expansion raises nominal and fault P together) |
+| Dead-reckoning pose correction (baseline) | redundancy (hand-built) | 4/4 | 1.8–3.0 s |
+| Layer 1 alone (no map) | behavioral | 3/4 | 0.2–3.0 s |
+
+- **The architecture method** (`layer2_envelope.py`, ego_v6, 2026-10-08):
+  per-channel conformal p-values combined into a bounded score; capped
+  CUSUM onset calibrated to <= 6 nominal distrust episodes per hour (4.2/h
+  achieved, 0.3% of driving); 2 s recovery test; heading error integrated
+  from onset with the pose-consistency channel, along/lateral over a sliding
+  3 s window; carried error released once LiDAR-map matching is healthy
+  for 2 s. Results, lead time (alarm start after fault onset):
+
+| Departure | Layer 1 alone | 2a+2b evidence | dead-reckoning |
+|---|---|---|---|
+| s3/goal_007 | 10.0 s (f+28.7) | 2.0 s (f+36.7) | 1.6 s (f+37.1) |
+| scale/goal_007 | 6.2 s (f+3.3) | 2.0 s (f+7.5) | 2.4 s (f+7.1) |
+| stuck/goal_007 | 4.2 s (f+3.2) | 3.0 s (f+4.4) | 3.0 s (f+4.4) |
+| stuck/goal_012 | 3.6 s (f+22.8) | 3.4 s (f+23.0) | 3.4 s (f+23.0) |
+
+  Harmless IMU faults (s1/007, s1/012, s3/012, scale/012), share of fault
+  time in alarm: Layer 1 0.98/0.98/0.99/0.21 (the anomaly is real),
+  evidence 0.18/0.00/0.18/0.00, dead-reckoning 0.05/0.00/0.59/0.00.
+  Heading error tracks AWSIM truth closely (stuck: +115 deg vs +115 true).
+  dP (evidence - nominal) misses scale/goal_007 because P is already high
+  at that tight spot before the fault.
+- **Pose-error estimator from the formal model** (2026-10-09, default in
+  `layer2_envelope.py`, `--estimator legacy` for the above). One filter on
+  (psi, x, y): predict with the consistency gaps, update with delta = 0 from
+  LiDAR-to-map matching weighted by its health. Assumption checked first:
+  in every window with true error > 5 deg or > 1 m, LiDAR health is never
+  nominal (0/6 faults); small-error windows are healthy 66–97%.
+  - vs the legacy mechanisms, against AWSIM truth: nominal envelope moved
+    0.00% of windows (was 0.30%); harmless s1 max lateral error 1.45 ->
+    0.44 m, heading 3.4 -> 2.7 deg; departures heading 1.0–2.6 deg left,
+    lateral 0.35–1.2 m left (legacy 0.17–1.1 m). The lateral floor is
+    insensitive to how strictly LiDAR is trusted: a measurement limit.
+  - Integrating the raw gap (minus nominal bias) instead of the head's
+    residual, and the rotating-frame terms: tried, worse overall (nominal
+    moved 2.9%, departures worse); fixes only s3/goal_012.
+  - Known limit: s3/goal_012, vehicle stopped while its heading estimate
+    spins past 180 deg; the consistency head is out of distribution
+    (lateral error up to 5.8 m).
+  - Full run: departures unchanged (4/4, same leads); harmless in alarm
+    s1/007 0.18 -> 0.04, s1/012 0, scale/012 0, s3/012 0.18 -> 0.65 (the
+    nominal envelope alone reads 0.63 there: stopped at a tight spot;
+    legacy's lower value came from its drift moving the envelope away).
+- **Error dynamics checked at the derivative level** (2026-10-22,
+  `pose_error_derivative_check.py`, raw bags vs AWSIM truth, 8 IMU trials).
+  The formal model is exact: driven by AWSIM's true twist, predicted vs true
+  error rate differs by ~0.01 m/s. The divergence comes from the gap
+  INPUTS, two systematic biases:
+  - Lever arm: AWSIM's velocity report is the rigidbody (centre-of-mass)
+    velocity (`Vehicle.cs` `m_rigidbody.velocity`), the pose is base_link:
+    v_l,report = v_l,base_link + 1.18 m x r on every trial (residual 0.10 ->
+    0.003 m/s RMS). Uncorrected: ~1.8 m of phantom lateral error per 90 deg
+    of turning.
+  - Window lag: the pipeline gaps compare a 1 s (0.5 s yaw) backward pose
+    difference with the instantaneous report, i.e. ~half-window x
+    acceleration (0.4 m/s along-track while launching from a stop).
+  Open loop from the fault onset, no LiDAR updates, 30 s, max error vs truth:
+  current pipeline gaps up to 5.1 deg / 4.2 m along / 4.5 m lateral; per-step
+  gaps (one-sample pose increment minus the report averaged over that sample,
+  lever-corrected, increments telescope so jitter cancels) <= 0.8 deg, along
+  <= 0.6 m, lateral <= 0.6 m, except scale/goal_007 (3.3 m along, 1.4 m
+  lateral at 28 deg heading error).
+  Through the filter (`step_gap_filter_check.py`, same filter, LiDAR health
+  and R0; each input with its own nominal drift band; step gaps minus their
+  nominal mean), error left after correction, heading / lateral:
+
+  | Trial | Autoware | head residuals (current) | corrected step gaps |
+  |---|---|---|---|
+  | s3/007 at departure | 23.2° / 2.73 m | 1.0° / 0.96 m | 0.0° / 0.35 m |
+  | scale/007 at departure | 22.7° / 3.46 m | 1.3° / 1.19 m | 0.1° / 0.23 m |
+  | stuck/007 at departure | 94.8° / 5.80 m | 1.1° / 0.84 m | 0.8° / 0.43 m |
+  | stuck/012 at departure | 26.2° / 0.82 m | 2.5° / 0.35 m | 0.4° / 0.20 m |
+  | s3/012 max (stopped, heading spins) | 179.9° / 1.88 m | 10.7° / 5.79 m | 0.5° / 2.94 m |
+  | scale/012 max (harmless) | 24.5° / 1.95 m | 4.3° / 1.23 m | 0.4° / 0.25 m |
+  | s1/007 max (harmless) | 2.2° / 0.16 m | 2.7° / 0.44 m | 1.0° / 0.36 m |
+  | s1/012 max (harmless) | 2.2° / 0.08 m | 2.1° / 0.28 m | 1.6° / 0.14 m |
+
+  Nominal (17 cal trials) |estimate − true error| p99: head 0.53° / 0.11 m,
+  step 0.34° / 0.07 m, Autoware's own error 0.32° / 0.065 m. Nominal drift
+  band at 3 s: heading 1.09° → 0.11°, lateral 0.17 → 0.08 m. I2 against the
+  current band: 0.0% both; against step's own (10x tighter, 95%) band 6.4% —
+  the "envelope moves" gate needs re-deriving for the new input (e.g. a
+  nominal p99.9 of the estimate: 0.27° / 0.11 m). Small-fault caveat
+  unchanged: on s1/007 correcting still raises lateral error (0.16 → 0.36 m).
+  Full pipeline (`layer2_envelope.py --gap-source step` vs `head`, ego_v6,
+  all 38 fault trials, 2026-10-22; outputs `layer2_envelope_{head,step}/`):
+  nominal thresholds identical (1% FAR: 0.825), distrust 4.2 episodes/h
+  both, envelope moved on 0.30% (head) / 0.51% (step, gate = nominal
+  p99.9 of the estimate: 0.29 deg / 0.11 m) of nominal windows. Departures
+  4/4 both; evidence lead s3/007 2.0 -> 2.2 s, scale/007 2.0 -> 2.2,
+  stuck/007 3.0 -> 2.8, stuck/012 3.4 -> 3.4. Harmless IMU faults, share of
+  fault time in alarm: s3/012 0.65 -> 0.24 (nominal envelope alone 0.63:
+  the corrected envelope sits on the true pose, away from the edge), s1/007
+  0.04 -> 0.06, s1/012 and scale/012 0 both. Traffic-light trials unchanged
+  (<= 0.12). Lead time is set by Layer 1 onset and the geometry, not by the
+  size estimate; the gain is accuracy (correction) and fewer false alarms.
+- **Step filter: rotating-frame terms and midpoint step** (2026-10-22).
+  Re-scored with RMS over the fault window (onset to departure, else fault
+  end) instead of one instant at departure, which hid e.g. s3/007 lateral
+  rising 0.35 -> ~1 m a second later. Diagnosis (offline, same gaps):
+  - r_hat = the estimate's own per-step yaw rate restores the r_hat*x,
+    r_hat*y terms ("no gain" before only because the gaps were biased):
+    s3/012 lateral RMS 1.48 -> 0.35 m, scale/007 at departure 0.23 -> 0.07 m;
+    nominal unchanged.
+  - Midpoint step: stuck/007 open-loop lateral 0.40 -> 0.20 m (Euler error
+    when the heading error grows ~13 deg/s); neutral elsewhere.
+  - Open loop from onset (no LiDAR update): heading 0.1–0.4 deg RMS on
+    every trial, lateral drifts ~1.4 m over a 190 s fault: the LiDAR update
+    is needed for long faults, and a slow lateral gap drift remains
+    (candidate: estimate it as a filter state).
+  - The update's assumption "LiDAR healthy => delta = 0" is wrong on small
+    faults (s1: 2 deg true while healthy); no update while Layer 1
+    distrusts fixes s1 heading (0.5 -> 0.1 deg) but raises lateral. Proper
+    fix needs the NDT pose (EKF - NDT measures delta): now in
+    `RECORDING_TOPICS` (`/localization/pose_estimator/pose_with_covariance`,
+    + transform_probability, NVTL); absent from all existing bags.
+  RMS over the fault window, error left (heading deg / lateral m),
+  `step_gap_filter_check.py` (step = r_hat + midpoint, now the step default):
+
+  | Trial | Autoware | head residuals | step gaps |
+  |---|---|---|---|
+  | s3/007 (departs) | 5.9 / 0.49 | 0.8 / 0.42 | 0.2 / 0.16 |
+  | scale/007 (departs) | 9.4 / 1.07 | 1.4 / 0.65 | 0.1 / 0.04 |
+  | stuck/007 (departs) | 29.1 / 1.67 | 0.7 / 0.20 | 0.4 / 0.07 |
+  | stuck/012 (departs) | 3.2 / 0.09 | 0.5 / 0.08 | 0.1 / 0.04 |
+  | s3/012 (harmless) | 82.3 / 0.91 | 4.2 / 1.99 | 0.3 / 0.35 |
+  | scale/012 (harmless) | 5.7 / 0.30 | 1.1 / 0.34 | 0.2 / 0.03 |
+  | s1/007 (harmless) | 1.3 / 0.06 | 1.1 / 0.19 | 0.5 / 0.15 |
+  | s1/012 (harmless) | 1.2 / 0.03 | 1.1 / 0.06 | 0.7 / 0.04 |
+
+  At departure (s3/007, scale/007, stuck/007, stuck/012): lateral 0.29 /
+  0.12 / 0.24 / 0.14 m (head 0.96 / 1.19 / 0.84 / 0.35). Lateral is still
+  worse than no correction on s1 (small faults, see the update assumption).
+  Full pipeline rerun with the step filter (`--gap-source step`, 38 fault
+  trials, outputs `layer2_envelope_step/`): nominal threshold 0.825, 4.2
+  distrust episodes/h, envelope moved 0.51% (gate 0.29 deg / 0.10 m), all
+  unchanged. Departures 4/4, evidence lead s3/007 2.2 s, scale/007 2.2,
+  stuck/007 2.8, stuck/012 3.4 (unchanged). Harmless, share of fault time in
+  alarm: s3/012 0.24 -> 0.00 (head 0.65; the lateral estimate now follows
+  truth through the spin), s1/007 0.06, s1/012 0.00, scale/012 0.00.
+  Traffic-light trials unchanged (<= 0.12). Timeseries panel 2 now shows
+  the step gaps (what 2b integrates) in step mode.
+  Step is the default since 2026-10-23: `layer2_envelope/` holds this run
+  (canonical figures; `layer2_envelope_head/` is the baseline), and the
+  highlights (heading_tracking, correction_offline, operating_curves,
+  p_violation_scale007, envelope_stages/explainer, filmstrip) are
+  regenerated from it. Corrected at departure: heading 0.0 / 0.0 / 1.4 /
+  0.6 deg, lateral 0.11 / 0.27 / 0.28 / 0.15 m (scale/007, s3/007,
+  stuck/007, stuck/012).
+- **Offline correction** (open loop, estimator above): subtracting the
+  estimate at the moment of departure leaves heading 1.0–2.6 deg (Autoware
+  23–95 deg) and lateral 0.4–1.2 m (0.8–5.9 m). On harmless s1 it raises
+  lateral error 0.1 -> 0.4 m: correct only when Layer 1 distrusts.
+  Figure: `experiments/analysis/h30_30_ego6/highlights/correction_offline.png`.
+- **Alarm floor** (internal benchmark): at the 1%-of-windows threshold the
+  nominal envelope fires ~35 episodes/h at tight spots (P_evidence =
+  P_nominal on 99.96% of nominal windows). Alarming only while Layer 1
+  distrusts: 0 episodes in 0.96 h, 4/4 departures (rule chosen after
+  seeing them). `plot_highlights.py`.
+- No alarms of note on traffic-light trials (in-fault ≤ 0.07). One IMU
+  trial without departure alarms 55% of its fault windows — its real
+  footprint came within ~5 cm of the edge.
+- **Physics trim removed** (default off since 2026-10-07): it never trimmed
+  nominal futures and only broke the residual-scaling coupling.
+- **Fix A: estimate − NDT pose measures δ** (2026-11-22, new recording, 78
+  nominal + 24 IMU trials, model-free, `ndt_delta_check.py`,
+  `ndt_filter_check.py`, outputs `experiments/analysis/ndt_delta/`).
+  z = EKF estimate − NDT pose at the scan time; z − δ_true = NDT's own error.
+  - Nominal NDT error p99: 0.08 deg heading, 0.06 m lateral (Autoware's own
+    δ p99: 0.31 deg / 0.07 m).
+  - z follows δ until the heading error reaches ~5–7 deg (slope 1.00 on every
+    imu_bias_003, imu_bias_008/007 t1–t2, imu_scale/007, imu_stuck/007 trial;
+    the s1-type case: bias_003 2.3 deg true, z 2.3 deg, NDT "healthy" 100%).
+    Beyond that NDT loses lock and returns ≈ the EKF prior (z ≈ 0–2 deg while
+    δ is 12–180 deg) or stops publishing (gaps up to 53 s).
+  - NDT's NVTL separates the two exactly on this data: every sample with NDT
+    error > 0.5 deg / 0.3 m has NVTL below the nominal minimum (2.79; lost
+    lock ~2.3–2.4, nominal median 3.10); 1 of 34.5 k accurate samples is below.
+  - Filter (same pose_error_filter, step gaps; update with z, R = NDT's
+    nominal error variance, only while NVTL ≥ nominal minimum), error left
+    in the fault window, heading RMS / lateral RMS: ≤ 0.3 deg / ≤ 0.1 m on
+    every trial except imu_stuck (0.1–0.3 deg / 0.5–1.0 m); current δ = 0
+    update 0.7–3.5 deg / 0.04–1.15 m; Autoware 1.2–145 deg / 0.02–8.4 m.
+    Nominal p99 |δ̂ − δ|: 0.07 deg / 0.06 m (current 0.32 deg / 0.07 m; gaps
+    alone 0.54 deg / 2.2 m). Without the NVTL gate A fails (77–133 deg left
+    on goal_012).
+  - Through `layer2_envelope.py` (ego_v6 retrained on the new data,
+    `--reference ndt`): lead times ≈ the δ = 0 update on every trial. Fix A
+    improves the estimate, not the alarm: on real departures both filters
+    follow the large error through the gaps.
+  - Not yet: the EKF-gate half of the health weight, R and the gate leave-one-trial-out
+    (R is from truth on nominal; the innovation spread is the truth-free
+    alternative). Holds for IMU faults; a LiDAR fault can make NDT
+    confidently wrong, which the NVTL gate need not catch (fix B).
+- **2b projection: what the envelope draws over the horizon** (2026-11-22,
+  `evidence_bundle`, `--projection hybrid`). True future = estimated future
+  − the pose error at each future step. The old rigid rotation about the
+  current point (rate from the heads' residuals, not the filter) drew the
+  stuck-gyro envelope away from the true path.
+  - Model-free check (actual estimate future, filter δ̂ at t, +3 s endpoint vs
+    truth, moving windows with heading error > 2 deg): no correction 4–21 m
+    on stuck/scale; rigid 5.2–5.9 m stuck, 0.8–1.1 m scale, 0.4–1.0 m bias
+    (worse than none, 0.04–0.2 m: NDT keeps the bias trials' positions right,
+    only the heading label is wrong); hybrid ~2 / 0.2 / 0.03–0.3 m. With the
+    true future δ the decomposition is exact (≤ 0.3 m), so what is left is
+    the rate extrapolation of a fast-growing error.
+  - Rule: while NDT is locked, shift by the current (X, Y) only, until the
+    predicted heading error passes 5 deg (every IMU-trial NDT sample below
+    5 deg was locked; 5–6: 95%, 6–8: 44%, > 12: 0%); then, or when lock is
+    already lost, rotate every step by its own Ψ + rate·τ. Without the 5 deg
+    switch stuck/012 t1–t2 lost their lead (4.1–4.5 → 0.3 s): NDT was still
+    locked but the stuck gyro passes 5 deg within the horizon.
+  - Full pipeline, 12 real departures, evidence lead time old → hybrid:
+    stuck/007 0.5–0.7 → 2.4–2.6 s (the old alarm flickered: P 0.70 → 0.89 →
+    0.18 → 1.0 over 2 s), scale/007 2.1–2.9 → 2.7–3.9 s, stuck/012 4.1–4.5
+    (same), bias_008/007 2.9–4.1 → 2.3–4.2 s. All 12 caught. Nominal
+    thresholds unchanged (0.75 at 1%; P_evidence = P_nominal on nominal).
+    No-departure trials in alarm ≤ 0.06 of fault time, except
+    bias_003/007/t2 (tight corner) 0.15 → 0.11. Outputs
+    `h30_30_ego6/layer2_envelope_nov22_hybrid2/`.
+  - The two bias_003/007 "departures" (t1, t3) are 5 cm grazes at a corner
+    nominal driving passes with +5 cm; Layer 1 alarms 98% of fault time on
+    every bias_003 / bias_008/012 trial (the estimate is 2–5 deg off), the
+    envelope stays quiet: detection without a needed response.
+- **Layer 1 NDT channels add nothing on IMU faults** (2026-11-22,
+  `--ndt-channel`: estimate − NDT gap while locked, −NVTL / silent). CUSUM
+  recalibrated to the same 6 episodes/h (h 17.2 → 20.9); Layer 1 lead times
+  0.0–0.4 s *shorter* on every departure (the larger Bonferroni family and
+  h), envelope results identical. The pose-consistency channels already see
+  IMU faults; the NDT channels would matter for LiDAR / localization faults,
+  none of which are collected. Off by default.
+- **Why nominal P(violation) is high at "tight corners"** (2026-11-22, 7209
+  nominal windows): it is not tight geometry. Of 163 windows whose real
+  future passes within 10 cm of the edge, 2 have P > 0.5. The 134 windows
+  with P > 0.5 have a real margin of +0.45 m (median) but the forecast mean
+  itself is off-road in 59% (forecast endpoint error 1.5 m vs 0.46 m
+  typical; speed 6 vs 4 m/s; mild curves; ~8 locations, traffic-light zones
+  over-represented: benchmark offroad 7% there vs 1.9% overall). 85–90% of
+  the 1% tail has an off-road forecast mean at any violation depth; a depth
+  rule only lowers the threshold (0 m: 0.61, 0.3 m: 0.30, 0.5 m: 0.16 on a
+  fresh draw). The tail is forecast error, so the fix is in the forecast or
+  in conditioning the threshold on it, not in the geometry.
+  - Tried: a locally conditioned threshold (`evidence_local` = P_evidence −
+    the nominal q95 of P_evidence at the 150 nearest nominal scenes in the
+    model embedding, threshold at 1% nominal: 0.50). Catches all 12, same
+    false-alarm rates, but shorter leads (scale 1.1–2.1 vs 2.7–3.9 s, bias
+    grazes 2.3–2.8 vs 3.3–3.8 s). Not adopted: plain P_evidence at 0.75 stays
+    the method; reported as a baseline column. Final run (hybrid projection,
+    fix A, every trial plotted): `h30_30_ego6/layer2_envelope_nov22_final/`.
+  - Known limit (filmstrips, imu_scale/007): the projection holds the error
+    rate constant over 3 s, so it over-rotates when a scale fault's error
+    stops growing at the end of a turn (true path between forecast and
+    envelope). Direction and alarm are right; the spread is pessimistic.
+
+## 5. Faults and experiments
+
+- **Families:** IMU (bias 0.03 / 0.08 rad/s, scale 1.8, stuck) and
+  traffic-light perception (oscillate, unknown, blackout, confidence ramp,
+  fixed confidence 0.3/0.5/0.7). "Camera fault" here can only mean
+  traffic-light perception (object detection is LiDAR-only).
+- **Consequences so far:** 4 real road departures in 38 fault trials, all
+  IMU, goal_007/012. IMU consequences keep growing past 120 s (EKF
+  corruption doesn't self-heal).
+- **Every traffic-light fault mode is fail-safe by Autoware's design**
+  (unknown / blackout / low confidence → stop): 0/30 consequences. A red
+  reported as green has never been injected.
+- **TL severity sweep** (fixed severities, matched nominal controls,
+  2026-10-03/04): collected and analysed, results in
+  `experiments/analysis/tl_severity_sweep/`; goal_026 vs ramp-pilot check
+  still open. Severity sweeps use fixed levels: the ramp confounds severity
+  with time-in-zone.
+- **LiDAR screen** (2026-11-29, goal_007, 1 trial per cell, 26 faults +
+  relay control; `experiments/analysis/lidar_screen/screen.md`). The relay
+  is transparent, and 26/26 faults were delivered.
+  - Scored against nominal over the same route arc: 3 consequential, 8
+    manifested, 13 injected, 2 uninformative. Every trial reached its goal
+    with no MRM.
+  - **Consequential:** extrinsic yaw 5 deg as a step (all sensors, or top
+    only): departure at 3.4 / 3.9 s, margin -0.35 / -0.38 m. Lateral shift
+    1.0 m: margin -0.75 m once the car pulled away.
+  - **Silent:** yaw 2 deg and the 1 m shift keep NVTL at 2.99 (nominal
+    3.1); only yaw 5 deg drops it to 2.0.
+  - **Yaw is partly absorbed:** NDT holds the full offset (-5.0 deg), yet
+    the EKF settles at -0.9 to -1.5 deg, from -0.3 deg at 2 deg. The EKF's
+    yaw-bias state is enabled (`enable_yaw_bias_estimation: true`): heading
+    versus direction of travel. The 5 deg ramp did not depart (dev 0.68 m);
+    the step did, within the bias filter's transient.
+  - **Translation is not absorbed:** a constant shift is kinematically
+    consistent, so the car drives the offset (1.1 m dev at 1.0 m; 0.37 m at
+    0.3 m).
+  - **Degraded clouds are absorbed:** decimation to 1 %, noise sigma 0.5 m,
+    range 15 m, sector loss, top dropout and 50 ms delay. All sit at nominal
+    path deviation.
+  - **Range 8 m:** NDT published nothing for the whole 60 s. The car
+    dead-reckoned 0.2 m off, stopped by itself after 19 s with no MRM, and
+    went on when the fault ended.
+  - **Delay:** 200 ms on all sensors gives 2.3 deg EKF heading error and
+    margin 0.07 m (nominal 0.25). 50 ms on the top sensor alone is a top
+    dropout instead: the concatenator rejects the late cloud.
+  - **After-effect (goal_012 gated smoke, yaw 2 deg, 1 trial):** when the fault
+    ended, NDT snapped back, but the EKF yaw-bias state flipped the heading
+    error to +0.9 to +1.1 deg. Parked, it cannot re-converge. At the s~998
+    light, traffic-light recognition then read UNKNOWN 97-100 % of the time
+    for 90 s (nominal: red, then green), and the car never moved again
+    (`stuck`, no MRM). The heading-offset -> TL-ROI mechanism is a hypothesis:
+    at the s~890 light the same +1.1 deg still read red/green, and the TL ROI
+    topic is not recorded. Watch the goal_012 replication for it.
+  - **Confound:** the time-based onset put 11/26 fault starts at a red light
+    with the car parked, so the replication uses a moving onset gate
+    (runbook step 5).
+  - The IMU-sweep absolute manifest thresholds (0.34 deg / 0.06 m) label the
+    no-fault control "manifested" on these 500 m windows, so LiDAR tiers use
+    nominal-over-the-same-arc + 0.1 m / 0.5 deg (post hoc).
+- **Injection hazards:** a wrong topic name once made a whole TL campaign a
+  silent no-op — verify with `compare_fault_vs_nominal.py`; zone files must be
+  regenerated when goals change.
+
+- **Framework vs Autoware, offline** (2026-11-29, `framework_offline_eval.py`;
+  `experiments/analysis/framework_eval/eval.md`). The chain is detect →
+  attribute and size → predict → choose a response:
+  - Detect and size by consistency between independent sources: the NDT heading
+    change against the gyro integral, NDT sideways motion, and NDT heading against
+    its own direction of travel.
+  - Predict with the surrogate (Autoware's EKF incl. the yaw-bias state, MPC,
+    NDT lock) driven by the ESTIMATED fault.
+  - Choose the least disruptive of monitor / correct / stop that is predicted
+    safe, then score that choice against the TRUE fault in the surrogate.
+  - **IMU (31 trials, 18 consequential):**
+    - All 31 detected; median 1.2 s after onset, with a median lead of 10 s
+      (min 3.4 s) before the consequence.
+    - Sizing: bias within 1 %, scale x1.81 for x1.8, stuck identified in 9/10.
+    - Autoware's first error-level monitor came at a median 19.8 s; it raised an
+      MRM before 1 of the 18 consequences.
+    - Predicted consequential yes/no matched 27/30 trials. Responses prevented
+      14/17 consequences and caused none; the misses are misattributions
+      (scale on goal_012 ×2, a stuck gyro on a straight read as a bias).
+  - **LiDAR (27 screen trials):**
+    - Pose faults sized within 0.06° / 0.01 m; the 5° and 1 m predictions within
+      0.1–0.4 s of the real departure.
+    - 2/3 consequences prevented. Top-only 5° was missed: NDT went silent for
+      1.2 s at onset, so the decision (2.3 s) came too late, though a stop would
+      have worked.
+    - Degraded-cloud faults are detected or not, but always predicted
+      harmless, so the framework only monitors.
+    - NDT dropout / range 8 m give no residual: a reference-availability channel
+      is still missing.
+  - **Caveats:**
+    - Counterfactuals use the surrogate as the plant, and only rows where it
+      reproduces the trial count (IMU 30/31, LiDAR pose 8/9).
+    - Corrections are idealised: gyro → NDT-derived yaw rate; NDT minus the
+      estimated offset.
+    - The speed profile is the recorded one.
+    - The detection thresholds come from the max over 6 nominal trials; 0/58
+      false alarms in the 60 s before each onset.
+  - **Frozen version** (2026-11-30, commit 8ccdd11, `docs/framework_eval_freeze.md`).
+    - Changes:
+      - stuck = the raw gyro frozen over the last 1 s;
+      - a scale fit needs k > 0, corr(gyro, NDT rate) > 0.5 and an identifiable
+        yaw rate (under a bias the closed loop makes the yaw rate anti-correlated
+        with the residual; a noisy NDT pulls the fit to k ≈ 0.1);
+      - unconfirmed alarms → monitor only;
+      - new reference-lost channel (NDT silent > 0.5 s while moving).
+    - Floors frozen to a file, plus a held-out manifest.
+    - Dev results:
+
+      | | IMU | LiDAR |
+      |---|---|---|
+      | Prediction matches the trial | 30/30 | 10/10 |
+      | Consequences prevented | 17/17 | 3/3 |
+      | Caused | 0 | 0 |
+      | Acted on a harmless trial | 0 | 1 (a real 0.3 m offset corrected) |
+
+  - **Held-out LiDAR replication** (29 fault trials with a moving onset at
+    6+ m/s, plus 6 relay-nominal controls; `eval_heldout.md`; scored once):
+    - **Detection generalises:** 29/29, median 0.04 s after onset. The controls,
+      0.36 h of fault-free drives never used for the floors, raised 0 alarms.
+      Autoware raised an MRM before 0 of the 13 consequences.
+    - **Prediction:** 23/26.
+    - **Prevention: 1/10.** At speed the consequence comes 2–3 s after onset (it
+      came at 33 s in the parked-onset screen), and the response acts at 1.3 s.
+      Correcting with the right estimate, or stopping at up to 6 m/s² from the
+      decision time, is still too late for a 1 m jump or a 5° step at 9–11 m/s
+      (`interaction.md`).
+    - **Misattribution:** on goal_007 the 1 m lateral jump at speed reads as a
+      5.5° NDT yaw step.
+    - Lesson: waiting 1.3 s for attribution costs more than the lead time at
+      speed. The response has to start at detection with something that needs no
+      attribution, such as holding NDT out of the EKF (dead reckoning), and refine
+      after. That is a design change, to be scored on new data.
+  - **Interaction-aware choice** (2026-11-30, `framework_interaction_eval.py`,
+    post-freeze exploratory):
+    - The world model (`scene_baselines` lane+IDM, ego-conditioned) predicts each
+      agent in the ego's corridor under the candidate ego futures (continue, or
+      stop at 1.5 / 2.5 / 4 / 6 m/s²). A stop is chosen at the gentlest
+      deceleration that is both consequence-safe (surrogate) and rear-safe
+      (predicted gap ≥ 2 m).
+    - Only 3 of 69 decision frames had a vehicle in the corridor, all behind and
+      none needing a stop, so **the world model changed no decision on the
+      recorded faults.**
+    - Predicted versus real min gap (n = 3): lane+IDM −1.6 m, Autoware's
+      prediction −4.0 m, CV −3.9 m. The last two predicted collisions that did
+      not happen.
+    - The IDM world model is collision-free by construction (−9 m/s² clip, no
+      reaction lag). Under a stop it puts the follower farther away. It needs
+      the measured NPC reaction lag (0.2 s) and a deceleration cap before it can
+      flag a rear-end risk.
+    - Showing the world model's value needs scenarios with an agent in the
+      corridor at the decision (the injected-scenario step).
+
+- **Evaluator v2: one model-selection test, hold-out at the alarm** (2026-12-03,
+  `docs/framework_eval_v2.md`):
+  - Held-out LiDAR prevention went from 1/10 to 8/10, with 0 caused.
+  - The right source is found in 29/29 trials, median 0.06 s after onset.
+  - A stop alone at the same time prevents only 4/10 (gate) or 2/10 (MRM ramp).
+  - This held-out result is semi-held-out: v1's failure on this set motivated v2. The IMU
+    sweep is the clean test.
+- **Autoware response interfaces** (2026-12-03, read-only source review; paths and lines
+  in the session report, summarised here):
+  - **Stop:**
+    - `/api/fail_safe/mrm_request/send` (DELEGATE) triggers MRM in both arms. The
+      emergency stop is −2.5 m/s² reached via a −1.5 m/s³ jerk ramp (1.7 s); the
+      comfortable stop is −1.0 m/s².
+    - The gate's external emergency gives an immediate −2.4 m/s² in ≤ 0.1 s, unfiltered.
+    - `set_stop` / `set_pause` give −1.5 m/s².
+    - A VelocityLimit on `/planning/scenario_planning/max_velocity_default` gives a
+      jerk-limited slow-down.
+    - Stops harder than 5 m/s² need a changed parameter: the gate filter caps |a| at 5,
+      the planner at 2.5.
+  - **The twin's stop is optimistic.** A step to −2.5 m/s² sheds 4.2 m/s in the first
+    1.67 s, against 2.1 m/s for the real MRM ramp (stopping distance from 10 m/s: 20 m
+    versus 28 m). Model the jerk ramp before any live comparison.
+  - **Correct:**
+    - Gyro substitution: in the existing IMU relay.
+    - NDT offset subtraction: an NDT-pose relay inserted at launch, because the EKF
+      gate passes steady offsets.
+    - `/initialpose3d` re-seeds the EKF.
+  - **Hold out:**
+    - NDT: `/localization/pose_estimator/trigger_node` false makes the EKF
+      dead-reckon. In Arm B the pose-timeout ERROR then raises Autoware's own MRM
+      about 2 s later; in Arm A nothing happens.
+    - Dropping the gyro needs the relay.
+  - **The planner ignores localization uncertainty.**
+    - Boundary-departure prevention calls its covariance margin with scale 0.
+    - The lane-departure checker only reports.
+    - In Arm A, localization, planning and lane departure are outside the
+      autonomous-mode MRM set. In Arm B too, every monitor measures the believed
+      pose.
+    - This is why monitors fired with no MRM in the fault trials.
+- **Fault-model review checks (2026-12-04, details `docs/fault_model_review_2026-12-04.md`).**
+  - **Twin horizon:** keep 60 s. Violations reach 39.5 s after the decision (slow drift
+    under monitor). With H = 10 s prevention drops from 27/30 to 17/30.
+  - **Kinematic witnesses degrade in turns, even below 0.9 m/s^2.**
+    - K: bicycle-model yaw rate over-predicts by 0.75 deg/s per m/s^2.
+    - Y: AWSIM's rear axle slips by -0.96 deg per m/s^2.
+    - A slip-aware K, (A + B v^2) w, fitted on nominal and tested on relay-nominal, halves
+      sigma_K (0.210 to 0.111 deg).
+  - **Per-sensor error model (`explain_v3s.py`, prototype) vs v2's six named models.**
+    On 871 open-loop injections of unmodelled faults:
+    - right side 94 % vs 84 %;
+    - wrong side 42 vs 105;
+    - the 10 s-ahead band covers truth 98 % vs 26 %;
+    - steering faults are now detected and isolated (v2: never detected).
+
+    On the real trials it is equal or better (31/31, 13/15, 29/29) with the same IMU
+    decision time.
+  - **In the twin (2026-12-05, `framework_eval_v3.py`, section 4 of the review doc).** Same
+    trials, v2's response rules. Prevented 16/17, 2/3, 7/10 (v2 16/17, 3/3, 8/10), 0 caused.
+    Both losses are one borderline fault (5 deg LiDAR yaw, goal_007): a 6 cm lateral term in
+    the estimate flips the twin's verdict, so the response needs parameter uncertainty, not
+    only model uncertainty. Harmless trials: 1 stop, 21 kept corrections, 22 released of 44
+    (v2: 0 / 2 / 42); the stop comes from the futures band, which otherwise changes nothing.
+    Needed a gyro gain bound (gain 0-2), level-only models at the early check, and a tracked
+    NDT correction. Development evidence; the per-sensor model's advantage (unmodelled
+    faults) needs closed-loop recordings of them.
+  - **Identified twin (2026-12-05, `twin_v3.py`, `twin_fidelity_v3.py`,
+    `analysis/twin_fidelity_v3/report.md`).** The frozen twin's car was the MPC's own model:
+    a kinematic bicycle with 0.24 s delay plus 0.27 s steering lag. AWSIM's car, identified on
+    the 6 nominal drives and tested on the 7 relay-nominal drives:
+    - understeer r = v tan δ / L / (1 + A + B v²), A 0.0173, B 0.00191;
+    - rear-axle sideslip −0.91° per m/s²;
+    - steering follows the gate's command within 0.02 s delay plus 0.03 s lag (0.02° rms, vs
+      0.55° for the MPC's model).
+
+    Understeer alone made fidelity worse: 61/71 consequences matched, vs 66/71 for the frozen
+    twin. The reference path was the nominal driven path, which already runs ~0.1 m wide in
+    curves (up to 0.5 m), so the understeer was counted twice. With the MPC tracking
+    Autoware's recorded planned trajectory (`identified_planned`):
+    - fidelity 67/71, the same 4 misses as every variant;
+    - steering error in turns 1.08° → 0.60° rms on the held-out fault-free drives, signed bias
+      −0.57° → −0.07°;
+    - path offset 4.4 → 5.9 cm rms.
+
+    The twin with the kinematic plant reproduces the frozen one bit for bit. A numba MPC is
+    3.6× faster (max difference 2e-18), about 1.5 s per 75 s rollout.
+  - **v3 on the identified twin (twin-scored, same trials).** Prevented: dev IMU 16/17, dev
+    LiDAR 3/3, held-out LiDAR 9/10 (old twin 16/17, 2/3, 7/10; v2 on the old twin 16/17, 3/3,
+    8/10). 0 caused, 0 stops on harmless trials. The 5° goal_007 loss that motivated
+    "parameter uncertainty" is prevented: the old plant flipped the verdict, not the estimate.
+    Duplicate hook definitions in framework_eval_v3.py (the version without the `te_` fix
+    won) were removed; a rerun of the 27 dev LiDAR trials is identical.
+  - **Live information (`--live-info`).** The predictions use only what a live supervisor has:
+    the EKF history for the start state and speed, a speed prior by route position, and
+    rollouts started from the alarm. Results: 17/17, 1/3, 9/10. Held-out is unchanged; one IMU
+    trial is gained. Two borderline dev trials are lost (5° LiDAR yaw, goal_007): real exit at a
+    0.75 m peak, twin 0.72 m, so a few centimetres of start state decide them. Being tested: a
+    prediction guard band of the twin's own error (0.08 m, the median peak-deviation error in
+    `twin_fidelity_v3`), `--guard 0.08`.
+  - **Live supervisor (`supervisor_core.py`, `live_supervisor.py`, `response_relay.py`,
+    `docs/live_run_plan.md`).**
+    - Bag-replay tests over ROS: the relay is bit-exact in pass-through, the substitute and the
+      NDT correction are exact, and the wiring guard fires without consumers. The node reproduces
+      the offline decision on an imu_bias_008 bag.
+    - Decision latency: about 2.5 s with 6 workers (1.5 s per rollout, monitor stage then correct
+      stage).
+    - The shadow replay found a live-only bug. The core waited on the slowest stream, so NDT
+      losing lock froze it before deciding (imu_stuck). Now a stream silent for more than 0.5 s
+      no longer holds the clock, and the settling reference becomes NDT's last stamp, as offline.
+  - **Guard band and v2 on the identified twin (2026-12-06 runs).**
+    - Guard 0.08 m, recorded information: 29/30 vs 28/30 without it; adds 1 harmless stop on
+      dev and 1 on held-out.
+    - Guard 0.08 m, live information: 29/30 vs 27/30; adds stops on 1 of 8 dev and 3 of 16
+      held-out harmless trials.
+    - Not adopted as the default (guard 0); kept as a sensitivity result.
+    - v2 re-scored on the same identified twin: IMU 16/17, held-out LiDAR 10/10 (v3 9/10). So on
+      the identified twin, v3's advantage over v2 is not in the prevented count. v3's case rests
+      on the per-sensor model: it covers faults outside v2's six, adds the steering witness and
+      gives one model for the twin and the relay.
+  - **Full shadow replay with the NDT-lock fix (2026-12-05, `analysis/live_shadow/identified_planned_all.md`).**
+    - Prevented 26/29 at offline timing, but 18/29 at live timing (decision + rollout compute).
+      0 caused either way.
+    - False alarms: 2/87 before onset; 0/13 fault-free drives with any alarm.
+    - Compute latency with 6 workers: median 3.5 s, max 5.7 s.
+    - All 8 trials lost at live timing are LiDAR mounting faults (lateral 1 m, yaw 5°) where
+      Autoware leaves the road 2.0–4.0 s after onset. Offline timing acts at onset + 0.8 s; live
+      timing acts at about onset + 4.5 s.
+  - **Where the time goes (2026-12-07, `latency_profile.py`).** Per 0.1 s evidence step: 20
+    models (5 gyro, 3 + 3 + 1 NDT, 3 steering, 5 splines) plus none, about 30 τ candidates each,
+    so about 455 least-squares fits per step.
+    - The per-τ loop took 113 ms per step (max 208 ms): slower than real time.
+    - A decision took 14 rollouts (7 hypotheses × monitor + correct) at 0.56–0.85 s each on an
+      idle core, and about 1.4 s under load.
+    - The side is decided at the alarm step in most trials; settling takes 0.5 s on the LiDAR
+      steps. Evidence time is not the bottleneck; rollouts are.
+  - **Speed-ups, results unchanged.**
+    - **Batched fit** (`explain_v3._fit_all_fast`): each model's τ grid is solved in one batched
+      SVD least squares, with the same minimum-norm solution and cutoff as `lstsq`. 5× faster
+      (13 ms per step). Identical side, change time, best model and plausible set on all 77
+      alarmed fault trials.
+      - It exposed an exact tie: at the alarm, a step and a ramp with one sample after τ are the
+        same column, so rounding picked the winner. Ties now go to the model listed first, the
+        simpler one.
+    - **Twin speed lookup:** interpolated once per rollout instead of every 5 ms step. Still bit
+      for bit with the frozen twin (selftest), and 22% faster per rollout.
+    - **Concurrent decision** (`supervisor_core._choose`): monitor and correct rollouts are queued
+      together, and the decision is taken at the first result that settles it; the rest are
+      cancelled. The replay computes the same schedule from per-rollout times
+      (`schedule_latency`).
+  - **Act first, verify after (NDT hold-out = correction, `--hold-correct`).** At the NDT side
+    decision, NDT comes back corrected by the estimate at that moment, re-fitted every 0.5 s.
+    Before, NDT was dropped until the twin decided. This mirrors the gyro side, where the
+    hold-out (the substitute) already is the correction. The twin then confirms, releases
+    (monitor) or stops.
+    - On the two lost lidar_extr_dy_all_10 goal_007 trials: drop departed at live timing; correct
+      gave ok at 0.19 m, and offline timing also improved from 0.26 to 0.19 m.
+    - **Full evaluation (2026-12-07, unified K, same code both ways).**
+      - **Offline, drop:** recorded information 16/17, 3/3, 9/10 (28/30); live information
+        17/17, 1/3, 9/10. Same as before the model unification.
+      - **Offline, correct:** recorded 16/17, 2/3, 9/10; live 17/17, 1/3, 9/10. 0 caused
+        either way, with the same harmless stops and corrections.
+      - **Shadow replay, all 87 fault trials, 6 workers, concurrent schedule:**
+
+        | NDT hold-out | prevented, live timing | prevented, offline timing | caused (of 38 harmless) |
+        |---|---|---|---|
+        | drop | 18/29 | 26/29 | 0 |
+        | correct | 26/29 | 26/29 | 0 |
+
+        - With correct-at-hold, live timing loses nothing to compute.
+        - Decision compute: median 3.0 s, max 4.3 s, under 6 parallel replays (3.5 / 5.7 s
+          with the staged schedule).
+        - False alarms unchanged: 2/87 before onset, 0/13 fault-free drives.
+      - **The remaining misses** (3 in the replay, the dev loss offline) are all the borderline
+        5° yaw goal_007 trials, released by "monitor". With correct-at-hold, monitor is close to
+        no response, which the twin predicts at a 0.71 m peak while the real car exits.
+        - With drop, monitor looked unsafe only through the drop-then-re-feed jump. So drop
+          "won" that trial partly by artefact.
+      - **Guard on release only (`--guard-release 0.08`, adopted as the default).** Releasing a
+        correction needs the twin's own error as margin; correct and stop are predicted without
+        it.
+        - Offline: recorded information 16/17, 3/3, 10/10 (29/30); live information 17/17, 2/3,
+          10/10 (29/30). 0 caused.
+        - Harmless trials: stops unchanged (0 recorded; 1 dev live, as before); kept corrections
+          up from 4 to 8 of 16 held-out (live information).
+        - Shadow replay: **28/29 prevented at live timing, equal to offline timing**, 0 caused of
+          38 harmless, 1 stop (lidar_range_all_08, harmless), monitor 15 / correct 54.
+        - Compared with the full guard (0.08 on every prediction): the same 29/30 offline,
+          without the 3 extra harmless stops.
+  - **Latency before / after (2026-12-07, `analysis/latency_profile/{before,after}.md`, 29 trials,
+    one process, idle machine).**
+    - Fit: mean 70 → 30 ms per call, including the long tracking refits.
+    - Per rollout: 1.3 s on fault trials (a fault-free rollout is 0.56 s).
+    - Decision with 6 workers: median 2.64 s (staged) vs 2.66 s (concurrent), max 5.1 → 4.0 s.
+      Concurrency only trims the tail.
+    - Budget (Autoware onset → consequence) against protection and decision times:
+
+      | fault | budget | protection starts | twin decision |
+      |---|---|---|---|
+      | lidar_extr_dy_all_10 | 2.2–2.8 s | 0.3–0.4 s | 2.7–4.1 s |
+      | lidar_extr_yaw_all_50 | 4.0 s | 0.6 s | 4.2 s |
+      | imu_stuck | 5.9 s | 2.8 s | 6.0 s |
+
+    - With the decision as the protective step, the fastest faults are lost. Act-first
+      protection is within budget on every consequential trial.
+  - **One vehicle model (revision notes 1 and 11, `vehicle_model_forms.py`, `analysis/vehicle_model/forms.md`).**
+    - The K witness now uses the twin's model and constants (`configs/twin_plant_v3.json`):
+      K = ∫ v tanδ / (L(1 + A + B v²)) dt − ∫ g dt. It replaces the separate subtraction
+      correction (A 0.0180, B 0.00193). The steering signature columns carry the same 1/D(v).
+    - σ_K: 0.210° → 0.109° on the 6 fit drives and 0.213° → 0.112° on the 7 held-out drives
+      (the old subtraction form gave 0.111°). The K alarm floor is 1.22°.
+    - Forms against AWSIM truth, held-out rms in turns (deg/s):
+
+      | form | rms in turns |
+      |---|---|
+      | kinematic | 0.480 |
+      | textbook 1 + B v² | 0.286 |
+      | slip-velocity 1 + C v | 0.262 |
+      | constant 1 + A | 0.259 |
+      | 1 + A + B v² | 0.258 |
+
+    - Sideslip prefers the textbook linear-tyre form β = s·a_lat over β ∝ r. So the slip-velocity
+      tyre hypothesis is not confirmed.
+    - Turn speeds span only 2.5–4.5 m/s, too narrow to separate v from v².
+    - AWSIM (Vehicle Physics Pro) exposes no cornering stiffness, so C_f and C_r cannot be taken
+      from parameters.
+    - Written model: the textbook understeer form, B = K_us / (g L), so K_us ≈ 3.0°/g from
+      B = 0.00191. A (1.7 %, constant) stays in code with a comment: AWSIM sets both front wheels
+      to the commanded angle (`AutowareVPPAdapter.SetWheelSteerAngleDirectly`), with no Ackermann
+      geometry.
+  - **Literature check of alternatives (independent research agent, `docs/references/fdi_alternatives/REPORT.md`).**
+    - Nothing obviously better: v3 is the textbook multi-hypothesis sliding-window GLR test
+      (Willsky & Jones 1976; Törnqvist et al. 2005).
+    - IMM, parity space, observers and Bayesian changepoint methods either reduce to it or
+      identify less.
+    - Two cheap improvements: a margin-based sequential stopping rule (MSPRT/Nikiforov), and
+      recursive sufficient statistics.
+    - Multiple faults: add pairwise hypotheses and report non-isolability.
+
+- **Step 2 (perception scenarios) infrastructure, built and checked offline** (2026-12-07; full
+  status in `docs/step2_perception_scenarios.md` §E). No AWSIM run yet.
+  - **Built:**
+    - scripted actors for H3 stalled car, H2 lead hard brake and H1 cut-in
+      (`hazard_scenarios.py`, `hazard_director.py`);
+    - scenario spots for all 26 goals;
+    - eight object-level faults on objects_filtered (`object_faults.py`,
+      `object_fault_injector.py`);
+    - a consequence labeller (`hazard_metrics.py`);
+    - 14 `s2_*` campaigns;
+    - runner guards that mark a trial invalid if the actor never spawned or was never tracked, or
+      an object fault never hit it.
+  - **Checks:**
+    - 19 unit tests;
+    - 10 fault tests on recorded PredictedObjects;
+    - a ROS integration test of both nodes on an isolated domain (4 cases, all pass);
+    - a dry run of every campaign on the recorded nominal drives (all spawn and reach the actor;
+      the ego is within 0.13 m of the actor's lane reference);
+    - a proxy check of the labeller on real nominal traffic: 34 vehicles, 0 collisions, 33
+      injected, front gaps ≥ 6.0 m.
+  - **AWSIM constraint found in its source:** every spawned NPC is destroyed after 30 s. The
+    stalled car is therefore spawned at ≤ 15 s time-to-arrival and re-spawned early while the ego
+    is still > 50 m away (a red light between spawn and spot broke it on goal_012). Blocked time
+    beyond ~30 s near the actor is censored.
+
+- **Risk loop core: risk-to-response, fault-free, offline** (2026-12-07).
+  - **What it is** (`experiments/lib/risk_loop.py`, `risk_loop_offline.py`, 13 tests in
+    `test_risk_loop.py`). Every 0.5 s it predicts the ego and the road users 8 s ahead for each
+    candidate response and picks the least disruptive one that keeps a footprint gap ≥ 0.3 m.
+    - **Ego "follow Autoware".** A ride along Autoware's own `/planning/trajectory`
+      (`extract_plans.py` → `analysis/plan_cache/`). The trajectory is ~35 m + 5 s × speed long,
+      so Autoware itself plans about 8 s ahead.
+    - **Responses.** What the existing levers can do, along Autoware's path: speed caps at
+      ≤ 1 m/s², a comfortable stop at 1 m/s², and the gate emergency at 2.4 m/s², each after
+      0.3 s latency.
+    - **Road users.** Autoware's own predictions (no separate scene model), plus plausible
+      variations:
+      - constant velocity;
+      - a lead braking at 3 or 6 m/s²;
+      - a follower that reacts to the ego after 1 s, at up to 4 m/s².
+    - **Terminal condition.** Every future ends with a can-still-stop tail at 1 m/s², so "cap now,
+      crash after the horizon" is not judged safe.
+  - **Fault-free driving, 78 nominal drives (3.5 h, 25 k cycles):**
+
+    | Plausible set | Follow predicted unsafe | Override episodes | per hour | Time overriding |
+    |---|---|---|---|---|
+    | Autoware's predictions only | 3.1 % of cycles | 5 | 1.4 | 0.1 % |
+    | + constant velocity | 3.7 % | 13 | 3.7 | 0.2 % |
+    | + constant velocity + reacting follower | 0.7 % | 7 | 2.0 | 0.1 % |
+    | + lead braking at 3 / 6 m/s² | 0.9 % | 17 / 14 | 4.8 / 4.0 | 0.3 % |
+
+  - **Fixes that brought it there.** The first version gave 20–38 episodes per hour, from:
+    - a follower that never reacted to an already-stopped ego;
+    - overriding when no response reduces the risk (now an override must make the scene safe, or
+      gain ≥ 0.5 m);
+    - the terminal tail dragging moving cars straight through curves (now only stopped cars and
+      same-direction leads);
+    - stale plans from the previous goal (now a plan must pass within 3 m of the ego).
+  - **Remaining 7 episodes** (Autoware's predictions + constant velocity + reacting follower):
+    - 2 at intersections while pulling away: Autoware's prediction has a crossing car, and the
+      loop escalated to an emergency stop. In AWSIM the NPCs yield to the ego, which the
+      prediction does not know.
+    - 2 one-cycle flickers from the constant-velocity variation alone, ending in an emergency stop.
+    - 2 brief waits (cap at 0 m/s) for a predicted crossing pedestrian or trailer at start-off.
+    - 1 follower artefact in the tail.
+
+    Next: make response severity proportional to how plausible the triggering variation is (an
+    emergency stop needs Autoware's own prediction, or persistence).
+  - **Ego prediction vs truth** (along-track error at 2 / 4 / 8 s, p90 1.4 / 4.7 / 13.4 m;
+    cross-track p90 0.16 / 0.17 / 0.25 m). It is biased one way: the real ego ends up behind the
+    prediction (median −1.6 m at ≥ 5 m/s, −4.9 m at 0.5–5 m/s), because Autoware later adds stops
+    and slows for leads. That errs safe for obstacles ahead.
+  - **Trajectory override study:** `docs/autoware_trajectory_override.md`. A one-line launch patch
+    plus a relay lets a supervisor replace the trajectory with stock MPC/PID and AEB on our path.
+    The care points are speed blending at handback, the stale-message guard, and yielding to MRM.
+
+## 6. Superseded (don't revive without a new reason)
+
+| Idea | Why dropped |
+|---|---|
+| Active control "RISE" as the contribution | Control/handling, not safety evidence; Layer 3 scope still open |
+| Closed-set fault classification, "belief divergence" | Needs fault data per class, says nothing about novel failures |
+| SPRT evidence signal | Saturated on nominal by the TL-discrepancy branch |
+| Jointly trained NLL / Student-t heads | Never calibrated; conformal replaced them |
+| bbox_v1 graph, first-route-message rule | §2 |
+| Static lane margin (v1 Layer 2) | Failed the realized-nominal test |
+| Residual-scaling and trust-region couplings, physics trim | §4 |

@@ -21,7 +21,7 @@ Key improvements over the T-ITS paper's GraphAttentionLSTM:
 Total parameters: ~1.2M  (vs ~9M original)
 
 Distribution family and decoder redesigned 2026-08-06 (see
-docs/research_notes/trust_and_signal_behavior_2026-08-06.md for the
+docs/archive/research_notes/trust_and_signal_behavior_2026-08-06.md for the
 findings that drove this, and CLAUDE.md's "Direction reframe" for the
 priority ordering that put this ahead of resuming SPRT/detection work):
 
@@ -101,6 +101,12 @@ HORIZON_EMBED_DIM = 16
 
 # ── Graph Encoder ──────────────────────────────────────────────────────────
 
+def _rotate(v: torch.Tensor, ang: torch.Tensor) -> torch.Tensor:
+    """Rotate (B, T, 2) vectors by per-sample angle ang (B,)."""
+    c, s = torch.cos(ang)[:, None], torch.sin(ang)[:, None]
+    return torch.stack([c * v[..., 0] - s * v[..., 1], s * v[..., 0] + c * v[..., 1]], dim=-1)
+
+
 class _GCNLayer(nn.Module):
     """Single graph convolution: H' = A · H · W, followed by LayerNorm."""
 
@@ -111,7 +117,7 @@ class _GCNLayer(nn.Module):
         nn.init.xavier_uniform_(self.weight)
 
     def forward(self, h: torch.Tensor, adj: torch.Tensor) -> torch.Tensor:
-        # h: (N, in_dim)   adj: (N, N)
+        # h: (..., N, in_dim)   adj: (..., N, N) -- batched or single graph
         return self.norm(adj @ h @ self.weight)
 
 
@@ -122,7 +128,7 @@ class GraphEncoder(nn.Module):
     batch loop.
 
     Was a uniform mean-pool (fixed 2026-08-05 — see
-    docs/research_notes/ablation_study_2026.md §3): even with
+    docs/archive/research_notes/ablation_study_2026.md §3): even with
     GraphBuilder.build_graph()'s route-aware node selection (§2, also fixed
     2026-08-05) putting route nodes in the graph, a uniform mean over ~150
     nodes still gives each node the same 1/N weight regardless of relevance.
@@ -156,24 +162,23 @@ class GraphEncoder(nn.Module):
                        any caller that hasn't been updated to pass one).
         returns:       (B, d_g)
         """
-        B = node_features.size(0)
-        ctx_list = []
-        for i in range(B):
-            h = F.gelu(self.gc1(node_features[i], adj[i]))
-            h = self.dropout(h)
-            h = F.gelu(self.gc2(h, adj[i]))
-            h = self.dropout(h)                              # (N, d_g)
-            scores  = self.attn_score(h).squeeze(-1)          # (N,)
-            if mask is not None:
-                scores = scores.masked_fill(mask[i] < 0.5, float('-inf'))
-            weights = F.softmax(scores, dim=0)                # (N,)
-            # All-masked graphs (shouldn't happen -- every real graph has at
-            # least the lanelet the ego is on -- but guard the same way
-            # ObjectSetEncoder does for all-padding timesteps) give softmax
-            # over all -inf -> NaN; zero those out rather than propagating NaN.
-            weights = torch.nan_to_num(weights, nan=0.0)
-            ctx_list.append((h * weights.unsqueeze(-1)).sum(dim=0))  # weighted sum, (d_g,)
-        return torch.stack(ctx_list)          # (B, d_g)
+        # Batched over B (2026-10-05; was a Python loop of per-graph
+        # matmuls -- identical math, same parameters, so existing
+        # checkpoints load unchanged).
+        adj = adj.to(node_features.dtype)   # dataset ships uint8 0/1
+        h = F.gelu(self.gc1(node_features, adj))
+        h = self.dropout(h)
+        h = F.gelu(self.gc2(h, adj))
+        h = self.dropout(h)                                   # (B, N, d_g)
+        scores = self.attn_score(h).squeeze(-1)               # (B, N)
+        if mask is not None:
+            scores = scores.masked_fill(mask < 0.5, float('-inf'))
+        weights = F.softmax(scores, dim=1)
+        # All-masked graphs (shouldn't happen -- every real graph has at
+        # least the lanelet the ego is on) give softmax over all -inf -> NaN;
+        # zero those out rather than propagating NaN.
+        weights = torch.nan_to_num(weights, nan=0.0)
+        return (h * weights.unsqueeze(-1)).sum(dim=1)         # (B, d_g)
 
 
 # ── Object set encoder ──────────────────────────────────────────────────────
@@ -184,7 +189,7 @@ class ObjectSetEncoder(nn.Module):
     (added 2026-08-02, replacing the old object_distance/closest_object_velocity
     scalars). Those scalars collapsed every tracked object to a single
     "nearest object" heuristic BEFORE the model ever saw the data — exactly
-    the entity-collapse pattern docs/stgat_pipeline_plan.md's Stage 0 warns
+    the entity-collapse pattern docs/archive/stgat_pipeline_plan.md's Stage 0 warns
     against (already found and fixed once for traffic lights, §1.11). Here,
     each object keeps its own feature vector; a masked ATTENTION-weighted
     pool over a per-object embedding (DeepSets-style) lets the pooling
@@ -192,7 +197,7 @@ class ObjectSetEncoder(nn.Module):
     slots (fewer than K objects tracked) contribute nothing.
 
     Was a masked mean-pool (fixed 2026-08-05 — see
-    docs/research_notes/ablation_study_2026.md §3, same underlying pattern
+    docs/archive/research_notes/ablation_study_2026.md §3, same underlying pattern
     as GraphEncoder's node-pooling fix): a stationary parked car far from
     the route used to count exactly the same as a pedestrian about to
     cross. A learned per-object attention score (masked to -inf on padding
@@ -201,7 +206,7 @@ class ObjectSetEncoder(nn.Module):
 
     Objects are inherently per-timestep (they move within a window,
     independent of whatever cadence the map-node graph uses — see
-    docs/theoretical_framework.md §4's discussion of graph cadence), so this
+    docs/archive/theoretical_framework.md §4's discussion of graph cadence), so this
     runs once per timestep, not once per window like GraphEncoder.
     """
 
@@ -283,7 +288,7 @@ class STGAT(nn.Module):
             Perception's reported color, most-restrictive element
             (redesigned 2026-08-05, replacing the old collapsed
             traffic_light_state head — see config.py's FEATURE_SIZES doc /
-            docs/research_notes/ablation_study_2026.md). Not a deterministic
+            docs/archive/research_notes/ablation_study_2026.md). Not a deterministic
             sigmoid, so the predicted scale can itself widen under a
             camera/TL fault; the dof term lets this specific head (measured
             excess kurtosis 44-116 under the old Gaussian assumption — by
@@ -308,7 +313,7 @@ class STGAT(nn.Module):
 
     No output head for objects_set/objects_mask (added 2026-08-02) — input-
     only context via ObjectSetEncoder. Objects don't have a hard map-grounded
-    prior the way traffic lights do (docs/theoretical_framework.md §3.1), so
+    prior the way traffic lights do (docs/archive/theoretical_framework.md §3.1), so
     there's no negative-evidence argument for scoring a prediction against
     them, only for conditioning on them. Also no head for object_distance/
     closest_object_velocity — removed 2026-08-02, replaced by the object set.
@@ -325,7 +330,7 @@ class STGAT(nn.Module):
 
         # distribution: 'student_t' (default, unchanged from 2026-08-06) or
         # 'gaussian' (added 2026-08-07 for STGATEnsemble -- see ensemble.py
-        # and docs/research_notes/model_redesign_literature_2026-08-07.md).
+        # and docs/archive/research_notes/model_redesign_literature_2026-08-07.md).
         # Gaussian mode drops the dof parameter entirely (mean+var per head,
         # the pre-2026-08-06 schema) -- deliberate reversion for ensemble
         # members specifically: Lakshminarayanan et al.'s aleatoric/epistemic
@@ -358,6 +363,17 @@ class STGAT(nn.Module):
         F_total = sum(config['feature_sizes'].values()) + d_obj
 
         self.feature_keys = list(config['feature_sizes'].keys())
+        # ego_v2 graph schema (config.py's GRAPH_FRAME note, 2026-10-04): the
+        # map arrives already in the ego's own frame (x forward, y left);
+        # position history is rotated into that same frame here, and the
+        # position forecast is rotated back to map axes in forward(), so
+        # position_mean means exactly what it always has downstream.
+        self.ego_frame = bool(config.get('ego_frame', False))
+        # ego_v3 (2026-10-05): explicit route-ahead polyline -- see config.py.
+        n_route = int(config.get('route_ahead_points', 0))
+        self.route_encoder = nn.Sequential(
+            nn.Linear(2 * n_route + 1, d_m), nn.GELU(), nn.Linear(d_m, d_m), nn.LayerNorm(d_m),
+        ) if n_route > 0 else None
 
         # ── Object set branch ────────────────────────────────────────────────
         self.object_encoder = ObjectSetEncoder(
@@ -431,6 +447,12 @@ class STGAT(nn.Module):
         _head_keys = ('position', 'velocity', 'steering', 'acceleration',
                       'traffic_light_color', 'traffic_light_confidence',
                       'traffic_light_discrepancy')
+        # ego_v4: consistency head -- predicts the cross-source gaps
+        # (docs/architecture.md, Layer 1); its residual is the calibrated
+        # how-much / which-way evidence.
+        self.has_consistency = 'consistency' in config['feature_sizes']
+        if self.has_consistency:
+            _head_keys = _head_keys + ('consistency',)
         self.horizon_embed = nn.ModuleDict({
             k: nn.Embedding(self.T_out, d_pos) for k in _head_keys
         })
@@ -449,6 +471,9 @@ class STGAT(nn.Module):
         self.head_tl_color       = _StepConditionedHead(d_h, d_pos, _w2(1))
         self.head_tl_confidence  = _StepConditionedHead(d_h, d_pos, _w2(1))
         self.head_tl_discrepancy = _StepConditionedHead(d_h, d_pos, 1)
+        if self.has_consistency:
+            self.n_consistency = config['feature_sizes']['consistency']
+            self.head_consistency = _StepConditionedHead(d_h, d_pos, _w2(self.n_consistency))
 
         self._init_weights()
 
@@ -480,6 +505,8 @@ class STGAT(nn.Module):
         B = node_features.size(0)
 
         # ── 1. Ensure all features are (B, T, dim) ──────────────────────────
+        if self.ego_frame:
+            x = dict(x, position=_rotate(x['position'], -x['yaw'][:, -1, 0]))
         parts = []
         for key in self.feature_keys:
             t = x[key]
@@ -507,6 +534,9 @@ class STGAT(nn.Module):
         graph_ctx  = self.graph_encoder(node_features, adj_matrix, node_mask)  # (B, d_g)
         graph_ctx  = self.graph_proj(graph_ctx)                      # (B, d_m)
         seq = seq + graph_ctx.unsqueeze(1)                           # broadcast over T
+        if self.route_encoder is not None:
+            route_in = torch.cat([graph['route_ahead'].flatten(1), graph['route_valid']], dim=-1)
+            seq = seq + self.route_encoder(route_in).unsqueeze(1)
 
         # ── 5. Self-attention over the 30-step window ────────────────────────
         seq = self.attn_block(seq)         # (B, T, d_m)
@@ -564,12 +594,20 @@ class STGAT(nn.Module):
                 return {f'{key}_mean': mean, f'{key}_scale': scale, f'{key}_dof': dof}
 
         out = {}
+        if self.ego_frame:
+            # Mean rotated back to map axes. The (unused, NLL-arc) scale
+            # stays per-axis in the ego frame -- conformal calibration only
+            # consumes the mean.
+            yaw = x['yaw'][:, -1, 0]
+            pos = torch.cat([_rotate(pos[..., :2], yaw), pos[..., 2:]], dim=-1)
         out.update(_split(pos,      'position',                  2))
         out.update(_split(vel,      'velocity',                  2))
         out.update(_split(steer,    'steering',                  1))
         out.update(_split(accel,    'acceleration',               1))
         out.update(_split(tl_color, 'traffic_light_color',       1))
         out.update(_split(tl_conf,  'traffic_light_confidence',  1))
+        if self.has_consistency:
+            out.update(_split(self.head_consistency(_h_cond('consistency')), 'consistency', self.n_consistency))
         out['traffic_light_discrepancy'] = torch.sigmoid(tl_disc)
         # Raw pre-sigmoid logit, also returned (added 2026-08-05) so
         # temperature scaling (Guo et al. 2017 — calibrated_prob =
@@ -585,7 +623,7 @@ class STGAT(nn.Module):
     def freeze_trunk(self, freeze: bool = True):
         """Freeze (or unfreeze) every shared trunk module (_TRUNK_MODULES),
         leaving each head's own MLP + horizon embedding trainable (added
-        2026-08-20 -- see docs/research_notes/, the 2026-08-19/20
+        2026-08-20 -- see docs/archive/research_notes/, the 2026-08-19/20
         checkpoint-selection-divergence investigation).
 
         Motivation: a data check on a completed Phase-2 run found

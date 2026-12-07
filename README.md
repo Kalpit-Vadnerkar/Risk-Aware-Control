@@ -8,7 +8,7 @@ the fault signature is perception failing to report what must be there), reports
 **calibrated confidence**, and measures **lead time** before the divergence degrades
 vehicle safety. Active risk-aware control (RISE — Residual-Informed Safety Envelopes,
 relaxing a velocity constraint using the residual signal) is now a deprioritized
-future-work chapter, not the claim under defense — see `docs/design_decisions.md` item 10
+future-work chapter, not the claim under defense — see `docs/archive/design_decisions.md` item 10
 for why scenario-based avoidance work is scoped out of the current priority queue.
 
 **Principal Investigator:** Kalpit Vadnerkar  
@@ -57,17 +57,20 @@ This repo assumes Autoware and AWSIM are installed in the **parent directory**
     ├── cleanup.sh
     ├── TODO.md                            ← task list (start here)
     ├── experiments/
-    │   ├── configs/                       ← goal positions, scenario YAMLs
-    │   ├── lib/                           ← PerceptionInterceptor, config, scenarios
-    │   ├── scripts/                       ← run_experiments.py, sweep runner, etc.
-    │   └── data/                          ← collected rosbags (gitignored)
+    │   ├── configs/                       ← campaigns.yaml, goals, zone files
+    │   ├── lib/                           ← config (what to record), fault injector, object relay
+    │   ├── scripts/                       ← run_experiments.py (runner) and analysis tools
+    │   └── data/                          ← collected trials (gitignored)
     ├── st_gat/                            ← ST-GAT model and inference pipeline
     │   ├── model/                         ← architecture, loss, dataset
     │   ├── pipeline/                      ← bag reader, sequence builder
     │   ├── checkpoints/                   ← trained model weights
     │   └── results/residuals/             ← per-run residual CSVs
     └── docs/
-        └── research_notes/               ← decision documentation
+        ├── architecture.md                ← current pipeline design
+        ├── findings.md                    ← what has been measured, with numbers
+        ├── experiment_plan.md             ← what to collect next
+        └── archive/                       ← historical notes (not maintained)
 ```
 
 ---
@@ -75,21 +78,19 @@ This repo assumes Autoware and AWSIM are installed in the **parent directory**
 ## Quick Start
 
 ```bash
-# Terminal 1: Launch AWSIM
-cd /home/kvadner/Desktop/Kalpit/Risk-Aware-Control
+# Terminal 1: AWSIM
 ./Run_AWSIM.sh
-
-# Terminal 2: Launch Autoware (headless for experiments)
+# Terminal 2: Autoware (headless)
 ./Run_Autoware_Headless.sh
-
-# Terminal 3: Collect data
-./collect.sh nom_v11
-./collect.sh obs_recovery
-./collect.sh obs_noescape
+# Terminal 3: collect
+./collect.sh --status             # progress, no ROS needed
+./collect.sh nominal              # next <=12 missing nominal trials
 ```
 
-See `TODO.md` for current task status and `docs/research_notes/advisor_meeting_jun2026.md`
-for the current research direction.
+Each run does at most 12 trials, then asks for an Autoware restart; re-run the
+same command and it continues with what is missing. Campaigns:
+`experiments/configs/campaigns.yaml`. What is recorded and why:
+`docs/data_inventory.md`.
 
 ---
 
@@ -105,19 +106,19 @@ The Autoware install at `/home/kvadner/Desktop/Dissertation/autoware/` has been 
 |------|--------|
 | `config/planning/scenario_planning/common/common.param.yaml` | `max_vel: 11.11` (was 4.17 m/s) |
 
-### 2. PerceptionInterceptor wiring
+### 2. Object relay wiring
 
 | File | Change |
 |------|--------|
 | `launch/components/tier4_planning_component.launch.xml` line 13 | `planning_input_objects_topic_name` → `objects_filtered` |
 
-**Why:** Planning must read from `/perception/object_recognition/objects_filtered` (the PerceptionInterceptor output), not the raw perception topic.
+**Why:** Planning reads `/perception/object_recognition/objects_filtered`, which `experiments/lib/object_relay.py` copies from the perception output (started by the runner). It is the hook for injecting a perception fault.
 
 ### 3. MRM deadlock fixes — diagnostic gate for autonomous mode
 
 This is the largest change. The default Autoware diagnostic chain triggers MRM (Minimum Risk Maneuver) on many conditions that are normal during AWSIM experiments — routing resets between trials, TF briefly dropping during teleports, rosbag2_recorder momentarily registering twice, EKF twist updates lagging through the Python IMU relay. Each of these caused MRM_SUCCEEDED deadlocks that permanently wedged the vehicle.
 
-**This configuration is "Arm A" (safety features disabled) in the current two-arm fault-injection design — see `TODO.md` and `docs/theoretical_framework.md` §4.** There is no "Arm B" (stock/full diagnostic gate, used as a ground-truth oracle for lead-time measurement) configuration yet; that's an open gap, not just a documentation one.
+**This configuration is "Arm A" (safety features disabled) in the current two-arm fault-injection design — see `TODO.md` and `docs/archive/theoretical_framework.md` §4.** There is no "Arm B" (stock/full diagnostic gate, used as a ground-truth oracle for lead-time measurement) configuration yet; that's an open gap, not just a documentation one.
 
 **All paths below are relative to** `config/system/diagnostics/` (inside `autoware_launch`).
 
@@ -185,7 +186,9 @@ After a stuck trial (vehicle stopped for 200s timeout), the behavior_path_planne
 
 ### 5. Autoware restart cadence
 
-After approximately 18–36 experiments (one or two full campaigns), the behavior_path_planner accumulates internal state that prevents trajectory generation on subsequent route sets. **Restart Autoware between campaigns** to avoid this. `experiments/scripts/run_nominal_batches.sh` handles this automatically (batches goals 3 at a time with an Autoware restart between each).
+After approximately 18–36 experiments (one or two full campaigns), the behavior_path_planner accumulates internal state that prevents trajectory generation on subsequent route sets. **Restart Autoware between runs**: `collect.sh` stops after `--max-trials` (default 12) and tells you to restart.
+
+Some launches come up with the MRM state flapping (NORMAL → MRM_OPERATING for ~0.1 s every 2–4 s, parked or driving; 2 of 7 nominal launches on 2026-11-22, 33–108 triggers per trial instead of 0–3). Driving is unaffected but every MRM measure is meaningless, so before each trial the runner watches the MRM state for 20 s while parked and stops with "restart Autoware" if it sees more than one trigger. `result.json` also records `pre_drive_mrm_triggers` (engage phase, before any fault can arm; >1 means a flapping launch). Cause (2026-11-22): the 1 Hz `/adapi/mrm_request/delegate` diag unit, the only input to the stop mode and part of the autonomous gate, went stale under the default 1.0 s timeout; every trigger was phase-locked to a 1 s grid. Arm A now sets `timeout: 3.0` on it (as upstream `autoware-carla.yaml` does); Arm B is left stock. Nominal was collected before this change; imu_bias_003 onward after it.
 
 ### 6. Trajectory topic renamed upstream (found 2026-07-21, RTX A6000 machine)
 
@@ -278,54 +281,103 @@ picked up the new values after restart.
   velocity-smoother tuning work to reduce further, treated as future work rather than
   a blocker — data collection works fine as-is (goal reached, 100% MRM recovery).
 
+### 9. LiDAR fault relay input (added 2026-11-28)
+
+`common_awsim_labs_sensor_launch/launch/velodyne_node_container.launch.py`
+(`crop_box_filter_self` remap): `("input", "pointcloud_raw_ex")` became
+`("input", os.environ.get("RAC_LIDAR_INPUT_TOPIC", "pointcloud_raw_ex"))`
+(+ `import os`). Unset (the default) = unchanged. `./Run_Autoware_Headless.sh
+--lidar-relay` sets it to `pointcloud_raw_ex_faulted`, so the LiDAR chain
+reads `experiments/lib/lidar_fault_injector.py`. The runner starts that relay
+whenever Autoware is in this mode. See `docs/lab_runbook_lidar_sweep.md`.
+
+### 10. pose_instability_detector respawn (added 2026-11-29)
+
+`autoware_pose_instability_detector`'s `launch/pose_instability_detector.launch.xml`
+(`src/universe/autoware_universe/localization/...`, symlinked into `install/`):
+`respawn="true" respawn_delay="2.0"` on the `<node>`.
+
+**Why:**
+- The node aborts with `cannot store a negative time point in rclcpp::Time`.
+  This happened in 7 of the 15 Autoware sessions of 2026-11-21/22, 7–20 min
+  into the session, in both checked cases during the reset between trials
+  (`~/.ros/log/*/launch.log`: `process has died ... exit code -6`).
+- It was never restarted, so `localization: pose_instability_detector` is
+  missing from every bag after the crash. It is present in only 9 of the 30
+  goal_007/012 bags of 2026-11-21/22: the 6 bias_003 trials, scale/012/t3 and
+  2 of 6 nominal trials.
+- In the sessions without a crash it publishes normally at 2 Hz.
+- The launch is unconditional; no param disables it. The crash itself
+  (`clip_out_necessary_twist` / `dead_reckon` timing) is not fixed; respawn
+  only bounds the gap to about 2 s.
+
+**Requires an Autoware restart.** Check: `ros2 node list | grep pose_instability_detector`.
+Its liveness is also visible in the bag as
+`/localization/pose_twist_fusion_filter/pose_instability_detector/debug/diff_pose`.
+
 ---
 
+
+### 11. Live supervisor inputs (added 2026-12-05)
+
+Two launch files (both symlinked into `install/`, no rebuild) read an environment variable whose
+default is the topic used before, so every other campaign is unchanged:
+
+| File (under `autoware/src`) | Change |
+|------|--------|
+| `core/autoware_core/localization/autoware_gyro_odometer/launch/gyro_odometer.launch.xml` | `input_imu_topic` default `$(env RAC_IMU_INPUT_TOPIC /sensing/imu/imu_data_faulted)` |
+| `launcher/autoware_launch/tier4_universe_launch/tier4_localization_launch/launch/pose_twist_fusion_filter/pose_twist_fusion_filter.launch.xml` | `input_pose_with_cov_name` `$(env RAC_NDT_POSE_TOPIC /localization/pose_estimator/pose_with_covariance)` |
+
+`./Run_Autoware_Headless.sh --supervisor` sets both to the `_supervised` topics published by
+`experiments/lib/response_relay.py`, which the runner then starts for every campaign. See
+`docs/live_run_plan.md`; `experiments/scripts/live_preflight.py` checks the switches are present.
 ## Data Collection Campaigns
 
-**`obs_*` campaigns below are deprioritized as of 2026-07-24** — they support the
-scenario-based avoidance / control-track future work, not the current
-belief-divergence detection / calibration / lead-time claim. `nom_v11` and the
-fault campaigns (`tl_fault_*`, `imu_fault_*`) are the active priority — see
-`TODO.md`.
+Defined in `experiments/configs/campaigns.yaml` (name, goals, trials per
+goal, fault parameters, recording profile); `./collect.sh --status` shows
+progress. All runs at the map speed limit (11.11 m/s), Arm A unless stated.
 
-Goals: **007, 011, 021** — verified feasible on this machine (live route test 2026-06-27).
+| Campaign | Goals | Fault |
+|---|---|---|
+| `nominal` | all 26 | none |
+| `imu_bias_003`, `imu_bias_008` | 007, 012 | constant gyro bias 0.03 / 0.08 rad/s, periodic |
+| `imu_scale`, `imu_stuck` | 007, 012 | gyro x1.8 / frozen, during turns |
+| `tl_oscillate`, `tl_unknown`, `tl_blackout` | 007, 012, 026 | reported light alternates / UNKNOWN / none |
+| `tl_conf_030`, `_050`, `_070` | 007, 012, 026 | confidence x0.7 / x0.5 / x0.3 |
 
-**Direction change (2026-07-21):** all experiments now run at max possible velocity
-(map limit, 11.11 m/s) — no more per-speed calibration set. `nom_v5`/`nom_v7`/`nom_v10`
-are kept as working `collect.sh` commands (harmless to run) but are no longer part of
-the data collection plan; `NOMINAL_DATASETS` in `st_gat/pipeline/config.py` only
-includes `baseline_all` + `nom_v11`.
+Trial layout: `experiments/data/<campaign>/<goal>/t<N>_<timestamp>/`
+(`metadata.json` with the full campaign parameters and git commit,
+`result.json`, `metrics.json`, `fault_log.jsonl`, `recorder.log`, `rosbag/`
+in MCAP). Invalid trials are moved to `<campaign>/_invalid/`: no bag, the
+vehicle never started the route (`engage_failed`), a nominal trial that did
+not reach the goal, or a fault that never armed. A re-run slot gets the next
+unused `t<N>`.
 
-| Campaign | Command | What it tests |
-|----------|---------|---------------|
-| `nom_v11` | `./collect.sh nom_v11` | Nominal driving at max velocity (11.11 m/s) — the only calibration set needed |
-| `obs_stuck` | `./collect.sh obs_stuck` | Obstacle — Autoware stops (avoidance=manual) |
-| `obs_recovery` | `./collect.sh obs_recovery` | Obstacle — Autoware swerves (avoidance=auto) |
-| `obs_noescape` | `./collect.sh obs_noescape` | 30m obstacle in single-lane (LL 241) — unsolvable baseline |
-| `obs_singlelane` | `./collect.sh obs_singlelane` | 30m obstacle, no adjacent lane — Signal 1 validation |
-| `obs_tooclosetoreact` | `./collect.sh obs_tooclosetoreact` | 5–8m obstacle, multi-lane — Signal 2 (TTC) validation |
+After each batch (CLAUDE.md, "Before trusting newly-collected data"):
 
-Default: 6 trials × 3 goals. Override with `--trials N --goals GOALS`.
+```bash
+python3 experiments/scripts/analyse_experiments.py --campaign nominal          # JSON only
+python3 experiments/scripts/analyze_mrm_diagnostics.py --batch experiments/data/nominal
+python3 experiments/scripts/plot_routes.py --data-dir experiments/data/nominal # -> experiments/analysis/route_maps/nominal/
+```
+
+Model data (nominal only; ROS + venv sourced, `STGAT_GRAPH_FRAME` set):
+
+```bash
+python3 -m st_gat.pipeline.run_pipeline                 # extract new trials, rebuild train / cal split
+python3 experiments/scripts/manage_goal_split.py verify
+```
 
 ---
 
 ## Recorded Topics
 
-| Topic | Purpose |
-|-------|---------|
-| `/localization/kinematic_state` | Vehicle state estimation |
-| `/awsim/ground_truth/localization/kinematic_state` | Ground truth |
-| `/tf` | Vehicle pose in map frame |
-| `/perception/object_recognition/objects` | Detected objects (raw) |
-| `/perception/object_recognition/objects_filtered` | Objects after interceptor |
-| `/perception/traffic_light_recognition/traffic_signals` | Traffic light states |
-| `/planning/trajectory` | Planned trajectory |
-| `/planning/mission_planning/route` | Route geometry |
-| `/planning/scenario_planning/lane_driving/behavior_planning/path` | Behavior path |
-| `/control/command/control_cmd` | Control commands |
-| `/autoware/state` | System state machine |
-| `/system/fail_safe/mrm_state` | MRM (safety) state |
-| `/diagnostics` | System health |
+`experiments/lib/config.py` `RECORDING_PROFILES`; reasons per topic in
+`docs/data_inventory.md`. `base` (~1.7 GB per trial, mostly the merged LiDAR
+cloud) on every campaign; `lidar_raw` adds the three per-sensor raw clouds
+(~4.5 GB more) on `nominal` and future LiDAR-fault campaigns. Since 2026-11-29 `base` also carries the
+controller / EKF / AEB / diagnostic-graph topics needed to diagnose the IMU
+sweep (about +0.6–1.0 MB/s; list in `docs/data_inventory.md`).
 
 ---
 

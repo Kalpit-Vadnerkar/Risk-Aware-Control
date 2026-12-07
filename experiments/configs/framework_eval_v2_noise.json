@@ -1,0 +1,15 @@
+{
+ "C": 0.021072860908738205,
+ "K": 0.20974468257700146,
+ "Y": 0.022355063414156932,
+ "n_samples": 28200,
+ "trials": [
+  "nominal__goal_007__t1_20261121_221739",
+  "nominal__goal_007__t2_20261122_003749",
+  "nominal__goal_007__t3_20261122_023428",
+  "nominal__goal_012__t1_20261121_223832",
+  "nominal__goal_012__t2_20261122_011433",
+  "nominal__goal_012__t3_20261122_025809"
+ ],
+ "note": "rms of the offset-only residual, 3 s windows, fault-free drives, moving"
+}

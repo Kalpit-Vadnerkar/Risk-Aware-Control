@@ -3,11 +3,42 @@
 # Autoware Launch Script for AWSIM Labs (HEADLESS MODE)
 # This script launches Autoware WITHOUT RViz for automated experiments.
 #
-# Usage: ./Run_Autoware_Headless.sh
+# Usage: ./Run_Autoware_Headless.sh [--lidar-relay] [--supervisor]
 # Must be run after AWSIM is started.
+#
+#   --lidar-relay  LiDAR chain reads /sensing/lidar/*/pointcloud_raw_ex_faulted
+#                  (experiments/lib/lidar_fault_injector.py, which collect.sh
+#                  then starts for EVERY campaign). Needed for LiDAR-fault
+#                  campaigns. Without the relay running, Autoware has no LiDAR.
+#   --supervisor   gyro_odometer reads /sensing/imu/imu_data_supervised and the EKF reads
+#                  /localization/pose_estimator/pose_with_covariance_supervised, both published by
+#                  experiments/lib/response_relay.py (collect.sh starts it for campaigns with a
+#                  `supervisor:` block). Needed for ACTIVE live-supervisor campaigns only; shadow
+#                  mode and every other campaign use the normal launch. Without the relay running,
+#                  Autoware has no IMU and no NDT input. Launch-file switches (env defaults keep the
+#                  normal topics): autoware_gyro_odometer/launch/gyro_odometer.launch.xml and
+#                  tier4_localization_launch/.../pose_twist_fusion_filter.launch.xml.
 #
 # Environment variables:
 #   SET_INITIAL_POSE=true  - Force initial pose setting (default: false, not needed if AWSIM spawns correctly)
+
+LIDAR_RELAY=false
+SUPERVISOR=false
+for arg in "$@"; do
+    [[ "$arg" == "--lidar-relay" ]] && LIDAR_RELAY=true
+    [[ "$arg" == "--supervisor" ]] && SUPERVISOR=true
+done
+if [ "$SUPERVISOR" = "true" ]; then
+    export RAC_IMU_INPUT_TOPIC=/sensing/imu/imu_data_supervised
+    export RAC_NDT_POSE_TOPIC=/localization/pose_estimator/pose_with_covariance_supervised
+else
+    unset RAC_IMU_INPUT_TOPIC RAC_NDT_POSE_TOPIC
+fi
+if [ "$LIDAR_RELAY" = "true" ]; then
+    export RAC_LIDAR_INPUT_TOPIC=pointcloud_raw_ex_faulted
+else
+    unset RAC_LIDAR_INPUT_TOPIC
+fi
 
 # Colors for output
 GREEN='\033[0;32m'
@@ -94,6 +125,14 @@ echo -e "${BLUE}  Vehicle Model: ${VEHICLE_MODEL}${NC}"
 echo -e "${BLUE}  Sensor Model:  ${SENSOR_MODEL}${NC}"
 echo -e "${BLUE}  Map Path:      ${MAP_PATH}${NC}"
 echo -e "${BLUE}  RViz:          DISABLED${NC}"
+if [ "$LIDAR_RELAY" = "true" ]; then
+    echo -e "${YELLOW}  LiDAR input:   pointcloud_raw_ex_faulted (RELAY MODE: run collect.sh, which starts the relay)${NC}"
+else
+    echo -e "${BLUE}  LiDAR input:   pointcloud_raw_ex (AWSIM direct)${NC}"
+fi
+if [ "$SUPERVISOR" = "true" ]; then
+    echo -e "${YELLOW}  IMU / NDT:     *_supervised (SUPERVISOR MODE: response_relay.py must run, collect.sh starts it)${NC}"
+fi
 echo ""
 
 # Launch Autoware without RViz

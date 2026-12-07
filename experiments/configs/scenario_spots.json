@@ -1,0 +1,1942 @@
+{
+ "source": "scenario_spots.py",
+ "route_arcs_turn_zones_sha256": "5d3cbc8c54deefdb44730fec9a05e2e3e4b50315a1627f8e119e9371782492d3",
+ "params": {
+  "after_turn_m": 25.0,
+  "straight_m": 100.0,
+  "cut_in_m": 80.0,
+  "curv_straight": 0.01,
+  "mgrs_offset": [
+   81655.73,
+   50137.434,
+   42.49998
+  ]
+ },
+ "goals": {
+  "goal_001": {
+   "summary": {
+    "length_m": 174.0,
+    "straight_clear_m": 123,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     41.2,
+     42.08
+    ],
+    "two_lane_m": 65
+   },
+   "spots": [
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 67.0,
+     "s_end": 173.0,
+     "length_m": 106.0,
+     "lane_width_m": 2.99,
+     "z": 41.47,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_002": {
+   "summary": {
+    "length_m": 366.0,
+    "straight_clear_m": 261,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     41.2,
+     42.08
+    ],
+    "two_lane_m": 194
+   },
+   "spots": [
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 205.0,
+     "s_end": 366.0,
+     "length_m": 161.0,
+     "lane_width_m": 3.2,
+     "z": 42.04,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_left",
+     "s": 208.0,
+     "s_end": 336.0,
+     "length_m": 128.0,
+     "lane_width_m": 3.22,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 3.37,
+     "z": 42.04,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_right",
+     "s": 208.0,
+     "s_end": 336.0,
+     "length_m": 128.0,
+     "lane_width_m": 3.22,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.31,
+     "z": 42.04,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_003": {
+   "summary": {
+    "length_m": 881.0,
+    "straight_clear_m": 644,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.11,
+     42.05
+    ],
+    "two_lane_m": 620
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t0",
+     "s": 421.0,
+     "turn_idx": 0,
+     "turn_s_end": 396.0,
+     "lane_id": 136,
+     "lane_width_m": 3.01,
+     "z": 41.2,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 211.0,
+     "s_end": 327.0,
+     "length_m": 116.0,
+     "lane_width_m": 3.4,
+     "z": 41.95,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 402.0,
+     "s_end": 601.0,
+     "length_m": 199.0,
+     "lane_width_m": 3.01,
+     "z": 41.12,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 653.0,
+     "s_end": 880.0,
+     "length_m": 227.0,
+     "lane_width_m": 3.01,
+     "z": 40.9,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 211.0,
+     "s_end": 327.0,
+     "length_m": 116.0,
+     "lane_width_m": 3.4,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.37,
+     "z": 41.95,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_right",
+     "s": 672.0,
+     "s_end": 880.0,
+     "length_m": 208.0,
+     "lane_width_m": 3.01,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -2.93,
+     "z": 40.85,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_004": {
+   "summary": {
+    "length_m": 559.0,
+    "straight_clear_m": 324,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     38.59,
+     42.13
+    ],
+    "two_lane_m": 195
+   },
+   "spots": [
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 204.0,
+     "s_end": 344.0,
+     "length_m": 140.0,
+     "lane_width_m": 3.28,
+     "z": 42.11,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_left",
+     "s": 206.0,
+     "s_end": 334.0,
+     "length_m": 128.0,
+     "lane_width_m": 3.27,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 3.31,
+     "z": 42.11,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_005": {
+   "summary": {
+    "length_m": 741.5,
+    "straight_clear_m": 496,
+    "unmatched_or_no_ground_m": 3,
+    "z_range": [
+     40.08,
+     42.08
+    ],
+    "two_lane_m": 373
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t0",
+     "s": 549.0,
+     "turn_idx": 0,
+     "turn_s_end": 524.0,
+     "lane_id": 8,
+     "lane_width_m": 2.98,
+     "z": 40.6,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 205.0,
+     "s_end": 345.0,
+     "length_m": 140.0,
+     "lane_width_m": 3.21,
+     "z": 42.04,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 530.0,
+     "s_end": 741.0,
+     "length_m": 211.0,
+     "lane_width_m": 2.96,
+     "z": 40.36,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_left",
+     "s": 208.0,
+     "s_end": 336.0,
+     "length_m": 128.0,
+     "lane_width_m": 3.22,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 3.37,
+     "z": 42.04,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_left",
+     "s": 594.0,
+     "s_end": 720.0,
+     "length_m": 126.0,
+     "lane_width_m": 2.95,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 3.03,
+     "z": 41.05,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_3_right",
+     "s": 208.0,
+     "s_end": 336.0,
+     "length_m": 128.0,
+     "lane_width_m": 3.22,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.31,
+     "z": 42.04,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_006": {
+   "summary": {
+    "length_m": 912.6,
+    "straight_clear_m": 672,
+    "unmatched_or_no_ground_m": 3,
+    "z_range": [
+     39.28,
+     42.05
+    ],
+    "two_lane_m": 651
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t0",
+     "s": 425.0,
+     "turn_idx": 0,
+     "turn_s_end": 400.0,
+     "lane_id": 137,
+     "lane_width_m": 2.69,
+     "z": 41.23,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 211.0,
+     "s_end": 327.0,
+     "length_m": 116.0,
+     "lane_width_m": 3.4,
+     "z": 41.95,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 406.0,
+     "s_end": 604.0,
+     "length_m": 198.0,
+     "lane_width_m": 2.72,
+     "z": 41.15,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 656.0,
+     "s_end": 912.0,
+     "length_m": 256.0,
+     "lane_width_m": 2.73,
+     "z": 40.94,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_left",
+     "s": 406.0,
+     "s_end": 502.0,
+     "length_m": 96.0,
+     "lane_width_m": 2.71,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 2.95,
+     "z": 41.15,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_left",
+     "s": 656.0,
+     "s_end": 883.0,
+     "length_m": 227.0,
+     "lane_width_m": 2.73,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 2.92,
+     "z": 40.94,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_3_right",
+     "s": 211.0,
+     "s_end": 327.0,
+     "length_m": 116.0,
+     "lane_width_m": 3.4,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.37,
+     "z": 41.95,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_007": {
+   "summary": {
+    "length_m": 933.9,
+    "straight_clear_m": 615,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.15,
+     41.35
+    ],
+    "two_lane_m": 517
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t2",
+     "s": 495.0,
+     "turn_idx": 2,
+     "turn_s_end": 470.0,
+     "lane_id": 181,
+     "lane_width_m": 3.34,
+     "z": 34.36,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t3",
+     "s": 865.0,
+     "turn_idx": 3,
+     "turn_s_end": 840.0,
+     "lane_id": 82,
+     "lane_width_m": 3.0,
+     "z": 38.38,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 307.0,
+     "s_end": 426.0,
+     "length_m": 119.0,
+     "lane_width_m": 3.24,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 476.0,
+     "s_end": 587.0,
+     "length_m": 111.0,
+     "lane_width_m": 2.98,
+     "z": 34.4,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 308.0,
+     "s_end": 406.0,
+     "length_m": 98.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_008": {
+   "summary": {
+    "length_m": 1032.9,
+    "straight_clear_m": 698,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     39.18,
+     42.08
+    ],
+    "two_lane_m": 595
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t0",
+     "s": 545.0,
+     "turn_idx": 0,
+     "turn_s_end": 520.0,
+     "lane_id": 7,
+     "lane_width_m": 3.02,
+     "z": 40.52,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 205.0,
+     "s_end": 345.0,
+     "length_m": 140.0,
+     "lane_width_m": 3.21,
+     "z": 42.04,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 526.0,
+     "s_end": 724.0,
+     "length_m": 198.0,
+     "lane_width_m": 3.01,
+     "z": 40.3,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 836.0,
+     "s_end": 978.0,
+     "length_m": 142.0,
+     "lane_width_m": 2.72,
+     "z": 40.44,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_left",
+     "s": 208.0,
+     "s_end": 336.0,
+     "length_m": 128.0,
+     "lane_width_m": 3.22,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 3.37,
+     "z": 42.04,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_right",
+     "s": 208.0,
+     "s_end": 336.0,
+     "length_m": 128.0,
+     "lane_width_m": 3.22,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.31,
+     "z": 42.04,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_3_right",
+     "s": 836.0,
+     "s_end": 978.0,
+     "length_m": 142.0,
+     "lane_width_m": 2.72,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -2.82,
+     "z": 40.44,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_009": {
+   "summary": {
+    "length_m": 881.0,
+    "straight_clear_m": 644,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.11,
+     42.05
+    ],
+    "two_lane_m": 620
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t0",
+     "s": 421.0,
+     "turn_idx": 0,
+     "turn_s_end": 396.0,
+     "lane_id": 136,
+     "lane_width_m": 3.01,
+     "z": 41.2,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 211.0,
+     "s_end": 327.0,
+     "length_m": 116.0,
+     "lane_width_m": 3.4,
+     "z": 41.95,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 402.0,
+     "s_end": 601.0,
+     "length_m": 199.0,
+     "lane_width_m": 3.01,
+     "z": 41.12,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 653.0,
+     "s_end": 880.0,
+     "length_m": 227.0,
+     "lane_width_m": 3.01,
+     "z": 40.9,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 211.0,
+     "s_end": 327.0,
+     "length_m": 116.0,
+     "lane_width_m": 3.4,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.37,
+     "z": 41.95,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_right",
+     "s": 672.0,
+     "s_end": 880.0,
+     "length_m": 208.0,
+     "lane_width_m": 3.01,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -2.93,
+     "z": 40.85,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_010": {
+   "summary": {
+    "length_m": 881.0,
+    "straight_clear_m": 644,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.11,
+     42.05
+    ],
+    "two_lane_m": 620
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t0",
+     "s": 421.0,
+     "turn_idx": 0,
+     "turn_s_end": 396.0,
+     "lane_id": 136,
+     "lane_width_m": 3.01,
+     "z": 41.2,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 211.0,
+     "s_end": 327.0,
+     "length_m": 116.0,
+     "lane_width_m": 3.4,
+     "z": 41.95,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 402.0,
+     "s_end": 601.0,
+     "length_m": 199.0,
+     "lane_width_m": 3.01,
+     "z": 41.12,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 653.0,
+     "s_end": 880.0,
+     "length_m": 227.0,
+     "lane_width_m": 3.01,
+     "z": 40.9,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 211.0,
+     "s_end": 327.0,
+     "length_m": 116.0,
+     "lane_width_m": 3.4,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.37,
+     "z": 41.95,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_right",
+     "s": 672.0,
+     "s_end": 880.0,
+     "length_m": 208.0,
+     "lane_width_m": 3.01,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -2.93,
+     "z": 40.85,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_011": {
+   "summary": {
+    "length_m": 799.0,
+    "straight_clear_m": 570,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.09,
+     41.35
+    ],
+    "two_lane_m": 462
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t2",
+     "s": 491.0,
+     "turn_idx": 2,
+     "turn_s_end": 466.0,
+     "lane_id": 180,
+     "lane_width_m": 3.17,
+     "z": 34.32,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 307.0,
+     "s_end": 426.0,
+     "length_m": 119.0,
+     "lane_width_m": 3.24,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 472.0,
+     "s_end": 585.0,
+     "length_m": 113.0,
+     "lane_width_m": 3.03,
+     "z": 34.35,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 637.0,
+     "s_end": 798.0,
+     "length_m": 161.0,
+     "lane_width_m": 3.01,
+     "z": 34.23,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 308.0,
+     "s_end": 406.0,
+     "length_m": 98.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_012": {
+   "summary": {
+    "length_m": 1194.9,
+    "straight_clear_m": 850,
+    "unmatched_or_no_ground_m": 6,
+    "z_range": [
+     34.11,
+     42.05
+    ],
+    "two_lane_m": 779
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t0",
+     "s": 421.0,
+     "turn_idx": 0,
+     "turn_s_end": 396.0,
+     "lane_id": 136,
+     "lane_width_m": 3.01,
+     "z": 41.2,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 959.0,
+     "turn_idx": 1,
+     "turn_s_end": 934.0,
+     "lane_id": 70,
+     "lane_width_m": 2.66,
+     "z": 38.6,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t2",
+     "s": 1077.0,
+     "turn_idx": 2,
+     "turn_s_end": 1052.0,
+     "lane_id": 156,
+     "lane_width_m": 3.08,
+     "z": 36.76,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 211.0,
+     "s_end": 327.0,
+     "length_m": 116.0,
+     "lane_width_m": 3.4,
+     "z": 41.95,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 402.0,
+     "s_end": 601.0,
+     "length_m": 199.0,
+     "lane_width_m": 3.01,
+     "z": 41.12,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 653.0,
+     "s_end": 881.0,
+     "length_m": 228.0,
+     "lane_width_m": 3.01,
+     "z": 40.9,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_4",
+     "s": 1058.0,
+     "s_end": 1194.0,
+     "length_m": 136.0,
+     "lane_width_m": 3.02,
+     "z": 37.29,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 211.0,
+     "s_end": 327.0,
+     "length_m": 116.0,
+     "lane_width_m": 3.4,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.37,
+     "z": 41.95,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_right",
+     "s": 672.0,
+     "s_end": 881.0,
+     "length_m": 209.0,
+     "lane_width_m": 3.01,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -2.92,
+     "z": 40.85,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_013": {
+   "summary": {
+    "length_m": 435.0,
+    "straight_clear_m": 290,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.35,
+     41.35
+    ],
+    "two_lane_m": 178
+   },
+   "spots": []
+  },
+  "goal_014": {
+   "summary": {
+    "length_m": 435.0,
+    "straight_clear_m": 302,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.31,
+     41.35
+    ],
+    "two_lane_m": 228
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124548,
+     "lane_width_m": 3.22,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 292.0,
+     "s_end": 434.0,
+     "length_m": 142.0,
+     "lane_width_m": 3.24,
+     "z": 37.12,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_015": {
+   "summary": {
+    "length_m": 611.0,
+    "straight_clear_m": 435,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.01,
+     41.35
+    ],
+    "two_lane_m": 356
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t2",
+     "s": 489.0,
+     "turn_idx": 2,
+     "turn_s_end": 464.0,
+     "lane_id": 179,
+     "lane_width_m": 3.21,
+     "z": 34.27,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 307.0,
+     "s_end": 426.0,
+     "length_m": 119.0,
+     "lane_width_m": 3.24,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 470.0,
+     "s_end": 610.0,
+     "length_m": 140.0,
+     "lane_width_m": 3.21,
+     "z": 34.29,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 308.0,
+     "s_end": 406.0,
+     "length_m": 98.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_right",
+     "s": 470.0,
+     "s_end": 580.0,
+     "length_m": 110.0,
+     "lane_width_m": 3.21,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.21,
+     "z": 34.29,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_016": {
+   "summary": {
+    "length_m": 615.0,
+    "straight_clear_m": 433,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.15,
+     41.35
+    ],
+    "two_lane_m": 348
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t2",
+     "s": 495.0,
+     "turn_idx": 2,
+     "turn_s_end": 470.0,
+     "lane_id": 181,
+     "lane_width_m": 3.34,
+     "z": 34.36,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 307.0,
+     "s_end": 426.0,
+     "length_m": 119.0,
+     "lane_width_m": 3.24,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 476.0,
+     "s_end": 614.0,
+     "length_m": 138.0,
+     "lane_width_m": 2.98,
+     "z": 34.4,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 308.0,
+     "s_end": 406.0,
+     "length_m": 98.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_017": {
+   "summary": {
+    "length_m": 436.0,
+    "straight_clear_m": 303,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.27,
+     41.35
+    ],
+    "two_lane_m": 241
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 307.0,
+     "s_end": 435.0,
+     "length_m": 128.0,
+     "lane_width_m": 3.25,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 308.0,
+     "s_end": 406.0,
+     "length_m": 98.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_018": {
+   "summary": {
+    "length_m": 799.0,
+    "straight_clear_m": 570,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.09,
+     41.35
+    ],
+    "two_lane_m": 462
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t2",
+     "s": 491.0,
+     "turn_idx": 2,
+     "turn_s_end": 466.0,
+     "lane_id": 180,
+     "lane_width_m": 3.17,
+     "z": 34.32,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 307.0,
+     "s_end": 426.0,
+     "length_m": 119.0,
+     "lane_width_m": 3.24,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 472.0,
+     "s_end": 585.0,
+     "length_m": 113.0,
+     "lane_width_m": 3.03,
+     "z": 34.35,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 637.0,
+     "s_end": 798.0,
+     "length_m": 161.0,
+     "lane_width_m": 3.01,
+     "z": 34.23,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 308.0,
+     "s_end": 406.0,
+     "length_m": 98.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_019": {
+   "summary": {
+    "length_m": 803.8,
+    "straight_clear_m": 548,
+    "unmatched_or_no_ground_m": 3,
+    "z_range": [
+     34.15,
+     41.35
+    ],
+    "two_lane_m": 454
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t2",
+     "s": 495.0,
+     "turn_idx": 2,
+     "turn_s_end": 470.0,
+     "lane_id": 181,
+     "lane_width_m": 3.34,
+     "z": 34.36,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 307.0,
+     "s_end": 426.0,
+     "length_m": 119.0,
+     "lane_width_m": 3.24,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 476.0,
+     "s_end": 584.0,
+     "length_m": 108.0,
+     "lane_width_m": 2.98,
+     "z": 34.4,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 672.0,
+     "s_end": 803.0,
+     "length_m": 131.0,
+     "lane_width_m": 3.01,
+     "z": 34.25,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 308.0,
+     "s_end": 406.0,
+     "length_m": 98.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_020": {
+   "summary": {
+    "length_m": 406.0,
+    "straight_clear_m": 273,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.78,
+     41.35
+    ],
+    "two_lane_m": 240
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 308.0,
+     "s_end": 405.0,
+     "length_m": 97.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_021": {
+   "summary": {
+    "length_m": 1113.8,
+    "straight_clear_m": 807,
+    "unmatched_or_no_ground_m": 3,
+    "z_range": [
+     31.12,
+     41.35
+    ],
+    "two_lane_m": 714
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t2",
+     "s": 495.0,
+     "turn_idx": 2,
+     "turn_s_end": 470.0,
+     "lane_id": 181,
+     "lane_width_m": 3.34,
+     "z": 34.36,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 307.0,
+     "s_end": 426.0,
+     "length_m": 119.0,
+     "lane_width_m": 3.24,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 476.0,
+     "s_end": 584.0,
+     "length_m": 108.0,
+     "lane_width_m": 2.98,
+     "z": 34.4,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 672.0,
+     "s_end": 798.0,
+     "length_m": 126.0,
+     "lane_width_m": 3.0,
+     "z": 34.25,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_4",
+     "s": 850.0,
+     "s_end": 1113.0,
+     "length_m": 263.0,
+     "lane_width_m": 3.27,
+     "z": 37.5,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_left",
+     "s": 854.0,
+     "s_end": 1113.0,
+     "length_m": 259.0,
+     "lane_width_m": 3.27,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 3.29,
+     "z": 37.38,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_right",
+     "s": 308.0,
+     "s_end": 406.0,
+     "length_m": 98.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_3_right",
+     "s": 854.0,
+     "s_end": 1113.0,
+     "length_m": 259.0,
+     "lane_width_m": 3.27,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.18,
+     "z": 37.38,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_022": {
+   "summary": {
+    "length_m": 1112.8,
+    "straight_clear_m": 802,
+    "unmatched_or_no_ground_m": 3,
+    "z_range": [
+     31.18,
+     41.35
+    ],
+    "two_lane_m": 713
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t2",
+     "s": 495.0,
+     "turn_idx": 2,
+     "turn_s_end": 470.0,
+     "lane_id": 181,
+     "lane_width_m": 3.34,
+     "z": 34.36,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 307.0,
+     "s_end": 426.0,
+     "length_m": 119.0,
+     "lane_width_m": 3.24,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 476.0,
+     "s_end": 584.0,
+     "length_m": 108.0,
+     "lane_width_m": 2.98,
+     "z": 34.4,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 672.0,
+     "s_end": 798.0,
+     "length_m": 126.0,
+     "lane_width_m": 3.0,
+     "z": 34.25,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_4",
+     "s": 855.0,
+     "s_end": 1112.0,
+     "length_m": 257.0,
+     "lane_width_m": 3.02,
+     "z": 37.35,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_left",
+     "s": 855.0,
+     "s_end": 1112.0,
+     "length_m": 257.0,
+     "lane_width_m": 3.02,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 3.18,
+     "z": 37.35,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_right",
+     "s": 308.0,
+     "s_end": 406.0,
+     "length_m": 98.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_023": {
+   "summary": {
+    "length_m": 760.0,
+    "straight_clear_m": 533,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     34.01,
+     41.35
+    ],
+    "two_lane_m": 454
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t2",
+     "s": 489.0,
+     "turn_idx": 2,
+     "turn_s_end": 464.0,
+     "lane_id": 179,
+     "lane_width_m": 3.21,
+     "z": 34.27,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 307.0,
+     "s_end": 426.0,
+     "length_m": 119.0,
+     "lane_width_m": 3.24,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 470.0,
+     "s_end": 583.0,
+     "length_m": 113.0,
+     "lane_width_m": 3.21,
+     "z": 34.29,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 635.0,
+     "s_end": 759.0,
+     "length_m": 124.0,
+     "lane_width_m": 2.75,
+     "z": 34.15,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_right",
+     "s": 308.0,
+     "s_end": 406.0,
+     "length_m": 98.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_right",
+     "s": 470.0,
+     "s_end": 580.0,
+     "length_m": 110.0,
+     "lane_width_m": 3.21,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.21,
+     "z": 34.29,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_024": {
+   "summary": {
+    "length_m": 931.6,
+    "straight_clear_m": 626,
+    "unmatched_or_no_ground_m": 4,
+    "z_range": [
+     33.66,
+     41.35
+    ],
+    "two_lane_m": 566
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 311.0,
+     "turn_idx": 1,
+     "turn_s_end": 286.0,
+     "lane_id": 124543,
+     "lane_width_m": 3.25,
+     "z": 36.84,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t2",
+     "s": 489.0,
+     "turn_idx": 2,
+     "turn_s_end": 464.0,
+     "lane_id": 179,
+     "lane_width_m": 3.21,
+     "z": 34.27,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t3",
+     "s": 855.0,
+     "turn_idx": 3,
+     "turn_s_end": 830.0,
+     "lane_id": 97,
+     "lane_width_m": 3.27,
+     "z": 37.54,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 307.0,
+     "s_end": 426.0,
+     "length_m": 119.0,
+     "lane_width_m": 3.24,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 470.0,
+     "s_end": 583.0,
+     "length_m": 113.0,
+     "lane_width_m": 3.21,
+     "z": 34.29,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 635.0,
+     "s_end": 756.0,
+     "length_m": 121.0,
+     "lane_width_m": 2.74,
+     "z": 34.15,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_left",
+     "s": 836.0,
+     "s_end": 931.0,
+     "length_m": 95.0,
+     "lane_width_m": 3.26,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 3.42,
+     "z": 37.73,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_right",
+     "s": 308.0,
+     "s_end": 406.0,
+     "length_m": 98.0,
+     "lane_width_m": 3.25,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.3,
+     "z": 36.88,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_3_right",
+     "s": 470.0,
+     "s_end": 580.0,
+     "length_m": 110.0,
+     "lane_width_m": 3.21,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.21,
+     "z": 34.29,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_4_right",
+     "s": 836.0,
+     "s_end": 931.0,
+     "length_m": 95.0,
+     "lane_width_m": 3.26,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.32,
+     "z": 37.73,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_025": {
+   "summary": {
+    "length_m": 563.0,
+    "straight_clear_m": 332,
+    "unmatched_or_no_ground_m": 0,
+    "z_range": [
+     38.42,
+     42.13
+    ],
+    "two_lane_m": 197
+   },
+   "spots": [
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 204.0,
+     "s_end": 344.0,
+     "length_m": 140.0,
+     "lane_width_m": 3.28,
+     "z": 42.11,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_left",
+     "s": 206.0,
+     "s_end": 334.0,
+     "length_m": 128.0,
+     "lane_width_m": 3.27,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 3.31,
+     "z": 42.11,
+     "overpass_above": false
+    }
+   ]
+  },
+  "goal_026": {
+   "summary": {
+    "length_m": 1155.5,
+    "straight_clear_m": 784,
+    "unmatched_or_no_ground_m": 3,
+    "z_range": [
+     38.91,
+     42.08
+    ],
+    "two_lane_m": 620
+   },
+   "spots": [
+    {
+     "kind": "stalled",
+     "name": "stalled_t0",
+     "s": 549.0,
+     "turn_idx": 0,
+     "turn_s_end": 524.0,
+     "lane_id": 8,
+     "lane_width_m": 2.98,
+     "z": 40.6,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "stalled",
+     "name": "stalled_t1",
+     "s": 1107.0,
+     "turn_idx": 1,
+     "turn_s_end": 1082.0,
+     "lane_id": 537,
+     "lane_width_m": 3.15,
+     "z": 38.96,
+     "spawn_ok": true,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_1",
+     "s": 205.0,
+     "s_end": 345.0,
+     "length_m": 140.0,
+     "lane_width_m": 3.21,
+     "z": 42.04,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_2",
+     "s": 530.0,
+     "s_end": 727.0,
+     "length_m": 197.0,
+     "lane_width_m": 2.96,
+     "z": 40.36,
+     "overpass_above": false
+    },
+    {
+     "kind": "lead_brake",
+     "name": "lead_brake_3",
+     "s": 779.0,
+     "s_end": 1012.0,
+     "length_m": 233.0,
+     "lane_width_m": 2.76,
+     "z": 40.63,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_1_left",
+     "s": 208.0,
+     "s_end": 336.0,
+     "length_m": 128.0,
+     "lane_width_m": 3.22,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 3.37,
+     "z": 42.04,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_2_left",
+     "s": 594.0,
+     "s_end": 720.0,
+     "length_m": 126.0,
+     "lane_width_m": 2.95,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 3.03,
+     "z": 41.05,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_3_left",
+     "s": 804.0,
+     "s_end": 985.0,
+     "length_m": 181.0,
+     "lane_width_m": 2.76,
+     "adjacent_side": "left",
+     "adjacent_offset_m": 2.83,
+     "z": 40.51,
+     "overpass_above": false
+    },
+    {
+     "kind": "cut_in",
+     "name": "cut_in_4_right",
+     "s": 208.0,
+     "s_end": 336.0,
+     "length_m": 128.0,
+     "lane_width_m": 3.22,
+     "adjacent_side": "right",
+     "adjacent_offset_m": -3.31,
+     "z": 42.04,
+     "overpass_above": false
+    }
+   ]
+  }
+ }
+}

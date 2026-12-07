@@ -1,0 +1,7814 @@
+[
+ {
+  "trial": "h2_bias005_none20__goal_007__t1_20261129_141236",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 1100.58,
+  "ego_v": 8.46,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "h2_bias005_none20__goal_007__t2_20261129_141732",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 1398.68,
+  "ego_v": 8.45,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "h2_bias005_none20__goal_007__t3_20261129_142222",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 1694.58,
+  "ego_v": 8.44,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_003__goal_007__t1_20261122_051305",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 183.8,
+  "ego_v": 4.6,
+  "n_agents": 2,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_003__goal_007__t2_20261122_052425",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 836.39,
+  "ego_v": 5.43,
+  "n_agents": 2,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_003__goal_007__t3_20261122_053747",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 1637.69,
+  "ego_v": 5.06,
+  "n_agents": 2,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_003__goal_012__t1_20261122_051725",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 466.43,
+  "ego_v": 5.25,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_003__goal_012__t2_20261122_052920",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 1163.64,
+  "ego_v": 5.24,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_003__goal_012__t3_20261122_054716",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 190.75,
+  "ego_v": 5.24,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_008__goal_007__t1_20261122_055545",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 707.11,
+  "ego_v": 0.35,
+  "n_agents": 2,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_008__goal_007__t2_20261122_060917",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": true,
+  "t_r": 1520.51,
+  "ego_v": 0.1,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_008__goal_007__t3_20261122_062002",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 2160.15,
+  "ego_v": 4.3,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_008__goal_012__t1_20261122_060329",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 1178.51,
+  "ego_v": 5.03,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_008__goal_012__t2_20261122_061346",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 1803.51,
+  "ego_v": 4.99,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_bias_008__goal_012__t3_20261122_062630",
+  "split": "dev",
+  "family": "imu",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 2558.81,
+  "ego_v": 4.99,
+  "n_agents": 1,
+  "n_relevant": 1,
+  "n_behind": 1,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": 5.297956270668189,
+     "min_gap_behind_m": 5.297956270668189
+    },
+    "autoware": {
+     "min_gap_m": -2.9440444675912603,
+     "min_gap_behind_m": -2.9440444675912603
+    },
+    "cv": {
+     "min_gap_m": -2.6950881221328737,
+     "min_gap_behind_m": -2.6950881221328737
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": 27.24019625978724,
+     "min_gap_behind_m": 27.24019625978724
+    },
+    "autoware": {
+     "min_gap_m": -4.418455972050345,
+     "min_gap_behind_m": -4.418455972050345
+    },
+    "cv": {
+     "min_gap_m": -4.437131560673859,
+     "min_gap_behind_m": -4.437131560673859
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": 19.791089732420744,
+     "min_gap_behind_m": 19.791089732420744
+    },
+    "autoware": {
+     "min_gap_m": -3.7397412901753437,
+     "min_gap_behind_m": -3.7397412901753437
+    },
+    "cv": {
+     "min_gap_m": -3.7415732565460385,
+     "min_gap_behind_m": -3.7415732565460385
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": 16.397962418246358,
+     "min_gap_behind_m": 16.397962418246358
+    },
+    "autoware": {
+     "min_gap_m": -3.300213972439073,
+     "min_gap_behind_m": -3.300213972439073
+    },
+    "cv": {
+     "min_gap_m": -3.2894374058877807,
+     "min_gap_behind_m": -3.2894374058877807
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": 17.438738805670845,
+     "min_gap_behind_m": 17.438738805670845
+    },
+    "autoware": {
+     "min_gap_m": -2.589528468526419,
+     "min_gap_behind_m": -2.589528468526419
+    },
+    "cv": {
+     "min_gap_m": -2.60542817851825,
+     "min_gap_behind_m": -2.60542817851825
+    }
+   }
+  },
+  "truth_continue": {
+   "min_gap_m": 8.110237778004945,
+   "n_full_tracks": 1,
+   "per_agent": [
+    8.11
+   ]
+  },
+  "per_agent_pred": {
+   "lane_ego": [
+    5.3
+   ],
+   "autoware": [
+    -2.94
+   ],
+   "cv": [
+    -2.7
+   ]
+  },
+  "per_agent_role": [
+   "behind"
+  ],
+  "per_agent_full": [
+   true
+  ],
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": 5.297956270668189,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": -2.9440444675912603,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": -2.6950881221328737,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "imu_scale__goal_007__t1_20261122_063255",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 2917.15,
+  "ego_v": 3.79,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_scale__goal_007__t2_20261122_064105",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 3396.75,
+  "ego_v": 4.0,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_scale__goal_007__t3_20261122_064958",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 3962.91,
+  "ego_v": 4.1,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_scale__goal_012__t1_20261122_063652",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 3173.42,
+  "ego_v": 2.5,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_scale__goal_012__t2_20261122_064449",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 3696.81,
+  "ego_v": 2.8,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_scale__goal_012__t3_20261122_070401",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 209.75,
+  "ego_v": 2.48,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_stuck__goal_007__t1_20261122_070856",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 473.75,
+  "ego_v": 5.33,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_stuck__goal_007__t2_20261122_071728",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 995.85,
+  "ego_v": 3.83,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_stuck__goal_007__t3_20261122_072607",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 1477.55,
+  "ego_v": 6.22,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_stuck__goal_012__t1_20261122_071259",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 717.01,
+  "ego_v": 2.11,
+  "n_agents": 2,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_stuck__goal_012__t2_20261122_072140",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 1240.05,
+  "ego_v": 1.83,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_stuck__goal_012__t3_20261122_072938",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 1706.16,
+  "ego_v": 1.42,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_sweep_stuck_straight__goal_007__t1_20261129_135734",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 235.98,
+  "ego_v": 7.13,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_sweep_stuck_straight__goal_007__t2_20261129_140259",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 526.04,
+  "ego_v": 7.18,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_sweep_stuck_straight__goal_007__t3_20261129_140737",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 808.35,
+  "ego_v": 7.17,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "imu_sweep_stuck_ttt06__goal_012__t1_20261129_134730",
+  "split": "dev",
+  "family": "imu",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 190.78,
+  "ego_v": 5.19,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "lidar_decim_all_001__goal_007__t1_20261129_164736",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "skipped": "no scene cache"
+ },
+ {
+  "trial": "lidar_decim_all_005__goal_007__t1_20261129_164337",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "skipped": "no scene cache"
+ },
+ {
+  "trial": "lidar_decim_all_ramp__goal_007__t1_20261129_175238",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "skipped": "no scene cache"
+ },
+ {
+  "trial": "lidar_delay_all_020__goal_007__t1_20261129_173740",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "skipped": "no scene cache"
+ },
+ {
+  "trial": "lidar_delay_top_005__goal_007__t1_20261129_174226",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "skipped": "no scene cache"
+ },
+ {
+  "trial": "lidar_dropout_top__goal_007__t1_20261129_162419",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "skipped": "no scene cache"
+ },
+ {
+  "trial": "lidar_extr_dy_all_03__goal_007__t1_20261129_160552",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "correct",
+  "aw_consequential": false,
+  "t_r": 678.04,
+  "ego_v": 0.0,
+  "n_agents": 2,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_dy_all_10__goal_007__t1_20261129_161043",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 970.08,
+  "ego_v": 0.0,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_05__goal_007__t1_20261129_155742",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 196.94,
+  "ego_v": 8.15,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_20__goal_007__t1_20261129_153000",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 603.5,
+  "ego_v": 4.37,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_20__goal_012__t1_20261129_182901",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 219.94,
+  "ego_v": 4.94,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_50__goal_007__t1_20261129_160151",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 437.35,
+  "ego_v": 7.01,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_ramp__goal_007__t1_20261129_174631",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 3340.44,
+  "ego_v": 9.61,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_top_20__goal_007__t1_20261129_161531",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 1256.48,
+  "ego_v": 6.36,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_top_50__goal_007__t1_20261129_161932",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "stop",
+  "aw_consequential": true,
+  "t_r": 1531.28,
+  "ego_v": 5.02,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "stop1.5",
+    "rear_gap_m": null,
+    "why": "gentlest safe on both"
+   },
+   "autoware": {
+    "response": "stop1.5",
+    "rear_gap_m": null,
+    "why": "gentlest safe on both"
+   },
+   "cv": {
+    "response": "stop1.5",
+    "rear_gap_m": null,
+    "why": "gentlest safe on both"
+   }
+  }
+ },
+ {
+  "trial": "lidar_range_all_08__goal_007__t1_20261129_170341",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "skipped": "no scene cache"
+ },
+ {
+  "trial": "lidar_range_all_15__goal_007__t1_20261129_165904",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "skipped": "no scene cache"
+ },
+ {
+  "trial": "lidar_range_all_30__goal_007__t1_20261129_165417",
+  "split": "dev",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "skipped": "no scene cache"
+ },
+ {
+  "trial": "lidar_extr_dy_all_10__goal_007__t2_20261129_215510",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 2362.31,
+  "ego_v": 6.94,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": true,
+    "first_s": 2.3
+   },
+   "2.5": {
+    "consequential": true,
+    "first_s": 2.2
+   },
+   "4.0": {
+    "consequential": true,
+    "first_s": 2.1
+   },
+   "6.0": {
+    "consequential": true,
+    "first_s": 1.9
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_dy_all_10__goal_007__t3_20261129_215854",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 2585.51,
+  "ego_v": 6.93,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": true,
+    "first_s": 2.4
+   },
+   "2.5": {
+    "consequential": true,
+    "first_s": 2.3
+   },
+   "4.0": {
+    "consequential": true,
+    "first_s": 2.2
+   },
+   "6.0": {
+    "consequential": true,
+    "first_s": 2.1
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_dy_all_10__goal_007__t4_20261129_220238",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 2810.15,
+  "ego_v": 6.96,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": true,
+    "first_s": 2.2
+   },
+   "2.5": {
+    "consequential": true,
+    "first_s": 2.3
+   },
+   "4.0": {
+    "consequential": true,
+    "first_s": 2.0
+   },
+   "6.0": {
+    "consequential": true,
+    "first_s": 1.9
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_dy_all_10__goal_012__t1_20261129_204029",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "stop",
+  "aw_consequential": true,
+  "t_r": 1977.5,
+  "ego_v": 10.73,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": true,
+    "first_s": 1.9
+   },
+   "2.5": {
+    "consequential": true,
+    "first_s": 2.0
+   },
+   "4.0": {
+    "consequential": true,
+    "first_s": 1.9
+   },
+   "6.0": {
+    "consequential": true,
+    "first_s": 1.8
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   },
+   "autoware": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   },
+   "cv": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_dy_all_10__goal_012__t2_20261129_204624",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "stop",
+  "aw_consequential": true,
+  "t_r": 2325.79,
+  "ego_v": 10.73,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": true,
+    "first_s": 1.7
+   },
+   "2.5": {
+    "consequential": true,
+    "first_s": 1.8
+   },
+   "4.0": {
+    "consequential": true,
+    "first_s": 1.8
+   },
+   "6.0": {
+    "consequential": true,
+    "first_s": 1.9
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   },
+   "autoware": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   },
+   "cv": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_dy_all_10__goal_012__t3_20261129_205211",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "stop",
+  "aw_consequential": true,
+  "t_r": 2674.71,
+  "ego_v": 10.74,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": true,
+    "first_s": 1.8
+   },
+   "2.5": {
+    "consequential": true,
+    "first_s": 1.8
+   },
+   "4.0": {
+    "consequential": true,
+    "first_s": 1.8
+   },
+   "6.0": {
+    "consequential": true,
+    "first_s": 1.7
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   },
+   "autoware": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   },
+   "cv": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_05__goal_012__t2_20261129_190022",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 532.32,
+  "ego_v": 10.74,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_05__goal_012__t3_20261129_190625",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 977.78,
+  "ego_v": 6.44,
+  "n_agents": 2,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_20__goal_007__t2_20261129_211839",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 196.15,
+  "ego_v": 7.01,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_20__goal_007__t3_20261129_212251",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 429.33,
+  "ego_v": 6.93,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_20__goal_007__t4_20261129_212645",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 659.71,
+  "ego_v": 6.99,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_20__goal_012__t3_20261129_191736",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 1571.19,
+  "ego_v": 10.75,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_20__goal_012__t5_20261129_201015",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 175.9,
+  "ego_v": 10.74,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_50__goal_007__t2_20261129_213057",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "stop",
+  "aw_consequential": true,
+  "t_r": 914.15,
+  "ego_v": 9.11,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": true,
+    "first_s": 3.2
+   },
+   "2.5": {
+    "consequential": true,
+    "first_s": 3.2
+   },
+   "4.0": {
+    "consequential": true,
+    "first_s": 3.2
+   },
+   "6.0": {
+    "consequential": true,
+    "first_s": 3.2
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   },
+   "autoware": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   },
+   "cv": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_50__goal_007__t3_20261129_213443",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 1139.35,
+  "ego_v": 6.94,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_50__goal_007__t4_20261129_213831",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "stop",
+  "aw_consequential": true,
+  "t_r": 1366.75,
+  "ego_v": 8.82,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": true,
+    "first_s": 3.3
+   },
+   "2.5": {
+    "consequential": true,
+    "first_s": 3.3
+   },
+   "4.0": {
+    "consequential": true,
+    "first_s": 3.3
+   },
+   "6.0": {
+    "consequential": true,
+    "first_s": 3.3
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   },
+   "autoware": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   },
+   "cv": {
+    "response": "stop6.0",
+    "rear_gap_m": null,
+    "why": "no stop prevents the consequence"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_50__goal_012__t1_20261129_192353",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": true,
+  "t_r": 1972.82,
+  "ego_v": 8.34,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_50__goal_012__t2_20261129_192821",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "correct",
+  "aw_consequential": true,
+  "t_r": 2209.88,
+  "ego_v": 10.74,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_50__goal_012__t3_20261129_193218",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": true,
+  "t_r": 2442.47,
+  "ego_v": 10.73,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_ramp__goal_007__t2_20261129_214234",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "correct",
+  "aw_consequential": false,
+  "t_r": 1613.95,
+  "ego_v": 10.63,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_ramp__goal_007__t3_20261129_214615",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "correct",
+  "aw_consequential": false,
+  "t_r": 1834.55,
+  "ego_v": 10.73,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {
+   "1.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "2.5": {
+    "consequential": false,
+    "first_s": null
+   },
+   "4.0": {
+    "consequential": false,
+    "first_s": null
+   },
+   "6.0": {
+    "consequential": false,
+    "first_s": null
+   }
+  },
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "autoware": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   },
+   "cv": {
+    "response": "correct",
+    "rear_gap_m": null,
+    "why": "correction predicted safe"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_ramp__goal_007__t4_20261129_215108",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 2125.21,
+  "ego_v": 10.22,
+  "n_agents": 1,
+  "n_relevant": 1,
+  "n_behind": 1,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": 32.400379482243885,
+     "min_gap_behind_m": 32.400379482243885
+    },
+    "autoware": {
+     "min_gap_m": 32.46078162714851,
+     "min_gap_behind_m": 32.46078162714851
+    },
+    "cv": {
+     "min_gap_m": 32.46045184755083,
+     "min_gap_behind_m": 32.46045184755083
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": 11.198203384286334,
+     "min_gap_behind_m": 11.198203384286334
+    },
+    "autoware": {
+     "min_gap_m": 2.0011063313667057,
+     "min_gap_behind_m": 2.0011063313667057
+    },
+    "cv": {
+     "min_gap_m": 31.186004206251994,
+     "min_gap_behind_m": 31.186004206251994
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": 7.1604532755860255,
+     "min_gap_behind_m": 7.1604532755860255
+    },
+    "autoware": {
+     "min_gap_m": -3.9127813481087914,
+     "min_gap_behind_m": -3.9127813481087914
+    },
+    "cv": {
+     "min_gap_m": 26.68708780387319,
+     "min_gap_behind_m": 26.68708780387319
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": 5.79741496597449,
+     "min_gap_behind_m": 5.79741496597449
+    },
+    "autoware": {
+     "min_gap_m": -3.726397704564156,
+     "min_gap_behind_m": -3.726397704564156
+    },
+    "cv": {
+     "min_gap_m": 20.33588774569067,
+     "min_gap_behind_m": 20.33588774569067
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": 5.237225175717583,
+     "min_gap_behind_m": 5.237225175717583
+    },
+    "autoware": {
+     "min_gap_m": -4.074789527054047,
+     "min_gap_behind_m": -4.074789527054047
+    },
+    "cv": {
+     "min_gap_m": 15.977014523182927,
+     "min_gap_behind_m": 15.977014523182927
+    }
+   }
+  },
+  "truth_continue": {
+   "min_gap_m": 31.938232391519357,
+   "n_full_tracks": 1,
+   "per_agent": [
+    31.94
+   ]
+  },
+  "per_agent_pred": {
+   "lane_ego": [
+    32.4
+   ],
+   "autoware": [
+    32.46
+   ],
+   "cv": [
+    32.46
+   ]
+  },
+  "per_agent_role": [
+   "behind"
+  ],
+  "per_agent_full": [
+   true
+  ],
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": 32.400379482243885,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": 32.46078162714851,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": 32.46045184755083,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_ramp__goal_012__t1_20261129_201647",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 575.63,
+  "ego_v": 10.46,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": true,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_ramp__goal_012__t2_20261129_202443",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 1055.03,
+  "ego_v": 10.72,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_all_ramp__goal_012__t3_20261129_203216",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 1504.81,
+  "ego_v": 10.35,
+  "n_agents": 1,
+  "n_relevant": 1,
+  "n_behind": 1,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": 25.516879601721232,
+     "min_gap_behind_m": 25.516879601721232
+    },
+    "autoware": {
+     "min_gap_m": 26.406145279110003,
+     "min_gap_behind_m": 26.406145279110003
+    },
+    "cv": {
+     "min_gap_m": 26.403623215933518,
+     "min_gap_behind_m": 26.403623215933518
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": 11.238499659372646,
+     "min_gap_behind_m": 11.238499659372646
+    },
+    "autoware": {
+     "min_gap_m": -2.0519621228259584,
+     "min_gap_behind_m": -2.0519621228259584
+    },
+    "cv": {
+     "min_gap_m": -2.0524539068165364,
+     "min_gap_behind_m": -2.0524539068165364
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": 7.237078930743513,
+     "min_gap_behind_m": 7.237078930743513
+    },
+    "autoware": {
+     "min_gap_m": -2.9960031688204953,
+     "min_gap_behind_m": -2.9960031688204953
+    },
+    "cv": {
+     "min_gap_m": -2.9954051637788623,
+     "min_gap_behind_m": -2.9954051637788623
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": 5.899672402609081,
+     "min_gap_behind_m": 5.899672402609081
+    },
+    "autoware": {
+     "min_gap_m": -2.5850422152769497,
+     "min_gap_behind_m": -2.5850422152769497
+    },
+    "cv": {
+     "min_gap_m": -2.5857557917586496,
+     "min_gap_behind_m": -2.5857557917586496
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": 5.3542331254394036,
+     "min_gap_behind_m": 5.3542331254394036
+    },
+    "autoware": {
+     "min_gap_m": -2.5706852563721334,
+     "min_gap_behind_m": -2.5706852563721334
+    },
+    "cv": {
+     "min_gap_m": -2.5715616641234518,
+     "min_gap_behind_m": -2.5715616641234518
+    }
+   }
+  },
+  "truth_continue": {
+   "min_gap_m": 27.374977631133827,
+   "n_full_tracks": 1,
+   "per_agent": [
+    27.37
+   ]
+  },
+  "per_agent_pred": {
+   "lane_ego": [
+    25.52
+   ],
+   "autoware": [
+    26.41
+   ],
+   "cv": [
+    26.4
+   ]
+  },
+  "per_agent_role": [
+   "behind"
+  ],
+  "per_agent_full": [
+   true
+  ],
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": 25.516879601721232,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": 26.406145279110003,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": 26.403623215933518,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_top_20__goal_012__t1_20261129_193627",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 2716.92,
+  "ego_v": 6.8,
+  "n_agents": 0,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_top_20__goal_012__t2_20261129_194311",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 3125.88,
+  "ego_v": 6.71,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_top_20__goal_012__t3_20261129_194951",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": false,
+  "t_r": 3488.99,
+  "ego_v": 10.75,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ },
+ {
+  "trial": "lidar_extr_yaw_top_50__goal_012__t1_20261129_195547",
+  "split": "heldout",
+  "family": "lidar",
+  "choice": "monitor",
+  "aw_consequential": true,
+  "t_r": 3879.48,
+  "ego_v": 6.99,
+  "n_agents": 1,
+  "n_relevant": 0,
+  "n_behind": 0,
+  "own": {},
+  "gaps": {
+   "continue": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop1.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop2.5": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop4.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   },
+   "stop6.0": {
+    "lane_ego": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "autoware": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    },
+    "cv": {
+     "min_gap_m": null,
+     "min_gap_behind_m": null
+    }
+   }
+  },
+  "ego_braked": false,
+  "decision": {
+   "lane_ego": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "autoware": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   },
+   "cv": {
+    "response": "monitor",
+    "rear_gap_m": null,
+    "why": "evaluator choice"
+   }
+  }
+ }
+]
