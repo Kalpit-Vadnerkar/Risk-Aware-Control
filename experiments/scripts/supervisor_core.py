@@ -405,7 +405,7 @@ class SupervisorCore:
         preds = {n: {} for n in hyps}
         mon = 'monitor' if hold_side else 'none'
         mjobs = [(n, (g, F.plan_windows(w, hold_side, t_hold, 'monitor', t_r) if hold_side else w, on, th, prof,
-                      self.guard)) for n, w in hyps.items()] if allow_monitor else []
+                      max(self.guard, F.GUARD_RELEASE_M))) for n, w in hyps.items()] if allow_monitor else []
         cjobs = [(n, (g, F.plan_windows(w, hold_side, t_hold, 'correct', t_r, w, track=True), on, th, prof,
                       self.guard)) for n, w in hyps.items()]
         if hasattr(self.pool, 'submit'):

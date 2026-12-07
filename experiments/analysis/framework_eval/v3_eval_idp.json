@@ -3,6 +3,8 @@
  "futures": true,
  "plant": "identified_planned",
  "live_info": false,
+ "guard_m": 0.0,
+ "hold_ndt": "drop",
  "rows": [
   {
    "trial": "h2_bias005_none20__goal_007__t1_20261129_141236",
@@ -32,7 +34,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 5116.9,
+    "side_margin": 5285.7,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -47,8 +49,8 @@
    "estimate": {
     "kind": "gyro:b+c",
     "theta": [
-     0.04583,
-     -0.12911
+     0.04584,
+     -0.1292
     ],
     "tau_s": -0.01,
     "plausible": [
@@ -61,7 +63,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 5116.9
+    "side_margin": 5285.7
    },
    "early": "correct",
    "decision_s": 1.74,
@@ -133,14 +135,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 1.02,
-      "peak_psi_deg": 179.73
+      "peak_psi_deg": 179.59
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 1.02,
-      "peak_psi_deg": 179.72
+      "peak_psi_deg": 179.59
      },
      "correct": {
       "consequential": false,
@@ -163,14 +165,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.6,
-      "peak_psi_deg": 51.93
+      "peak_psi_deg": 51.82
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.55,
-      "peak_psi_deg": 51.93
+      "peak_psi_deg": 51.82
      },
      "correct": {
       "consequential": false,
@@ -283,7 +285,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.95,
-      "peak_psi_deg": 3.52
+      "peak_psi_deg": 3.53
      },
      "monitor": {
       "consequential": false,
@@ -381,7 +383,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 7989.4,
+    "side_margin": 8247.8,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -396,8 +398,8 @@
    "estimate": {
     "kind": "gyro:b+c",
     "theta": [
-     0.05376,
-     0.14204
+     0.05377,
+     0.14208
     ],
     "tau_s": -0.01,
     "plausible": [
@@ -410,7 +412,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 7989.4
+    "side_margin": 8247.8
    },
    "early": "correct",
    "decision_s": 1.94,
@@ -482,7 +484,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.77,
-      "peak_psi_deg": 3.3
+      "peak_psi_deg": 3.29
      },
      "monitor": {
       "consequential": false,
@@ -512,14 +514,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 1.16,
-      "peak_psi_deg": 179.8
+      "peak_psi_deg": 179.68
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 1.19,
-      "peak_psi_deg": 179.8
+      "peak_dev_m": 1.2,
+      "peak_psi_deg": 179.67
      },
      "correct": {
       "consequential": false,
@@ -632,7 +634,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 1.01,
-      "peak_psi_deg": 3.71
+      "peak_psi_deg": 3.72
      },
      "monitor": {
       "consequential": false,
@@ -730,7 +732,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 972.1,
+    "side_margin": 1005.2,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -745,8 +747,8 @@
    "estimate": {
     "kind": "gyro:b+c",
     "theta": [
-     0.04414,
-     -0.24336
+     0.04415,
+     -0.24312
     ],
     "tau_s": -0.05,
     "plausible": [
@@ -759,7 +761,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 972.1
+    "side_margin": 1005.2
    },
    "early": "correct",
    "decision_s": 1.1,
@@ -830,15 +832,15 @@
       "consequential": true,
       "departure_s": 10.2,
       "lane_exit_s": 7.2,
-      "peak_dev_m": 3.27,
-      "peak_psi_deg": 19.17
+      "peak_dev_m": 3.26,
+      "peak_psi_deg": 19.16
      },
      "monitor": {
       "consequential": true,
       "departure_s": 10.2,
-      "lane_exit_s": 7.0,
-      "peak_dev_m": 3.27,
-      "peak_psi_deg": 19.16
+      "lane_exit_s": 7.1,
+      "peak_dev_m": 3.26,
+      "peak_psi_deg": 19.15
      },
      "correct": {
       "consequential": false,
@@ -861,14 +863,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.58,
-      "peak_psi_deg": 179.52
+      "peak_psi_deg": 179.38
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.58,
-      "peak_psi_deg": 179.52
+      "peak_psi_deg": 179.38
      },
      "correct": {
       "consequential": false,
@@ -928,7 +930,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.81,
-      "peak_psi_deg": 3.19
+      "peak_psi_deg": 3.2
      },
      "correct": {
       "consequential": false,
@@ -1010,8 +1012,8 @@
     "consequential": true,
     "departure_s": 10.2,
     "lane_exit_s": 7.2,
-    "peak_dev_m": 3.27,
-    "peak_psi_deg": 19.17
+    "peak_dev_m": 3.26,
+    "peak_psi_deg": 19.16
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -1079,7 +1081,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 269.7,
+    "side_margin": 278.3,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -1107,7 +1109,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 269.7
+    "side_margin": 278.3
    },
    "early": "correct",
    "decision_s": 1.05,
@@ -1126,7 +1128,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.54,
-      "peak_psi_deg": 2.07
+      "peak_psi_deg": 2.08
      },
      "correct": {
       "consequential": false,
@@ -1209,14 +1211,14 @@
       "departure_s": 13.4,
       "lane_exit_s": 13.4,
       "peak_dev_m": 1.53,
-      "peak_psi_deg": 32.57
+      "peak_psi_deg": 32.63
      },
      "monitor": {
       "consequential": true,
       "departure_s": 13.4,
       "lane_exit_s": 13.4,
       "peak_dev_m": 1.53,
-      "peak_psi_deg": 32.6
+      "peak_psi_deg": 32.67
      },
      "correct": {
       "consequential": false,
@@ -1276,7 +1278,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.54,
-      "peak_psi_deg": 2.07
+      "peak_psi_deg": 2.08
      },
      "correct": {
       "consequential": false,
@@ -1306,7 +1308,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.54,
-      "peak_psi_deg": 2.07
+      "peak_psi_deg": 2.08
      },
      "correct": {
       "consequential": false,
@@ -1359,7 +1361,7 @@
     "departure_s": 13.4,
     "lane_exit_s": 13.4,
     "peak_dev_m": 1.53,
-    "peak_psi_deg": 32.57
+    "peak_psi_deg": 32.63
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -1427,7 +1429,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 265.3,
+    "side_margin": 273.6,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -1442,7 +1444,7 @@
    "estimate": {
     "kind": "gyro:b",
     "theta": [
-     0.03064
+     0.03065
     ],
     "tau_s": -0.01,
     "plausible": [
@@ -1455,7 +1457,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 265.3
+    "side_margin": 273.6
    },
    "early": "correct",
    "decision_s": 1.04,
@@ -1497,7 +1499,7 @@
       "departure_s": 40.5,
       "lane_exit_s": null,
       "peak_dev_m": 0.69,
-      "peak_psi_deg": 6.34
+      "peak_psi_deg": 6.33
      },
      "monitor": {
       "consequential": true,
@@ -1557,14 +1559,14 @@
       "departure_s": 13.3,
       "lane_exit_s": null,
       "peak_dev_m": 0.79,
-      "peak_psi_deg": 10.23
+      "peak_psi_deg": 10.25
      },
      "monitor": {
       "consequential": true,
       "departure_s": 13.3,
       "lane_exit_s": null,
       "peak_dev_m": 0.79,
-      "peak_psi_deg": 10.23
+      "peak_psi_deg": 10.25
      },
      "correct": {
       "consequential": false,
@@ -1707,7 +1709,7 @@
     "departure_s": 13.3,
     "lane_exit_s": null,
     "peak_dev_m": 0.79,
-    "peak_psi_deg": 10.23
+    "peak_psi_deg": 10.25
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -1775,7 +1777,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 234.1,
+    "side_margin": 241.4,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -1790,7 +1792,7 @@
    "estimate": {
     "kind": "gyro:b",
     "theta": [
-     0.02862
+     0.02863
     ],
     "tau_s": -0.05,
     "plausible": [
@@ -1803,7 +1805,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 234.1
+    "side_margin": 241.4
    },
    "early": "correct",
    "decision_s": 1.0,
@@ -1852,7 +1854,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.76,
-      "peak_psi_deg": 4.4
+      "peak_psi_deg": 4.41
      },
      "correct": {
       "consequential": false,
@@ -1882,7 +1884,7 @@
       "departure_s": 16.4,
       "lane_exit_s": 13.8,
       "peak_dev_m": 7.12,
-      "peak_psi_deg": 35.93
+      "peak_psi_deg": 35.94
      },
      "correct": {
       "consequential": false,
@@ -1905,14 +1907,14 @@
       "departure_s": 14.0,
       "lane_exit_s": 11.1,
       "peak_dev_m": 7.07,
-      "peak_psi_deg": 46.22
+      "peak_psi_deg": 46.2
      },
      "monitor": {
       "consequential": true,
       "departure_s": 14.0,
       "lane_exit_s": 11.1,
       "peak_dev_m": 7.09,
-      "peak_psi_deg": 46.26
+      "peak_psi_deg": 46.24
      },
      "correct": {
       "consequential": false,
@@ -2055,7 +2057,7 @@
     "departure_s": 14.0,
     "lane_exit_s": 11.1,
     "peak_dev_m": 7.07,
-    "peak_psi_deg": 46.22
+    "peak_psi_deg": 46.2
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -2123,7 +2125,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 239.9,
+    "side_margin": 250.5,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -2138,7 +2140,7 @@
    "estimate": {
     "kind": "gyro:b",
     "theta": [
-     0.02849
+     0.02851
     ],
     "tau_s": -0.03,
     "plausible": [
@@ -2151,7 +2153,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 239.9
+    "side_margin": 250.5
    },
    "early": "correct",
    "decision_s": 1.02,
@@ -2169,7 +2171,7 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.48,
+      "peak_dev_m": 0.49,
       "peak_psi_deg": 1.97
      },
      "correct": {
@@ -2223,14 +2225,14 @@
       "departure_s": 46.1,
       "lane_exit_s": 42.5,
       "peak_dev_m": 9.75,
-      "peak_psi_deg": 179.52
+      "peak_psi_deg": 179.87
      },
      "monitor": {
       "consequential": true,
       "departure_s": 46.1,
       "lane_exit_s": 42.5,
       "peak_dev_m": 9.77,
-      "peak_psi_deg": 179.52
+      "peak_psi_deg": 179.87
      },
      "correct": {
       "consequential": false,
@@ -2252,15 +2254,15 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.63,
-      "peak_psi_deg": 2.31
+      "peak_dev_m": 0.43,
+      "peak_psi_deg": 1.82
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.63,
-      "peak_psi_deg": 2.31
+      "peak_dev_m": 0.43,
+      "peak_psi_deg": 1.82
      },
      "correct": {
       "consequential": false,
@@ -2319,7 +2321,7 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.48,
+      "peak_dev_m": 0.49,
       "peak_psi_deg": 1.97
      },
      "correct": {
@@ -2349,7 +2351,7 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.48,
+      "peak_dev_m": 0.49,
       "peak_psi_deg": 1.97
      },
      "correct": {
@@ -2403,7 +2405,7 @@
     "departure_s": 46.1,
     "lane_exit_s": 42.5,
     "peak_dev_m": 9.75,
-    "peak_psi_deg": 179.52
+    "peak_psi_deg": 179.87
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -2471,7 +2473,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 239.5,
+    "side_margin": 250.4,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -2486,7 +2488,7 @@
    "estimate": {
     "kind": "gyro:b",
     "theta": [
-     0.02858
+     0.0286
     ],
     "tau_s": -0.03,
     "plausible": [
@@ -2499,7 +2501,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 239.5
+    "side_margin": 250.4
    },
    "early": "correct",
    "decision_s": 1.02,
@@ -2569,16 +2571,16 @@
      "none": {
       "consequential": true,
       "departure_s": null,
-      "lane_exit_s": 53.0,
-      "peak_dev_m": 1.93,
-      "peak_psi_deg": 7.61
+      "lane_exit_s": 53.8,
+      "peak_dev_m": 1.91,
+      "peak_psi_deg": 6.52
      },
      "monitor": {
       "consequential": true,
       "departure_s": null,
-      "lane_exit_s": 53.0,
-      "peak_dev_m": 1.93,
-      "peak_psi_deg": 7.61
+      "lane_exit_s": 53.8,
+      "peak_dev_m": 1.91,
+      "peak_psi_deg": 6.52
      },
      "correct": {
       "consequential": false,
@@ -2601,14 +2603,14 @@
       "departure_s": null,
       "lane_exit_s": 5.4,
       "peak_dev_m": 12.06,
-      "peak_psi_deg": 179.94
+      "peak_psi_deg": 179.71
      },
      "monitor": {
       "consequential": true,
       "departure_s": null,
-      "lane_exit_s": 5.6,
+      "lane_exit_s": 5.7,
       "peak_dev_m": 11.73,
-      "peak_psi_deg": 179.88
+      "peak_psi_deg": 179.99
      },
      "correct": {
       "consequential": false,
@@ -2751,7 +2753,7 @@
     "departure_s": null,
     "lane_exit_s": 5.4,
     "peak_dev_m": 12.06,
-    "peak_psi_deg": 179.94
+    "peak_psi_deg": 179.71
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -2819,7 +2821,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 239.6,
+    "side_margin": 251.0,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -2834,7 +2836,7 @@
    "estimate": {
     "kind": "gyro:b",
     "theta": [
-     0.02847
+     0.02848
     ],
     "tau_s": -0.04,
     "plausible": [
@@ -2847,7 +2849,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 239.6
+    "side_margin": 251.0
    },
    "early": "correct",
    "decision_s": 1.01,
@@ -2903,7 +2905,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.15,
-      "peak_psi_deg": 0.87
+      "peak_psi_deg": 0.88
      },
      "stop": {
       "consequential": false,
@@ -2918,15 +2920,15 @@
       "consequential": true,
       "departure_s": 39.0,
       "lane_exit_s": 35.4,
-      "peak_dev_m": 10.6,
-      "peak_psi_deg": 41.32
+      "peak_dev_m": 10.57,
+      "peak_psi_deg": 41.2
      },
      "monitor": {
       "consequential": true,
       "departure_s": 39.0,
       "lane_exit_s": 35.4,
-      "peak_dev_m": 10.6,
-      "peak_psi_deg": 41.32
+      "peak_dev_m": 10.57,
+      "peak_psi_deg": 41.2
      },
      "correct": {
       "consequential": false,
@@ -2948,15 +2950,15 @@
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 5.4,
-      "peak_dev_m": 12.04,
-      "peak_psi_deg": 179.99
+      "peak_dev_m": 12.03,
+      "peak_psi_deg": 179.8
      },
      "monitor": {
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 5.7,
-      "peak_dev_m": 11.6,
-      "peak_psi_deg": 179.27
+      "peak_dev_m": 11.59,
+      "peak_psi_deg": 179.93
      },
      "correct": {
       "consequential": false,
@@ -3098,8 +3100,8 @@
     "consequential": true,
     "departure_s": null,
     "lane_exit_s": 5.4,
-    "peak_dev_m": 12.04,
-    "peak_psi_deg": 179.99
+    "peak_dev_m": 12.03,
+    "peak_psi_deg": 179.8
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -3167,7 +3169,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 20503.7,
+    "side_margin": 21118.9,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d",
@@ -3181,8 +3183,8 @@
    "estimate": {
     "kind": "gyro:b+c",
     "theta": [
-     0.07586,
-     -0.11681
+     0.07587,
+     -0.11705
     ],
     "tau_s": -0.01,
     "plausible": [
@@ -3194,7 +3196,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 20503.7
+    "side_margin": 21118.9
    },
    "early": "correct",
    "decision_s": 1.94,
@@ -3213,7 +3215,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.13,
-      "peak_psi_deg": 5.88
+      "peak_psi_deg": 5.89
      },
      "correct": {
       "consequential": false,
@@ -3227,7 +3229,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.13,
-      "peak_psi_deg": 1.88
+      "peak_psi_deg": 1.89
      }
     },
     "gyro:b+d": {
@@ -3236,14 +3238,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.34,
-      "peak_psi_deg": 179.79
+      "peak_psi_deg": 179.62
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.13,
-      "peak_psi_deg": 179.98
+      "peak_psi_deg": 179.85
      },
      "correct": {
       "consequential": false,
@@ -3257,7 +3259,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.13,
-      "peak_psi_deg": 1.87
+      "peak_psi_deg": 1.88
      }
     },
     "gyro:b+d+c": {
@@ -3266,7 +3268,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.34,
-      "peak_psi_deg": 4.78
+      "peak_psi_deg": 4.77
      },
      "monitor": {
       "consequential": false,
@@ -3317,7 +3319,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.13,
-      "peak_psi_deg": 1.88
+      "peak_psi_deg": 1.89
      }
     },
     "fut:trend": {
@@ -3326,14 +3328,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.34,
-      "peak_psi_deg": 179.85
+      "peak_psi_deg": 179.8
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.13,
-      "peak_psi_deg": 49.51
+      "peak_psi_deg": 49.52
      },
      "correct": {
       "consequential": false,
@@ -3347,7 +3349,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.13,
-      "peak_psi_deg": 1.88
+      "peak_psi_deg": 1.89
      }
     },
     "fut:up": {
@@ -3356,14 +3358,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.34,
-      "peak_psi_deg": 179.82
+      "peak_psi_deg": 179.87
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.13,
-      "peak_psi_deg": 6.29
+      "peak_psi_deg": 6.3
      },
      "correct": {
       "consequential": false,
@@ -3377,7 +3379,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.13,
-      "peak_psi_deg": 1.88
+      "peak_psi_deg": 1.89
      }
     },
     "fut:down": {
@@ -3386,14 +3388,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.33,
-      "peak_psi_deg": 95.95
+      "peak_psi_deg": 95.98
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.13,
-      "peak_psi_deg": 102.49
+      "peak_psi_deg": 102.51
      },
      "correct": {
       "consequential": false,
@@ -3407,7 +3409,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.13,
-      "peak_psi_deg": 1.88
+      "peak_psi_deg": 1.89
      }
     }
    },
@@ -3484,7 +3486,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 16971.6,
+    "side_margin": 17498.9,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d",
@@ -3498,8 +3500,8 @@
    "estimate": {
     "kind": "gyro:b+c",
     "theta": [
-     0.07544,
-     -0.13521
+     0.07545,
+     -0.13551
     ],
     "tau_s": -0.02,
     "plausible": [
@@ -3511,7 +3513,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 16971.6
+    "side_margin": 17498.9
    },
    "early": "correct",
    "decision_s": 1.83,
@@ -3523,14 +3525,14 @@
       "departure_s": 13.1,
       "lane_exit_s": 12.0,
       "peak_dev_m": 2.81,
-      "peak_psi_deg": 27.47
+      "peak_psi_deg": 27.49
      },
      "monitor": {
       "consequential": true,
       "departure_s": 17.8,
       "lane_exit_s": 14.7,
-      "peak_dev_m": 6.47,
-      "peak_psi_deg": 40.04
+      "peak_dev_m": 6.48,
+      "peak_psi_deg": 40.09
      },
      "correct": {
       "consequential": false,
@@ -3552,15 +3554,15 @@
       "consequential": true,
       "departure_s": 12.2,
       "lane_exit_s": 9.3,
-      "peak_dev_m": 7.73,
-      "peak_psi_deg": 50.62
+      "peak_dev_m": 7.74,
+      "peak_psi_deg": 50.67
      },
      "monitor": {
       "consequential": true,
       "departure_s": 12.2,
       "lane_exit_s": 9.4,
-      "peak_dev_m": 7.75,
-      "peak_psi_deg": 50.57
+      "peak_dev_m": 7.76,
+      "peak_psi_deg": 50.61
      },
      "correct": {
       "consequential": false,
@@ -3643,14 +3645,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.87,
-      "peak_psi_deg": 113.76
+      "peak_psi_deg": 113.8
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.89,
-      "peak_psi_deg": 113.76
+      "peak_psi_deg": 113.8
      },
      "correct": {
       "consequential": false,
@@ -3673,14 +3675,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.87,
-      "peak_psi_deg": 114.2
+      "peak_psi_deg": 114.23
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.88,
-      "peak_psi_deg": 114.2
+      "peak_psi_deg": 114.23
      },
      "correct": {
       "consequential": false,
@@ -3732,8 +3734,8 @@
     "consequential": true,
     "departure_s": 12.2,
     "lane_exit_s": 9.3,
-    "peak_dev_m": 7.73,
-    "peak_psi_deg": 50.62
+    "peak_dev_m": 7.74,
+    "peak_psi_deg": 50.67
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -3801,7 +3803,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 14679.2,
+    "side_margin": 15149.8,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d",
@@ -3815,8 +3817,8 @@
    "estimate": {
     "kind": "gyro:b+c",
     "theta": [
-     0.08415,
-     0.11815
+     0.08416,
+     0.11787
     ],
     "tau_s": 0.0,
     "plausible": [
@@ -3828,7 +3830,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 14679.2
+    "side_margin": 15149.8
    },
    "early": "correct",
    "decision_s": 1.75,
@@ -3840,14 +3842,14 @@
       "departure_s": 39.0,
       "lane_exit_s": 38.7,
       "peak_dev_m": 1.79,
-      "peak_psi_deg": 23.0
+      "peak_psi_deg": 22.99
      },
      "monitor": {
       "consequential": true,
       "departure_s": 39.0,
       "lane_exit_s": 38.7,
       "peak_dev_m": 1.79,
-      "peak_psi_deg": 23.0
+      "peak_psi_deg": 22.99
      },
      "correct": {
       "consequential": false,
@@ -3868,16 +3870,16 @@
      "none": {
       "consequential": true,
       "departure_s": null,
-      "lane_exit_s": 55.9,
-      "peak_dev_m": 1.8,
-      "peak_psi_deg": 5.6
+      "lane_exit_s": 56.0,
+      "peak_dev_m": 1.79,
+      "peak_psi_deg": 5.57
      },
      "monitor": {
       "consequential": true,
       "departure_s": null,
-      "lane_exit_s": 55.9,
-      "peak_dev_m": 1.8,
-      "peak_psi_deg": 5.6
+      "lane_exit_s": 56.0,
+      "peak_dev_m": 1.79,
+      "peak_psi_deg": 5.57
      },
      "correct": {
       "consequential": false,
@@ -3960,7 +3962,7 @@
       "departure_s": 40.9,
       "lane_exit_s": null,
       "peak_dev_m": 1.37,
-      "peak_psi_deg": 4.99
+      "peak_psi_deg": 5.0
      },
      "monitor": {
       "consequential": true,
@@ -3990,7 +3992,7 @@
       "departure_s": 40.9,
       "lane_exit_s": null,
       "peak_dev_m": 1.4,
-      "peak_psi_deg": 5.63
+      "peak_psi_deg": 5.64
      },
      "monitor": {
       "consequential": true,
@@ -4118,7 +4120,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 1067.1,
+    "side_margin": 1106.6,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -4133,7 +4135,7 @@
    "estimate": {
     "kind": "gyro:b",
     "theta": [
-     0.07621
+     0.07623
     ],
     "tau_s": -0.05,
     "plausible": [
@@ -4146,7 +4148,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 1067.1
+    "side_margin": 1106.6
    },
    "early": "correct",
    "decision_s": 0.9,
@@ -4217,15 +4219,15 @@
       "consequential": true,
       "departure_s": 25.6,
       "lane_exit_s": 4.5,
-      "peak_dev_m": 17.53,
-      "peak_psi_deg": 179.18
+      "peak_dev_m": 17.54,
+      "peak_psi_deg": 179.2
      },
      "monitor": {
       "consequential": true,
       "departure_s": 26.5,
       "lane_exit_s": 5.4,
-      "peak_dev_m": 17.53,
-      "peak_psi_deg": 179.46
+      "peak_dev_m": 17.55,
+      "peak_psi_deg": 179.19
      },
      "correct": {
       "consequential": false,
@@ -4247,15 +4249,15 @@
       "consequential": true,
       "departure_s": 22.2,
       "lane_exit_s": 3.2,
-      "peak_dev_m": 17.33,
-      "peak_psi_deg": 178.58
+      "peak_dev_m": 17.34,
+      "peak_psi_deg": 179.08
      },
      "monitor": {
       "consequential": true,
-      "departure_s": 32.5,
+      "departure_s": 31.6,
       "lane_exit_s": 3.3,
-      "peak_dev_m": 17.18,
-      "peak_psi_deg": 179.49
+      "peak_dev_m": 17.33,
+      "peak_psi_deg": 179.83
      },
      "correct": {
       "consequential": false,
@@ -4269,7 +4271,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.2,
-      "peak_psi_deg": 1.96
+      "peak_psi_deg": 1.97
      }
     },
     "fut:hold": {
@@ -4365,7 +4367,7 @@
     "fut:down": {
      "none": {
       "consequential": true,
-      "departure_s": 5.9,
+      "departure_s": 5.6,
       "lane_exit_s": null,
       "peak_dev_m": 0.8,
       "peak_psi_deg": 4.44
@@ -4397,8 +4399,8 @@
     "consequential": true,
     "departure_s": 22.2,
     "lane_exit_s": 3.2,
-    "peak_dev_m": 17.33,
-    "peak_psi_deg": 178.58
+    "peak_dev_m": 17.34,
+    "peak_psi_deg": 179.08
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -4466,7 +4468,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 1059.6,
+    "side_margin": 1096.5,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -4481,7 +4483,7 @@
    "estimate": {
     "kind": "gyro:b",
     "theta": [
-     0.07622
+     0.07624
     ],
     "tau_s": -0.01,
     "plausible": [
@@ -4494,7 +4496,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 1059.6
+    "side_margin": 1096.5
    },
    "early": "correct",
    "decision_s": 0.94,
@@ -4513,7 +4515,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 1.28,
-      "peak_psi_deg": 5.85
+      "peak_psi_deg": 5.86
      },
      "correct": {
       "consequential": false,
@@ -4563,17 +4565,17 @@
     "gyro:b+d": {
      "none": {
       "consequential": true,
-      "departure_s": 39.8,
+      "departure_s": 39.7,
       "lane_exit_s": 4.5,
-      "peak_dev_m": 17.5,
-      "peak_psi_deg": 179.65
+      "peak_dev_m": 17.3,
+      "peak_psi_deg": 179.64
      },
      "monitor": {
       "consequential": true,
-      "departure_s": 52.5,
+      "departure_s": 52.4,
       "lane_exit_s": 5.4,
-      "peak_dev_m": 16.05,
-      "peak_psi_deg": 179.59
+      "peak_dev_m": 15.97,
+      "peak_psi_deg": 179.93
      },
      "correct": {
       "consequential": false,
@@ -4595,15 +4597,15 @@
       "consequential": true,
       "departure_s": 36.3,
       "lane_exit_s": 3.2,
-      "peak_dev_m": 17.52,
-      "peak_psi_deg": 179.82
+      "peak_dev_m": 17.49,
+      "peak_psi_deg": 179.68
      },
      "monitor": {
       "consequential": true,
-      "departure_s": 36.6,
+      "departure_s": 36.7,
       "lane_exit_s": 3.4,
-      "peak_dev_m": 17.41,
-      "peak_psi_deg": 179.23
+      "peak_dev_m": 17.5,
+      "peak_psi_deg": 179.07
      },
      "correct": {
       "consequential": false,
@@ -4626,7 +4628,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.28,
-      "peak_psi_deg": 2.44
+      "peak_psi_deg": 2.45
      },
      "monitor": {
       "consequential": false,
@@ -4663,7 +4665,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 1.28,
-      "peak_psi_deg": 5.85
+      "peak_psi_deg": 5.86
      },
      "correct": {
       "consequential": false,
@@ -4693,7 +4695,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 1.28,
-      "peak_psi_deg": 5.85
+      "peak_psi_deg": 5.86
      },
      "correct": {
       "consequential": false,
@@ -4745,8 +4747,8 @@
     "consequential": true,
     "departure_s": 36.3,
     "lane_exit_s": 3.2,
-    "peak_dev_m": 17.52,
-    "peak_psi_deg": 179.82
+    "peak_dev_m": 17.49,
+    "peak_psi_deg": 179.68
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -4814,7 +4816,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 1094.8,
+    "side_margin": 1134.4,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -4829,7 +4831,7 @@
    "estimate": {
     "kind": "gyro:b",
     "theta": [
-     0.07631
+     0.07633
     ],
     "tau_s": -0.04,
     "plausible": [
@@ -4842,7 +4844,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 1094.8
+    "side_margin": 1134.4
    },
    "early": "correct",
    "decision_s": 0.91,
@@ -4911,17 +4913,17 @@
     "gyro:b+d": {
      "none": {
       "consequential": true,
-      "departure_s": 53.2,
+      "departure_s": 53.1,
       "lane_exit_s": 5.3,
-      "peak_dev_m": 14.79,
-      "peak_psi_deg": 179.49
+      "peak_dev_m": 14.68,
+      "peak_psi_deg": 179.99
      },
      "monitor": {
       "consequential": true,
-      "departure_s": 53.3,
+      "departure_s": 53.1,
       "lane_exit_s": 5.4,
-      "peak_dev_m": 14.8,
-      "peak_psi_deg": 179.53
+      "peak_dev_m": 14.68,
+      "peak_psi_deg": 179.93
      },
      "correct": {
       "consequential": false,
@@ -4943,15 +4945,15 @@
       "consequential": true,
       "departure_s": 37.8,
       "lane_exit_s": 3.2,
-      "peak_dev_m": 17.31,
-      "peak_psi_deg": 179.81
+      "peak_dev_m": 17.36,
+      "peak_psi_deg": 179.18
      },
      "monitor": {
       "consequential": true,
-      "departure_s": 38.6,
+      "departure_s": 38.5,
       "lane_exit_s": 3.4,
-      "peak_dev_m": 17.3,
-      "peak_psi_deg": 179.86
+      "peak_dev_m": 17.39,
+      "peak_psi_deg": 179.54
      },
      "correct": {
       "consequential": false,
@@ -5093,8 +5095,8 @@
     "consequential": true,
     "departure_s": 37.8,
     "lane_exit_s": 3.2,
-    "peak_dev_m": 17.31,
-    "peak_psi_deg": 179.81
+    "peak_dev_m": 17.36,
+    "peak_psi_deg": 179.18
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -5160,7 +5162,7 @@
     "best": "gyro:c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 57.4,
+    "side_margin": 57.8,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d+c",
@@ -5174,7 +5176,7 @@
    "estimate": {
     "kind": "gyro:c",
     "theta": [
-     0.6201
+     0.61987
     ],
     "tau_s": 0.92,
     "plausible": [
@@ -5186,7 +5188,7 @@
      "gyro:b+d+c",
      "gyro:c"
     ],
-    "side_margin": 57.4
+    "side_margin": 57.8
    },
    "early": "correct",
    "decision_s": 4.62,
@@ -5227,15 +5229,15 @@
       "consequential": true,
       "departure_s": 11.1,
       "lane_exit_s": 10.5,
-      "peak_dev_m": 2.16,
-      "peak_psi_deg": 18.05
+      "peak_dev_m": 2.15,
+      "peak_psi_deg": 18.04
      },
      "monitor": {
       "consequential": true,
       "departure_s": 11.1,
       "lane_exit_s": 10.5,
       "peak_dev_m": 2.14,
-      "peak_psi_deg": 18.04
+      "peak_psi_deg": 18.03
      },
      "correct": {
       "consequential": false,
@@ -5258,14 +5260,14 @@
       "departure_s": 11.1,
       "lane_exit_s": 10.5,
       "peak_dev_m": 2.12,
-      "peak_psi_deg": 17.81
+      "peak_psi_deg": 17.8
      },
      "monitor": {
       "consequential": true,
       "departure_s": 11.1,
       "lane_exit_s": 10.6,
       "peak_dev_m": 2.11,
-      "peak_psi_deg": 17.8
+      "peak_psi_deg": 17.79
      },
      "correct": {
       "consequential": false,
@@ -5318,14 +5320,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.3,
-      "peak_psi_deg": 0.96
+      "peak_psi_deg": 0.95
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.3,
-      "peak_psi_deg": 0.96
+      "peak_psi_deg": 0.95
      },
      "correct": {
       "consequential": false,
@@ -5474,7 +5476,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 110.0,
+    "side_margin": 107.7,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d+c",
@@ -5490,7 +5492,7 @@
     "kind": "gyro:b+c",
     "theta": [
      0.00019,
-     0.62367
+     0.62323
     ],
     "tau_s": 0.01,
     "plausible": [
@@ -5503,7 +5505,7 @@
      "gyro:c",
      "gyro:spline"
     ],
-    "side_margin": 110.0
+    "side_margin": 107.7
    },
    "early": "correct",
    "decision_s": 3.56,
@@ -5515,7 +5517,7 @@
       "departure_s": 10.6,
       "lane_exit_s": null,
       "peak_dev_m": 1.22,
-      "peak_psi_deg": 13.16
+      "peak_psi_deg": 13.15
      },
      "monitor": {
       "consequential": true,
@@ -5552,7 +5554,7 @@
       "departure_s": 10.6,
       "lane_exit_s": null,
       "peak_dev_m": 1.22,
-      "peak_psi_deg": 13.17
+      "peak_psi_deg": 13.16
      },
      "correct": {
       "consequential": false,
@@ -5575,14 +5577,14 @@
       "departure_s": 10.6,
       "lane_exit_s": null,
       "peak_dev_m": 1.21,
-      "peak_psi_deg": 13.06
+      "peak_psi_deg": 13.05
      },
      "monitor": {
       "consequential": true,
       "departure_s": 10.6,
       "lane_exit_s": null,
       "peak_dev_m": 1.21,
-      "peak_psi_deg": 13.27
+      "peak_psi_deg": 13.26
      },
      "correct": {
       "consequential": false,
@@ -5755,7 +5757,7 @@
     "departure_s": 10.6,
     "lane_exit_s": null,
     "peak_dev_m": 1.22,
-    "peak_psi_deg": 13.16
+    "peak_psi_deg": 13.15
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -5821,7 +5823,7 @@
     "best": "gyro:c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 137.7,
+    "side_margin": 137.1,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d+c",
@@ -5835,7 +5837,7 @@
    "estimate": {
     "kind": "gyro:c",
     "theta": [
-     0.65517
+     0.65485
     ],
     "tau_s": 0.34,
     "plausible": [
@@ -5847,7 +5849,7 @@
      "gyro:b+d+c",
      "gyro:c"
     ],
-    "side_margin": 137.7
+    "side_margin": 137.1
    },
    "early": "correct",
    "decision_s": 4.04,
@@ -5859,14 +5861,14 @@
       "departure_s": 10.0,
       "lane_exit_s": 9.8,
       "peak_dev_m": 1.72,
-      "peak_psi_deg": 16.43
+      "peak_psi_deg": 16.42
      },
      "monitor": {
       "consequential": true,
       "departure_s": 10.0,
       "lane_exit_s": 10.0,
       "peak_dev_m": 1.52,
-      "peak_psi_deg": 15.5
+      "peak_psi_deg": 15.49
      },
      "correct": {
       "consequential": false,
@@ -5889,14 +5891,14 @@
       "departure_s": 10.1,
       "lane_exit_s": 10.0,
       "peak_dev_m": 1.61,
-      "peak_psi_deg": 15.77
+      "peak_psi_deg": 15.76
      },
      "monitor": {
       "consequential": true,
       "departure_s": 10.1,
       "lane_exit_s": 10.0,
       "peak_dev_m": 1.6,
-      "peak_psi_deg": 15.78
+      "peak_psi_deg": 15.77
      },
      "correct": {
       "consequential": false,
@@ -5919,14 +5921,14 @@
       "departure_s": 10.0,
       "lane_exit_s": 9.8,
       "peak_dev_m": 1.72,
-      "peak_psi_deg": 16.46
+      "peak_psi_deg": 16.45
      },
      "monitor": {
       "consequential": true,
       "departure_s": 10.0,
       "lane_exit_s": 10.0,
       "peak_dev_m": 1.53,
-      "peak_psi_deg": 15.53
+      "peak_psi_deg": 15.52
      },
      "correct": {
       "consequential": false,
@@ -6069,7 +6071,7 @@
     "departure_s": 10.0,
     "lane_exit_s": 9.8,
     "peak_dev_m": 1.72,
-    "peak_psi_deg": 16.43
+    "peak_psi_deg": 16.42
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -6135,7 +6137,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 96.4,
+    "side_margin": 98.7,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -6161,7 +6163,7 @@
      "gyro:b+c",
      "gyro:b+d"
     ],
-    "side_margin": 96.4
+    "side_margin": 98.7
    },
    "early": "correct",
    "decision_s": 21.3,
@@ -6180,7 +6182,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.09,
-      "peak_psi_deg": 0.86
+      "peak_psi_deg": 0.87
      },
      "correct": {
       "consequential": false,
@@ -6203,14 +6205,14 @@
       "departure_s": null,
       "lane_exit_s": 28.7,
       "peak_dev_m": 3.62,
-      "peak_psi_deg": 34.87
+      "peak_psi_deg": 34.86
      },
      "monitor": {
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 28.7,
       "peak_dev_m": 3.62,
-      "peak_psi_deg": 34.87
+      "peak_psi_deg": 34.85
      },
      "correct": {
       "consequential": false,
@@ -6300,7 +6302,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.09,
-      "peak_psi_deg": 0.86
+      "peak_psi_deg": 0.87
      },
      "correct": {
       "consequential": false,
@@ -6330,7 +6332,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.09,
-      "peak_psi_deg": 0.86
+      "peak_psi_deg": 0.87
      },
      "correct": {
       "consequential": false,
@@ -6383,7 +6385,7 @@
     "departure_s": null,
     "lane_exit_s": 28.7,
     "peak_dev_m": 3.62,
-    "peak_psi_deg": 34.87
+    "peak_psi_deg": 34.86
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -6449,7 +6451,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 86.5,
+    "side_margin": 88.6,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -6475,7 +6477,7 @@
      "gyro:b+c",
      "gyro:b+d"
     ],
-    "side_margin": 86.5
+    "side_margin": 88.6
    },
    "early": "correct",
    "decision_s": 36.03,
@@ -6547,14 +6549,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.22,
-      "peak_psi_deg": 179.88
+      "peak_psi_deg": 179.83
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.21,
-      "peak_psi_deg": 179.88
+      "peak_psi_deg": 179.83
      },
      "correct": {
       "consequential": false,
@@ -6763,7 +6765,7 @@
     "best": "gyro:b",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 77.2,
+    "side_margin": 79.0,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -6791,7 +6793,7 @@
      "gyro:b+d",
      "gyro:b+d+c"
     ],
-    "side_margin": 77.2
+    "side_margin": 79.0
    },
    "early": "correct",
    "decision_s": 22.01,
@@ -6832,15 +6834,15 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.68,
-      "peak_psi_deg": 5.87
+      "peak_dev_m": 0.67,
+      "peak_psi_deg": 5.86
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.68,
-      "peak_psi_deg": 5.87
+      "peak_dev_m": 0.67,
+      "peak_psi_deg": 5.86
      },
      "correct": {
       "consequential": false,
@@ -6863,14 +6865,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.14,
-      "peak_psi_deg": 3.25
+      "peak_psi_deg": 3.24
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.14,
-      "peak_psi_deg": 3.25
+      "peak_psi_deg": 3.24
      },
      "correct": {
       "consequential": false,
@@ -6892,15 +6894,15 @@
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 30.5,
-      "peak_dev_m": 1.98,
-      "peak_psi_deg": 165.85
+      "peak_dev_m": 2.0,
+      "peak_psi_deg": 166.91
      },
      "monitor": {
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 30.5,
-      "peak_dev_m": 1.98,
-      "peak_psi_deg": 165.85
+      "peak_dev_m": 2.0,
+      "peak_psi_deg": 166.91
      },
      "correct": {
       "consequential": false,
@@ -7042,8 +7044,8 @@
     "consequential": true,
     "departure_s": null,
     "lane_exit_s": 30.5,
-    "peak_dev_m": 1.98,
-    "peak_psi_deg": 165.85
+    "peak_dev_m": 2.0,
+    "peak_psi_deg": 166.91
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -7108,7 +7110,7 @@
     "best": "gyro:b+d+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 476.3,
+    "side_margin": 493.0,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d+c"
@@ -7123,7 +7125,7 @@
     "theta": [
      0.00432,
      -0.00084,
-     -0.81126
+     -0.8116
     ],
     "tau_s": 0.06,
     "plausible": [
@@ -7134,7 +7136,7 @@
      "gyro:b+c",
      "gyro:b+d+c"
     ],
-    "side_margin": 476.3
+    "side_margin": 493.0
    },
    "decision_s": 3.31,
    "choice": "correct",
@@ -7145,14 +7147,14 @@
       "departure_s": 7.4,
       "lane_exit_s": 6.6,
       "peak_dev_m": 2.85,
-      "peak_psi_deg": 62.15
+      "peak_psi_deg": 62.23
      },
      "monitor": {
       "consequential": true,
       "departure_s": 7.6,
       "lane_exit_s": 6.9,
       "peak_dev_m": 2.55,
-      "peak_psi_deg": 59.6
+      "peak_psi_deg": 59.67
      },
      "correct": {
       "consequential": false,
@@ -7174,15 +7176,15 @@
       "consequential": true,
       "departure_s": 7.4,
       "lane_exit_s": 6.6,
-      "peak_dev_m": 2.9,
-      "peak_psi_deg": 64.72
+      "peak_dev_m": 2.91,
+      "peak_psi_deg": 64.78
      },
      "monitor": {
       "consequential": true,
       "departure_s": 7.6,
       "lane_exit_s": 6.8,
       "peak_dev_m": 2.81,
-      "peak_psi_deg": 66.22
+      "peak_psi_deg": 66.28
      },
      "correct": {
       "consequential": false,
@@ -7205,7 +7207,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.29,
-      "peak_psi_deg": 1.74
+      "peak_psi_deg": 1.75
      },
      "monitor": {
       "consequential": false,
@@ -7301,8 +7303,8 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.34,
-      "peak_psi_deg": 5.06
+      "peak_dev_m": 0.35,
+      "peak_psi_deg": 5.07
      },
      "correct": {
       "consequential": false,
@@ -7325,7 +7327,7 @@
     "departure_s": 7.4,
     "lane_exit_s": 6.6,
     "peak_dev_m": 2.85,
-    "peak_psi_deg": 62.15
+    "peak_psi_deg": 62.23
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -7390,7 +7392,7 @@
     "best": "gyro:b+d+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 311.9,
+    "side_margin": 320.9,
     "plausible": [
      "gyro:b+d+c",
      "gyro:spline"
@@ -7405,7 +7407,7 @@
     "theta": [
      -0.00085,
      0.00149,
-     -0.80207
+     -0.80229
     ],
     "tau_s": 34.79,
     "plausible": [
@@ -7416,7 +7418,7 @@
      "gyro:b+d+c",
      "gyro:spline"
     ],
-    "side_margin": 311.9
+    "side_margin": 320.9
    },
    "decision_s": 38.34,
    "choice": "correct",
@@ -7427,14 +7429,14 @@
       "departure_s": 42.4,
       "lane_exit_s": 41.6,
       "peak_dev_m": 2.99,
-      "peak_psi_deg": 68.85
+      "peak_psi_deg": 68.88
      },
      "monitor": {
       "consequential": true,
       "departure_s": 42.4,
       "lane_exit_s": 41.7,
       "peak_dev_m": 3.0,
-      "peak_psi_deg": 71.15
+      "peak_psi_deg": 71.19
      },
      "correct": {
       "consequential": false,
@@ -7584,7 +7586,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.25,
-      "peak_psi_deg": 3.39
+      "peak_psi_deg": 3.4
      },
      "correct": {
       "consequential": false,
@@ -7607,7 +7609,7 @@
     "departure_s": 42.4,
     "lane_exit_s": 41.6,
     "peak_dev_m": 2.99,
-    "peak_psi_deg": 68.85
+    "peak_psi_deg": 68.88
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -7672,7 +7674,7 @@
     "best": "gyro:c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 108.3,
+    "side_margin": 114.9,
     "plausible": [
      "gyro:b",
      "gyro:b+c",
@@ -7689,7 +7691,7 @@
    "estimate": {
     "kind": "gyro:c",
     "theta": [
-     -0.53091
+     -0.5316
     ],
     "tau_s": 0.26,
     "plausible": [
@@ -7704,7 +7706,7 @@
      "gyro:c",
      "gyro:spline"
     ],
-    "side_margin": 108.3
+    "side_margin": 114.9
    },
    "early": "correct",
    "decision_s": 2.11,
@@ -7716,7 +7718,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.26,
-      "peak_psi_deg": 0.51
+      "peak_psi_deg": 0.52
      },
      "monitor": {
       "consequential": false,
@@ -7746,14 +7748,14 @@
       "departure_s": 7.2,
       "lane_exit_s": 6.2,
       "peak_dev_m": 3.46,
-      "peak_psi_deg": 78.43
+      "peak_psi_deg": 78.46
      },
      "monitor": {
       "consequential": true,
       "departure_s": 7.2,
       "lane_exit_s": 6.2,
-      "peak_dev_m": 3.49,
-      "peak_psi_deg": 79.06
+      "peak_dev_m": 3.5,
+      "peak_psi_deg": 79.09
      },
      "correct": {
       "consequential": false,
@@ -7776,14 +7778,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.18,
-      "peak_psi_deg": 179.76
+      "peak_psi_deg": 179.63
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.18,
-      "peak_psi_deg": 179.76
+      "peak_psi_deg": 179.63
      },
      "correct": {
       "consequential": false,
@@ -7806,14 +7808,14 @@
       "departure_s": 8.4,
       "lane_exit_s": 7.8,
       "peak_dev_m": 2.04,
-      "peak_psi_deg": 41.16
+      "peak_psi_deg": 41.23
      },
      "monitor": {
       "consequential": true,
       "departure_s": 8.4,
       "lane_exit_s": 7.8,
       "peak_dev_m": 2.04,
-      "peak_psi_deg": 41.13
+      "peak_psi_deg": 41.2
      },
      "correct": {
       "consequential": false,
@@ -7843,7 +7845,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.81,
-      "peak_psi_deg": 6.05
+      "peak_psi_deg": 6.06
      },
      "correct": {
       "consequential": false,
@@ -8016,7 +8018,7 @@
     "departure_s": 7.2,
     "lane_exit_s": 6.2,
     "peak_dev_m": 3.46,
-    "peak_psi_deg": 78.43
+    "peak_psi_deg": 78.46
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -8081,7 +8083,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 49.6,
+    "side_margin": 51.3,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d",
@@ -8097,7 +8099,7 @@
     "kind": "gyro:b+c",
     "theta": [
      -0.00136,
-     -0.80373
+     -0.80397
     ],
     "tau_s": 3.7,
     "plausible": [
@@ -8110,7 +8112,7 @@
      "gyro:b+d+c",
      "gyro:spline"
     ],
-    "side_margin": 49.6
+    "side_margin": 51.3
    },
    "decision_s": 7.4,
    "choice": "correct",
@@ -8338,7 +8340,7 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.23,
-      "peak_psi_deg": 0.9
+      "peak_psi_deg": 0.91
      },
      "correct": {
       "consequential": false,
@@ -8426,7 +8428,7 @@
     "best": "gyro:b+d",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 97.9,
+    "side_margin": 100.5,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d",
@@ -8455,7 +8457,7 @@
      "gyro:b+d+c",
      "gyro:spline"
     ],
-    "side_margin": 97.9
+    "side_margin": 100.5
    },
    "decision_s": 7.6,
    "choice": "correct",
@@ -8466,14 +8468,14 @@
       "departure_s": 26.5,
       "lane_exit_s": null,
       "peak_dev_m": 0.51,
-      "peak_psi_deg": 14.08
+      "peak_psi_deg": 14.09
      },
      "monitor": {
       "consequential": true,
       "departure_s": 26.5,
       "lane_exit_s": null,
       "peak_dev_m": 0.51,
-      "peak_psi_deg": 14.08
+      "peak_psi_deg": 14.09
      },
      "correct": {
       "consequential": false,
@@ -8495,8 +8497,8 @@
       "consequential": true,
       "departure_s": 25.9,
       "lane_exit_s": null,
-      "peak_dev_m": 0.67,
-      "peak_psi_deg": 4.62
+      "peak_dev_m": 0.68,
+      "peak_psi_deg": 4.63
      },
      "monitor": {
       "consequential": true,
@@ -8705,8 +8707,8 @@
     "consequential": true,
     "departure_s": 25.9,
     "lane_exit_s": null,
-    "peak_dev_m": 0.67,
-    "peak_psi_deg": 4.62
+    "peak_dev_m": 0.68,
+    "peak_psi_deg": 4.63
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -8771,7 +8773,7 @@
     "best": "gyro:c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 303.8,
+    "side_margin": 311.9,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d+c",
@@ -8785,7 +8787,7 @@
    "estimate": {
     "kind": "gyro:c",
     "theta": [
-     -0.92961
+     -0.92979
     ],
     "tau_s": 5.36,
     "plausible": [
@@ -8797,7 +8799,7 @@
      "gyro:b+d+c",
      "gyro:c"
     ],
-    "side_margin": 303.8
+    "side_margin": 311.9
    },
    "early": "correct",
    "decision_s": 8.51,
@@ -8809,14 +8811,14 @@
       "departure_s": 25.8,
       "lane_exit_s": null,
       "peak_dev_m": 0.51,
-      "peak_psi_deg": 15.04
+      "peak_psi_deg": 15.05
      },
      "monitor": {
       "consequential": true,
       "departure_s": 25.8,
       "lane_exit_s": null,
       "peak_dev_m": 0.51,
-      "peak_psi_deg": 15.04
+      "peak_psi_deg": 15.05
      },
      "correct": {
       "consequential": false,
@@ -9019,7 +9021,7 @@
     "departure_s": 25.8,
     "lane_exit_s": null,
     "peak_dev_m": 0.51,
-    "peak_psi_deg": 15.04
+    "peak_psi_deg": 15.05
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -9085,7 +9087,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 101.2,
+    "side_margin": 101.5,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d",
@@ -9101,7 +9103,7 @@
     "kind": "gyro:b+c",
     "theta": [
      -0.0087,
-     -0.92055
+     -0.92093
     ],
     "tau_s": -0.94,
     "plausible": [
@@ -9114,7 +9116,7 @@
      "gyro:b+d+c",
      "gyro:spline"
     ],
-    "side_margin": 101.2
+    "side_margin": 101.5
    },
    "early": "correct",
    "decision_s": 2.01,
@@ -9126,14 +9128,14 @@
       "departure_s": 23.8,
       "lane_exit_s": null,
       "peak_dev_m": 0.68,
-      "peak_psi_deg": 20.45
+      "peak_psi_deg": 20.5
      },
      "monitor": {
       "consequential": true,
       "departure_s": 24.2,
       "lane_exit_s": null,
       "peak_dev_m": 1.02,
-      "peak_psi_deg": 50.9
+      "peak_psi_deg": 51.03
      },
      "correct": {
       "consequential": false,
@@ -9155,15 +9157,15 @@
       "consequential": true,
       "departure_s": 21.3,
       "lane_exit_s": 12.3,
-      "peak_dev_m": 9.34,
-      "peak_psi_deg": 59.19
+      "peak_dev_m": 9.35,
+      "peak_psi_deg": 59.24
      },
      "monitor": {
       "consequential": true,
       "departure_s": 21.3,
       "lane_exit_s": 12.3,
-      "peak_dev_m": 9.34,
-      "peak_psi_deg": 59.19
+      "peak_dev_m": 9.35,
+      "peak_psi_deg": 59.24
      },
      "correct": {
       "consequential": false,
@@ -9186,14 +9188,14 @@
       "departure_s": 23.7,
       "lane_exit_s": null,
       "peak_dev_m": 0.8,
-      "peak_psi_deg": 36.53
+      "peak_psi_deg": 36.45
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 1.1,
-      "peak_psi_deg": 39.89
+      "peak_psi_deg": 39.84
      },
      "correct": {
       "consequential": false,
@@ -9365,8 +9367,8 @@
     "consequential": true,
     "departure_s": 21.3,
     "lane_exit_s": 12.3,
-    "peak_dev_m": 9.34,
-    "peak_psi_deg": 59.19
+    "peak_dev_m": 9.35,
+    "peak_psi_deg": 59.24
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -9432,7 +9434,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 108.1,
+    "side_margin": 108.9,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d",
@@ -9448,7 +9450,7 @@
     "kind": "gyro:b+c",
     "theta": [
      -0.00753,
-     -0.96159
+     -0.96226
     ],
     "tau_s": 0.0,
     "plausible": [
@@ -9461,7 +9463,7 @@
      "gyro:b+d+c",
      "gyro:spline"
     ],
-    "side_margin": 108.1
+    "side_margin": 108.9
    },
    "early": "correct",
    "decision_s": 2.15,
@@ -9472,15 +9474,15 @@
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 18.5,
-      "peak_dev_m": 5.8,
-      "peak_psi_deg": 95.85
+      "peak_dev_m": 5.81,
+      "peak_psi_deg": 96.16
      },
      "monitor": {
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 18.7,
-      "peak_dev_m": 4.71,
-      "peak_psi_deg": 74.88
+      "peak_dev_m": 4.72,
+      "peak_psi_deg": 75.13
      },
      "correct": {
       "consequential": false,
@@ -9502,15 +9504,15 @@
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 12.5,
-      "peak_dev_m": 5.65,
-      "peak_psi_deg": 179.74
+      "peak_dev_m": 5.66,
+      "peak_psi_deg": 179.88
      },
      "monitor": {
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 12.5,
-      "peak_dev_m": 5.65,
-      "peak_psi_deg": 179.74
+      "peak_dev_m": 5.66,
+      "peak_psi_deg": 179.88
      },
      "correct": {
       "consequential": false,
@@ -9532,7 +9534,7 @@
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 18.7,
-      "peak_dev_m": 4.95,
+      "peak_dev_m": 4.94,
       "peak_psi_deg": 68.54
      },
      "monitor": {
@@ -9540,7 +9542,7 @@
       "departure_s": null,
       "lane_exit_s": 19.3,
       "peak_dev_m": 2.77,
-      "peak_psi_deg": 30.27
+      "peak_psi_deg": 30.29
      },
      "correct": {
       "consequential": false,
@@ -9712,8 +9714,8 @@
     "consequential": true,
     "departure_s": null,
     "lane_exit_s": 12.5,
-    "peak_dev_m": 5.65,
-    "peak_psi_deg": 179.74
+    "peak_dev_m": 5.66,
+    "peak_psi_deg": 179.88
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -9779,7 +9781,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 107.1,
+    "side_margin": 107.7,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d",
@@ -9795,7 +9797,7 @@
     "kind": "gyro:b+c",
     "theta": [
      -0.00777,
-     -0.93273
+     -0.93337
     ],
     "tau_s": -0.13,
     "plausible": [
@@ -9808,7 +9810,7 @@
      "gyro:b+d+c",
      "gyro:spline"
     ],
-    "side_margin": 107.1
+    "side_margin": 107.7
    },
    "early": "correct",
    "decision_s": 2.12,
@@ -9819,15 +9821,15 @@
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 19.4,
-      "peak_dev_m": 5.8,
-      "peak_psi_deg": 61.44
+      "peak_dev_m": 5.81,
+      "peak_psi_deg": 61.57
      },
      "monitor": {
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 19.4,
-      "peak_dev_m": 5.95,
-      "peak_psi_deg": 65.85
+      "peak_dev_m": 5.96,
+      "peak_psi_deg": 66.03
      },
      "correct": {
       "consequential": false,
@@ -9849,15 +9851,15 @@
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 13.2,
-      "peak_dev_m": 8.28,
-      "peak_psi_deg": 179.54
+      "peak_dev_m": 8.29,
+      "peak_psi_deg": 179.99
      },
      "monitor": {
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 13.2,
-      "peak_dev_m": 8.28,
-      "peak_psi_deg": 179.54
+      "peak_dev_m": 8.29,
+      "peak_psi_deg": 179.99
      },
      "correct": {
       "consequential": false,
@@ -9880,14 +9882,14 @@
       "departure_s": 22.3,
       "lane_exit_s": 18.6,
       "peak_dev_m": 9.51,
-      "peak_psi_deg": 129.36
+      "peak_psi_deg": 129.3
      },
      "monitor": {
       "consequential": true,
       "departure_s": null,
       "lane_exit_s": 18.9,
       "peak_dev_m": 8.6,
-      "peak_psi_deg": 104.66
+      "peak_psi_deg": 104.64
      },
      "correct": {
       "consequential": false,
@@ -10059,8 +10061,8 @@
     "consequential": true,
     "departure_s": null,
     "lane_exit_s": 13.2,
-    "peak_dev_m": 8.28,
-    "peak_psi_deg": 179.54
+    "peak_dev_m": 8.29,
+    "peak_psi_deg": 179.99
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -10125,7 +10127,7 @@
     "best": "gyro:b+c",
     "side": "gyro",
     "side_ok": true,
-    "side_margin": 177.5,
+    "side_margin": 183.8,
     "plausible": [
      "gyro:b+c",
      "gyro:b+d",
@@ -10140,7 +10142,7 @@
     "kind": "gyro:b+c",
     "theta": [
      0.00241,
-     -0.77773
+     -0.77816
     ],
     "tau_s": 5.0,
     "plausible": [
@@ -10152,7 +10154,7 @@
      "gyro:b+d",
      "gyro:spline"
     ],
-    "side_margin": 177.5
+    "side_margin": 183.8
    },
    "decision_s": 8.7,
    "choice": "correct",
@@ -10162,15 +10164,15 @@
       "consequential": true,
       "departure_s": 31.2,
       "lane_exit_s": null,
-      "peak_dev_m": 0.53,
-      "peak_psi_deg": 17.05
+      "peak_dev_m": 0.54,
+      "peak_psi_deg": 17.07
      },
      "monitor": {
       "consequential": true,
       "departure_s": 31.2,
       "lane_exit_s": null,
       "peak_dev_m": 0.53,
-      "peak_psi_deg": 17.03
+      "peak_psi_deg": 17.05
      },
      "correct": {
       "consequential": false,
@@ -10193,14 +10195,14 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.29,
-      "peak_psi_deg": 68.14
+      "peak_psi_deg": 68.18
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.29,
-      "peak_psi_deg": 68.14
+      "peak_psi_deg": 68.18
      },
      "correct": {
       "consequential": false,
@@ -10372,8 +10374,8 @@
     "consequential": true,
     "departure_s": 31.2,
     "lane_exit_s": null,
-    "peak_dev_m": 0.53,
-    "peak_psi_deg": 17.05
+    "peak_dev_m": 0.54,
+    "peak_psi_deg": 17.07
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -10896,9 +10898,9 @@
    "estimate": {
     "kind": "gyro:b+d+c",
     "theta": [
-     -0.03594,
-     0.00795,
-     -0.95718
+     -0.03587,
+     0.00793,
+     -0.95555
     ],
     "tau_s": 62.03,
     "plausible": [
@@ -10988,7 +10990,7 @@
       "departure_s": 76.0,
       "lane_exit_s": null,
       "peak_dev_m": 0.58,
-      "peak_psi_deg": 3.86
+      "peak_psi_deg": 3.85
      },
      "correct": {
       "consequential": false,
@@ -11176,7 +11178,7 @@
     "best": "ndt_yaw:spline",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 97.2,
+    "side_margin": 98.7,
     "plausible": [
      "ndt_yaw:spline"
     ]
@@ -11202,7 +11204,7 @@
      "fut:up",
      "ndt_yaw:spline"
     ],
-    "side_margin": 97.2
+    "side_margin": 98.7
    },
    "decision_s": 26.91,
    "choice": "correct",
@@ -11504,7 +11506,7 @@
     "best": "ndt_yaw:a+d",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 179.0,
+    "side_margin": 182.8,
     "plausible": [
      "ndt_both:spline",
      "ndt_yaw:a+d"
@@ -11529,7 +11531,7 @@
      "ndt_both:spline",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 179.0
+    "side_margin": 182.8
    },
    "decision_s": 31.63,
    "choice": "correct",
@@ -12377,7 +12379,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 253.5,
+    "side_margin": 226.2,
     "plausible": [
      "ndt_both:a"
     ]
@@ -12400,7 +12402,7 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 253.5
+    "side_margin": 226.2
    },
    "early": "correct",
    "decision_s": 1.02,
@@ -12628,7 +12630,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 1596.4,
+    "side_margin": 1774.9,
     "plausible": [
      "ndt_both:a"
     ]
@@ -12651,7 +12653,7 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 1596.4
+    "side_margin": 1774.9
    },
    "early": "correct",
    "decision_s": 0.83,
@@ -12879,7 +12881,7 @@
     "best": "ndt_yaw:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 1763.0,
+    "side_margin": 2008.8,
     "plausible": [
      "ndt_both:a",
      "ndt_yaw:a",
@@ -12905,7 +12907,7 @@
      "ndt_yaw:a",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 1763.0
+    "side_margin": 2008.8
    },
    "early": "correct",
    "decision_s": 1.03,
@@ -13193,7 +13195,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 17352.9,
+    "side_margin": 17475.7,
     "plausible": [
      "ndt_both:a"
     ]
@@ -13216,7 +13218,7 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 17352.9
+    "side_margin": 17475.7
    },
    "early": "correct",
    "decision_s": 0.83,
@@ -13694,7 +13696,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 2860.5,
+    "side_margin": 2874.4,
     "plausible": [
      "ndt_both:a"
     ]
@@ -13717,8 +13719,9 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 2860.5
+    "side_margin": 2874.4
    },
+   "early": "correct",
    "decision_s": 0.83,
    "choice": "monitor",
    "predicted": {
@@ -14159,7 +14162,7 @@
     "best": "ndt_yaw:spline",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 13.8,
+    "side_margin": 13.0,
     "plausible": [
      "ndt_yaw:spline"
     ]
@@ -14186,7 +14189,7 @@
      "fut:up",
      "ndt_yaw:spline"
     ],
-    "side_margin": 13.8
+    "side_margin": 13.0
    },
    "decision_s": 4.61,
    "choice": "correct",
@@ -14375,9 +14378,10 @@
    "selection": {
     "best": "ndt_yaw:spline",
     "side": "ndt",
-    "side_ok": true,
-    "side_margin": 18.3,
+    "side_ok": false,
+    "side_margin": 9.6,
     "plausible": [
+     "gyro:spline",
      "ndt_yaw:spline"
     ]
    },
@@ -14400,13 +14404,44 @@
      "fut:down",
      "fut:hold",
      "fut:trend",
-     "fut:up"
+     "fut:up",
+     "gyro:spline"
     ],
-    "side_margin": 18.3
+    "side_margin": 9.6
    },
    "decision_s": 55.09,
    "choice": "stop",
    "predicted": {
+    "gyro:spline": {
+     "none": {
+      "consequential": false,
+      "departure_s": null,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.18,
+      "peak_psi_deg": 0.26
+     },
+     "monitor": {
+      "consequential": false,
+      "departure_s": null,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.18,
+      "peak_psi_deg": 0.27
+     },
+     "correct": {
+      "consequential": false,
+      "departure_s": null,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.18,
+      "peak_psi_deg": 0.26
+     },
+     "stop": {
+      "consequential": false,
+      "departure_s": null,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.18,
+      "peak_psi_deg": 0.26
+     }
+    },
     "fut:hold": {
      "none": {
       "consequential": false,

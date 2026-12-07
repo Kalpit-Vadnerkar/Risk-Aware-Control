@@ -688,7 +688,30 @@ Benchmark table (held-out CAL, every model):
     (monitor) or stops.
     - On the two lost lidar_extr_dy_all_10 goal_007 trials: drop departed at live timing; correct
       gave ok at 0.19 m, and offline timing also improved from 0.26 to 0.19 m.
-    - Full evaluation: see the hold-correct runs below.
+    - **Full evaluation (2026-12-07, unified K, same code both ways).**
+      - **Offline, drop:** recorded information 16/17, 3/3, 9/10 (28/30); live information
+        17/17, 1/3, 9/10. Same as before the model unification.
+      - **Offline, correct:** recorded 16/17, 2/3, 9/10; live 17/17, 1/3, 9/10. 0 caused
+        either way, with the same harmless stops and corrections.
+      - **Shadow replay, all 87 fault trials, 6 workers, concurrent schedule:**
+
+        | NDT hold-out | prevented, live timing | prevented, offline timing | caused (of 38 harmless) |
+        |---|---|---|---|
+        | drop | 18/29 | 26/29 | 0 |
+        | correct | 26/29 | 26/29 | 0 |
+
+        - With correct-at-hold, live timing loses nothing to compute.
+        - Decision compute: median 3.0 s, max 4.3 s, under 6 parallel replays (3.5 / 5.7 s
+          with the staged schedule).
+        - False alarms unchanged: 2/87 before onset, 0/13 fault-free drives.
+      - **The remaining misses** (3 in the replay, the dev loss offline) are all the borderline
+        5° yaw goal_007 trials, released by "monitor". With correct-at-hold, monitor is close to
+        no response, which the twin predicts at a 0.71 m peak while the real car exits.
+        - With drop, monitor looked unsafe only through the drop-then-re-feed jump. So drop
+          "won" that trial partly by artefact.
+        - Being tested: the twin's own error (0.08 m) as a guard only when releasing
+          (`--guard-release 0.08`). It can turn a release into a kept correction, never into a
+          stop.
   - **One vehicle model (revision notes 1 and 11, `vehicle_model_forms.py`, `analysis/vehicle_model/forms.md`).**
     - The K witness now uses the twin's model and constants (`configs/twin_plant_v3.json`):
       K = ∫ v tanδ / (L(1 + A + B v²)) dt − ∫ g dt. It replaces the separate subtraction

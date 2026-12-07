@@ -107,6 +107,7 @@ def main():
     ap.add_argument('--split', default='dev')
     ap.add_argument('--only', default=None)
     ap.add_argument('--limit', type=int, default=None)
+    ap.add_argument('--every', type=int, default=1, help='every n-th trial (a spread subset)')
     ap.add_argument('--tag', default='baseline')
     ap.add_argument('--loop-fit', action='store_true', help='the original per-tau fit loop (before 2026-12-07)')
     ap.add_argument('--staged', action='store_true',
@@ -124,6 +125,7 @@ def main():
     install()
     keys = [k for k in E.keys_for(['imu', 'lidar'], a.split)[0] if not a.only or a.only in k]
     E.floors(); P._sdf(); XS.sig(); X.floor_k()
+    keys = keys[::a.every]
     keys = keys[:a.limit] if a.limit else keys
     rows = []
     for k in keys:

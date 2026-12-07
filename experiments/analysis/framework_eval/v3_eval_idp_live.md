@@ -59,7 +59,7 @@ Futures band: on. Twin horizon 60 s. Same trials, same twin, same response rules
 | lidar_noise_all_050 g07 t1_20261129_172807 | noise sigma_m=0.5 | – | – / – -> – | – None | – – | – (0) | – | – -> – |
 | lidar_range_all_08 g07 t1_20261129_170341 | range max_range_m=8.0 | ok (0.20 m) | – / monitor -> ok (0.20 m) | 0.45 lost | ndt – | ndt_lost (0) | 0.8 | stop -> ok (0.11 m) |
 | lidar_range_all_15 g07 t1_20261129_165904 | range max_range_m=15.0 | ok (0.14 m) | gyro / monitor -> – | 0.01 consistency | ndt 0.0 | ndt_yaw:spline (5) | 4.6 | correct -> – |
-| lidar_range_all_30 g07 t1_20261129_165417 | range max_range_m=30.0 | ok (0.07 m) | gyro / monitor -> – | 48.79 consistency | gyro 50.4 | ndt_yaw:spline (4) | 55.1 | monitor -> – |
+| lidar_range_all_30 g07 t1_20261129_165417 | range max_range_m=30.0 | ok (0.07 m) | gyro / monitor -> – | 48.79 consistency | gyro 50.4 | ndt_yaw:spline (5) | 55.1 | monitor -> – |
 | lidar_sector_top_120 g07 t1_20261129_170841 | sector az0_deg=-60 az1_deg=60 | – | – / – -> – | – None | – – | – (0) | – | – -> – |
 | lidar_sector_top_240 g07 t1_20261129_171332 | sector az0_deg=-120 az1_deg=120 | – | – / – -> – | – None | – – | – (0) | – | – -> – |
 

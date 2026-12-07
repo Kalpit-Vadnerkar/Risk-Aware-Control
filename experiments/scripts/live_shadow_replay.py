@@ -201,10 +201,12 @@ def main():
     ap.add_argument('--no-nominal', action='store_true')
     ap.add_argument('--offline', default=None, help='framework_eval_v3 json to compare with')
     ap.add_argument('--hold-correct', action='store_true', help='NDT hold-out = correct with the current estimate')
+    ap.add_argument('--guard-release', type=float, default=0.0)
     ap.add_argument('--tag', default='')
     a = ap.parse_args()
     PLANT, POOL = a.plant, a.pool
     F.HOLD_NDT = 'correct' if a.hold_correct else 'drop'
+    F.GUARD_RELEASE_M = a.guard_release
     TW.use_plant(PLANT)
     ks, ctrl = E.keys_for(['imu', 'lidar'], a.split)
     if not a.no_nominal:
@@ -222,7 +224,8 @@ def main():
                   V.tag((r.get('outcome') or {}).get('live_timing')), r['replay_wall_s'], flush=True)
     rows.sort(key=lambda r: r['trial'])
     os.makedirs(OUT, exist_ok=True)
-    tag = f"{PLANT}_{a.split}" + ('_hc' if a.hold_correct else '') + (f"_{a.only}" if a.only else '') + a.tag
+    tag = f"{PLANT}_{a.split}" + ('_hc' if a.hold_correct else '') + \
+        (f'_gr{int(round(a.guard_release * 100))}' if a.guard_release > 0 else '') + (f"_{a.only}" if a.only else '') + a.tag
     json.dump({'plant': PLANT, 'pool': POOL, 'rows': rows}, open(os.path.join(OUT, tag + '.json'), 'w'),
               indent=1, default=P._json)
     offline = json.load(open(a.offline))['rows'] if a.offline and os.path.exists(a.offline) else []

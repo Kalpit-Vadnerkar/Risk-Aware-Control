@@ -3,6 +3,8 @@
  "futures": true,
  "plant": "identified_planned",
  "live_info": true,
+ "guard_m": 0.0,
+ "hold_ndt": "drop",
  "rows": [
   {
    "trial": "lidar_extr_dy_all_10__goal_007__t2_20261129_215510",
@@ -30,7 +32,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 8386.5,
+    "side_margin": 8020.3,
     "plausible": [
      "ndt_both:a",
      "ndt_lat:a",
@@ -57,7 +59,7 @@
      "ndt_lat:a",
      "ndt_lat:a+d"
     ],
-    "side_margin": 8386.5
+    "side_margin": 8020.3
    },
    "early": "correct",
    "decision_s": 0.84,
@@ -345,7 +347,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 8487.5,
+    "side_margin": 8486.6,
     "plausible": [
      "ndt_both:a",
      "ndt_lat:a",
@@ -372,7 +374,7 @@
      "ndt_lat:a",
      "ndt_lat:a+d"
     ],
-    "side_margin": 8487.5
+    "side_margin": 8486.6
    },
    "early": "correct",
    "decision_s": 0.81,
@@ -660,7 +662,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 11200.7,
+    "side_margin": 11199.7,
     "plausible": [
      "ndt_both:a",
      "ndt_lat:a"
@@ -685,7 +687,7 @@
      "ndt_both:a",
      "ndt_lat:a"
     ],
-    "side_margin": 11200.7
+    "side_margin": 11199.7
    },
    "early": "correct",
    "decision_s": 1.0,
@@ -943,7 +945,7 @@
     "best": "ndt_lat:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 1290.2,
+    "side_margin": 2122.3,
     "plausible": [
      "ndt_both:a",
      "ndt_lat:a",
@@ -969,7 +971,7 @@
      "ndt_lat:a",
      "ndt_lat:a+d"
     ],
-    "side_margin": 1290.2
+    "side_margin": 2122.3
    },
    "early": "correct",
    "decision_s": 0.86,
@@ -1257,7 +1259,7 @@
     "best": "ndt_lat:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 1347.8,
+    "side_margin": 2183.2,
     "plausible": [
      "ndt_both:a",
      "ndt_lat:a",
@@ -1283,7 +1285,7 @@
      "ndt_lat:a",
      "ndt_lat:a+d"
     ],
-    "side_margin": 1347.8
+    "side_margin": 2183.2
    },
    "early": "correct",
    "decision_s": 0.81,
@@ -1568,10 +1570,10 @@
    "side": "ndt",
    "side_s": 0.09,
    "selection": {
-    "best": "ndt_lat:a",
+    "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 1742.3,
+    "side_margin": 3700.7,
     "plausible": [
      "ndt_both:a",
      "ndt_lat:a",
@@ -1583,9 +1585,10 @@
     "t_s": 0.39
    },
    "estimate": {
-    "kind": "ndt_lat:a",
+    "kind": "ndt_both:a",
     "theta": [
-     -0.91976
+     -0.00068,
+     -0.9248
     ],
     "tau_s": 0.04,
     "plausible": [
@@ -1597,229 +1600,229 @@
      "ndt_lat:a",
      "ndt_lat:a+d"
     ],
-    "side_margin": 1742.3
+    "side_margin": 3700.7
    },
    "early": "correct",
-   "decision_s": 0.89,
+   "decision_s": 1.09,
    "choice": "correct",
    "predicted": {
     "ndt_both:a": {
      "none": {
       "consequential": true,
-      "departure_s": 2.2,
+      "departure_s": 2.1,
       "lane_exit_s": null,
-      "peak_dev_m": 0.87,
-      "peak_psi_deg": 2.44
+      "peak_dev_m": 0.82,
+      "peak_psi_deg": 2.46
      },
      "monitor": {
       "consequential": true,
-      "departure_s": 2.3,
+      "departure_s": 2.4,
       "lane_exit_s": null,
-      "peak_dev_m": 0.82,
-      "peak_psi_deg": 2.33
+      "peak_dev_m": 0.85,
+      "peak_psi_deg": 2.16
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.35,
-      "peak_psi_deg": 1.61
+      "peak_dev_m": 0.42,
+      "peak_psi_deg": 1.62
      },
      "stop": {
       "consequential": true,
-      "departure_s": 2.7,
+      "departure_s": 2.6,
       "lane_exit_s": null,
       "peak_dev_m": 0.78,
-      "peak_psi_deg": 1.61
+      "peak_psi_deg": 1.62
      }
     },
     "ndt_lat:a": {
      "none": {
       "consequential": true,
-      "departure_s": 2.2,
+      "departure_s": 2.1,
       "lane_exit_s": null,
-      "peak_dev_m": 0.86,
+      "peak_dev_m": 0.82,
       "peak_psi_deg": 2.43
      },
      "monitor": {
       "consequential": true,
-      "departure_s": 2.3,
+      "departure_s": 2.4,
       "lane_exit_s": null,
-      "peak_dev_m": 0.82,
-      "peak_psi_deg": 2.32
+      "peak_dev_m": 0.84,
+      "peak_psi_deg": 2.14
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.35,
+      "peak_dev_m": 0.42,
       "peak_psi_deg": 1.6
      },
      "stop": {
       "consequential": true,
-      "departure_s": 2.7,
-      "lane_exit_s": null,
-      "peak_dev_m": 0.78,
-      "peak_psi_deg": 1.6
-     }
-    },
-    "ndt_lat:a+d": {
-     "none": {
-      "consequential": true,
-      "departure_s": 2.2,
-      "lane_exit_s": null,
-      "peak_dev_m": 0.86,
-      "peak_psi_deg": 2.41
-     },
-     "monitor": {
-      "consequential": true,
-      "departure_s": 2.3,
-      "lane_exit_s": null,
-      "peak_dev_m": 0.81,
-      "peak_psi_deg": 2.28
-     },
-     "correct": {
-      "consequential": false,
-      "departure_s": null,
-      "lane_exit_s": null,
-      "peak_dev_m": 0.35,
-      "peak_psi_deg": 1.6
-     },
-     "stop": {
-      "consequential": true,
-      "departure_s": 2.7,
+      "departure_s": 2.6,
       "lane_exit_s": null,
       "peak_dev_m": 0.78,
       "peak_psi_deg": 1.61
      }
     },
-    "fut:hold": {
+    "ndt_lat:a+d": {
      "none": {
       "consequential": true,
-      "departure_s": 2.2,
+      "departure_s": 2.1,
       "lane_exit_s": null,
-      "peak_dev_m": 0.86,
-      "peak_psi_deg": 2.43
+      "peak_dev_m": 0.82,
+      "peak_psi_deg": 2.44
      },
      "monitor": {
       "consequential": true,
-      "departure_s": 2.3,
+      "departure_s": 2.4,
       "lane_exit_s": null,
-      "peak_dev_m": 0.82,
-      "peak_psi_deg": 2.32
+      "peak_dev_m": 0.84,
+      "peak_psi_deg": 2.15
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.35,
+      "peak_dev_m": 0.42,
       "peak_psi_deg": 1.6
      },
      "stop": {
       "consequential": true,
-      "departure_s": 2.7,
+      "departure_s": 2.6,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.77,
+      "peak_psi_deg": 1.6
+     }
+    },
+    "fut:hold": {
+     "none": {
+      "consequential": true,
+      "departure_s": 2.1,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.82,
+      "peak_psi_deg": 2.46
+     },
+     "monitor": {
+      "consequential": true,
+      "departure_s": 2.4,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.85,
+      "peak_psi_deg": 2.16
+     },
+     "correct": {
+      "consequential": false,
+      "departure_s": null,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.42,
+      "peak_psi_deg": 1.62
+     },
+     "stop": {
+      "consequential": true,
+      "departure_s": 2.6,
       "lane_exit_s": null,
       "peak_dev_m": 0.78,
-      "peak_psi_deg": 1.6
+      "peak_psi_deg": 1.62
      }
     },
     "fut:trend": {
      "none": {
       "consequential": true,
-      "departure_s": 2.2,
+      "departure_s": 2.1,
       "lane_exit_s": null,
-      "peak_dev_m": 0.86,
-      "peak_psi_deg": 2.43
+      "peak_dev_m": 0.82,
+      "peak_psi_deg": 2.46
      },
      "monitor": {
       "consequential": true,
-      "departure_s": 2.3,
+      "departure_s": 2.4,
       "lane_exit_s": null,
-      "peak_dev_m": 0.82,
-      "peak_psi_deg": 2.32
+      "peak_dev_m": 0.85,
+      "peak_psi_deg": 2.16
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.35,
-      "peak_psi_deg": 1.6
+      "peak_dev_m": 0.42,
+      "peak_psi_deg": 1.62
      },
      "stop": {
       "consequential": true,
-      "departure_s": 2.7,
+      "departure_s": 2.6,
       "lane_exit_s": null,
       "peak_dev_m": 0.78,
-      "peak_psi_deg": 1.6
+      "peak_psi_deg": 1.62
      }
     },
     "fut:up": {
      "none": {
       "consequential": true,
-      "departure_s": 2.2,
+      "departure_s": 2.1,
       "lane_exit_s": null,
-      "peak_dev_m": 0.86,
-      "peak_psi_deg": 2.43
+      "peak_dev_m": 0.82,
+      "peak_psi_deg": 2.46
      },
      "monitor": {
       "consequential": true,
-      "departure_s": 2.3,
+      "departure_s": 2.4,
       "lane_exit_s": null,
-      "peak_dev_m": 0.82,
-      "peak_psi_deg": 2.32
+      "peak_dev_m": 0.85,
+      "peak_psi_deg": 2.16
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.35,
-      "peak_psi_deg": 1.6
+      "peak_dev_m": 0.42,
+      "peak_psi_deg": 1.62
      },
      "stop": {
       "consequential": true,
-      "departure_s": 2.7,
+      "departure_s": 2.6,
       "lane_exit_s": null,
       "peak_dev_m": 0.78,
-      "peak_psi_deg": 1.6
+      "peak_psi_deg": 1.62
      }
     },
     "fut:down": {
      "none": {
       "consequential": true,
-      "departure_s": 2.2,
+      "departure_s": 2.1,
       "lane_exit_s": null,
-      "peak_dev_m": 0.86,
-      "peak_psi_deg": 2.43
+      "peak_dev_m": 0.82,
+      "peak_psi_deg": 2.46
      },
      "monitor": {
       "consequential": true,
-      "departure_s": 2.3,
+      "departure_s": 2.4,
       "lane_exit_s": null,
-      "peak_dev_m": 0.82,
-      "peak_psi_deg": 2.32
+      "peak_dev_m": 0.85,
+      "peak_psi_deg": 2.16
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.35,
-      "peak_psi_deg": 1.6
+      "peak_dev_m": 0.42,
+      "peak_psi_deg": 1.62
      },
      "stop": {
       "consequential": true,
-      "departure_s": 2.7,
+      "departure_s": 2.6,
       "lane_exit_s": null,
       "peak_dev_m": 0.78,
-      "peak_psi_deg": 1.6
+      "peak_psi_deg": 1.62
      }
     }
    },
    "predicted_none": {
     "consequential": true,
-    "departure_s": 2.2,
+    "departure_s": 2.1,
     "lane_exit_s": null,
-    "peak_dev_m": 0.87,
-    "peak_psi_deg": 2.44
+    "peak_dev_m": 0.82,
+    "peak_psi_deg": 2.46
    },
    "fidelity_true_none": {
     "consequential": true,
@@ -1833,21 +1836,21 @@
      "consequential": true,
      "departure_s": 2.1,
      "lane_exit_s": null,
-     "peak_dev_m": 0.84,
-     "peak_psi_deg": 2.47
+     "peak_dev_m": 0.82,
+     "peak_psi_deg": 2.18
     },
     "correct": {
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
-     "peak_dev_m": 0.53,
+     "peak_dev_m": 0.62,
      "peak_psi_deg": 2.18
     },
     "stop_gate": {
      "consequential": true,
-     "departure_s": 2.1,
+     "departure_s": 2.2,
      "lane_exit_s": null,
-     "peak_dev_m": 0.76,
+     "peak_dev_m": 0.84,
      "peak_psi_deg": 2.18
     }
    },
@@ -1855,7 +1858,7 @@
     "consequential": false,
     "departure_s": null,
     "lane_exit_s": null,
-    "peak_dev_m": 0.53,
+    "peak_dev_m": 0.62,
     "peak_psi_deg": 2.18
    }
   },
@@ -1885,7 +1888,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 133.6,
+    "side_margin": 136.3,
     "plausible": [
      "ndt_both:a"
     ]
@@ -1908,7 +1911,7 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 133.6
+    "side_margin": 136.3
    },
    "early": "correct",
    "decision_s": 0.83,
@@ -2136,7 +2139,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 393.1,
+    "side_margin": 395.3,
     "plausible": [
      "ndt_both:a",
      "ndt_yaw:a",
@@ -2163,7 +2166,7 @@
      "ndt_yaw:a",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 393.1
+    "side_margin": 395.3
    },
    "early": "correct",
    "decision_s": 1.02,
@@ -2451,7 +2454,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 2998.8,
+    "side_margin": 3010.4,
     "plausible": [
      "ndt_both:a",
      "ndt_yaw:a"
@@ -2476,7 +2479,7 @@
      "ndt_both:a",
      "ndt_yaw:a"
     ],
-    "side_margin": 2998.8
+    "side_margin": 3010.4
    },
    "early": "correct",
    "decision_s": 0.81,
@@ -2734,7 +2737,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 4475.9,
+    "side_margin": 2906.1,
     "plausible": [
      "ndt_both:a"
     ]
@@ -2746,8 +2749,8 @@
    "estimate": {
     "kind": "ndt_both:a",
     "theta": [
-     -0.03522,
-     0.04079
+     -0.03519,
+     0.04392
     ],
     "tau_s": -0.05,
     "plausible": [
@@ -2757,10 +2760,10 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 4475.9
+    "side_margin": 2906.1
    },
    "early": "correct",
-   "decision_s": 1.0,
+   "decision_s": 0.8,
    "choice": "monitor",
    "predicted": {
     "ndt_both:a": {
@@ -2768,29 +2771,29 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.26,
+      "peak_dev_m": 0.25,
       "peak_psi_deg": 0.79
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.25,
-      "peak_psi_deg": 0.79
+      "peak_dev_m": 0.26,
+      "peak_psi_deg": 0.78
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.28
+      "peak_dev_m": 0.16,
+      "peak_psi_deg": 0.27
      },
      "stop": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.11,
-      "peak_psi_deg": 0.34
+      "peak_psi_deg": 0.33
      }
     },
     "fut:hold": {
@@ -2798,29 +2801,29 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.26,
+      "peak_dev_m": 0.25,
       "peak_psi_deg": 0.79
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.25,
-      "peak_psi_deg": 0.79
+      "peak_dev_m": 0.26,
+      "peak_psi_deg": 0.78
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.28
+      "peak_dev_m": 0.16,
+      "peak_psi_deg": 0.27
      },
      "stop": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.11,
-      "peak_psi_deg": 0.34
+      "peak_psi_deg": 0.33
      }
     },
     "fut:trend": {
@@ -2828,29 +2831,29 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.26,
+      "peak_dev_m": 0.25,
       "peak_psi_deg": 0.79
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.25,
-      "peak_psi_deg": 0.79
+      "peak_dev_m": 0.26,
+      "peak_psi_deg": 0.78
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.28
+      "peak_dev_m": 0.16,
+      "peak_psi_deg": 0.27
      },
      "stop": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.11,
-      "peak_psi_deg": 0.34
+      "peak_psi_deg": 0.33
      }
     },
     "fut:up": {
@@ -2858,29 +2861,29 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.26,
+      "peak_dev_m": 0.25,
       "peak_psi_deg": 0.79
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.25,
-      "peak_psi_deg": 0.79
+      "peak_dev_m": 0.26,
+      "peak_psi_deg": 0.78
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.28
+      "peak_dev_m": 0.16,
+      "peak_psi_deg": 0.27
      },
      "stop": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.11,
-      "peak_psi_deg": 0.34
+      "peak_psi_deg": 0.33
      }
     },
     "fut:down": {
@@ -2888,29 +2891,29 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.26,
+      "peak_dev_m": 0.25,
       "peak_psi_deg": 0.79
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.25,
-      "peak_psi_deg": 0.79
+      "peak_dev_m": 0.26,
+      "peak_psi_deg": 0.78
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.28
+      "peak_dev_m": 0.16,
+      "peak_psi_deg": 0.27
      },
      "stop": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.11,
-      "peak_psi_deg": 0.34
+      "peak_psi_deg": 0.33
      }
     }
    },
@@ -2918,7 +2921,7 @@
     "consequential": false,
     "departure_s": null,
     "lane_exit_s": null,
-    "peak_dev_m": 0.26,
+    "peak_dev_m": 0.25,
     "peak_psi_deg": 0.79
    },
    "fidelity_true_none": {
@@ -2933,30 +2936,30 @@
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
-     "peak_dev_m": 0.3,
-     "peak_psi_deg": 0.79
+     "peak_dev_m": 0.31,
+     "peak_psi_deg": 0.77
     },
     "correct": {
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
-     "peak_dev_m": 0.21,
-     "peak_psi_deg": 0.29
+     "peak_dev_m": 0.2,
+     "peak_psi_deg": 0.28
     },
     "stop_gate": {
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
      "peak_dev_m": 0.1,
-     "peak_psi_deg": 0.4
+     "peak_psi_deg": 0.39
     }
    },
    "chosen_outcome": {
     "consequential": false,
     "departure_s": null,
     "lane_exit_s": null,
-    "peak_dev_m": 0.3,
-    "peak_psi_deg": 0.79
+    "peak_dev_m": 0.31,
+    "peak_psi_deg": 0.77
    }
   },
   {
@@ -2985,9 +2988,10 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 4377.2,
+    "side_margin": 2972.5,
     "plausible": [
-     "ndt_both:a"
+     "ndt_both:a",
+     "ndt_yaw:a"
     ]
    },
    "hold": {
@@ -2997,8 +3001,8 @@
    "estimate": {
     "kind": "ndt_both:a",
     "theta": [
-     -0.03514,
-     0.03747
+     -0.03521,
+     0.03852
     ],
     "tau_s": -0.04,
     "plausible": [
@@ -3006,12 +3010,13 @@
      "fut:hold",
      "fut:trend",
      "fut:up",
-     "ndt_both:a"
+     "ndt_both:a",
+     "ndt_yaw:a"
     ],
-    "side_margin": 4377.2
+    "side_margin": 2972.5
    },
    "early": "correct",
-   "decision_s": 1.01,
+   "decision_s": 0.81,
    "choice": "monitor",
    "predicted": {
     "ndt_both:a": {
@@ -3026,15 +3031,15 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.25,
-      "peak_psi_deg": 0.78
+      "peak_dev_m": 0.26,
+      "peak_psi_deg": 0.77
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.29
+      "peak_dev_m": 0.16,
+      "peak_psi_deg": 0.27
      },
      "stop": {
       "consequential": false,
@@ -3042,6 +3047,36 @@
       "lane_exit_s": null,
       "peak_dev_m": 0.11,
       "peak_psi_deg": 0.35
+     }
+    },
+    "ndt_yaw:a": {
+     "none": {
+      "consequential": false,
+      "departure_s": null,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.32,
+      "peak_psi_deg": 0.82
+     },
+     "monitor": {
+      "consequential": false,
+      "departure_s": null,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.31,
+      "peak_psi_deg": 0.77
+     },
+     "correct": {
+      "consequential": false,
+      "departure_s": null,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.16,
+      "peak_psi_deg": 0.27
+     },
+     "stop": {
+      "consequential": false,
+      "departure_s": null,
+      "lane_exit_s": null,
+      "peak_dev_m": 0.11,
+      "peak_psi_deg": 0.41
      }
     },
     "fut:hold": {
@@ -3056,15 +3091,15 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.25,
-      "peak_psi_deg": 0.78
+      "peak_dev_m": 0.26,
+      "peak_psi_deg": 0.77
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.29
+      "peak_dev_m": 0.16,
+      "peak_psi_deg": 0.27
      },
      "stop": {
       "consequential": false,
@@ -3086,15 +3121,15 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.25,
-      "peak_psi_deg": 0.78
+      "peak_dev_m": 0.26,
+      "peak_psi_deg": 0.77
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.29
+      "peak_dev_m": 0.16,
+      "peak_psi_deg": 0.27
      },
      "stop": {
       "consequential": false,
@@ -3116,15 +3151,15 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.25,
-      "peak_psi_deg": 0.78
+      "peak_dev_m": 0.26,
+      "peak_psi_deg": 0.77
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.29
+      "peak_dev_m": 0.16,
+      "peak_psi_deg": 0.27
      },
      "stop": {
       "consequential": false,
@@ -3146,15 +3181,15 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.25,
-      "peak_psi_deg": 0.78
+      "peak_dev_m": 0.26,
+      "peak_psi_deg": 0.77
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.29
+      "peak_dev_m": 0.16,
+      "peak_psi_deg": 0.27
      },
      "stop": {
       "consequential": false,
@@ -3184,15 +3219,15 @@
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
-     "peak_dev_m": 0.28,
-     "peak_psi_deg": 0.78
+     "peak_dev_m": 0.27,
+     "peak_psi_deg": 0.76
     },
     "correct": {
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
      "peak_dev_m": 0.2,
-     "peak_psi_deg": 0.29
+     "peak_psi_deg": 0.31
     },
     "stop_gate": {
      "consequential": false,
@@ -3206,8 +3241,8 @@
     "consequential": false,
     "departure_s": null,
     "lane_exit_s": null,
-    "peak_dev_m": 0.28,
-    "peak_psi_deg": 0.78
+    "peak_dev_m": 0.27,
+    "peak_psi_deg": 0.76
    }
   },
   {
@@ -3236,7 +3271,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 1239.0,
+    "side_margin": 1260.5,
     "plausible": [
      "ndt_both:a"
     ]
@@ -3248,8 +3283,8 @@
    "estimate": {
     "kind": "ndt_both:a",
     "theta": [
-     -0.03512,
-     0.09282
+     -0.03488,
+     0.09088
     ],
     "tau_s": 0.01,
     "plausible": [
@@ -3259,10 +3294,10 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 1239.0
+    "side_margin": 1260.5
    },
    "early": "correct",
-   "decision_s": 1.06,
+   "decision_s": 0.86,
    "choice": "monitor",
    "predicted": {
     "ndt_both:a": {
@@ -3270,21 +3305,21 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.16,
+      "peak_dev_m": 0.17,
       "peak_psi_deg": 0.67
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.69
+      "peak_dev_m": 0.19,
+      "peak_psi_deg": 0.7
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.13,
+      "peak_dev_m": 0.14,
       "peak_psi_deg": 0.38
      },
      "stop": {
@@ -3300,21 +3335,21 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.16,
+      "peak_dev_m": 0.17,
       "peak_psi_deg": 0.67
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.69
+      "peak_dev_m": 0.19,
+      "peak_psi_deg": 0.7
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.13,
+      "peak_dev_m": 0.14,
       "peak_psi_deg": 0.38
      },
      "stop": {
@@ -3330,21 +3365,21 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.16,
+      "peak_dev_m": 0.17,
       "peak_psi_deg": 0.67
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.69
+      "peak_dev_m": 0.19,
+      "peak_psi_deg": 0.7
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.13,
+      "peak_dev_m": 0.14,
       "peak_psi_deg": 0.38
      },
      "stop": {
@@ -3360,21 +3395,21 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.16,
+      "peak_dev_m": 0.17,
       "peak_psi_deg": 0.67
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.69
+      "peak_dev_m": 0.19,
+      "peak_psi_deg": 0.7
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.13,
+      "peak_dev_m": 0.14,
       "peak_psi_deg": 0.38
      },
      "stop": {
@@ -3390,21 +3425,21 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.16,
+      "peak_dev_m": 0.17,
       "peak_psi_deg": 0.67
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.69
+      "peak_dev_m": 0.19,
+      "peak_psi_deg": 0.7
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.13,
+      "peak_dev_m": 0.14,
       "peak_psi_deg": 0.38
      },
      "stop": {
@@ -3420,7 +3455,7 @@
     "consequential": false,
     "departure_s": null,
     "lane_exit_s": null,
-    "peak_dev_m": 0.16,
+    "peak_dev_m": 0.17,
     "peak_psi_deg": 0.67
    },
    "fidelity_true_none": {
@@ -3435,21 +3470,21 @@
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
-     "peak_dev_m": 0.28,
-     "peak_psi_deg": 0.81
+     "peak_dev_m": 0.29,
+     "peak_psi_deg": 0.8
     },
     "correct": {
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
-     "peak_dev_m": 0.23,
+     "peak_dev_m": 0.22,
      "peak_psi_deg": 0.38
     },
     "stop_gate": {
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
-     "peak_dev_m": 0.09,
+     "peak_dev_m": 0.07,
      "peak_psi_deg": 0.38
     }
    },
@@ -3457,8 +3492,8 @@
     "consequential": false,
     "departure_s": null,
     "lane_exit_s": null,
-    "peak_dev_m": 0.28,
-    "peak_psi_deg": 0.81
+    "peak_dev_m": 0.29,
+    "peak_psi_deg": 0.8
    }
   },
   {
@@ -3487,7 +3522,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 1092.4,
+    "side_margin": 1042.5,
     "plausible": [
      "ndt_both:a"
     ]
@@ -3499,8 +3534,8 @@
    "estimate": {
     "kind": "ndt_both:a",
     "theta": [
-     -0.03524,
-     0.09367
+     -0.0351,
+     0.0889
     ],
     "tau_s": -0.04,
     "plausible": [
@@ -3510,10 +3545,10 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 1092.4
+    "side_margin": 1042.5
    },
    "early": "correct",
-   "decision_s": 1.01,
+   "decision_s": 0.81,
    "choice": "monitor",
    "predicted": {
     "ndt_both:a": {
@@ -3521,21 +3556,21 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.16,
+      "peak_dev_m": 0.17,
       "peak_psi_deg": 0.68
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.67
+      "peak_dev_m": 0.19,
+      "peak_psi_deg": 0.69
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.13,
+      "peak_dev_m": 0.14,
       "peak_psi_deg": 0.37
      },
      "stop": {
@@ -3551,21 +3586,21 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.16,
+      "peak_dev_m": 0.17,
       "peak_psi_deg": 0.68
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.67
+      "peak_dev_m": 0.19,
+      "peak_psi_deg": 0.69
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.13,
+      "peak_dev_m": 0.14,
       "peak_psi_deg": 0.37
      },
      "stop": {
@@ -3581,21 +3616,21 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.16,
+      "peak_dev_m": 0.17,
       "peak_psi_deg": 0.68
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.67
+      "peak_dev_m": 0.19,
+      "peak_psi_deg": 0.69
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.13,
+      "peak_dev_m": 0.14,
       "peak_psi_deg": 0.37
      },
      "stop": {
@@ -3611,21 +3646,21 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.16,
+      "peak_dev_m": 0.17,
       "peak_psi_deg": 0.68
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.67
+      "peak_dev_m": 0.19,
+      "peak_psi_deg": 0.69
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.13,
+      "peak_dev_m": 0.14,
       "peak_psi_deg": 0.37
      },
      "stop": {
@@ -3641,21 +3676,21 @@
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.16,
+      "peak_dev_m": 0.17,
       "peak_psi_deg": 0.68
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.17,
-      "peak_psi_deg": 0.67
+      "peak_dev_m": 0.19,
+      "peak_psi_deg": 0.69
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.13,
+      "peak_dev_m": 0.14,
       "peak_psi_deg": 0.37
      },
      "stop": {
@@ -3671,7 +3706,7 @@
     "consequential": false,
     "departure_s": null,
     "lane_exit_s": null,
-    "peak_dev_m": 0.16,
+    "peak_dev_m": 0.17,
     "peak_psi_deg": 0.68
    },
    "fidelity_true_none": {
@@ -3686,7 +3721,7 @@
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
-     "peak_dev_m": 0.28,
+     "peak_dev_m": 0.29,
      "peak_psi_deg": 0.79
     },
     "correct": {
@@ -3700,7 +3735,7 @@
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
-     "peak_dev_m": 0.14,
+     "peak_dev_m": 0.13,
      "peak_psi_deg": 0.41
     }
    },
@@ -3708,7 +3743,7 @@
     "consequential": false,
     "departure_s": null,
     "lane_exit_s": null,
-    "peak_dev_m": 0.28,
+    "peak_dev_m": 0.29,
     "peak_psi_deg": 0.79
    }
   },
@@ -3738,7 +3773,7 @@
     "best": "ndt_yaw:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 10551.4,
+    "side_margin": 10741.3,
     "plausible": [
      "ndt_both:a",
      "ndt_yaw:a",
@@ -3764,7 +3799,7 @@
      "ndt_yaw:a",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 10551.4
+    "side_margin": 10741.3
    },
    "early": "correct",
    "decision_s": 1.12,
@@ -4052,7 +4087,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 18922.3,
+    "side_margin": 19070.2,
     "plausible": [
      "ndt_both:a"
     ]
@@ -4075,7 +4110,7 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 18922.3
+    "side_margin": 19070.2
    },
    "early": "correct",
    "decision_s": 0.8,
@@ -4303,7 +4338,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 18910.6,
+    "side_margin": 19097.1,
     "plausible": [
      "ndt_both:a",
      "ndt_yaw:a"
@@ -4328,7 +4363,7 @@
      "ndt_both:a",
      "ndt_yaw:a"
     ],
-    "side_margin": 18910.6
+    "side_margin": 19097.1
    },
    "early": "correct",
    "decision_s": 0.86,
@@ -4586,7 +4621,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 19104.8,
+    "side_margin": 19281.9,
     "plausible": [
      "ndt_both:a"
     ]
@@ -4609,7 +4644,7 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 19104.8
+    "side_margin": 19281.9
    },
    "decision_s": 0.89,
    "choice": "monitor",
@@ -4836,7 +4871,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 6782.0,
+    "side_margin": 7594.0,
     "plausible": [
      "ndt_both:a"
     ]
@@ -4848,8 +4883,8 @@
    "estimate": {
     "kind": "ndt_both:a",
     "theta": [
-     -0.08761,
-     0.09774
+     -0.08736,
+     0.09422
     ],
     "tau_s": -0.02,
     "plausible": [
@@ -4859,10 +4894,10 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 6782.0
+    "side_margin": 7594.0
    },
    "early": "correct",
-   "decision_s": 1.03,
+   "decision_s": 0.83,
    "choice": "monitor",
    "predicted": {
     "ndt_both:a": {
@@ -4871,27 +4906,27 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.6,
-      "peak_psi_deg": 1.78
+      "peak_psi_deg": 1.77
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.61,
-      "peak_psi_deg": 1.81
+      "peak_psi_deg": 1.85
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.12,
+      "peak_dev_m": 0.13,
       "peak_psi_deg": 0.44
      },
      "stop": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.27,
+      "peak_dev_m": 0.25,
       "peak_psi_deg": 0.67
      }
     },
@@ -4901,27 +4936,27 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.6,
-      "peak_psi_deg": 1.78
+      "peak_psi_deg": 1.77
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.61,
-      "peak_psi_deg": 1.81
+      "peak_psi_deg": 1.85
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.12,
+      "peak_dev_m": 0.13,
       "peak_psi_deg": 0.44
      },
      "stop": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.27,
+      "peak_dev_m": 0.25,
       "peak_psi_deg": 0.67
      }
     },
@@ -4931,27 +4966,27 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.6,
-      "peak_psi_deg": 1.78
+      "peak_psi_deg": 1.77
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.61,
-      "peak_psi_deg": 1.81
+      "peak_psi_deg": 1.85
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.12,
+      "peak_dev_m": 0.13,
       "peak_psi_deg": 0.44
      },
      "stop": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.27,
+      "peak_dev_m": 0.25,
       "peak_psi_deg": 0.67
      }
     },
@@ -4961,27 +4996,27 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.6,
-      "peak_psi_deg": 1.78
+      "peak_psi_deg": 1.77
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.61,
-      "peak_psi_deg": 1.81
+      "peak_psi_deg": 1.85
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.12,
+      "peak_dev_m": 0.13,
       "peak_psi_deg": 0.44
      },
      "stop": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.27,
+      "peak_dev_m": 0.25,
       "peak_psi_deg": 0.67
      }
     },
@@ -4991,27 +5026,27 @@
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.6,
-      "peak_psi_deg": 1.78
+      "peak_psi_deg": 1.77
      },
      "monitor": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
       "peak_dev_m": 0.61,
-      "peak_psi_deg": 1.81
+      "peak_psi_deg": 1.85
      },
      "correct": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.12,
+      "peak_dev_m": 0.13,
       "peak_psi_deg": 0.44
      },
      "stop": {
       "consequential": false,
       "departure_s": null,
       "lane_exit_s": null,
-      "peak_dev_m": 0.27,
+      "peak_dev_m": 0.25,
       "peak_psi_deg": 0.67
      }
     }
@@ -5021,7 +5056,7 @@
     "departure_s": null,
     "lane_exit_s": null,
     "peak_dev_m": 0.6,
-    "peak_psi_deg": 1.78
+    "peak_psi_deg": 1.77
    },
    "fidelity_true_none": {
     "consequential": false,
@@ -5036,21 +5071,21 @@
      "departure_s": null,
      "lane_exit_s": null,
      "peak_dev_m": 0.73,
-     "peak_psi_deg": 2.15
+     "peak_psi_deg": 2.13
     },
     "correct": {
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
-     "peak_dev_m": 0.25,
-     "peak_psi_deg": 0.87
+     "peak_dev_m": 0.23,
+     "peak_psi_deg": 0.86
     },
     "stop_gate": {
      "consequential": false,
      "departure_s": null,
      "lane_exit_s": null,
-     "peak_dev_m": 0.57,
-     "peak_psi_deg": 1.1
+     "peak_dev_m": 0.53,
+     "peak_psi_deg": 1.11
     }
    },
    "chosen_outcome": {
@@ -5058,7 +5093,7 @@
     "departure_s": null,
     "lane_exit_s": null,
     "peak_dev_m": 0.73,
-    "peak_psi_deg": 2.15
+    "peak_psi_deg": 2.13
    }
   },
   {
@@ -5087,7 +5122,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 5453.8,
+    "side_margin": 8234.4,
     "plausible": [
      "ndt_both:a"
     ]
@@ -5110,7 +5145,7 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 5453.8
+    "side_margin": 8234.4
    },
    "early": "correct",
    "decision_s": 0.82,
@@ -5338,7 +5373,7 @@
     "best": "ndt_yaw:a+d",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 1029.6,
+    "side_margin": 1031.3,
     "plausible": [
      "ndt_yaw:a+d"
     ]
@@ -5361,7 +5396,7 @@
      "fut:up",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 1029.6
+    "side_margin": 1031.3
    },
    "decision_s": 9.04,
    "choice": "correct",
@@ -5588,7 +5623,7 @@
     "best": "ndt_yaw:a+d",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 796.8,
+    "side_margin": 798.6,
     "plausible": [
      "ndt_yaw:a+d"
     ]
@@ -5611,7 +5646,7 @@
      "fut:up",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 796.8
+    "side_margin": 798.6
    },
    "decision_s": 8.4,
    "choice": "correct",
@@ -5838,7 +5873,7 @@
     "best": "ndt_yaw:a+d",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 451.5,
+    "side_margin": 452.8,
     "plausible": [
      "ndt_yaw:a+d"
     ]
@@ -5861,7 +5896,7 @@
      "fut:up",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 451.5
+    "side_margin": 452.8
    },
    "decision_s": 6.16,
    "choice": "correct",
@@ -6088,7 +6123,7 @@
     "best": "ndt_yaw:a+d",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 1016.8,
+    "side_margin": 1020.1,
     "plausible": [
      "ndt_yaw:a+d"
     ]
@@ -6111,7 +6146,7 @@
      "fut:up",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 1016.8
+    "side_margin": 1020.1
    },
    "decision_s": 9.3,
    "choice": "monitor",
@@ -6338,7 +6373,7 @@
     "best": "ndt_yaw:a+d",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 811.8,
+    "side_margin": 817.7,
     "plausible": [
      "ndt_yaw:a+d"
     ]
@@ -6361,7 +6396,7 @@
      "fut:up",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 811.8
+    "side_margin": 817.7
    },
    "decision_s": 7.94,
    "choice": "monitor",
@@ -6588,7 +6623,7 @@
     "best": "ndt_yaw:a+d",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 950.8,
+    "side_margin": 954.1,
     "plausible": [
      "ndt_yaw:a+d"
     ]
@@ -6611,7 +6646,7 @@
      "fut:up",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 950.8
+    "side_margin": 954.1
    },
    "decision_s": 9.21,
    "choice": "monitor",
@@ -6838,7 +6873,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 1973.8,
+    "side_margin": 1873.2,
     "plausible": [
      "ndt_both:a",
      "ndt_yaw:a",
@@ -6865,7 +6900,7 @@
      "ndt_yaw:a",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 1973.8
+    "side_margin": 1873.2
    },
    "early": "correct",
    "decision_s": 0.86,
@@ -7153,7 +7188,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 2773.7,
+    "side_margin": 2785.7,
     "plausible": [
      "ndt_both:a",
      "ndt_yaw:a"
@@ -7178,7 +7213,7 @@
      "ndt_both:a",
      "ndt_yaw:a"
     ],
-    "side_margin": 2773.7
+    "side_margin": 2785.7
    },
    "early": "correct",
    "decision_s": 0.86,
@@ -7436,7 +7471,7 @@
     "best": "ndt_both:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 997.5,
+    "side_margin": 1291.6,
     "plausible": [
      "ndt_both:a"
     ]
@@ -7459,7 +7494,7 @@
      "fut:up",
      "ndt_both:a"
     ],
-    "side_margin": 997.5
+    "side_margin": 1291.6
    },
    "early": "correct",
    "decision_s": 0.82,
@@ -7687,7 +7722,7 @@
     "best": "ndt_yaw:a",
     "side": "ndt",
     "side_ok": true,
-    "side_margin": 15.1,
+    "side_margin": 14.7,
     "plausible": [
      "ndt_both:a",
      "ndt_yaw:a",
@@ -7713,7 +7748,7 @@
      "ndt_yaw:a",
      "ndt_yaw:a+d"
     ],
-    "side_margin": 15.1
+    "side_margin": 14.7
    },
    "early": "correct",
    "decision_s": 2.41,

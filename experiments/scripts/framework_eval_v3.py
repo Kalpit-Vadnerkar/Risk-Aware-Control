@@ -86,6 +86,8 @@ PLANT_NAME = 'kinematic'
 LIVE_INFO = False
 HOLD_NDT = 'drop'       # --hold-correct: at the NDT side decision, 'correct' NDT with the current
                         # estimate (act first, verify after) instead of 'drop'ping it until the decision
+GUARD_RELEASE_M = 0.0   # --guard-release: the guard applied only to 'monitor' (releasing a correction /
+                        # doing nothing), the one choice that leaves the fault in the loop
 GUARD_M = 0.0           # --guard: predictions (not the scoring) treat the road edge as this much closer
 PRIOR_TAU_S = 2.0       # live speed prior: current speed relaxes to the prior with this time constant
 
@@ -319,13 +321,14 @@ def run(key, wins, onset, t_h, prof=None):
     return E.sim_outcome(key, _with_flag(wins), onset, t_h, prof=prof)
 
 
-def run_pred(key, wins, onset, t_h, prof=None):
-    """A prediction: run() with the road edge GUARD_M closer (the twin's own error, from
-    twin_fidelity_v3: median peak-deviation error 0.08 m). Counterfactual scoring uses run()."""
-    if GUARD_M <= 0:
+def run_pred(key, wins, onset, t_h, prof=None, guard=None):
+    """A prediction: run() with the road edge `guard` (default GUARD_M) closer (the twin's own
+    error, from twin_fidelity_v3: median peak-deviation error 0.08 m). Counterfactual scoring uses run()."""
+    g = GUARD_M if guard is None else guard
+    if g <= 0:
         return run(key, wins, onset, t_h, prof)
     hw = P.P['half_width']
-    P.P['half_width'] = hw + GUARD_M
+    P.P['half_width'] = hw + g
     try:
         return run(key, wins, onset, t_h, prof)
     finally:
@@ -338,8 +341,9 @@ def choose(key, gt, hyps, corr, hold_side, t_hold, t_r, onset, t_h, allow_monito
     pb = gt if LIVE_INFO else None
     for name, ws_ in hyps.items():
         preds[name] = {
-            'none': run_pred(key, ws_, onset, t_h, prof=pb),
-            'monitor': run_pred(key, plan_windows(ws_, hold_side, t_hold, 'monitor', t_r), onset, t_h, prof=pb)
+            'none': run_pred(key, ws_, onset, t_h, prof=pb, guard=None if hold_side else max(GUARD_M, GUARD_RELEASE_M)),
+            'monitor': run_pred(key, plan_windows(ws_, hold_side, t_hold, 'monitor', t_r), onset, t_h, prof=pb,
+                                guard=max(GUARD_M, GUARD_RELEASE_M))
             if hold_side else None,
             # each hypothesis is corrected by its own (tracked) estimate: monitoring continues
             'correct': run_pred(key, plan_windows(ws_, hold_side, t_hold, 'correct', t_r, ws_, track=True), onset, t_h,
@@ -632,8 +636,10 @@ def main():
     ap.add_argument('--live-info', action='store_true')
     ap.add_argument('--guard', type=float, default=0.0, help='prediction guard band to the road edge (m)')
     ap.add_argument('--hold-correct', action='store_true', help="NDT hold-out = correct with the current estimate")
+    ap.add_argument('--guard-release', type=float, default=0.0, help="guard (m) for 'monitor' only")
     a = ap.parse_args()
-    global PLANT_NAME, LIVE_INFO, GUARD_M, HOLD_NDT
+    global PLANT_NAME, LIVE_INFO, GUARD_M, HOLD_NDT, GUARD_RELEASE_M
+    GUARD_RELEASE_M = a.guard_release
     HOLD_NDT = 'correct' if a.hold_correct else 'drop'
     FUTURES = not a.no_futures
     PLANT_NAME, LIVE_INFO, GUARD_M = a.plant, a.live_info, a.guard
@@ -641,7 +647,8 @@ def main():
     tg = ('' if a.split == 'dev' else '_' + a.split) + ('' if FUTURES else '_nofut') + \
          {'kinematic': '', 'identified': '_id', 'kinematic_planned': '_kp', 'identified_planned': '_idp'}[PLANT_NAME] + \
          ('_live' if LIVE_INFO else '') + (f'_g{int(round(GUARD_M * 100))}' if GUARD_M > 0 else '') + \
-         ('_hc' if HOLD_NDT == 'correct' else '') + ('' if not a.only else '_' + a.only)
+         ('_hc' if HOLD_NDT == 'correct' else '') + \
+         (f'_gr{int(round(GUARD_RELEASE_M * 100))}' if GUARD_RELEASE_M > 0 else '') + ('' if not a.only else '_' + a.only)
     v2f = os.path.join(OUT, 'v2_eval' + ('' if a.split == 'dev' else '_' + a.split) + '.json')
     v2rows = json.load(open(v2f))['rows'] if os.path.exists(v2f) else []
     jf = os.path.join(OUT, f'v3_eval{tg}.json')
@@ -659,7 +666,7 @@ def main():
                 print(r['trial'], r.get('detect_s'), r.get('side'), (r.get('estimate') or {}).get('kind'),
                       r.get('choice'), V.tag(r.get('chosen_outcome')), flush=True)
         json.dump({'split': a.split, 'futures': FUTURES, 'plant': PLANT_NAME, 'live_info': LIVE_INFO,
-                   'guard_m': GUARD_M, 'hold_ndt': HOLD_NDT, 'rows': rows}, open(jf, 'w'), indent=1, default=P._json)
+                   'guard_m': GUARD_M, 'guard_release_m': GUARD_RELEASE_M, 'hold_ndt': HOLD_NDT, 'rows': rows}, open(jf, 'w'), indent=1, default=P._json)
     md = report(rows, v2rows, a.split, FUTURES)
     open(jf[:-5] + '.md', 'w').write(md)
     print(md[md.index('## Summary'):])

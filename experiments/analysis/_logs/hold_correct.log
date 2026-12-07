@@ -1,0 +1,59 @@
+=== v3 dev   Mon Dec  7 01:09:13 AM EST 2026
+| lidar | v2 | 18/27 | 11/14 | 10/11 | 3 | 3/3 | 0 | 0 / 0 of 7 | {'monitor': 7, 'correct': 2, 'stop': 1} | 0.83 | 0 |
+| lidar | v3 | 18/27 | 13/15 | 11/11 | 3 | 3/3 | 0 | 0 / 2 of 8 | {'monitor': 6, 'correct': 4, 'stop': 1} | 0.83 | 0 |
+
+=== v3 heldout   Mon Dec  7 01:14:23 AM EST 2026
+| lidar | v2 | 29/29 | 29/29 | 26/29 | 10 | 8/10 | 0 | 0 / 1 of 16 | {'correct': 10, 'monitor': 16} | 1.01 | 0 |
+| lidar | v3 | 29/29 | 29/29 | 26/29 | 10 | 9/10 | 0 | 0 / 4 of 16 | {'correct': 12, 'monitor': 14} | 0.86 | 0 |
+
+=== v3 dev --live-info  Mon Dec  7 01:17:03 AM EST 2026
+| lidar | v2 | 18/27 | 11/14 | 10/11 | 3 | 3/3 | 0 | 0 / 0 of 7 | {'monitor': 7, 'correct': 2, 'stop': 1} | 0.83 | 0 |
+| lidar | v3 | 18/27 | 13/15 | 11/11 | 3 | 1/3 | 0 | 1 / 1 of 8 | {'monitor': 8, 'correct': 2, 'stop': 1} | 0.83 | 0 |
+
+=== v3 heldout --live-info  Mon Dec  7 01:21:59 AM EST 2026
+| lidar | v2 | 29/29 | 29/29 | 26/29 | 10 | 8/10 | 0 | 0 / 1 of 16 | {'correct': 10, 'monitor': 16} | 1.01 | 0 |
+| lidar | v3 | 29/29 | 29/29 | 26/29 | 10 | 9/10 | 0 | 0 / 4 of 16 | {'correct': 12, 'monitor': 14} | 0.86 | 0 |
+
+=== v3 dev  --hold-correct Mon Dec  7 01:24:42 AM EST 2026
+| lidar | v2 | 18/27 | 11/14 | 10/11 | 3 | 3/3 | 0 | 0 / 0 of 7 | {'monitor': 7, 'correct': 2, 'stop': 1} | 0.83 | 0 |
+| lidar | v3 | 18/27 | 13/15 | 11/11 | 3 | 2/3 | 0 | 0 / 2 of 8 | {'monitor': 7, 'correct': 3, 'stop': 1} | 0.83 | 0 |
+
+=== v3 heldout  --hold-correct Mon Dec  7 01:29:49 AM EST 2026
+| lidar | v2 | 29/29 | 29/29 | 26/29 | 10 | 8/10 | 0 | 0 / 1 of 16 | {'correct': 10, 'monitor': 16} | 1.01 | 0 |
+| lidar | v3 | 29/29 | 29/29 | 26/29 | 10 | 9/10 | 0 | 0 / 4 of 16 | {'correct': 12, 'monitor': 14} | 0.86 | 0 |
+
+=== v3 dev --live-info --hold-correct Mon Dec  7 01:32:32 AM EST 2026
+| lidar | v2 | 18/27 | 11/14 | 10/11 | 3 | 3/3 | 0 | 0 / 0 of 7 | {'monitor': 7, 'correct': 2, 'stop': 1} | 0.83 | 0 |
+| lidar | v3 | 18/27 | 13/15 | 11/11 | 3 | 1/3 | 0 | 1 / 1 of 8 | {'monitor': 8, 'correct': 2, 'stop': 1} | 0.83 | 0 |
+
+=== v3 heldout --live-info --hold-correct Mon Dec  7 01:37:22 AM EST 2026
+| lidar | v2 | 29/29 | 29/29 | 26/29 | 10 | 8/10 | 0 | 0 / 1 of 16 | {'correct': 10, 'monitor': 16} | 1.01 | 0 |
+| lidar | v3 | 29/29 | 29/29 | 26/29 | 10 | 9/10 | 0 | 0 / 4 of 16 | {'correct': 12, 'monitor': 14} | 0.86 | 0 |
+
+=== replay  Mon Dec  7 01:40:07 AM EST 2026
+nominal__goal_012__t1_20261121_223832 None None None None – 26.3
+## Summary
+
+- offline timing: prevented 26/29, caused 0 (of 38 harmless), on the 67 trials where the twin reproduces Autoware
+- live timing: prevented 18/29, caused 0 (of 38 harmless), on the 67 trials where the twin reproduces Autoware
+- choices: {'correct': 44, 'none': 17, 'monitor': 25, 'stop': 1}
+- decision compute latency with 6 workers: median 3.0 s, max 4.3 s
+- same choice as offline v3: 0/0
+- false alarms before onset (whole trial, armed after 20 s of driving): 2/87
+- fault-free drives with any alarm: 0/13 (none)
+- replay wall time per trial: median 18 s
+
+=== replay --hold-correct Mon Dec  7 01:45:48 AM EST 2026
+nominal__goal_012__t1_20261121_223832 None None None None – 26.9
+## Summary
+
+- offline timing: prevented 26/29, caused 0 (of 38 harmless), on the 67 trials where the twin reproduces Autoware
+- live timing: prevented 26/29, caused 0 (of 38 harmless), on the 67 trials where the twin reproduces Autoware
+- choices: {'correct': 44, 'none': 17, 'monitor': 25, 'stop': 1}
+- decision compute latency with 6 workers: median 3.0 s, max 4.3 s
+- same choice as offline v3: 0/0
+- false alarms before onset (whole trial, armed after 20 s of driving): 2/87
+- fault-free drives with any alarm: 0/13 (none)
+- replay wall time per trial: median 18 s
+
+=== DONE Mon Dec  7 01:51:30 AM EST 2026
