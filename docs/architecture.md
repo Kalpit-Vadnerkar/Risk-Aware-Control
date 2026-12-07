@@ -1,9 +1,47 @@
 # Pipeline architecture
 
-Current design, 2026-11-23. Shareable version with diagram:
-https://claude.ai/code/artifact/1cc568ab-f9b5-4945-afe4-9cf1c9f55a65 — this file
-is the repo copy agents read. What is measured so far lives in
-`docs/findings.md`; what to collect next in `docs/experiment_plan.md`.
+## Current architecture (2026-12-07): risk to response
+
+Shareable page with the diagram, bench results and films:
+https://claude.ai/artifact/PthVcao94m9MV3o8zdsEKx. Measured results: `docs/findings.md` §5 (risk
+loop). Live runbook: `docs/risk_loop_live_plan.md`. Everything below the line is the 2026-11-23
+layered design, kept as history; its fault-to-response chain survives as the sensor-fault part of
+the loop.
+
+**Claim.** Every 0.5 s, predict the next 8 s of the car and the road users around it. When following
+Autoware's own plan is predicted unsafe, or Autoware is blocked behind a stationary obstacle, hand
+its controller the least disruptive safe edit of Autoware's trajectory. Autoware stays the planner.
+
+| Stage | What | Code |
+|---|---|---|
+| Inputs | Autoware's validated trajectory; ego estimate and sensors; perceived road users (positions only); drivable area; Autoware's stop factors | `risk_supervisor.py` |
+| State | Sensor-fault hypotheses: v3 per-sensor error models (`explain_v3.py`, `supervisor_core.py`). Scene prediction: road users' futures, external to Autoware. Now ground truth on the bench; the scripted actor's oracle plus constant velocity live; a learned predictor later, its delay emulated | `hazard_director.py` `/rac/hazard/future` |
+| Predict | One future per candidate edit, built from Autoware's plan and started from the car's current offset and lateral rate, with latency, acceleration limits and a terminal can-still-stop tail. Under a sensor fault, the twin acting on the belief (`twin_v3.py`) | `risk_loop.ego_futures` |
+| Risk | Smallest footprint gap to every road user over the horizon (≥ 0.3 m safe); inside the drivable area; road edge for sensor faults | `risk_loop.evaluate` |
+| Choose | Cheapest safe response: follow → speed caps → lane-keeping shifts (≤ 1.5 m/s²) → stop → swerves (≤ 4 m/s²) → gate emergency stop; keep-going pass when blocked | `risk_loop.Loop` |
+| Act | Trajectory relay between Autoware's planning validator and its controller: byte-identical passthrough while safe, the edit while overriding, speed-blended handback, steps aside for MRM. One launch switch (README modification 12) | `trajectory_relay.py`, `risk_traj.py` |
+
+**Choice rules:**
+- Override only when it helps.
+- Let Autoware react first: defer while an equally cheap edit stays safe next cycle, with 0.25 m to
+  spare.
+- Proportionality: a marginal conflict with a vehicle alongside in a parallel lane justifies only
+  mild responses.
+- Commit to a manoeuvre while it stays safe; never drop to an unsafe plan mid-manoeuvre.
+- Hand back once Autoware's plan is safe.
+
+**Status:**
+- Offline: bench and fault-free replay, results in findings.
+- Live chain: built and tested on ROS without AWSIM.
+- AWSIM runs: next.
+
+---
+
+# Earlier layered design (2026-11-23, history)
+
+Shareable version with diagram:
+https://claude.ai/code/artifact/1cc568ab-f9b5-4945-afe4-9cf1c9f55a65. What is measured so far lives
+in `docs/findings.md`; what to collect next in `docs/experiment_plan.md`.
 
 ## The question
 
