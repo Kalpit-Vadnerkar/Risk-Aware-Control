@@ -770,6 +770,82 @@ Benchmark table (held-out CAL, every model):
       recursive sufficient statistics.
     - Multiple faults: add pairwise hypotheses and report non-isolability.
 
+- **Step 2 (perception scenarios) infrastructure, built and checked offline** (2026-12-07; full
+  status in `docs/step2_perception_scenarios.md` §E). No AWSIM run yet.
+  - **Built:**
+    - scripted actors for H3 stalled car, H2 lead hard brake and H1 cut-in
+      (`hazard_scenarios.py`, `hazard_director.py`);
+    - scenario spots for all 26 goals;
+    - eight object-level faults on objects_filtered (`object_faults.py`,
+      `object_fault_injector.py`);
+    - a consequence labeller (`hazard_metrics.py`);
+    - 14 `s2_*` campaigns;
+    - runner guards that mark a trial invalid if the actor never spawned or was never tracked, or
+      an object fault never hit it.
+  - **Checks:**
+    - 19 unit tests;
+    - 10 fault tests on recorded PredictedObjects;
+    - a ROS integration test of both nodes on an isolated domain (4 cases, all pass);
+    - a dry run of every campaign on the recorded nominal drives (all spawn and reach the actor;
+      the ego is within 0.13 m of the actor's lane reference);
+    - a proxy check of the labeller on real nominal traffic: 34 vehicles, 0 collisions, 33
+      injected, front gaps ≥ 6.0 m.
+  - **AWSIM constraint found in its source:** every spawned NPC is destroyed after 30 s. The
+    stalled car is therefore spawned at ≤ 15 s time-to-arrival and re-spawned early while the ego
+    is still > 50 m away (a red light between spawn and spot broke it on goal_012). Blocked time
+    beyond ~30 s near the actor is censored.
+
+- **Risk loop core: risk-to-response, fault-free, offline** (2026-12-07).
+  - **What it is** (`experiments/lib/risk_loop.py`, `risk_loop_offline.py`, 13 tests in
+    `test_risk_loop.py`). Every 0.5 s it predicts the ego and the road users 8 s ahead for each
+    candidate response and picks the least disruptive one that keeps a footprint gap ≥ 0.3 m.
+    - **Ego "follow Autoware".** A ride along Autoware's own `/planning/trajectory`
+      (`extract_plans.py` → `analysis/plan_cache/`). The trajectory is ~35 m + 5 s × speed long,
+      so Autoware itself plans about 8 s ahead.
+    - **Responses.** What the existing levers can do, along Autoware's path: speed caps at
+      ≤ 1 m/s², a comfortable stop at 1 m/s², and the gate emergency at 2.4 m/s², each after
+      0.3 s latency.
+    - **Road users.** Autoware's own predictions (no separate scene model), plus plausible
+      variations:
+      - constant velocity;
+      - a lead braking at 3 or 6 m/s²;
+      - a follower that reacts to the ego after 1 s, at up to 4 m/s².
+    - **Terminal condition.** Every future ends with a can-still-stop tail at 1 m/s², so "cap now,
+      crash after the horizon" is not judged safe.
+  - **Fault-free driving, 78 nominal drives (3.5 h, 25 k cycles):**
+
+    | Plausible set | Follow predicted unsafe | Override episodes | per hour | Time overriding |
+    |---|---|---|---|---|
+    | Autoware's predictions only | 3.1 % of cycles | 5 | 1.4 | 0.1 % |
+    | + constant velocity | 3.7 % | 13 | 3.7 | 0.2 % |
+    | + constant velocity + reacting follower | 0.7 % | 7 | 2.0 | 0.1 % |
+    | + lead braking at 3 / 6 m/s² | 0.9 % | 17 / 14 | 4.8 / 4.0 | 0.3 % |
+
+  - **Fixes that brought it there.** The first version gave 20–38 episodes per hour, from:
+    - a follower that never reacted to an already-stopped ego;
+    - overriding when no response reduces the risk (now an override must make the scene safe, or
+      gain ≥ 0.5 m);
+    - the terminal tail dragging moving cars straight through curves (now only stopped cars and
+      same-direction leads);
+    - stale plans from the previous goal (now a plan must pass within 3 m of the ego).
+  - **Remaining 7 episodes** (Autoware's predictions + constant velocity + reacting follower):
+    - 2 at intersections while pulling away: Autoware's prediction has a crossing car, and the
+      loop escalated to an emergency stop. In AWSIM the NPCs yield to the ego, which the
+      prediction does not know.
+    - 2 one-cycle flickers from the constant-velocity variation alone, ending in an emergency stop.
+    - 2 brief waits (cap at 0 m/s) for a predicted crossing pedestrian or trailer at start-off.
+    - 1 follower artefact in the tail.
+
+    Next: make response severity proportional to how plausible the triggering variation is (an
+    emergency stop needs Autoware's own prediction, or persistence).
+  - **Ego prediction vs truth** (along-track error at 2 / 4 / 8 s, p90 1.4 / 4.7 / 13.4 m;
+    cross-track p90 0.16 / 0.17 / 0.25 m). It is biased one way: the real ego ends up behind the
+    prediction (median −1.6 m at ≥ 5 m/s, −4.9 m at 0.5–5 m/s), because Autoware later adds stops
+    and slows for leads. That errs safe for obstacles ahead.
+  - **Trajectory override study:** `docs/autoware_trajectory_override.md`. A one-line launch patch
+    plus a relay lets a supervisor replace the trajectory with stock MPC/PID and AEB on our path.
+    The care points are speed blending at handback, the stale-message guard, and yielding to MRM.
+
 ## 6. Superseded (don't revive without a new reason)
 
 | Idea | Why dropped |
