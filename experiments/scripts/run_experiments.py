@@ -342,6 +342,63 @@ def start_object_relay(meta_dir):
     return _start('object_relay.py', [], 'Object relay', os.path.join(meta_dir, 'object_relay.log'))
 
 
+# ── step 2: scripted actor + object faults (2026-12-07) ─────────────────────
+
+def start_hazard_director(campaign, log_file):
+    """hazard_director.py spawns and moves the campaign's actor in AWSIM (scenario: block)."""
+    return _start('hazard_director.py', ['--scenario', json.dumps(campaign.scenario), '--log-file', log_file,
+                                         '--zone-goals', ','.join(campaign.goals)],
+                  'Hazard director', os.path.join(os.path.dirname(log_file), 'hazard_director.log'))
+
+
+def start_object_fault_injector(campaign, log_file):
+    """Replaces object_relay.py when the fault block has object_fault: objects -> objects_filtered
+    with the fault applied to the actor's track (object_faults.py)."""
+    f = campaign.fault
+    return _start('object_fault_injector.py', ['--object-fault', f['object_fault'],
+                                               '--object-params', json.dumps(f.get('object_params', {})),
+                                               '--log-file', log_file, '--zone-goals', ','.join(campaign.goals)],
+                  'Object fault relay', os.path.join(os.path.dirname(log_file), 'object_fault_injector.log'))
+
+
+def set_node_goal(node, goal_id):
+    subprocess.run(['ros2', 'param', 'set', node, 'active_goal_id', goal_id],
+                   capture_output=True, text=True, timeout=10)
+
+
+def _events(trial_log):
+    ev = []
+    if os.path.exists(trial_log):
+        for line in open(trial_log):
+            try:
+                ev.append(json.loads(line).get('event'))
+            except json.JSONDecodeError:
+                pass
+    return ev
+
+
+def hazard_issues(trial_log, campaign) -> list:
+    """The actor must have spawned and been tracked; a configured object fault must have
+    switched on, be wired, and have hit the actor's track (the silent no-op guards)."""
+    ev, issues = _events(trial_log), []
+    if campaign.scenario:
+        if 'hazard_config_error' in ev:
+            issues.append('hazard: scenario config error (see hazard_director.log)')
+        if 'hazard_spawned' not in ev:
+            issues.append('hazard: the actor never spawned (spawn window missed or no route progress)')
+        if 'hazard_not_seen' in ev or ('hazard_spawned' in ev and 'hazard_seen' not in ev):
+            issues.append('hazard: the tracker never saw the actor (AWSIM spawn failed or wrong pose)')
+    if campaign.fault.get('object_fault'):
+        if 'object_wiring_error' in ev:
+            issues.append('object fault: wiring error (planning must read objects_filtered; '
+                          'object_relay.py must not run alongside)')
+        if 'object_fault_on' not in ev:
+            issues.append('object fault configured but never switched on')
+        if 'object_fault_noop' in ev:
+            issues.append('object fault never matched the actor\'s track (no-op)')
+    return issues
+
+
 def write_trial_fault_log(campaign_log, trial_log, t0, t1):
     """The injector's startup line plus this trial's events."""
     if not os.path.exists(campaign_log):
@@ -572,7 +629,8 @@ class TrialRunner:
         if status in NOT_STARTED:
             issues.append(f'{status}: the vehicle never started the route')
         elif (not c.campaign.fault or c.campaign.fault == {'relay_only': True}) and status != 'goal_reached' \
-                and c.campaign.supervisor.get('mode') != 'active':     # an active supervisor's stop is an outcome
+                and c.campaign.supervisor.get('mode') != 'active' \
+                and not c.campaign.scenario:     # an active supervisor's stop / a blocking actor is an outcome
             issues.append(f'{status}: a nominal trial must reach the goal')
         if (fv.tl_fault_configured or fv.imu_fault_configured) and not fv.valid:
             issues += fv.issues or ['fault never armed']
@@ -711,12 +769,20 @@ def main():
             campaign_log = os.path.join(meta, 'fault_log.jsonl')
             print(f"\n{'#' * 60}\n# Campaign {cname}: {campaign.description}\n{'#' * 60}")
             # Relays first: the reset below needs IMU and TL data flowing
-            relay = injector = lidar = resp = sup = None
+            relay = injector = lidar = resp = sup = haz = None
             lidar_log = os.path.join(meta, 'lidar_fault_log.jsonl')
             resp_log = os.path.join(meta, 'response_relay_log.jsonl')
             sup_log = os.path.join(meta, 'supervisor_log.jsonl')
             try:
-                relay = start_object_relay(meta)
+                obj_log = os.path.join(meta, 'object_fault_log.jsonl')
+                haz_log = os.path.join(meta, 'hazard_log.jsonl')
+                haz = None
+                if campaign.fault.get('object_fault'):
+                    relay = start_object_fault_injector(campaign, obj_log)
+                else:
+                    relay = start_object_relay(meta)
+                if campaign.scenario:
+                    haz = start_hazard_director(campaign, haz_log)
                 injector = start_fault_injector(campaign, campaign_log, args.arm)
                 # LiDAR relay (2026-11-28): only when Autoware reads the faulted
                 # clouds; a LiDAR campaign refuses to run otherwise.
@@ -754,6 +820,10 @@ def main():
                     if sup is not None:
                         clear_external_emergency()
                         set_supervisor_goal(gid)
+                    if haz is not None:
+                        set_node_goal('/hazard_director', gid)
+                    if campaign.fault.get('object_fault'):
+                        set_node_goal('/object_fault_injector', gid)
                     config = TrialConfig(campaign=campaign, goal=goals[gid], trial_num=next_trial_num(cname, gid), arm=args.arm)
                     n_mrm = mrm_flapping()
                     if n_mrm > HEALTH_MAX_TRIGGERS:
@@ -774,9 +844,15 @@ def main():
                         append_trial_log(resp_log, config.fault_log_file, t0, t1)
                     if sup is not None:
                         append_trial_log(sup_log, config.fault_log_file, t0, t1)
+                    if haz is not None:
+                        append_trial_log(haz_log, config.fault_log_file, t0, t1)
+                    if campaign.fault.get('object_fault'):
+                        append_trial_log(obj_log, config.fault_log_file, t0, t1)
                     issues = runner.validate(t0)
                     if resp is not None or sup is not None:
                         issues += supervisor_issues(config.fault_log_file, campaign, resp is not None)
+                    if campaign.scenario or campaign.fault.get('object_fault'):
+                        issues += hazard_issues(config.fault_log_file, campaign)
                     if lidar is not None or campaign.fault.get('lidar_fault'):
                         issues += lidar_issues(config.fault_log_file, bool(campaign.fault.get('lidar_fault')))
                     runner.result.update({'valid': not issues, 'issues': issues})
@@ -800,6 +876,7 @@ def main():
                         time.sleep(5)
             finally:
                 _stop(relay, 'Object relay')
+                _stop(haz, 'Hazard director')
                 _stop(injector, 'Fault injector')
                 _stop(lidar, 'LiDAR fault relay')
                 _stop(sup, 'Live supervisor')

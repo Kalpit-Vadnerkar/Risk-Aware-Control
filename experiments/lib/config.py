@@ -168,6 +168,22 @@ RECORDING_PROFILES: Dict[str, List[str]] = {
         '/sensing/imu/imu_data_supervised',
         '/localization/pose_estimator/pose_with_covariance_supervised',
     ],
+    # Step-2 hazard / perception campaigns (2026-12-07, docs/step2_perception_scenarios.md):
+    # the scripted actor (commanded = ground truth, and the spawner commands), the perception
+    # stages base does not record, and the planner's cooperation (RTC) state
+    'perception': [
+        '/rac/hazard/ground_truth',
+        '/simulation/dummy_perception_publisher/object_info',
+        '/perception/obstacle_segmentation/pointcloud',
+        '/perception/occupancy_grid_map/map',
+        '/perception/object_recognition/detection/clustering/clusters',
+        '/planning/cooperate_status/static_obstacle_avoidance_left',
+        '/planning/cooperate_status/static_obstacle_avoidance_right',
+        '/planning/cooperate_status/avoidance_by_lane_change_left',
+        '/planning/cooperate_status/avoidance_by_lane_change_right',
+        '/planning/scenario_planning/max_velocity_default',
+        '/planning/scenario_planning/lane_driving/motion_planning/motion_velocity_planner/debug/obstacle_cruise/planning_info',
+    ],
 }
 
 
@@ -212,6 +228,8 @@ class Campaign:
     fault: Dict[str, Any] = field(default_factory=dict)   # empty = nominal
     # live supervisor (2026-12-05): {mode: active|shadow, plant, pool}; empty = none
     supervisor: Dict[str, Any] = field(default_factory=dict)
+    # step-2 scripted actor (2026-12-07): hazard_scenarios.py kinds; empty = none
+    scenario: Dict[str, Any] = field(default_factory=dict)
 
 
 def load_campaigns(campaigns_file: str = CAMPAIGNS_FILE,
@@ -230,7 +248,7 @@ def load_campaigns(campaigns_file: str = CAMPAIGNS_FILE,
         out[name] = Campaign(name=name, description=' '.join(str(c.get('description', '')).split()),
                              goals=goals, trials=int(c['trials']), record=list(c['record']),
                              stuck_timeout_s=float(c['stuck_timeout_s']), fault=c.get('fault') or {},
-                             supervisor=c.get('supervisor') or {})
+                             supervisor=c.get('supervisor') or {}, scenario=c.get('scenario') or {})
     return out
 
 
@@ -290,6 +308,7 @@ class TrialConfig:
             'trial': self.trial_num,
             'fault': c.fault,
             'supervisor': c.supervisor,
+            'scenario': c.scenario,
             'record': c.record,
             'stuck_timeout_s': c.stuck_timeout_s,
             'stabilization_delay_s': self.stabilization_delay,

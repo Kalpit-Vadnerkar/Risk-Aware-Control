@@ -143,3 +143,63 @@ Infrastructure, in order:
 
 Roughly 3-4 weeks for the infrastructure and the first scenario, then about a week per
 further scenario. Fits after the step-1 validation gates and the IV / DSN 2028 target.
+
+## E. Status (2026-12-07): built and checked offline
+
+Items 2–5 of the build order exist, plus the runner wiring and the recording profile (item 6).
+Nothing has run against AWSIM yet: **the pilot (item 1) is next and is Kalpit's to run.**
+
+| Piece | File | Checked offline by |
+|---|---|---|
+| Scenario logic (H3 stalled, H2 lead brake, H1 cut-in): route frame, causal triggers, actor motion, AWSIM spawner semantics | `experiments/lib/hazard_scenarios.py` | `test_hazard_scenarios.py` (19 tests, synthetic drives with a reacting / blind ego) |
+| Director node: spawns / moves / deletes via DummyObject, publishes `/rac/hazard/ground_truth`, checks the tracker saw the actor | `experiments/lib/hazard_director.py` | `test_step2_nodes_ros.py` (isolated ROS domain, no AWSIM): stalled + drop, blind tracker, lead brake, cut-in + drop: all pass |
+| Scenario spots per goal (lanelet2: lane width, same-direction neighbour, overpass check) | `experiments/scripts/scenario_spots.py` → `experiments/configs/scenario_spots.json`, figures in `experiments/analysis/step2/spots/` | 140 spots on 26 goals; goal_007 / 012 have all three kinds |
+| Object faults: drop, late, delay, pos_bias, vel_scale, class_flip, pred_cv, ghost | `experiments/lib/object_faults.py`, node `object_fault_injector.py` (replaces object_relay.py when a campaign has `object_fault`) | `test_object_faults.py` on 400 recorded PredictedObjects (every output re-serialised), and the ROS test (0 actor messages leaked, decoy 100 % through, wiring check) |
+| Consequence labeller (collision, front gap, TTC, PET, hard brake, blocked, AEB/MRM; three tiers) | `experiments/lib/hazard_metrics.py`, `experiments/scripts/label_hazard_trials.py` | proxy check on nominal traffic (below) |
+| Dry run of every `s2_*` campaign on recorded nominal drives | `experiments/scripts/dry_run_hazards.py` → `experiments/analysis/step2/dry_run.md` | all 72 (campaign × trial) rows spawn and reach the actor |
+| Pilot | `experiments/scripts/hazard_pilot.py` | parses; needs AWSIM |
+| Runner: `scenario:` block, `object_fault`, record profile `perception`, invalid-trial guards (`hazard_issues`) | `run_experiments.py`, `config.py`, 14 `s2_*` campaigns in `campaigns.yaml` | campaigns load, profiles resolve to recorded-before topics |
+
+**What the offline checks found and fixed:**
+- **AWSIM spawner semantics differ from the DummyObject enum** (RVIZNPCSpawner.cs):
+  - action 0 spawns; label 0 + action 0 deletes all; action 1 moves the last-spawned NPC;
+  - label 3 is a bus;
+  - every NPC is destroyed 30 s after spawning;
+  - the spawn height comes from a ray cast down from Unity y = 1.33 m (map z 43.8): under a
+    bridge it would land on the deck. The map has stacked lanelets at 309 of 10,003 points;
+    none of the 140 spots is under one.
+- **A red light between the spawn and the stalled car** (goal_012, light at s 382, spot s 421)
+  held the car 6–21 s, and the 30 s despawn removed the actor before arrival. Fixes:
+  - spawn only when the time to arrive is ≤ 15 s;
+  - while the ego is > 50 m away, re-spawn early when the remaining life will not cover arrival
+    + 10 s;
+  - hold_s counts from arrival.
+
+  After the fix every dry-run trial reaches the actor. The ego drives within 0.13 m of the
+  route polyline at every actor position, so the actor is in the driven lane. predict_imu_sweep
+  noted a 6 m offset on part of goal_012; the spots used here are not on that part.
+- **rclpy refuses to log at different severities from one call site:** the director crashed on
+  its first `hazard_not_seen`. Fixed with one call line per level.
+  `lidar_fault_injector.py` has the same pattern; harmless there, because the file line is
+  written first and the tick thread catches the exception.
+- **Labeller, proxy check on nominal traffic.** 34 tracked vehicles that came within 15 m of the
+  ego on goal_007/012 t1–t3 were scored as if they were the actor
+  (`experiments/analysis/step2/labels/proxy_nominal.md`). The first version gave 29
+  "manifested" and 2 "consequential" for fault-free driving. Causes:
+  - deceleration differentiated on bursty ground-truth stamps (30–130 m/s²): now a 10 Hz grid;
+  - near misses counted for cars passing in the next lane: now only ahead in the ego's corridor;
+  - TTC from an oncoming bus passing in its own lane (tracked 2.9 m wide): oncoming counts only
+    with ≥ 0.5 m lateral overlap.
+
+  Now: 0 collisions, 33 injected, 1 manifested (TTC 0.98 s with a car ahead), front gap
+  ≥ 6.0 m, peak decel 2.9 m/s².
+
+**Next:**
+1. Pilot (Kalpit), AWSIM + Autoware up, ego parked at goal_012's start:
+   `python3 experiments/scripts/hazard_pilot.py --goal goal_012 --labels car,bus,pedestrian --despawn`.
+   Then `./collect.sh s2_pilot_stalled s2_pilot_lead_brake` and
+   `label_hazard_trials.py --campaign s2_pilot_stalled`. Update `hazard_scenarios.SHAPES` from the
+   measured centerpoint sizes.
+2. Stock-Autoware arms of H3 / H2 / H1 (the control data).
+3. Detection without ground truth (section C), calibrated on these runs' fault-free arms.
+4. Closed-loop actuators: velocity limit, RTC approval, object insertion.

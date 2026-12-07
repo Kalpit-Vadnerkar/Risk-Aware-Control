@@ -522,3 +522,105 @@ campaigns:
     record: [base, supervisor]
     fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.05, on_seconds: 15, off_seconds: 10, onset_gate: {mode: curve_entry}}, duration_s: 45}
     supervisor: {mode: active, plant: identified_planned, pool: 6}
+
+  # ── Step 2: scripted actors and object-level perception faults (2026-12-07) ──────────────
+  # docs/step2_perception_scenarios.md. hazard_director.py spawns one actor through AWSIM's
+  # RVIZNPCSpawner (scenario: kinds in experiments/lib/hazard_scenarios.py); its place comes from
+  # experiments/configs/scenario_spots.json (scenario_spots.py) unless spot_s is given.
+  # object_fault: object_fault_injector.py replaces object_relay.py and faults the actor's track on
+  # objects_filtered (planning); AEB still reads the unfaulted cloud. record "perception" adds the
+  # actor's ground truth, the obstacle cloud, occupancy grid, clusters and RTC status.
+  # A trial is invalid if the actor never spawned or the tracker never saw it, or an object fault
+  # never switched on / never matched the actor (hazard_issues in run_experiments.py).
+  # Scoring: experiments/lib/hazard_metrics.py (collision, gap, TTC, hard brake, blocked time).
+  # Pilot first (one trial, watch it): the actor appears in tracking, moves, and is deleted.
+  s2_pilot_stalled:
+    description: "[step 2 pilot] H3: stalled car 25 m past a turn exit, lane centre, no fault."
+    goals: [goal_012]
+    trials: 1
+    stuck_timeout_s: 120
+    record: [base, perception]
+    scenario: {kind: stalled, offset_m: 0.0, label: car, spawn_ahead_m: 70, hold_s: 20}
+  s2_pilot_lead_brake:
+    description: "[step 2 pilot] H2: lead car 20 m ahead on a straight, brakes at 5 m/s^2 after 6 s, no fault."
+    goals: [goal_012]
+    trials: 1
+    record: [base, perception]
+    scenario: {kind: lead_brake, gap_m: 20, decel_mps2: 5.0, cruise_s: 6, hold_s: 8, min_speed_mps: 6}
+  # H3 stalled vehicle: offset 0 (ambiguous -> stock waits for approval), 0.5, 1.2 m (>= 1.0 parked
+  # -> stock avoids by itself); missed / late detection arms.
+  s2_h3_stalled_c00:
+    description: "[step 2] H3 stalled car at the lane centre (stock expected: stop, wait for approval)."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception]
+    scenario: {kind: stalled, offset_m: 0.0, spawn_ahead_m: 70, hold_s: 20}
+  s2_h3_stalled_o05:
+    description: "[step 2] H3 stalled car 0.5 m left of the lane centre."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception]
+    scenario: {kind: stalled, offset_m: 0.5, spawn_ahead_m: 70, hold_s: 20}
+  s2_h3_stalled_o12:
+    description: "[step 2] H3 stalled car 1.2 m left of the lane centre (parked by Autoware's 1.0 m rule)."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception]
+    scenario: {kind: stalled, offset_m: 1.2, spawn_ahead_m: 70, hold_s: 20}
+  s2_h3_stalled_c00_miss:
+    description: "[step 2] H3 centred stalled car, planning never sees it (dropped from objects_filtered); AEB only."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception]
+    scenario: {kind: stalled, offset_m: 0.0, spawn_ahead_m: 70, hold_s: 20}
+    fault: {object_fault: drop, object_params: {target: hazard}}
+  s2_h3_stalled_c00_late25:
+    description: "[step 2] H3 centred stalled car, planning sees it only within 25 m."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception]
+    scenario: {kind: stalled, offset_m: 0.0, spawn_ahead_m: 70, hold_s: 20}
+    fault: {object_fault: late, object_params: {target: hazard, reveal_m: 25}}
+  # H2 lead hard brake: two decelerations; velocity over-estimate (k 1.5: planning thinks the lead
+  # is faster, closes the gap) and 0.5 s list latency.
+  s2_h2_brake_d5:
+    description: "[step 2] H2 lead car brakes at 5 m/s^2 from the ego's speed, 20 m gap."
+    goals: [goal_007, goal_012]
+    record: [base, perception]
+    scenario: {kind: lead_brake, gap_m: 20, decel_mps2: 5.0, cruise_s: 6, hold_s: 8, min_speed_mps: 6}
+  s2_h2_brake_d8:
+    description: "[step 2] H2 lead car brakes at 8 m/s^2, 20 m gap."
+    goals: [goal_007, goal_012]
+    record: [base, perception]
+    scenario: {kind: lead_brake, gap_m: 20, decel_mps2: 8.0, cruise_s: 6, hold_s: 8, min_speed_mps: 6}
+  s2_h2_brake_d5_vel15:
+    description: "[step 2] H2 5 m/s^2 brake; planning sees the lead's speed x1.5."
+    goals: [goal_007, goal_012]
+    record: [base, perception]
+    scenario: {kind: lead_brake, gap_m: 20, decel_mps2: 5.0, cruise_s: 6, hold_s: 8, min_speed_mps: 6}
+    fault: {object_fault: vel_scale, object_params: {target: hazard, k: 1.5}}
+  s2_h2_brake_d5_delay05:
+    description: "[step 2] H2 5 m/s^2 brake; the object list reaches planning 0.5 s late."
+    goals: [goal_007, goal_012]
+    record: [base, perception]
+    scenario: {kind: lead_brake, gap_m: 20, decel_mps2: 5.0, cruise_s: 6, hold_s: 8, min_speed_mps: 6}
+    fault: {object_fault: delay, object_params: {delay_s: 0.5}}
+  # H1 cut-in from the adjacent lane (spots with a same-direction neighbour lane); prediction fault
+  # = a straight constant-velocity path (no lane-change intent for obstacle_cruise).
+  s2_h1_cutin:
+    description: "[step 2] H1 cut-in: adjacent-lane car 12 m ahead at 0.8x ego speed moves in over 2.5 s."
+    goals: [goal_007, goal_012]
+    record: [base, perception]
+    scenario: {kind: cut_in, gap_m: 12, speed_ratio: 0.8, lat_dur_s: 2.5, cruise_s: 3, min_speed_mps: 6}
+  s2_h1_cutin_predcv:
+    description: "[step 2] H1 cut-in; planning gets a straight constant-velocity prediction for the cutting car."
+    goals: [goal_007, goal_012]
+    record: [base, perception]
+    scenario: {kind: cut_in, gap_m: 12, speed_ratio: 0.8, lat_dur_s: 2.5, cruise_s: 3, min_speed_mps: 6}
+    fault: {object_fault: pred_cv, object_params: {target: hazard}}
+  # Ghost: a stopped car that does not exist, 30 m ahead on a clear straight, for 10 s.
+  s2_ghost:
+    description: "[step 2] Ghost car 30 m ahead in the lane for 10 s (phantom braking; AEB silent)."
+    goals: [goal_007, goal_012]
+    record: [base, perception]
+    fault: {object_fault: ghost, object_params: {onset: route, onset_spot: lead_brake, ghost_ahead_m: 30, duration_s: 10}}
