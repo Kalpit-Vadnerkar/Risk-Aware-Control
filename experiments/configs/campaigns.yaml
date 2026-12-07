@@ -624,3 +624,15 @@ campaigns:
     goals: [goal_007, goal_012]
     record: [base, perception]
     fault: {object_fault: ghost, object_params: {onset: route, onset_spot: lead_brake, ghost_ahead_m: 30, duration_s: 10}}
+  # H4 pedestrian crossing (jaywalking, no crosswalk): a pedestrian at the kerb of a clear straight
+  # steps out when the ego's time to arrive is tta_trigger_s and crosses the lane.
+  s2_h4_crossing_walk:
+    description: "[step 2] H4 pedestrian steps out from the left kerb at TTA 3 s, walks across at 1.4 m/s."
+    goals: [goal_007, goal_012]
+    record: [base, perception]
+    scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 1.4, tta_trigger_s: 3.0}
+  s2_h4_crossing_run:
+    description: "[step 2] H4 pedestrian runs out from the left kerb at TTA 2 s, 3 m/s."
+    goals: [goal_007, goal_012]
+    record: [base, perception]
+    scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 3.0, tta_trigger_s: 2.0}

@@ -263,3 +263,30 @@ def test_oncoming_ttc_only_head_on():
         actor = np.stack([t, ax, lat + 0 * t, np.full_like(t, math.pi), -8 + 0 * t, 0 * t], 1)
         lab = HM.label_trial(ego, actor, (9.0, 2.9))
         assert (lab['min_ttc_s'] is not None) == expect, (lat, lab['min_ttc_s'])
+
+
+def test_crossing_walks_across_when_tta_reached():
+    f = l_route()
+    sc = HS.make_scenario({'kind': 'crossing', 'spot_s': 200.0, 'side': 'left', 'kerb_offset_m': 2.6,
+                           'speed_mps': 1.5, 'tta_trigger_s': 3.0}, f)
+    ego, actor, ev = run(sc, f, T=60, blind=True)
+    sp = [e for e in ev if e.kind == 'spawn'][0]
+    assert sp.data['label'] == 7 and abs(sp.data['d'] - 2.6) < 1e-6
+    ph = [e for e in ev if e.kind == 'phase' and e.data['phase'] == 'walk'][0]
+    assert 2.8 < ph.data['tta_s'] <= 3.0 + 1e-6
+    ds = [e.data['d'] for e in ev if e.kind == 'move']
+    assert ds[0] <= 2.6 and min(ds) == pytest.approx(-3.6, abs=0.05)   # kerb to far side + 1 m
+    assert np.all(np.diff(ds) <= 1e-9)
+    # walking velocity in the map frame is perpendicular to the lane (route heading +x here)
+    v = actor[(actor[:, 0] > ph.t + 0.2) & (actor[:, 0] < ph.t + 2)]
+    assert np.all(np.abs(v[:, 4]) < 1e-6) and np.allclose(v[:, 5], -1.5)
+    lab = HM.label_trial(ego, actor, sc.shape)
+    assert lab['tier'] in ('consequential', 'manifested', 'injected')
+
+
+def test_crossing_right_side_walks_left():
+    f = l_route()
+    sc = HS.make_scenario({'kind': 'crossing', 'spot_s': 200.0, 'side': 'right'}, f)
+    _, _, ev = run(sc, f, T=60, blind=True)
+    ds = [e.data['d'] for e in ev if e.kind == 'move']
+    assert ds[0] >= -2.6 and max(ds) == pytest.approx(3.6, abs=0.05)
