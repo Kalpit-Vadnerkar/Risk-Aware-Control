@@ -399,6 +399,55 @@ def hazard_issues(trial_log, campaign) -> list:
     return issues
 
 
+# ── risk supervisor (2026-12-07) ────────────────────────────────────────────
+TRAJ_AUTOWARE_TOPIC = '/planning/trajectory_autoware'
+
+
+def traj_relay_mode() -> bool:
+    """True if Autoware was launched with ./Run_Autoware_Headless.sh --traj-relay: planning_validator
+    then publishes /planning/trajectory_autoware and the relay must own /planning/trajectory."""
+    try:
+        out = subprocess.run(['ros2', 'topic', 'info', TRAJ_AUTOWARE_TOPIC], capture_output=True,
+                             text=True, timeout=15).stdout
+    except Exception:
+        return False
+    for line in out.splitlines():
+        if line.startswith('Publisher count:'):
+            return int(line.split(':')[1]) > 0
+    return False
+
+
+def start_trajectory_relay(log_file):
+    return _start('trajectory_relay.py', ['--log-file', log_file], 'Trajectory relay',
+                  os.path.join(os.path.dirname(log_file), 'trajectory_relay.log'))
+
+
+def start_risk_supervisor(campaign, log_file, relay_mode):
+    """Autoware's own plan: /planning/trajectory_autoware in a --traj-relay launch, else the normal
+    /planning/trajectory (shadow runs on a stock launch)."""
+    rs = campaign.risk_supervisor
+    plan = TRAJ_AUTOWARE_TOPIC if relay_mode else '/planning/trajectory'
+    return _start('risk_supervisor.py', ['--mode', rs.get('mode', 'shadow'), '--responses', rs.get('responses', 'edits'),
+                                         '--scene-delay', str(rs.get('scene_delay_s', 0.0)), '--plan-topic', plan,
+                                         '--log-file', log_file],
+                  'Risk supervisor', os.path.join(os.path.dirname(log_file), 'risk_supervisor.log'))
+
+
+def risk_issues(trial_log, campaign, relay_running) -> list:
+    """Relay wired (silent no-op guard); the risk supervisor ran and decided without errors."""
+    ev = _events(trial_log)
+    issues = []
+    if relay_running and 'traj_relay_wiring_error' in ev:
+        issues.append('trajectory relay wiring error: the controller must read the relay '
+                      '(./Run_Autoware_Headless.sh --traj-relay, nothing else on /planning/trajectory)')
+    if campaign.risk_supervisor:
+        if 'risk_error' in ev:
+            issues.append('risk supervisor raised an exception (risk_error): fix before trusting the run')
+        if 'risk_cycle' not in ev:
+            issues.append('risk supervisor never decided (no risk_cycle)')
+    return issues
+
+
 def write_trial_fault_log(campaign_log, trial_log, t0, t1):
     """The injector's startup line plus this trial's events."""
     if not os.path.exists(campaign_log):
@@ -630,6 +679,7 @@ class TrialRunner:
             issues.append(f'{status}: the vehicle never started the route')
         elif (not c.campaign.fault or c.campaign.fault == {'relay_only': True}) and status != 'goal_reached' \
                 and c.campaign.supervisor.get('mode') != 'active' \
+                and c.campaign.risk_supervisor.get('mode') != 'active' \
                 and not c.campaign.scenario:     # an active supervisor's stop / a blocking actor is an outcome
             issues.append(f'{status}: a nominal trial must reach the goal')
         if (fv.tl_fault_configured or fv.imu_fault_configured) and not fv.valid:
@@ -769,7 +819,9 @@ def main():
             campaign_log = os.path.join(meta, 'fault_log.jsonl')
             print(f"\n{'#' * 60}\n# Campaign {cname}: {campaign.description}\n{'#' * 60}")
             # Relays first: the reset below needs IMU and TL data flowing
-            relay = injector = lidar = resp = sup = haz = None
+            relay = injector = lidar = resp = sup = haz = trelay = risk = None
+            trelay_log = os.path.join(meta, 'traj_relay_log.jsonl')
+            risk_log = os.path.join(meta, 'risk_log.jsonl')
             lidar_log = os.path.join(meta, 'lidar_fault_log.jsonl')
             resp_log = os.path.join(meta, 'response_relay_log.jsonl')
             sup_log = os.path.join(meta, 'supervisor_log.jsonl')
@@ -783,6 +835,20 @@ def main():
                     relay = start_object_relay(meta)
                 if campaign.scenario:
                     haz = start_hazard_director(campaign, haz_log)
+                # risk supervisor (2026-12-07): the trajectory relay whenever Autoware writes to
+                # /planning/trajectory_autoware (else the controller has no trajectory); an ACTIVE
+                # risk campaign refuses to run without it (its edits would be a silent no-op)
+                tr_mode = traj_relay_mode()
+                if campaign.risk_supervisor.get('mode') == 'active' and not tr_mode:
+                    print('\n' + '!' * 70 + f'\n! {cname} runs the risk supervisor ACTIVE but Autoware publishes '
+                          f'/planning/trajectory directly,\n! so its edits would be a silent no-op. Restart '
+                          f'Autoware with\n!   ./Run_Autoware_Headless.sh --traj-relay\n' + '!' * 70)
+                    stopped = True
+                    break
+                if tr_mode:
+                    trelay = start_trajectory_relay(trelay_log)
+                if campaign.risk_supervisor:
+                    risk = start_risk_supervisor(campaign, risk_log, tr_mode)
                 injector = start_fault_injector(campaign, campaign_log, args.arm)
                 # LiDAR relay (2026-11-28): only when Autoware reads the faulted
                 # clouds; a LiDAR campaign refuses to run otherwise.
@@ -846,6 +912,10 @@ def main():
                         append_trial_log(sup_log, config.fault_log_file, t0, t1)
                     if haz is not None:
                         append_trial_log(haz_log, config.fault_log_file, t0, t1)
+                    if trelay is not None:
+                        append_trial_log(trelay_log, config.fault_log_file, t0, t1)
+                    if risk is not None:
+                        append_trial_log(risk_log, config.fault_log_file, t0, t1)
                     if campaign.fault.get('object_fault'):
                         append_trial_log(obj_log, config.fault_log_file, t0, t1)
                     issues = runner.validate(t0)
@@ -853,6 +923,8 @@ def main():
                         issues += supervisor_issues(config.fault_log_file, campaign, resp is not None)
                     if campaign.scenario or campaign.fault.get('object_fault'):
                         issues += hazard_issues(config.fault_log_file, campaign)
+                    if trelay is not None or campaign.risk_supervisor:
+                        issues += risk_issues(config.fault_log_file, campaign, trelay is not None)
                     if lidar is not None or campaign.fault.get('lidar_fault'):
                         issues += lidar_issues(config.fault_log_file, bool(campaign.fault.get('lidar_fault')))
                     runner.result.update({'valid': not issues, 'issues': issues})
@@ -877,6 +949,8 @@ def main():
             finally:
                 _stop(relay, 'Object relay')
                 _stop(haz, 'Hazard director')
+                _stop(risk, 'Risk supervisor')
+                _stop(trelay, 'Trajectory relay')
                 _stop(injector, 'Fault injector')
                 _stop(lidar, 'LiDAR fault relay')
                 _stop(sup, 'Live supervisor')

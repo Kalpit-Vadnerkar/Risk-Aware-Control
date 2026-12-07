@@ -47,11 +47,15 @@ Other road users: the given futures ('gt'), optionally 'cv' (constant velocity) 
 same direction are not evaluated (a follower's recorded future cannot react to our edit).
 
 Defer: before overriding, the same evaluation one cycle later; if a response of no higher cost is
-still safe then, wait (Autoware replans and may handle it; the current plan is not Autoware's
+still safe then with a 0.5 m margin to spare, wait (Autoware replans and may handle it; the current plan is not Autoware's
 last word). Keep going: when following Autoware is safe but it is blocked (covers < 30 % of
 v_ref x horizon) behind a stationary obstacle for blocked_s (3 s, as Autoware's own ambiguous-
 vehicle threshold) and no stop factor (red light, stop line, crosswalk) is ahead, offer the
 cheapest safe pass edit (shift >= 1 m at pass_speed) that gains >= progress_gain_m.
+
+Proportionality: a marginal side-by-side conflict (follow's gap better than -0.5 m with the
+agent alongside: tracked-box noise for a car passing in the next lane) only justifies mild responses (caps, lane-keeping shifts); stops, swerves and the gate
+emergency need a clear conflict.
 
 Choice with hysteresis: override after on_cycles consecutive cycles in which follow is unsafe
 AND some response helps (is safe, or beats follow by improve_m); release after off_cycles without.
@@ -92,6 +96,8 @@ class Params:
     lat_accel: float = 1.5                # m/s^2, entering a lateral edit
     swerve_lat_accel: float = 4.0         # m/s^2, emergency swerve (gate filter limit: 5)
     swerve_cost: float = 12.0             # above a comfortable stop (8), below the gate emergency (20)
+    marginal_m: float = 0.5               # follow gap better than -marginal_m = within perception
+    severe_cost: float = 8.0              # noise: then only responses cheaper than this (caps, shifts)
     edge_margin_m: float = 0.2
     shift_cost: float = 1.5               # cost per metre of lateral edit
     agent_range_m: float = 80.0
@@ -101,6 +107,7 @@ class Params:
     on_cycles: int = 2
     off_cycles: int = 2
     cycle_s: float = 0.5
+    defer_margin_m: float = 0.25          # ... and only while that later response keeps this margin
     defer: bool = True                    # let Autoware react first: wait while a response of no
                                           # higher cost will still be available one cycle later
     progress: bool = True                 # keep going: offer a pass when Autoware is blocked
@@ -394,7 +401,7 @@ def evaluate(ego_fut: Dict[str, np.ndarray], agents, afuts: Sequence[AgentFuture
             res[name] = {'gap': -np.inf, 'agent': None, 'hyp': 'offroad', 't': None}
             continue
         EB = _boxes(e[:, 0], e[:, 1], e[:, 2], EGO_L, EGO_W, EGO_REAR)
-        best = (np.inf, None, None, None)
+        best = (np.inf, None, None, None, False)
         for af in afuts:
             tr = af.traj
             n = min(len(tr), len(e))
@@ -405,26 +412,52 @@ def evaluate(ego_fut: Dict[str, np.ndarray], agents, afuts: Sequence[AgentFuture
             g = sat_gap(EB[:n], _boxes(tr[:n, 0], tr[:n, 1], tr[:n, 2], L, W))
             j = int(np.argmin(g))
             if g[j] < best[0]:
-                best = (float(g[j]), af.idx, af.hyp, round((j + 1) * DT, 1))
-        res[name] = {'gap': best[0], 'agent': best[1], 'hyp': best[2], 't': best[3]}
+                # where is the agent at the closest approach: alongside the ego or ahead / behind?
+                c, s_ = math.cos(e[j, 2]), math.sin(e[j, 2])
+                cx, cy = e[j, 0] + c * (EGO_L / 2 - EGO_REAR), e[j, 1] + s_ * (EGO_L / 2 - EGO_REAR)
+                lon = (tr[j, 0] - cx) * c + (tr[j, 1] - cy) * s_
+                # side-by-side = a VEHICLE moving parallel to the ego (same or opposite direction):
+                # where tracked-box noise lives; a crossing agent alongside is a real conflict
+                dh = abs((tr[j, 2] - e[j, 2] + math.pi) % (2 * math.pi) - math.pi)
+                parallel = dh < math.radians(30) or dh > math.radians(150)
+                side = (abs(lon) < 0.5 * (EGO_L + L) - 0.5 and parallel
+                        and int(agents[af.idx][4]) in VEHICLE_LABELS)
+                best = (float(g[j]), af.idx, af.hyp, round((j + 1) * DT, 1), side)
+        res[name] = {'gap': best[0], 'agent': best[1], 'hyp': best[2], 't': best[3],
+                     'side': best[4] if len(best) > 4 else False}
     return res
+
+
+def _allowed(res, p: Params, acts):
+    """Proportionality: a marginal side-by-side conflict (follow's gap > -marginal_m with the agent
+    alongside: the size of tracked-box noise for a car passing in the next lane) justifies only mild responses (cost < severe_cost); stops, swerves and the
+    emergency stop need a clear one."""
+    if res['follow']['gap'] > -p.marginal_m and res['follow'].get('side'):
+        cost = p.cost()
+        return [a for a in acts if cost[a] < p.severe_cost]
+    return acts
 
 
 def choose(res, p: Params, exclude_follow=False) -> str:
     """Cheapest safe response. If none is safe, the largest gap, only if it beats following
     Autoware by improve_m (an override that does not reduce the risk only adds disruption)."""
-    acts = [a for a in p.actions() if not (exclude_follow and a == 'follow')]
+    acts = _allowed(res, p, [a for a in p.actions() if not (exclude_follow and a == 'follow')])
+    if not acts:
+        return 'follow'
     for a in acts:                                  # sorted by cost
         if res[a]['gap'] >= p.gap_min_m:
             return a
     best = max(acts, key=lambda a: res[a]['gap'])
-    if res[best]['gap'] >= res['follow']['gap'] + p.improve_m:
+    if exclude_follow or res[best]['gap'] >= res['follow']['gap'] + p.improve_m:
+        # while an override is in progress, never drop to an unsafe Autoware plan mid-manoeuvre
         return best
     return 'follow'
 
 
 def helps(res, p: Params) -> bool:
-    alts = [a for a in p.actions() if a != 'follow']
+    alts = _allowed(res, p, [a for a in p.actions() if a != 'follow'])
+    if not alts:
+        return False
     return any(res[a]['gap'] >= p.gap_min_m for a in alts) or \
         max(res[a]['gap'] for a in alts) >= res['follow']['gap'] + p.improve_m
 
@@ -445,6 +478,7 @@ class Loop:
     deferred: bool = False
     passing: bool = False
     command: Optional[np.ndarray] = None   # the trajectory to execute from now (None = Autoware's)
+    _ego_xy: Optional[tuple] = None
     _committed: Optional[tuple] = None     # (action, future, steps executed since issue)
 
     def _eval(self, path, v, agents, futures, x, y, yaw, extra=0.0, resp=None):
@@ -458,6 +492,7 @@ class Loop:
         for (then a pass is never offered: Autoware's stop is legitimate)."""
         p = self.p
         x, y, yaw, v = ego
+        self._ego_xy = (x, y)
         path = PlanPath(plan['xy'], plan['yaw'], plan['v'], plan['n'], (x, y), yaw)
         # the latency applies to engaging an override; once the relay is engaged, switching
         # between edits (or handing back) takes one step
@@ -472,7 +507,7 @@ class Loop:
             _, _, res_late = self._eval(path, v, agents, futures, x, y, yaw, extra=p.cycle_s)
             a_now, a_late = choose(res, p, exclude_follow=True), choose(res_late, p, exclude_follow=True)
             cost = p.cost()
-            if res_late[a_late]['gap'] >= p.gap_min_m and cost[a_late] <= cost[a_now]:
+            if res_late[a_late]['gap'] >= p.gap_min_m + p.defer_margin_m and cost[a_late] <= cost[a_now]:
                 self.actionable, self.deferred = False, True
         self.unsafe_run = self.unsafe_run + 1 if self.actionable else 0
         self.safe_run = 0 if self.actionable else self.safe_run + 1
@@ -506,6 +541,15 @@ class Loop:
         self._commit(ef, agents, af)
         return self.action, res, ef, af
 
+    def _anchor(self, fut, start):
+        """Index in an issued future nearest the ego now (re-anchoring: live cycles are not exactly
+        cycle_s of sim time apart, and the ego does not track the plan perfectly)."""
+        if self._ego_xy is None:
+            return start
+        lo, hi = max(0, start - 10), min(len(fut), start + 30)
+        d = np.hypot(fut[lo:hi, 0] - self._ego_xy[0], fut[lo:hi, 1] - self._ego_xy[1])
+        return lo + int(np.argmin(d)) if len(d) else start
+
     def _commit(self, ef, agents, af):
         """Keep executing the previously issued trajectory while the same response is chosen and
         its remainder is still predicted safe: re-planning a lateral edit from scratch every cycle
@@ -515,6 +559,8 @@ class Loop:
             self.command, self._committed = None, None
             return
         prev = self._committed
+        if prev is not None:
+            prev = (prev[0], prev[1], self._anchor(prev[1], prev[2] + steps) - steps)
         if prev is not None and prev[0] != self.action and self.action != 'follow':
             # stability: keep the response in progress while its remainder is predicted safe
             rem = prev[1][prev[2] + steps:]

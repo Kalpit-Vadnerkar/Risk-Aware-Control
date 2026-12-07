@@ -184,6 +184,16 @@ RECORDING_PROFILES: Dict[str, List[str]] = {
         '/planning/scenario_planning/max_velocity_default',
         '/planning/scenario_planning/lane_driving/motion_planning/motion_velocity_planner/debug/obstacle_cruise/planning_info',
     ],
+    # Risk supervisor campaigns (2026-12-07): its decisions, the edited trajectory, Autoware's own
+    # trajectory before the relay, and the scripted actor's ground-truth future (scene oracle)
+    'risk': [
+        '/rac/risk/command',
+        '/rac/risk/decision',
+        '/rac/risk/trajectory',
+        '/planning/trajectory_autoware',
+        '/rac/hazard/future',
+        '/system/fail_safe/mrm_state',
+    ],
 }
 
 
@@ -230,6 +240,8 @@ class Campaign:
     supervisor: Dict[str, Any] = field(default_factory=dict)
     # step-2 scripted actor (2026-12-07): hazard_scenarios.py kinds; empty = none
     scenario: Dict[str, Any] = field(default_factory=dict)
+    # risk supervisor (2026-12-07): {mode: shadow|active, responses: edits|levers, scene_delay_s}
+    risk_supervisor: Dict[str, Any] = field(default_factory=dict)
 
 
 def load_campaigns(campaigns_file: str = CAMPAIGNS_FILE,
@@ -248,7 +260,8 @@ def load_campaigns(campaigns_file: str = CAMPAIGNS_FILE,
         out[name] = Campaign(name=name, description=' '.join(str(c.get('description', '')).split()),
                              goals=goals, trials=int(c['trials']), record=list(c['record']),
                              stuck_timeout_s=float(c['stuck_timeout_s']), fault=c.get('fault') or {},
-                             supervisor=c.get('supervisor') or {}, scenario=c.get('scenario') or {})
+                             supervisor=c.get('supervisor') or {}, scenario=c.get('scenario') or {},
+                             risk_supervisor=c.get('risk_supervisor') or {})
     return out
 
 
@@ -309,6 +322,7 @@ class TrialConfig:
             'fault': c.fault,
             'supervisor': c.supervisor,
             'scenario': c.scenario,
+            'risk_supervisor': c.risk_supervisor,
             'record': c.record,
             'stuck_timeout_s': c.stuck_timeout_s,
             'stabilization_delay_s': self.stabilization_delay,

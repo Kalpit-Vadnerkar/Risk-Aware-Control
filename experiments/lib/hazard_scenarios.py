@@ -470,7 +470,8 @@ class Crossing(Scenario):
     Spawned standing at the kerb (`side` left | right of the ego's lane, `kerb_offset_m` from the
     lane centre) at `spot_s` when the ego is `spawn_ahead_m` away. It starts walking straight across
     (perpendicular to the lane) at `speed_mps` when the ego's time to arrive at the crossing line
-    first falls to `tta_trigger_s` (or the ego is within `trigger_dist_m`), and walks `cross_m`
+    first falls to `tta_trigger_s` (or the ego is within `trigger_dist_m`, or at the latest
+    `max_wait_s` (8 s) after appearing: it does not wait for a car that stopped), and walks `cross_m`
     (default: kerb to the far side of the lane plus 1 m), then stands. AWSIM label 7; the spawner's
     own walker script is removed by the first move."""
     kind = 'crossing'
@@ -485,6 +486,7 @@ class Crossing(Scenario):
         self.speed = float(cfg.get('speed_mps', 1.4))
         self.tta = float(cfg.get('tta_trigger_s', 3.0))
         self.trigger_dist = float(cfg.get('trigger_dist_m', 8.0))
+        self.max_wait = float(cfg.get('max_wait_s', 8.0))     # crosses anyway this long after appearing
         self.cross = float(cfg.get('cross_m', 2 * self.kerb + 1.0))
         self.ahead = float(cfg.get('spawn_ahead_m', 60.0))
         self.min_ahead = float(cfg.get('min_spawn_ahead_m', 20.0))
@@ -526,7 +528,7 @@ class Crossing(Scenario):
         a = self.actor
         if self.t_walk is None:
             tta = dist / ego_v if ego_v > 0.3 else math.inf
-            if tta <= self.tta or dist <= self.trigger_dist:
+            if tta <= self.tta or dist <= self.trigger_dist or t - self.t_spawn >= self.max_wait:
                 self.t_walk = t
                 ev.append(Event('phase', t, {'phase': 'walk', 'tta_s': tta, 'dist_m': dist,
                                              'ego_v': ego_v, 'speed_mps': self.speed}))

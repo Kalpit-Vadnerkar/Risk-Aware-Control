@@ -163,7 +163,18 @@ def main():
     ap.add_argument('--cycle', type=float, default=0.5)
     ap.add_argument('--jobs', type=int, default=6)
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--build-sdf', action='store_true',
+                    help='build experiments/analysis/risk_loop/sdf_full.npz from the lanelet2 map (ROS + venv)')
     a = ap.parse_args()
+    if a.build_sdf:
+        sys.path.insert(0, HERE)
+        import margin as M
+        from compute_turn_zones import DEFAULT_MAP_FILE
+        da = M.DrivableArea(M.load_map(DEFAULT_MAP_FILE))
+        os.makedirs(os.path.dirname(RL.SDF_FILE), exist_ok=True)
+        np.savez_compressed(RL.SDF_FILE, sdf=da.sdf.astype(np.float16), x0=da.x0, y0=da.y0, res=da.res)
+        print(f'wrote {RL.SDF_FILE} {da.sdf.shape}')
+        return
     keys = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(PLAN, a.campaign + '__*.npz'))
                   if os.path.exists(os.path.join(SCENE, os.path.basename(f))))
     if a.limit:

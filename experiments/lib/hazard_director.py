@@ -8,6 +8,8 @@ only feeds it the ego's ground-truth pose and turns its events into messages:
        (AWSIM RVIZNPCSpawner: spawn / move last / delete all; semantics in hazard_scenarios)
   out  /rac/hazard/ground_truth   autoware_perception_msgs/DetectedObjects, the commanded actor
        (empty list when none), at every step; record profile `perception` records it
+  out  /rac/hazard/future         nav_msgs/Path, the actor's ground-truth future at 0.1 s steps
+       (scenario copy stepped with the ego carrying on), 5 Hz: the risk supervisor's scene oracle
   in   /awsim/ground_truth/localization/kinematic_state   ego pose and speed
   in   /perception/object_recognition/tracking/objects     did Autoware's tracker see it?
 
@@ -41,7 +43,9 @@ from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hazard_scenarios as HS  # noqa: E402
 
-from nav_msgs.msg import Odometry  # noqa: E402
+import copy  # noqa: E402
+from geometry_msgs.msg import PoseStamped  # noqa: E402
+from nav_msgs.msg import Odometry, Path  # noqa: E402
 from autoware_perception_msgs.msg import (DetectedObject, DetectedObjects, ObjectClassification,  # noqa: E402
                                           Shape, TrackedObjects)
 from tier4_simulation_msgs.msg import DummyObject  # noqa: E402
@@ -50,6 +54,9 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SPOTS_FILE = os.path.join(REPO, 'experiments', 'configs', 'scenario_spots.json')
 DUMMY_TOPIC = '/simulation/dummy_perception_publisher/object_info'
 GT_OUT_TOPIC = '/rac/hazard/ground_truth'
+FUTURE_TOPIC = '/rac/hazard/future'      # the actor's ground-truth future, 0.1 s steps (scene oracle)
+FUTURE_S = 20.0
+FUTURE_HZ = 5.0
 EGO_GT_TOPIC = '/awsim/ground_truth/localization/kinematic_state'
 TRACK_TOPIC = '/perception/object_recognition/tracking/objects'
 TELEPORT_JUMP_M = 20.0
@@ -128,6 +135,8 @@ class HazardDirector(Node):
         self._spots = json.load(open(spots_file)) if os.path.exists(spots_file) else None
         self._pub = self.create_publisher(DummyObject, DUMMY_TOPIC, RELIABLE)
         self._gt_pub = self.create_publisher(DetectedObjects, GT_OUT_TOPIC, RELIABLE)
+        self._fut_pub = self.create_publisher(Path, FUTURE_TOPIC, RELIABLE)
+        self._t_fut = 0.0
         self.create_subscription(Odometry, EGO_GT_TOPIC, self._on_ego, BEST)
         self.create_subscription(TrackedObjects, TRACK_TOPIC, self._on_tracks, BEST)
         self._reset_state(None)
@@ -211,6 +220,9 @@ class HazardDirector(Node):
             self._maybe_log_end()
             self._gt = self._sc.ground_truth(t)
             self._publish_gt(self._gt)
+            if self._gt is not None and time.time() - self._t_fut >= 1.0 / FUTURE_HZ:
+                self._t_fut = time.time()
+                self._publish_future(t, s, v)
             if self._gt is not None:
                 self._check_seen(t, x, y)
 
@@ -306,6 +318,30 @@ class HazardDirector(Node):
                     self._last_move_wall = now
                 else:
                     self._last_cmd_wall = now
+
+    def _publish_future(self, t, ego_s, ego_v):
+        """Ground-truth future of the actor: a copy of the scenario stepped forward with the ego
+        carrying on along the route at its current speed (what happens if nothing changes). For
+        the risk supervisor's scene prediction (oracle; a learned predictor replaces it)."""
+        c = copy.deepcopy(self._sc)
+        msg = Path()
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.header.frame_id = 'map'
+        s_ = ego_s
+        for k in range(int(FUTURE_S / 0.1)):
+            tk = t + (k + 1) * 0.1
+            s_ += ego_v * 0.1
+            c.step(tk, s_, 0.0, ego_v)
+            g = c.ground_truth(tk)
+            if g is None:
+                break
+            ps = PoseStamped()
+            ps.header.frame_id = 'map'
+            ps.pose.position.x, ps.pose.position.y = g['x'], g['y']
+            q = ps.pose.orientation
+            q.x, q.y, q.z, q.w = yaw_quat(g['yaw'])
+            msg.poses.append(ps)
+        self._fut_pub.publish(msg)
 
     def _publish_gt(self, gt):
         self._gt_pub.publish(gt_msg(self.get_clock().now().to_msg(), gt))

@@ -555,6 +555,12 @@ campaigns:
     stuck_timeout_s: 120
     record: [base, perception]
     scenario: {kind: stalled, offset_m: 0.0, spawn_ahead_m: 70, hold_s: 20}
+  s2_h3_stalled_o03:
+    description: "[step 2] H3 stalled car 0.3 m left of centre (deterministically 'ambiguous': stock waits for approval)."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception]
+    scenario: {kind: stalled, offset_m: 0.3, spawn_ahead_m: 70, hold_s: 20}
   s2_h3_stalled_o05:
     description: "[step 2] H3 stalled car 0.5 m left of the lane centre."
     goals: [goal_007, goal_012]
@@ -608,15 +614,15 @@ campaigns:
   # H1 cut-in from the adjacent lane (spots with a same-direction neighbour lane); prediction fault
   # = a straight constant-velocity path (no lane-change intent for obstacle_cruise).
   s2_h1_cutin:
-    description: "[step 2] H1 cut-in: adjacent-lane car 12 m ahead at 0.8x ego speed moves in over 2.5 s."
+    description: "[step 2] H1 cut-in: adjacent-lane car 30 m ahead at 0.8x ego speed moves in over 2.5 s when its TTC is 2 s."
     goals: [goal_007, goal_012]
     record: [base, perception]
-    scenario: {kind: cut_in, gap_m: 12, speed_ratio: 0.8, lat_dur_s: 2.5, cruise_s: 3, min_speed_mps: 6}
+    scenario: {kind: cut_in, gap_m: 30, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
   s2_h1_cutin_predcv:
     description: "[step 2] H1 cut-in; planning gets a straight constant-velocity prediction for the cutting car."
     goals: [goal_007, goal_012]
     record: [base, perception]
-    scenario: {kind: cut_in, gap_m: 12, speed_ratio: 0.8, lat_dur_s: 2.5, cruise_s: 3, min_speed_mps: 6}
+    scenario: {kind: cut_in, gap_m: 30, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
     fault: {object_fault: pred_cv, object_params: {target: hazard}}
   # Ghost: a stopped car that does not exist, 30 m ahead on a clear straight, for 10 s.
   s2_ghost:
@@ -636,3 +642,86 @@ campaigns:
     goals: [goal_007, goal_012]
     record: [base, perception]
     scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 3.0, tta_trigger_s: 2.0}
+
+  # ── Risk supervisor live (2026-12-07): risk-to-response, editing Autoware's trajectory ─────────
+  # experiments/lib/risk_supervisor.py + trajectory_relay.py; runbook docs/risk_loop_live_plan.md.
+  # Active campaigns need ./Run_Autoware_Headless.sh --traj-relay (the runner refuses otherwise).
+  # Control arms: the s2_* campaign of the same scenario (stock Autoware). risk_supervisor.responses:
+  # edits (trajectory edits, default) | levers (speed caps / stops only).
+  rs_shadow_nominal:
+    description: "[risk live 0] Fault-free, risk supervisor in shadow: how often it would override."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, risk]
+    risk_supervisor: {mode: shadow, responses: edits}
+  rs_nominal:
+    description: "[risk live 1] Fault-free, risk supervisor ACTIVE: every override here is a false intervention unless a near miss."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, risk]
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h3_stalled_o03:
+    description: "[risk live 1] H3 stalled car 0.3 m off centre, risk supervisor ACTIVE (control: s2_h3_stalled_o03)."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception, risk]
+    scenario: {kind: stalled, offset_m: 0.3, spawn_ahead_m: 70, hold_s: 20}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h3_stalled_c00:
+    description: "[risk live 1] H3 stalled car at the lane centre, risk supervisor ACTIVE (control: s2_h3_stalled_c00)."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception, risk]
+    scenario: {kind: stalled, offset_m: 0.0, spawn_ahead_m: 70, hold_s: 20}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h3_stalled_o12:
+    description: "[risk live 1] H3 stalled car 1.2 m off centre (Autoware avoids it itself), risk supervisor ACTIVE."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception, risk]
+    scenario: {kind: stalled, offset_m: 1.2, spawn_ahead_m: 70, hold_s: 20}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h2_brake_d5:
+    description: "[risk live 1] H2 lead brakes at 5 m/s^2, risk supervisor ACTIVE (control: s2_h2_brake_d5)."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: lead_brake, gap_m: 20, decel_mps2: 5.0, cruise_s: 6, hold_s: 8, min_speed_mps: 6}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h2_brake_d8:
+    description: "[risk live 1] H2 lead brakes at 8 m/s^2, risk supervisor ACTIVE (control: s2_h2_brake_d8)."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: lead_brake, gap_m: 20, decel_mps2: 8.0, cruise_s: 6, hold_s: 8, min_speed_mps: 6}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h1_cutin:
+    description: "[risk live 1] H1 cut-in at TTC 2 s, risk supervisor ACTIVE (control: s2_h1_cutin)."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: cut_in, gap_m: 30, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h4_crossing_walk:
+    description: "[risk live 1] H4 pedestrian walks out at TTA 3 s, risk supervisor ACTIVE (control: s2_h4_crossing_walk)."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 1.4, tta_trigger_s: 3.0}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h4_crossing_run:
+    description: "[risk live 1] H4 pedestrian runs out at TTA 2 s, risk supervisor ACTIVE (control: s2_h4_crossing_run)."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 3.0, tta_trigger_s: 2.0}
+    risk_supervisor: {mode: active, responses: edits}
+  # levers-only arms (what Autoware's runtime levers can do), for the edits-vs-levers comparison
+  rs_h3_stalled_o03_levers:
+    description: "[risk live 1] H3 stalled car 0.3 m off centre, risk supervisor ACTIVE with levers only."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception, risk]
+    scenario: {kind: stalled, offset_m: 0.3, spawn_ahead_m: 70, hold_s: 20}
+    risk_supervisor: {mode: active, responses: levers}
+  rs_h4_crossing_run_levers:
+    description: "[risk live 1] H4 pedestrian runs out at TTA 2 s, risk supervisor ACTIVE with levers only."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 3.0, tta_trigger_s: 2.0}
+    risk_supervisor: {mode: active, responses: levers}

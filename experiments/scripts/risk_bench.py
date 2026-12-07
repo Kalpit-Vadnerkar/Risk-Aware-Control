@@ -158,7 +158,9 @@ def actor_future(sc, ego_fut, frame, ego_s0, t0, T):
 
 
 def run_case(args):
-    goal, scen, arm, seed = args
+    goal, scen, arm, seed = args[:4]
+    record = len(args) > 4 and args[4]
+    frames = []
     arcs = json.load(open(ARCS))['goals']
     spots = json.load(open(SPOTS))
     frame = HS.RouteFrame(arcs[goal]['xy'])
@@ -209,6 +211,14 @@ def run_case(args):
                 cmd = None
         traj = cmd if cmd is not None else follow
         i = cmd_i if cmd is not None else 0
+        if record:
+            frames.append({'t': round(t, 2), 'ego': (float(x), float(y), float(yaw), float(v)),
+                           'actor': None if gt is None else (gt['x'], gt['y'], gt['yaw'], gt['shape'][0],
+                                                             gt['shape'][1], gt['label']),
+                           'mode': 'pass' if (arm != 'stock' and loop.passing) else
+                                   ('override' if (arm != 'stock' and loop.overriding) else 'autoware'),
+                           'action': loop.action if arm != 'stock' else 'follow', 'reason': reason,
+                           'follow': follow[:60:3, :2].copy(), 'cmd': traj[i:i + 60:3, :2].copy()})
         x, y, yaw, v = traj[min(i, len(traj) - 1)]
         if cmd is not None:
             cmd_i += 1
@@ -235,7 +245,8 @@ def run_case(args):
             'time_lost_s': round(ego_tr[-1, 0] - t_free, 1), 'dist_m': round(dist, 1),
             'stops': stops, 'min_v': round(float(vel.min()), 2), 'peak_decel': round(float(max(0, -acc.min())), 2),
             'max_lat_m': round(float(max(d_tr)), 2), 'override_share': round(override_cycles / max(cycles, 1), 2),
-            'actions': dict(actions), 'standin': dict(reasons), 'end': sc.end_reason}
+            'actions': dict(actions), 'standin': dict(reasons), 'end': sc.end_reason,
+            **({'trace': frames, 'spot_xy': frame.pose(cfg['spot_s'])[:2]} if record else {})}
 
 
 SWEEPS = {

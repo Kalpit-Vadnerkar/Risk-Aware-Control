@@ -1,0 +1,52 @@
+{
+ "case": "C",
+ "goal": "goal_007",
+ "scenario": {
+  "kind": "cut_in",
+  "gap_m": 30,
+  "speed_ratio": 0.8,
+  "lat_dur_s": 2.5,
+  "ttc_trigger_s": 2.0
+ },
+ "title": "Cut-in from the next lane (TTC 2 s)",
+ "arms": {
+  "stock": {
+   "tier": "consequential",
+   "collision": true,
+   "min_gap_m": 0.0,
+   "time_lost_s": -0.2,
+   "stops": 0,
+   "max_lat_m": 0.02,
+   "peak_decel": 2.5,
+   "actions": {}
+  },
+  "levers": {
+   "tier": "injected",
+   "collision": false,
+   "min_gap_m": 1.911102379607263,
+   "time_lost_s": 1.0,
+   "stops": 0,
+   "max_lat_m": 0.02,
+   "peak_decel": 2.4,
+   "actions": {
+    "follow": 34,
+    "cap_d4": 2,
+    "estop": 6
+   }
+  },
+  "edits": {
+   "tier": "injected",
+   "collision": false,
+   "min_gap_m": 2.0266113136840467,
+   "time_lost_s": 0.8,
+   "stops": 0,
+   "max_lat_m": 3.0,
+   "peak_decel": 1.0,
+   "actions": {
+    "follow": 24,
+    "cap_d4": 2,
+    "shift+3.0_cap_d2": 16
+   }
+  }
+ }
+}

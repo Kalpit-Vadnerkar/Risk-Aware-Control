@@ -1,0 +1,50 @@
+{
+ "case": "D",
+ "goal": "goal_012",
+ "scenario": {
+  "kind": "crossing",
+  "side": "right",
+  "speed_mps": 1.4,
+  "tta_trigger_s": 2.0
+ },
+ "title": "Pedestrian steps out (time to arrive 2 s)",
+ "arms": {
+  "stock": {
+   "tier": "consequential",
+   "collision": true,
+   "min_gap_m": 0.0,
+   "time_lost_s": 0.1,
+   "stops": 0,
+   "max_lat_m": 0.0,
+   "peak_decel": 2.5,
+   "actions": {}
+  },
+  "levers": {
+   "tier": "injected",
+   "collision": false,
+   "min_gap_m": 2.3383636828120724,
+   "time_lost_s": 9.1,
+   "stops": 1,
+   "max_lat_m": 0.0,
+   "peak_decel": 2.4,
+   "actions": {
+    "follow": 38,
+    "stop": 4,
+    "estop": 11
+   }
+  },
+  "edits": {
+   "tier": "manifested",
+   "collision": false,
+   "min_gap_m": 0.7848776494258348,
+   "time_lost_s": -0.5,
+   "stops": 0,
+   "max_lat_m": 2.0,
+   "peak_decel": 2.5,
+   "actions": {
+    "follow": 24,
+    "shift-2.0": 10
+   }
+  }
+ }
+}

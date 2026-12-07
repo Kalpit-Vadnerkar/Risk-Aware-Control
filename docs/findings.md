@@ -823,26 +823,36 @@ Benchmark table (held-out CAL, every model):
     - **Scene prediction is ground truth.** The recorded track's actual future, or the scripted
       actor. Never Autoware's predictions, which would be circular. No follower case.
     - **Mechanism:** the trajectory relay (`docs/autoware_trajectory_override.md`).
-  - **Fault-free driving** (78 nominal drives, 3.5 h, ground-truth futures):
+  - **Further rules (later 2026-12-07):**
+    - **Proportionality.** A marginal side-by-side conflict justifies only mild responses: follow's
+      gap better than −0.5 m, with a parallel vehicle alongside, which is tracked-box noise for a
+      car in the next lane.
+    - **Deferral margin.** Defer only while the later response keeps 0.25 m beyond the minimum gap.
+      Waiting into thin margins ended in a collision.
+    - **No mid-manoeuvre handback.** An override never drops to an unsafe Autoware plan.
+    - **Re-anchoring.** A committed plan is re-anchored to the ego's actual position. Live cycles
+      are not exactly 0.5 s of sim time apart.
+    - **Pedestrian time cap.** A crossing pedestrian crosses at the latest 8 s after appearing (not
+      waiting forever for a car that stopped).
+  - **Fault-free driving** (78 nominal drives, 3.5 h, ground-truth futures). The deferral margin is
+    the safety / false-intervention dial:
 
-    | Responses | Follow predicted unsafe | Override episodes | per hour | Time overriding |
-    |---|---|---|---|---|
-    | levers only | 1.0 % of cycles | 9 | 2.6 | 0.2 % |
-    | edits | 1.0 % | 10 | 2.8 | 0.2 % |
-    | edits + constant-velocity variation | 1.8 % | 13 | 3.7 | 0.2 % |
+    | Deferral margin | Bench collisions (edits) | Override episodes per hour | Typical response |
+    |---|---|---|---|
+    | 0 m | 1 (late pedestrian) | 2.3 | shifts, a few gate emergency stops |
+    | **0.25 m (default)** | **0** | **5.7** | lane-keeping shifts of 0.5–2.5 m (0.4 % of time) |
+    | 0.5 m | 0 | 7.1 | shifts |
 
-    - No pass fired.
-    - 4 brief emergency-swerve episodes, mostly at 2–7 m/s: false interventions to tighten next.
-    - Caveat: with ground-truth futures the trigger is the gap between Autoware's current plan and
-      what it did next, because Autoware replans. Deferral cut this; the rest is the residual.
-    - Ego prediction along the track at 2 / 4 / 8 s: p90 1.4 / 4.7 / 13.4 m. Across: 0.16 / 0.17 /
-      0.25 m. The car ends up behind the prediction (Autoware adds stops later), which errs safe
-      for obstacles ahead.
-  - **Closed-loop scenario bench** (`risk_bench.py`, `analysis/risk_bench/default.md`).
-    - **Setup.** 156 runs on goal_007/012: 26 scenario settings × 3 arms. The car executes the
-      chosen trajectory perfectly. "Stock" is an Autoware **stand-in** from the source reading:
+    Levers only: 2.8 episodes per hour. No keep-going pass fired on fault-free drives.
+
+    With ground-truth futures, the trigger is the gap between Autoware's current plan and what it
+    did next (it replans). Ego prediction along the track at 2 / 4 / 8 s: p90 1.4 / 4.7 / 13.4 m.
+  - **Closed-loop scenario bench** (`risk_bench.py`, `analysis/risk_bench/default.md`; films
+    `analysis/risk_bench/films/`, `plot_risk_bench_film.py`).
+    - **Setup.** 156 runs on goal_007/012: 26 scenario settings × 3 arms. The car executes the chosen
+      trajectory perfectly. "Stock" is an Autoware **stand-in** from the source reading:
       - stop 5 m behind, at ≤ 2.5 m/s²;
-      - follow a lead with the RSS gap, braking at ≤ 2 m/s²;
+      - RSS cruise, braking at ≤ 2 m/s²;
       - avoid a parked car (≥ 1.0 m off centre) automatically;
       - wait behind an ambiguous one;
       - react to a cut-in only once it is predicted in the corridor within 1 s;
@@ -850,40 +860,59 @@ Benchmark table (held-out CAL, every model):
       - 0.3 s perception latency;
       - no occlusion.
 
-    | Scenario | Arm | Collisions | Near misses | Stops | Time lost (median) | Peak decel (median) | Max lateral (median) |
-    |---|---|---|---|---|---|---|---|
-    | Stalled car, 0 / 0.3 / 0.5 / 1.2 m (8) | stock | 0 | 0 | 6 | 48.2 s (waits) | 2.5 | 0.02 m |
-    | | levers | 0 | 0 | 6 | 48.2 s | 2.5 | 0.02 m |
-    | | **edits** | 0 | 0 | **0** | **6.5 s** (passes) | 2.5 | 2.0 m |
-    | Lead brakes 3 / 6 / 8 m/s², gap 15 / 25 m (12) | stock | 2 | 0 | 12 | 7.2 s | 2.5 | 0 |
-    | | levers | 2 | 0 | 12 | 7.4 s | 2.5 | 0 |
-    | | **edits** | **0** | 0 | **1** | **3.0 s** | 2.5 | 2.5 m |
-    | Cut-in, 0.6 / 0.8 × speed, TTC 2 / 3.5 s (8) | stock | 4 | 0 | 0 | 2.5 s | 2.5 | 0 |
-    | | levers | 0 | 1 | 0 | 2.6 s | 2.5 | 0 |
-    | | **edits** | 0 | 0 | 0 | **0.9 s** | **1.0** | 0.5 m |
-    | Pedestrian crossing, left / right, 1.4 / 3 m/s, TTA 2 / 3 / 4 s (24) | stock | 4 | 0 | 0 | −0.4 s | 2.5 | 0 |
-    | | levers | 0 | 0 | 4 | 0.4 s | 2.5 | 0 |
-    | | **edits** | **0** | 1 | **0** | −0.9 s | 2.5 | 0 |
+    | Scenario | Arm | Collisions | Stops | Time lost (median) | Peak decel (median) | Max lateral (median) |
+    |---|---|---|---|---|---|---|
+    | Stalled car, 0 / 0.3 / 0.5 / 1.2 m (8) | stock | 0 | 6 | 48.2 s (waits) | 2.5 | 0 |
+    | | levers | 0 | 6 | 48.2 s | 2.5 | 0 |
+    | | **edits** | 0 | **0** | **7.5 s** (passes) | 2.5 | 2.0 m |
+    | Lead brakes 3 / 6 / 8 m/s², gap 15 / 25 m (12) | stock | 2 | 12 | 7.2 s | 2.5 | 0 |
+    | | levers | 2 | 12 | 7.4 s | 2.5 | 0 |
+    | | **edits** | **0** | **0** | **1.7 s** | 2.5 | 2.5 m |
+    | Cut-in, 0.6 / 0.8 × speed, TTC 2 / 3.5 s (8) | stock | 4 | 0 | 2.5 s | 2.5 | 0 |
+    | | levers | 0 | 0 | 2.8 s | 1.7 | 0 |
+    | | **edits** | 0 | 0 | **1.4 s** | **1.0** | 0.8 m |
+    | Pedestrian crossing, left / right, 1.4 / 3 m/s, TTA 2 / 3 / 4 s (24) | stock | 4 | 0 | −0.4 s | 2.5 | 0 |
+    | | levers | 0 | 4 | 0.4 s | 2.5 | 0 |
+    | | **edits** | **0** | 1 | −0.8 s | 2.5 | 0 |
 
-  - **What it took to get edits safe.** The first edits arm collided *more* than levers (9 vs 2):
-    - re-planning a lateral edit from scratch each cycle restarted its flat entry, so a dodge never
-      completed;
-    - responses flip-flopped, losing the lateral rate already built up;
-    - comfort-rate dodges are too slow for late hazards.
+    - **Near misses** (front gap < 0.5 m closing): edits 0, levers 0, stock 0 (beyond the
+      collisions).
+    - **How the edits arm avoided** (52 runs). It steered around in **27**:
+      - stalled car: 6 passes, 2 shifts;
+      - lead brake: 8 shifts, 3 passes, 1 pass with a shift;
+      - cut-in: 4 shifts;
+      - pedestrian: 3 shifts.
 
-    Fixed by commitment, stability, Hermite blends from the current lateral rate, and emergency
-    swerves. Related fixes: deferral, which stopped needless overrides a stand-in would have
-    handled itself; the pass, without which a safety filter alone never un-blocks a stopped car;
-    and an engage-only latency.
+      In 8 runs it used speed only. In 17 (pedestrian) the stand-in handled it alone. No emergency
+      swerve was needed once deferral kept a margin.
+    - **What it took to get edits safe.** The first edits arm collided *more* than levers (9 vs 2):
+      - re-planning a lateral edit every cycle restarted its flat entry;
+      - responses flip-flopped and lost their lateral rate;
+      - comfort-rate dodges are too slow for late hazards;
+      - deferring into thin margins;
+      - dropping to Autoware mid-manoeuvre.
+
+      Fixed by commitment and stability, Hermite blends from the current lateral rate, emergency
+      swerves, the deferral margin, and no mid-manoeuvre handback. Related fixes: deferral (no
+      needless overrides of what the stand-in handles itself), the pass (a safety filter alone never
+      un-blocks a stopped car), and an engage-only latency.
+  - **Live chain** (`risk_supervisor.py`, `trajectory_relay.py`, `risk_traj.py`; the Autoware launch
+    switch is README modification 12; `test_risk_live_ros.py`; runbook `docs/risk_loop_live_plan.md`).
+    Closed-loop ROS test on an isolated domain, no AWSIM, all checks passing:
+    - byte-identical passthrough;
+    - the supervisor's pass reaches the controller through the relay;
+    - the stalled car is passed (0.65 m clearance, no stop);
+    - handback to Autoware;
+    - an MRM puts the relay in passthrough.
   - **Limits:**
-    - the stock arm is a model of Autoware;
-    - the pass ignores Autoware's planned stops, so live use needs the red-light / stop-line /
-      crosswalk gate (`stop_factor_ahead`);
-    - perfect tracking;
-    - ground-truth scene prediction (a learned predictor's delay and error come later);
+    - the bench's stock arm is a model of Autoware;
+    - the pass ignores Autoware's planned stops, so it is gated live by Autoware's stop factors
+      (traffic light, stop line, crosswalk, ...);
+    - perfect tracking on the bench;
+    - ground-truth scene prediction for the actor, constant velocity for other traffic live;
     - no occlusion;
-    - a lead that stops in our lane is passed after 3 s, which is right for a breakdown but not
-      for traffic.
+    - shifts into the adjacent lane assume it is free when the bench has no other traffic;
+    - a lead that stops in our lane is passed after 3 s (right for a breakdown, not for traffic).
   - **Trajectory override study:** `docs/autoware_trajectory_override.md`. A one-line launch patch
     plus a relay. The care points are speed blending at handback, the stale-message guard, and
     yielding to MRM.
