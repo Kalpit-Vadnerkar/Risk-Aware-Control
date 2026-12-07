@@ -411,3 +411,111 @@ campaigns:
     description: "[NEW, not collected] H2: gyro stuck 15 s, onset at steering onset (curve / turn entry)."
     goals: [goal_007, goal_012]
     fault: {imu_fault: imu_stuck_at, imu_params: {on_seconds: 15, off_seconds: 10, onset_gate: {mode: curve_entry, end: duration}}, duration_s: 45}
+
+  # ── Live supervisor (framework v3 in the loop), added 2026-12-05 ─────────────────
+  # docs/live_run_plan.md has the order, the launch flags and the checks. The fault blocks are
+  # copies of the open-loop campaigns of the same name without the live_ prefix, which are the
+  # control arm (stock Autoware, no supervisor). supervisor: mode shadow = decide and log only
+  # (normal Autoware launch); mode active = act (./Run_Autoware_Headless.sh --supervisor
+  # --lidar-relay, response_relay.py started by collect.sh). record "supervisor" adds the command
+  # topic and the relay outputs.
+  # Phase 0: shadow, to compare live decisions with the offline ones before acting.
+  live_shadow_nominal:
+    description: "[live phase 0] Fault-free, supervisor in shadow mode: false alarms over whole drives."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_imu_bias_008:
+    description: "[live phase 0] imu_bias_008 with the supervisor in shadow mode (decisions logged, not applied)."
+    goals: [goal_007, goal_012]
+    trials: 1
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.08, on_seconds: 15, off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  # Phase 1: active, faults the response was developed on (consequential in stock Autoware).
+  live_nominal:
+    description: "[live phase 1] Fault-free, supervisor ACTIVE: any correction or stop here is a false response."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor]
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_imu_bias_008:
+    description: "[live phase 1] imu_bias_008 with the supervisor ACTIVE (control arm: imu_bias_008)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.08, on_seconds: 15, off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_imu_scale:
+    description: "[live phase 1] imu_scale with the supervisor ACTIVE (control arm: imu_scale)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 1.8, off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_imu_stuck:
+    description: "[live phase 1] imu_stuck with the supervisor ACTIVE (control arm: imu_stuck)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor]
+    fault: {imu_fault: imu_stuck_at, imu_params: {off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_lidar_extr_yaw_all_50:
+    description: "[live phase 1] lidar_extr_yaw_all_50 with the supervisor ACTIVE (control arm: lidar_extr_yaw_all_50)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor, lidar_raw]
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_lidar_extr_dy_all_10:
+    description: "[live phase 1] lidar_extr_dy_all_10 with the supervisor ACTIVE (control arm: lidar_extr_dy_all_10)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor, lidar_raw]
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dy_m: 1.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_lidar_extr_yaw_all_20:
+    description: "[live phase 1] lidar_extr_yaw_all_20 with the supervisor ACTIVE (control arm: lidar_extr_yaw_all_20)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor, lidar_raw]
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 2.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_lidar_dropout_all_20:
+    description: "[live phase 1] lidar_dropout_all_20 with the supervisor ACTIVE (control arm: lidar_dropout_all_20)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor, lidar_raw]
+    fault: {lidar_fault: dropout, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, onset_delay_s: 20, schedule: {top: {duration_s: 20}, left: {duration_s: 20}, right: {duration_s: 20}}}}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  # Phase 2: active, error shapes v2's six named models do not describe (drift, ramp, short
+  # pulses at curve entry). Steering-sensor faults need a steering-report injector first.
+  live_imu_sweep_drift:
+    description: "[live phase 2] imu_sweep_drift with the supervisor ACTIVE (control arm: imu_sweep_drift)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias_ramp, imu_params: {gyro_bias_rate_rads_per_s: 0.000833, max_gyro_bias_rads: 0.05, ramp_log_interval_s: 5.0, off_after_s: 90}, duration_s: 45}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_lidar_extr_yaw_all_ramp:
+    description: "[live phase 2] lidar_extr_yaw_all_ramp with the supervisor ACTIVE (control arm: lidar_extr_yaw_all_ramp)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor, lidar_raw]
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 90, ramp_s: 60}, left: {duration_s: 90, ramp_s: 60}, right: {duration_s: 90, ramp_s: 60}}}}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_imu_sweep_pulse:
+    description: "[live phase 2] imu_sweep_pulse with the supervisor ACTIVE (control arm: imu_sweep_pulse)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.08, on_seconds: 8, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 6}}, duration_s: 45}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_h2_bias005_curve:
+    description: "[live phase 2] h2_bias005_curve with the supervisor ACTIVE (control arm: h2_bias005_curve)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.05, on_seconds: 15, off_seconds: 10, onset_gate: {mode: curve_entry}}, duration_s: 45}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}

@@ -1,0 +1,72 @@
+{
+ "identified": "2026-12-05",
+ "A": 0.017258405172459253,
+ "B": 0.0019135392948341177,
+ "s_rad_per_mps2": -0.015888764144737416,
+ "s_deg_per_mps2": -0.910359127172243,
+ "fit_on": [
+  "nominal__goal_007__t1_20261121_221739",
+  "nominal__goal_007__t2_20261122_003749",
+  "nominal__goal_007__t3_20261122_023428",
+  "nominal__goal_012__t1_20261121_223832",
+  "nominal__goal_012__t2_20261122_011433",
+  "nominal__goal_012__t3_20261122_025809"
+ ],
+ "tested_on": [
+  "lidar_relay_nominal__goal_007__t1_20261129_152437",
+  "lidar_relay_nominal__goal_007__t2_20261129_221627",
+  "lidar_relay_nominal__goal_007__t3_20261129_222038",
+  "lidar_relay_nominal__goal_007__t4_20261129_222446",
+  "lidar_relay_nominal__goal_012__t1_20261129_205819",
+  "lidar_relay_nominal__goal_012__t2_20261129_210409",
+  "lidar_relay_nominal__goal_012__t3_20261129_211043"
+ ],
+ "model": "r = v tan(delta)/L/(1+A+B v^2); beta = s v r (base_link); truth from AWSIM ground truth, delta from the steering report, 0.5 s rates at 10 Hz while v > 1 m/s",
+ "eval_kinematic_rate_error_deg_s": {
+  "train_nominal6": {
+   "kinematic": {
+    "n": 9954,
+    "n_turn": 1162,
+    "w_rms": 0.2593912531500676,
+    "w_rms_turn": 0.4626783158092072,
+    "beta_rms": 0.37628574623970085,
+    "beta_rms_turn": 0.7675906662859965
+   },
+   "identified": {
+    "n": 9954,
+    "n_turn": 1162,
+    "w_rms": 0.1674480535303803,
+    "w_rms_turn": 0.2451904932055273,
+    "beta_rms": 0.2863278791721584,
+    "beta_rms_turn": 0.29803917988629874
+   }
+  },
+  "test_relay7": {
+   "kinematic": {
+    "n": 11415,
+    "n_turn": 1410,
+    "w_rms": 0.2637749125365797,
+    "w_rms_turn": 0.4801598115847393,
+    "beta_rms": 0.3590311798089999,
+    "beta_rms_turn": 0.7559552162755672
+   },
+   "identified": {
+    "n": 11415,
+    "n_turn": 1410,
+    "w_rms": 0.1705164779663261,
+    "w_rms_turn": 0.25801620853271134,
+    "beta_rms": 0.25678101314130436,
+    "beta_rms_turn": 0.28363361158410055
+   }
+  }
+ },
+ "steer_delay_s": 0.02,
+ "steer_tau_s": 0.03,
+ "steer_fit_rms_deg": {
+  "train_nominal6": 0.01977409477060159,
+  "test_relay7": 0.02437341958303857,
+  "mpc_model_0.24_0.27_train": 0.5472357185696559,
+  "mpc_model_0.24_0.27_test": 0.5954555070239188
+ },
+ "max_abs_alat_mps2": 0.8929834508762158
+}

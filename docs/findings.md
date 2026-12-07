@@ -598,6 +598,49 @@ Benchmark table (held-out CAL, every model):
     Needed a gyro gain bound (gain 0-2), level-only models at the early check, and a tracked
     NDT correction. Development evidence; the per-sensor model's advantage (unmodelled
     faults) needs closed-loop recordings of them.
+  - **Identified twin (2026-12-05, `twin_v3.py`, `twin_fidelity_v3.py`,
+    `analysis/twin_fidelity_v3/report.md`).** The frozen twin's car was the MPC's own model:
+    a kinematic bicycle with 0.24 s delay plus 0.27 s steering lag. AWSIM's car, identified on
+    the 6 nominal drives and tested on the 7 relay-nominal drives:
+    - understeer r = v tan δ / L / (1 + A + B v²), A 0.0173, B 0.00191;
+    - rear-axle sideslip −0.91° per m/s²;
+    - steering follows the gate's command within 0.02 s delay plus 0.03 s lag (0.02° rms, vs
+      0.55° for the MPC's model).
+
+    Understeer alone made fidelity worse: 61/71 consequences matched, vs 66/71 for the frozen
+    twin. The reference path was the nominal driven path, which already runs ~0.1 m wide in
+    curves (up to 0.5 m), so the understeer was counted twice. With the MPC tracking
+    Autoware's recorded planned trajectory (`identified_planned`):
+    - fidelity 67/71, the same 4 misses as every variant;
+    - steering error in turns 1.08° → 0.60° rms on the held-out fault-free drives, signed bias
+      −0.57° → −0.07°;
+    - path offset 4.4 → 5.9 cm rms.
+
+    The twin with the kinematic plant reproduces the frozen one bit for bit. A numba MPC is
+    3.6× faster (max difference 2e-18), about 1.5 s per 75 s rollout.
+  - **v3 on the identified twin (twin-scored, same trials).** Prevented: dev IMU 16/17, dev
+    LiDAR 3/3, held-out LiDAR 9/10 (old twin 16/17, 2/3, 7/10; v2 on the old twin 16/17, 3/3,
+    8/10). 0 caused, 0 stops on harmless trials. The 5° goal_007 loss that motivated
+    "parameter uncertainty" is prevented: the old plant flipped the verdict, not the estimate.
+    Duplicate hook definitions in framework_eval_v3.py (the version without the `te_` fix
+    won) were removed; a rerun of the 27 dev LiDAR trials is identical.
+  - **Live information (`--live-info`).** The predictions use only what a live supervisor has:
+    the EKF history for the start state and speed, a speed prior by route position, and
+    rollouts started from the alarm. Results: 17/17, 1/3, 9/10. Held-out is unchanged; one IMU
+    trial is gained. Two borderline dev trials are lost (5° LiDAR yaw, goal_007): real exit at a
+    0.75 m peak, twin 0.72 m, so a few centimetres of start state decide them. Being tested: a
+    prediction guard band of the twin's own error (0.08 m, the median peak-deviation error in
+    `twin_fidelity_v3`), `--guard 0.08`.
+  - **Live supervisor (`supervisor_core.py`, `live_supervisor.py`, `response_relay.py`,
+    `docs/live_run_plan.md`).**
+    - Bag-replay tests over ROS: the relay is bit-exact in pass-through, the substitute and the
+      NDT correction are exact, and the wiring guard fires without consumers. The node reproduces
+      the offline decision on an imu_bias_008 bag.
+    - Decision latency: about 2.5 s with 6 workers (1.5 s per rollout, monitor stage then correct
+      stage).
+    - The shadow replay found a live-only bug. The core waited on the slowest stream, so NDT
+      losing lock froze it before deciding (imu_stuck). Now a stream silent for more than 0.5 s
+      no longer holds the clock, and the settling reference becomes NDT's last stamp, as offline.
 
 ## 6. Superseded (don't revive without a new reason)
 

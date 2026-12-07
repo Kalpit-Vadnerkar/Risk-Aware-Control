@@ -162,6 +162,12 @@ RECORDING_PROFILES: Dict[str, List[str]] = {
         '/sensing/lidar/left/pointcloud_raw_ex',
         '/sensing/lidar/right/pointcloud_raw_ex',
     ],
+    # Live supervisor campaigns (2026-12-05): its commands and what the relay fed Autoware
+    'supervisor': [
+        '/rac/supervisor/command',
+        '/sensing/imu/imu_data_supervised',
+        '/localization/pose_estimator/pose_with_covariance_supervised',
+    ],
 }
 
 
@@ -204,6 +210,8 @@ class Campaign:
     record: List[str]
     stuck_timeout_s: float
     fault: Dict[str, Any] = field(default_factory=dict)   # empty = nominal
+    # live supervisor (2026-12-05): {mode: active|shadow, plant, pool}; empty = none
+    supervisor: Dict[str, Any] = field(default_factory=dict)
 
 
 def load_campaigns(campaigns_file: str = CAMPAIGNS_FILE,
@@ -221,7 +229,8 @@ def load_campaigns(campaigns_file: str = CAMPAIGNS_FILE,
             raise ValueError(f'campaign {name}: goals not in {goals_file}: {unknown}')
         out[name] = Campaign(name=name, description=' '.join(str(c.get('description', '')).split()),
                              goals=goals, trials=int(c['trials']), record=list(c['record']),
-                             stuck_timeout_s=float(c['stuck_timeout_s']), fault=c.get('fault') or {})
+                             stuck_timeout_s=float(c['stuck_timeout_s']), fault=c.get('fault') or {},
+                             supervisor=c.get('supervisor') or {})
     return out
 
 
@@ -280,6 +289,7 @@ class TrialConfig:
             'goal_orientation': self.goal.orientation,
             'trial': self.trial_num,
             'fault': c.fault,
+            'supervisor': c.supervisor,
             'record': c.record,
             'stuck_timeout_s': c.stuck_timeout_s,
             'stabilization_delay_s': self.stabilization_delay,

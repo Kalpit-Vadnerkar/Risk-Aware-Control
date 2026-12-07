@@ -36,11 +36,26 @@ What changes from v2
   Early check at the hold-out: one-term models only, no futures (multi-term fits are not
   identified one sample after the change). Gyro gain bounded to [0, 2] (explain_v3.C_MAX = 1).
 
+  Added 2026-12-05 (twin_v3.py, twin_fidelity_v3.py):
+  --plant identified[_planned]   (kinematic_planned also exists, for the decomposition)
+                       the twin's car is the plant identified on the 6 nominal drives (understeer,
+                       sideslip, AWSIM's fast steering); the controller stays Autoware's MPC. Holding
+                       out / correcting the gyro now substitutes the slip-aware kinematic yaw rate
+                       (window kind 'subst'), with its modelled error, instead of a perfect gyro.
+  --live-info          the response's predictions use only what a live supervisor has at decision
+                       time: the EKF estimate history for the start state and speed so far, and a
+                       speed prior after it (median speed by route position over the goal's fault-
+                       free drives, approached from the current speed). Rollouts start 15 s before
+                       the ALARM, not the true onset. Counterfactuals against the true fault keep
+                       the recorded speed (they stand in for reality).
+
   python3 framework_eval_v3.py [--jobs 6] [--split dev|heldout|all] [--only SUBSTR] [--no-futures]
-Writes experiments/analysis/framework_eval/v3_eval{_split}{_nofut}.json/.md, with v2's rows for
-the same trials alongside.
+                               [--plant kinematic|identified] [--live-info]
+Writes experiments/analysis/framework_eval/v3_eval{_split}{_nofut}{_id}{_live}.json/.md, with v2's
+rows for the same trials alongside.
 """
 import argparse
+import glob
 import json
 import math
 import os
@@ -53,6 +68,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import framework_eval_v2 as V  # noqa: E402
 import explain_v3s as XS       # noqa: E402
+import twin_v3 as TW            # noqa: E402
 
 X = XS.B                        # explain_v3 module with SLIP on
 X.C_MAX = 1.0                   # gyro gain within [0, 2]: frozen (c = -1) to a 2x over-read; an unidentified
@@ -66,6 +82,10 @@ NDT_DT = 0.1
 TRACK_S = E.EVID_S      # after 'correct' the NDT estimate keeps being re-fitted; it follows the error
                         # with this lag (v2's lag for a ramp), holding its value at the decision first
 SIMPLE = ('gyro:b', 'gyro:c', 'ndt_yaw:a', 'ndt_lat:a')   # early-check models (v2's level models)
+PLANT_NAME = 'kinematic'
+LIVE_INFO = False
+GUARD_M = 0.0           # --guard: predictions (not the scoring) treat the road edge as this much closer
+PRIOR_TAU_S = 2.0       # live speed prior: current speed relaxes to the prior with this time constant
 
 # ── twin hooks (wrapped, original behaviour kept for every existing window kind) ──
 _orig_gyro, _orig_ndt = P.faulted_gyro, P.ndt_offset
@@ -96,39 +116,6 @@ def _ndt(t, windows):
             else:
                 y_ = win['yy'][-1] + win['sy'] * (te_ - tg[-1])
                 l_ = win['ll'][-1] + win['sl'] * (te_ - tg[-1])
-            oy += win.get('sign', 1.0) * y_
-            ol += win.get('sign', 1.0) * l_
-    return oy, ol
-
-
-P.faulted_gyro, P.ndt_offset
-
-
-def _gyro(w, t, windows, state):
-    g = _orig_gyro(w, t, windows, state)
-    for win in windows:
-        if win.get('kind') == 'gyro_gen' and win['on'] <= t < win['off']:
-            e = win.get('b', 0.0) + win.get('d', 0.0) * (t - win['tau']) + win.get('c', 0.0) * w
-            if win.get('sk') is not None:
-                e += float(np.interp(t, win['sk'], win['sv']))
-            g += e
-    return g
-
-
-def _ndt(t, windows):
-    oy, ol = _orig_ndt(t, windows)
-    for win in windows:
-        if win.get('kind') == 'ndt_gen' and win['on'] <= t < win['off']:
-            tg = win['tg']
-            if win.get('track_from') is not None:      # framework correction tracking with a lag
-                t = max(t - win['lag'], win['track_from'])
-            if t < tg[0]:
-                continue
-            if t <= tg[-1]:
-                y_, l_ = np.interp(t, tg, win['yy']), np.interp(t, tg, win['ll'])
-            else:
-                y_ = win['yy'][-1] + win['sy'] * (t - tg[-1])
-                l_ = win['ll'][-1] + win['sl'] * (t - tg[-1])
             oy += win.get('sign', 1.0) * y_
             ol += win.get('sign', 1.0) * l_
     return oy, ol
@@ -303,6 +290,14 @@ def plan_windows(wins, hold_side, t_hold, action, t_r, corr=None, track=False):
                 out.append(cc)
     if hold_side == 'ndt' and t_hold is not None and end_hold > t_hold:
         out.append({'kind': 'ndt_lost', 'on': t_hold, 'off': end_hold})
+    # gyro held out / corrected: the slip-aware kinematic yaw rate replaces it (twin_v3 'subst';
+    # exact with the kinematic plant, so v3's earlier results are unchanged there)
+    subs = []
+    if hold_side == 'gyro' and t_hold is not None:
+        subs.append((t_hold, end_hold if corr_side != 'gyro' else 1e12))
+    if corr_side == 'gyro':
+        subs.append((t_r, 1e12))
+    out += [{'kind': 'subst', 'on': a_, 'off': min(b_, 1e12)} for a_, b_ in subs if b_ > a_]
     return _with_flag(out)
 
 
@@ -310,15 +305,32 @@ def run(key, wins, onset, t_h, prof=None):
     return E.sim_outcome(key, _with_flag(wins), onset, t_h, prof=prof)
 
 
+def run_pred(key, wins, onset, t_h, prof=None):
+    """A prediction: run() with the road edge GUARD_M closer (the twin's own error, from
+    twin_fidelity_v3: median peak-deviation error 0.08 m). Counterfactual scoring uses run()."""
+    if GUARD_M <= 0:
+        return run(key, wins, onset, t_h, prof)
+    hw = P.P['half_width']
+    P.P['half_width'] = hw + GUARD_M
+    try:
+        return run(key, wins, onset, t_h, prof)
+    finally:
+        P.P['half_width'] = hw
+
+
 def choose(key, gt, hyps, corr, hold_side, t_hold, t_r, onset, t_h, allow_monitor=True):
+    """gt: the speed profile the predictions use (the recording, or the live profile)."""
     preds = {}
+    pb = gt if LIVE_INFO else None
     for name, ws_ in hyps.items():
         preds[name] = {
-            'none': run(key, ws_, onset, t_h),
-            'monitor': run(key, plan_windows(ws_, hold_side, t_hold, 'monitor', t_r), onset, t_h) if hold_side else None,
+            'none': run_pred(key, ws_, onset, t_h, prof=pb),
+            'monitor': run_pred(key, plan_windows(ws_, hold_side, t_hold, 'monitor', t_r), onset, t_h, prof=pb)
+            if hold_side else None,
             # each hypothesis is corrected by its own (tracked) estimate: monitoring continues
-            'correct': run(key, plan_windows(ws_, hold_side, t_hold, 'correct', t_r, ws_, track=True), onset, t_h),
-            'stop': run(key, plan_windows(ws_, hold_side, t_hold, 'stop', t_r), onset, t_h,
+            'correct': run_pred(key, plan_windows(ws_, hold_side, t_hold, 'correct', t_r, ws_, track=True), onset, t_h,
+                           prof=pb),
+            'stop': run_pred(key, plan_windows(ws_, hold_side, t_hold, 'stop', t_r), onset, t_h,
                         prof=V.stop_profile(gt, t_r, 'gate')),
         }
 
@@ -351,6 +363,56 @@ def hypotheses(ch, fits, sel, ws, te, side, t_off, futures=True, simple=False):
     if futures and best != 'none':
         hyps.update(future_windows(ch, fits[best], ws, te, t_off))
     return hyps, corr
+
+
+# ── live information ─────────────────────────────────────────────────────────
+_PRIOR = {}
+
+
+def speed_prior(goal):
+    """Median speed by route position over the goal's fault-free drives (moving samples only, so a
+    red-light stop in one drive does not stall the prior). Returns (s grid, v)."""
+    if goal not in _PRIOR:
+        route = P._route(goal)
+        grid = route.s
+        V_ = []
+        for pre in ('nominal', 'lidar_relay_nominal'):
+            for k in sorted(os.path.basename(q)[:-4] for q in
+                            glob.glob(os.path.join(P.CACHE_DIR, f'{pre}__{goal}__*.npz'))):
+                g = P.load_cache(k)['gt'][::6]
+                hint = int(route.s_of_xy(g[0, 1], g[0, 2]) / route.ds)
+                ss = np.empty(len(g))
+                for i in range(len(g)):
+                    hint, ss[i], _, _ = route.nearest(g[i, 1], g[i, 2], hint)
+                mv = g[:, 4] > 1.0
+                o = np.argsort(ss[mv])
+                V_.append(np.interp(grid, ss[mv][o], g[mv, 4][o]))
+        _PRIOR[goal] = (grid, np.median(np.array(V_), axis=0))
+    return _PRIOR[goal]
+
+
+def live_prof(key, z, t_d, horizon=None):
+    """The profile a live supervisor can build at t_d: the EKF estimate history up to t_d (pose,
+    speed), then the route ahead driven at the speed prior, starting from the current speed."""
+    goal = key.split('__')[1]
+    route = P._route(goal)
+    est = z['est']
+    past = est[est[:, 0] <= t_d][:, :6]
+    t0, x0, y0, _, v0, _ = past[-1]
+    grid, vp = speed_prior(goal)
+    hint = int(route.s_of_xy(x0, y0) / route.ds)
+    _, s, _, _ = route.nearest(x0, y0, hint)
+    dt = 0.05
+    n = int(((horizon or E.HORIZON_S) + 20.0) / dt)
+    fut = np.empty((n, 6))
+    gap = v0 - float(np.interp(s, grid, vp))          # current speed minus the prior here
+    for i in range(n):
+        tt = t0 + (i + 1) * dt
+        v = max(0.0, float(np.interp(s, grid, vp)) + gap * math.exp(-(i + 1) * dt / PRIOR_TAU_S))
+        s = min(s + v * dt, grid[-1])
+        k_, yaw = route.at(s)
+        fut[i] = (tt, np.interp(s, route.s, route.x), np.interp(s, route.s, route.y), yaw, v, v * k_)
+    return np.vstack([past, fut])
 
 
 # ── one trial ────────────────────────────────────────────────────────────────
@@ -395,6 +457,8 @@ def evaluate(key):
         hyps = {'ndt_lost': [{'kind': 'ndt_lost', 'on': det - 0.5, 'off': t_h + 1}]}
         corr, hold_side, t_hold = None, None, None
         t_r = det + ACT_S
+        pg_h = pg_r = live_prof(key, z, det) if LIVE_INFO else gt
+        p_on = det if LIVE_INFO else onset
         res['estimate'] = {'kind': 'ndt_lost'}
         res['hold'] = None
         res['side'] = 'ndt'
@@ -416,6 +480,11 @@ def evaluate(key):
         t_hold = side_t + ACT_S
         res['hold'] = {'side': hold_side, 't_s': round(t_hold - onset, 2)}
         t_r = te + ACT_S
+        if LIVE_INFO:
+            pg_h, pg_r, p_on = live_prof(key, z, side_t), live_prof(key, z, te), det
+        else:
+            pg_h = pg_r = gt
+            p_on = onset
         hyps, corr = hypotheses(ch, fits, sel, ws, te, side, t_h + 1, FUTURES)
         best = sel['best']
         res['estimate'] = {'kind': best, 'theta': [round(v, 5) for v in fits[best]['theta']][:6],
@@ -427,7 +496,7 @@ def evaluate(key):
             sel0 = X.select(fits0, N0)
             h0, c0w = hypotheses(ch, fits0, sel0, ws, side_t, side, t_h + 1, False, simple=True)
             if h0:
-                c0, _ = choose(key, gt, h0, c0w, hold_side, t_hold, t_hold, onset, t_h, allow_monitor=False)
+                c0, _ = choose(key, pg_h, h0, c0w, hold_side, t_hold, t_hold, p_on, t_h, allow_monitor=False)
                 res['early'] = c0
                 if c0 == 'stop':
                     t_r = t_hold
@@ -439,11 +508,12 @@ def evaluate(key):
         return _finish(res, key, true_wins, onset, t_h)
     if res.get('early_stop'):
         choice = 'stop'
-        preds = {m: {'stop': run(key, plan_windows(w, hold_side, t_hold, 'stop', t_r), onset, t_h,
-                                 prof=V.stop_profile(gt, t_r)), 'none': run(key, w, onset, t_h)}
+        preds = {m: {'stop': run_pred(key, plan_windows(w, hold_side, t_hold, 'stop', t_r), p_on, t_h,
+                                      prof=V.stop_profile(pg_h, t_r)),
+                     'none': run_pred(key, w, p_on, t_h, prof=pg_h if LIVE_INFO else None)}
                  for m, w in hyps.items()}
     else:
-        choice, preds = choose(key, gt, hyps, corr, hold_side, t_hold, t_r, onset, t_h)
+        choice, preds = choose(key, pg_r, hyps, corr, hold_side, t_hold, t_r, p_on, t_h)
     res['choice'] = choice
     res['predicted'] = preds
     pn = [p['none'] for p in preds.values()]
@@ -539,9 +609,17 @@ def main():
     ap.add_argument('--split', default='dev', choices=('dev', 'heldout', 'all'))
     ap.add_argument('--no-futures', action='store_true')
     ap.add_argument('--report-only', action='store_true')
+    ap.add_argument('--plant', default='kinematic', choices=('kinematic', 'identified', 'kinematic_planned', 'identified_planned'))
+    ap.add_argument('--live-info', action='store_true')
+    ap.add_argument('--guard', type=float, default=0.0, help='prediction guard band to the road edge (m)')
     a = ap.parse_args()
+    global PLANT_NAME, LIVE_INFO, GUARD_M
     FUTURES = not a.no_futures
+    PLANT_NAME, LIVE_INFO, GUARD_M = a.plant, a.live_info, a.guard
+    TW.use_plant(PLANT_NAME)        # before the Pool forks: every worker runs this twin
     tg = ('' if a.split == 'dev' else '_' + a.split) + ('' if FUTURES else '_nofut') + \
+         {'kinematic': '', 'identified': '_id', 'kinematic_planned': '_kp', 'identified_planned': '_idp'}[PLANT_NAME] + \
+         ('_live' if LIVE_INFO else '') + (f'_g{int(round(GUARD_M * 100))}' if GUARD_M > 0 else '') + \
          ('' if not a.only else '_' + a.only)
     v2f = os.path.join(OUT, 'v2_eval' + ('' if a.split == 'dev' else '_' + a.split) + '.json')
     v2rows = json.load(open(v2f))['rows'] if os.path.exists(v2f) else []
@@ -559,7 +637,7 @@ def main():
                 rows.append(r)
                 print(r['trial'], r.get('detect_s'), r.get('side'), (r.get('estimate') or {}).get('kind'),
                       r.get('choice'), V.tag(r.get('chosen_outcome')), flush=True)
-        json.dump({'split': a.split, 'futures': FUTURES, 'rows': rows}, open(jf, 'w'), indent=1, default=P._json)
+        json.dump({'split': a.split, 'futures': FUTURES, 'plant': PLANT_NAME, 'live_info': LIVE_INFO, 'rows': rows}, open(jf, 'w'), indent=1, default=P._json)
     md = report(rows, v2rows, a.split, FUTURES)
     open(jf[:-5] + '.md', 'w').write(md)
     print(md[md.index('## Summary'):])

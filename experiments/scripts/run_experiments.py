@@ -256,6 +256,84 @@ def lidar_issues(trial_log, configured: bool) -> list:
     return issues
 
 
+# ── live supervisor (2026-12-05) ────────────────────────────────────────────
+SUPERVISED_IMU_TOPIC = '/sensing/imu/imu_data_supervised'
+
+
+def supervisor_relay_mode() -> bool:
+    """True if Autoware was launched with ./Run_Autoware_Headless.sh --supervisor: gyro_odometer then
+    reads the response relay's output, so the relay must run for EVERY campaign (passthrough)."""
+    try:
+        out = subprocess.run(['ros2', 'topic', 'info', SUPERVISED_IMU_TOPIC], capture_output=True,
+                             text=True, timeout=15).stdout
+    except Exception:
+        return False
+    for line in out.splitlines():
+        if line.startswith('Subscription count:'):
+            return int(line.split(':')[1]) > 0
+    return False
+
+
+def start_response_relay(log_file):
+    return _start('response_relay.py', ['--log', log_file], 'Response relay',
+                  os.path.join(os.path.dirname(log_file), 'response_relay.log'))
+
+
+def start_supervisor(campaign, log_file, timeout_s=180.0):
+    sv = campaign.supervisor
+    args = ['--mode', sv.get('mode', 'shadow'), '--plant', sv.get('plant', 'identified_planned'),
+            '--pool', str(sv.get('pool', 6)), '--log-file', log_file]
+    if sv.get('futures') is False:
+        args.append('--no-futures')
+    if sv.get('guard'):
+        args += ['--guard', str(sv['guard'])]
+    proc = _start('live_supervisor.py', args, 'Live supervisor',
+                  os.path.join(os.path.dirname(log_file), 'live_supervisor.log'))
+    # the rollout pool (spawned workers, numba warm-up) is ready when the node logs its startup
+    t0 = time.time()
+    while time.time() - t0 < timeout_s:
+        if os.path.exists(log_file) and any('"supervisor_startup"' in l for l in open(log_file)):
+            return proc
+        if proc.poll() is not None:
+            raise RuntimeError(f'live supervisor exited during startup, see {log_file}')
+        time.sleep(2.0)
+    raise RuntimeError(f'live supervisor not ready after {timeout_s:.0f} s, see {log_file}')
+
+
+def set_supervisor_goal(goal_id):
+    subprocess.run(['ros2', 'param', 'set', '/live_supervisor', 'active_goal_id', goal_id],
+                   capture_output=True, text=True, timeout=10)
+
+
+def clear_external_emergency():
+    """A supervisor stop latches the gate's external emergency; clear it before every reset."""
+    subprocess.run(['ros2', 'service', 'call', '/control/vehicle_cmd_gate/service/clear_external_emergency_stop',
+                    'std_srvs/srv/Trigger', '{}'], capture_output=True, text=True, timeout=15)
+
+
+def supervisor_issues(trial_log, campaign, relay_running) -> list:
+    """The relay must be wired (silent no-op guard), the supervisor must have armed and must not
+    have hit an exception."""
+    if not os.path.exists(trial_log):
+        return ['supervisor: fault_log.jsonl missing']
+    ev = []
+    for line in open(trial_log):
+        try:
+            ev.append(json.loads(line).get('event'))
+        except json.JSONDecodeError:
+            pass
+    issues = []
+    if relay_running and 'relay_wiring_error' in ev:
+        issues.append('response relay wiring error: Autoware does not read the relay outputs '
+                      '(restart Autoware with ./Run_Autoware_Headless.sh --supervisor)')
+    if campaign.supervisor:
+        if 'supervisor_armed' not in ev:
+            issues.append('supervisor never armed (no supervisor_armed)')
+        if 'supervisor_error' in ev:
+            issues.append('supervisor raised an exception (supervisor_error): fix before trusting the run')
+    return issues
+
+
 def start_object_relay(meta_dir):
     """Copies perception objects -> objects_filtered (what planning reads)."""
     return _start('object_relay.py', [], 'Object relay', os.path.join(meta_dir, 'object_relay.log'))
@@ -490,7 +568,8 @@ class TrialRunner:
         status = self.result.get('status')
         if status in NOT_STARTED:
             issues.append(f'{status}: the vehicle never started the route')
-        elif (not c.campaign.fault or c.campaign.fault == {'relay_only': True}) and status != 'goal_reached':
+        elif (not c.campaign.fault or c.campaign.fault == {'relay_only': True}) and status != 'goal_reached' \
+                and c.campaign.supervisor.get('mode') != 'active':     # an active supervisor's stop is an outcome
             issues.append(f'{status}: a nominal trial must reach the goal')
         if (fv.tl_fault_configured or fv.imu_fault_configured) and not fv.valid:
             issues += fv.issues or ['fault never armed']
@@ -629,8 +708,10 @@ def main():
             campaign_log = os.path.join(meta, 'fault_log.jsonl')
             print(f"\n{'#' * 60}\n# Campaign {cname}: {campaign.description}\n{'#' * 60}")
             # Relays first: the reset below needs IMU and TL data flowing
-            relay = injector = lidar = None
+            relay = injector = lidar = resp = sup = None
             lidar_log = os.path.join(meta, 'lidar_fault_log.jsonl')
+            resp_log = os.path.join(meta, 'response_relay_log.jsonl')
+            sup_log = os.path.join(meta, 'supervisor_log.jsonl')
             try:
                 relay = start_object_relay(meta)
                 injector = start_fault_injector(campaign, campaign_log, args.arm)
@@ -645,6 +726,20 @@ def main():
                     break
                 if relay_mode:
                     lidar = start_lidar_injector(campaign, lidar_log, args.arm)
+                # live supervisor (2026-12-05): the response relay whenever Autoware reads its
+                # outputs; an ACTIVE campaign refuses to run otherwise (its commands would no-op)
+                sv_mode = supervisor_relay_mode()
+                if campaign.supervisor.get('mode') == 'active' and not sv_mode:
+                    print('\n' + '!' * 70 + f'\n! {cname} runs the live supervisor in ACTIVE mode but Autoware reads '
+                          f'the sensors directly,\n! so its responses would be a silent no-op. Restart Autoware with\n'
+                          f'!   ./Run_Autoware_Headless.sh --supervisor   (plus --lidar-relay for LiDAR faults)\n'
+                          + '!' * 70)
+                    stopped = True
+                    break
+                if sv_mode:
+                    resp = start_response_relay(resp_log)
+                if campaign.supervisor:
+                    sup = start_supervisor(campaign, sup_log)
                 print('\nInitial vehicle reset...')
                 reset_with_retry()
                 time.sleep(3)
@@ -653,6 +748,9 @@ def main():
                     R.set_fault_injector_goal(gid)
                     if lidar is not None:
                         set_lidar_injector_goal(gid)
+                    if sup is not None:
+                        clear_external_emergency()
+                        set_supervisor_goal(gid)
                     config = TrialConfig(campaign=campaign, goal=goals[gid], trial_num=next_trial_num(cname, gid), arm=args.arm)
                     n_mrm = mrm_flapping()
                     if n_mrm > HEALTH_MAX_TRIGGERS:
@@ -669,7 +767,13 @@ def main():
                     write_trial_fault_log(campaign_log, config.fault_log_file, t0, t1)
                     if lidar is not None:
                         append_trial_log(lidar_log, config.fault_log_file, t0, t1)
+                    if resp is not None:
+                        append_trial_log(resp_log, config.fault_log_file, t0, t1)
+                    if sup is not None:
+                        append_trial_log(sup_log, config.fault_log_file, t0, t1)
                     issues = runner.validate(t0)
+                    if resp is not None or sup is not None:
+                        issues += supervisor_issues(config.fault_log_file, campaign, resp is not None)
                     if lidar is not None or campaign.fault.get('lidar_fault'):
                         issues += lidar_issues(config.fault_log_file, bool(campaign.fault.get('lidar_fault')))
                     runner.result.update({'valid': not issues, 'issues': issues})
@@ -695,6 +799,10 @@ def main():
                 _stop(relay, 'Object relay')
                 _stop(injector, 'Fault injector')
                 _stop(lidar, 'LiDAR fault relay')
+                _stop(sup, 'Live supervisor')
+                _stop(resp, 'Response relay')
+                if sup is not None:
+                    clear_external_emergency()
             if stopped:
                 break
     except KeyboardInterrupt:

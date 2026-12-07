@@ -317,6 +317,20 @@ Its liveness is also visible in the bag as
 
 ---
 
+
+### 11. Live supervisor inputs (added 2026-12-05)
+
+Two launch files (both symlinked into `install/`, no rebuild) read an environment variable whose
+default is the topic used before, so every other campaign is unchanged:
+
+| File (under `autoware/src`) | Change |
+|------|--------|
+| `core/autoware_core/localization/autoware_gyro_odometer/launch/gyro_odometer.launch.xml` | `input_imu_topic` default `$(env RAC_IMU_INPUT_TOPIC /sensing/imu/imu_data_faulted)` |
+| `launcher/autoware_launch/tier4_universe_launch/tier4_localization_launch/launch/pose_twist_fusion_filter/pose_twist_fusion_filter.launch.xml` | `input_pose_with_cov_name` `$(env RAC_NDT_POSE_TOPIC /localization/pose_estimator/pose_with_covariance)` |
+
+`./Run_Autoware_Headless.sh --supervisor` sets both to the `_supervised` topics published by
+`experiments/lib/response_relay.py`, which the runner then starts for every campaign. See
+`docs/live_run_plan.md`; `experiments/scripts/live_preflight.py` checks the switches are present.
 ## Data Collection Campaigns
 
 Defined in `experiments/configs/campaigns.yaml` (name, goals, trials per

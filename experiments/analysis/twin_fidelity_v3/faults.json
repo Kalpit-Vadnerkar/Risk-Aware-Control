@@ -1,0 +1,3197 @@
+{
+ "h2_bias005_none20__goal_007__t1_20261129_141236": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.95
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.82,
+   "peak_psi_deg": 3.42
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.83,
+   "peak_psi_deg": 3.27
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.82,
+   "peak_psi_deg": 3.42
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.83,
+   "peak_psi_deg": 3.42
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.82,
+   "peak_psi_deg": 3.27
+  }
+ },
+ "h2_bias005_none20__goal_007__t2_20261129_141732": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.03
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.83,
+   "peak_psi_deg": 3.43
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.82,
+   "peak_psi_deg": 3.28
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.83,
+   "peak_psi_deg": 3.43
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.83,
+   "peak_psi_deg": 3.28
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.83,
+   "peak_psi_deg": 3.43
+  }
+ },
+ "h2_bias005_none20__goal_007__t3_20261129_142222": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.95
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.82,
+   "peak_psi_deg": 3.43
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.82,
+   "peak_psi_deg": 3.43
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.83,
+   "peak_psi_deg": 3.43
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.82,
+   "peak_psi_deg": 3.27
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.83,
+   "peak_psi_deg": 3.27
+  }
+ },
+ "imu_bias_003__goal_007__t1_20261122_051305": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.54
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.46,
+   "peak_psi_deg": 2.07
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 45.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.56,
+   "peak_psi_deg": 2.06
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.46,
+   "peak_psi_deg": 2.07
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.62,
+   "peak_psi_deg": 2.13
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.47,
+   "peak_psi_deg": 2.06
+  }
+ },
+ "imu_bias_003__goal_007__t2_20261122_052425": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.53
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.47,
+   "peak_psi_deg": 1.89
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 41.1,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.53,
+   "peak_psi_deg": 2.07
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.47,
+   "peak_psi_deg": 1.89
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.62,
+   "peak_psi_deg": 1.99
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.48,
+   "peak_psi_deg": 2.07
+  }
+ },
+ "imu_bias_003__goal_007__t3_20261122_053747": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.53
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.47,
+   "peak_psi_deg": 2.13
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 41.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.53,
+   "peak_psi_deg": 1.99
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.47,
+   "peak_psi_deg": 2.13
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.61,
+   "peak_psi_deg": 2.12
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.49,
+   "peak_psi_deg": 1.99
+  }
+ },
+ "imu_bias_003__goal_012__t1_20261122_051725": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.39
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.36,
+   "peak_psi_deg": 2.04
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.36,
+   "peak_psi_deg": 2.04
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.42,
+   "peak_psi_deg": 2.05
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.4,
+   "peak_psi_deg": 2.04
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.4,
+   "peak_psi_deg": 2.05
+  }
+ },
+ "imu_bias_003__goal_012__t2_20261122_052920": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.39
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.36,
+   "peak_psi_deg": 2.1
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.36,
+   "peak_psi_deg": 2.1
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.43,
+   "peak_psi_deg": 2.11
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.4,
+   "peak_psi_deg": 2.11
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.4,
+   "peak_psi_deg": 2.1
+  }
+ },
+ "imu_bias_003__goal_012__t3_20261122_054716": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.39
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.37,
+   "peak_psi_deg": 2.06
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.37,
+   "peak_psi_deg": 2.06
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.42,
+   "peak_psi_deg": 2.14
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.42,
+   "peak_psi_deg": 2.14
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.4,
+   "peak_psi_deg": 2.06
+  }
+ },
+ "imu_bias_008__goal_007__t1_20261122_055545": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": 112.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.22
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.38,
+   "peak_psi_deg": 138.93
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.38,
+   "peak_psi_deg": 138.93
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.33,
+   "peak_psi_deg": 138.95
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.39,
+   "peak_psi_deg": 138.93
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.33,
+   "peak_psi_deg": 138.95
+  }
+ },
+ "imu_bias_008__goal_007__t2_20261122_060917": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 12.9,
+   "lane_exit_s": 11.4,
+   "peak_dev_m": 3.4
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.81,
+   "peak_psi_deg": 6.2
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.81,
+   "peak_psi_deg": 6.2
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.78,
+   "peak_psi_deg": 6.16
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.03,
+   "peak_psi_deg": 6.2
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.87,
+   "peak_psi_deg": 6.16
+  }
+ },
+ "imu_bias_008__goal_007__t3_20261122_062002": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 41.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.13
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 40.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.06,
+   "peak_psi_deg": 5.17
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 40.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.06,
+   "peak_psi_deg": 5.17
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 40.2,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.1,
+   "peak_psi_deg": 5.04
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 41.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.15,
+   "peak_psi_deg": 5.16
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 40.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.09,
+   "peak_psi_deg": 5.02
+  }
+ },
+ "imu_bias_008__goal_012__t1_20261122_060329": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.97
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98,
+   "peak_psi_deg": 5.45
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98,
+   "peak_psi_deg": 5.45
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.99,
+   "peak_psi_deg": 5.53
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.01,
+   "peak_psi_deg": 5.45
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.03,
+   "peak_psi_deg": 5.53
+  }
+ },
+ "imu_bias_008__goal_012__t2_20261122_061346": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.03
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98,
+   "peak_psi_deg": 5.46
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98,
+   "peak_psi_deg": 5.46
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98,
+   "peak_psi_deg": 5.46
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.01,
+   "peak_psi_deg": 5.46
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.01,
+   "peak_psi_deg": 5.46
+  }
+ },
+ "imu_bias_008__goal_012__t3_20261122_062630": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98,
+   "peak_psi_deg": 5.46
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98,
+   "peak_psi_deg": 5.46
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98,
+   "peak_psi_deg": 5.46
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.01,
+   "peak_psi_deg": 5.46
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.02,
+   "peak_psi_deg": 5.46
+  }
+ },
+ "imu_scale__goal_007__t1_20261122_063255": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 11.1,
+   "lane_exit_s": 9.9,
+   "peak_dev_m": 3.02
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 11.0,
+   "lane_exit_s": 10.1,
+   "peak_dev_m": 2.69,
+   "peak_psi_deg": 21.81
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 11.0,
+   "lane_exit_s": 10.1,
+   "peak_dev_m": 2.69,
+   "peak_psi_deg": 21.81
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 11.0,
+   "lane_exit_s": 9.9,
+   "peak_dev_m": 2.76,
+   "peak_psi_deg": 21.52
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 11.0,
+   "lane_exit_s": 10.2,
+   "peak_dev_m": 2.54,
+   "peak_psi_deg": 21.3
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 11.0,
+   "lane_exit_s": 10.1,
+   "peak_dev_m": 2.61,
+   "peak_psi_deg": 21.34
+  }
+ },
+ "imu_scale__goal_007__t2_20261122_064105": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 10.5,
+   "lane_exit_s": 8.6,
+   "peak_dev_m": 3.22
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 10.4,
+   "lane_exit_s": 8.8,
+   "peak_dev_m": 2.97,
+   "peak_psi_deg": 23.05
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 10.4,
+   "lane_exit_s": 8.8,
+   "peak_dev_m": 2.97,
+   "peak_psi_deg": 23.05
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 10.4,
+   "lane_exit_s": 8.9,
+   "peak_dev_m": 2.83,
+   "peak_psi_deg": 21.78
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 10.4,
+   "lane_exit_s": 8.8,
+   "peak_dev_m": 3.03,
+   "peak_psi_deg": 23.3
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 10.4,
+   "lane_exit_s": 9.0,
+   "peak_dev_m": 2.85,
+   "peak_psi_deg": 22.41
+  }
+ },
+ "imu_scale__goal_007__t3_20261122_064958": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 10.0,
+   "lane_exit_s": 8.8,
+   "peak_dev_m": 2.99
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 10.0,
+   "lane_exit_s": 8.9,
+   "peak_dev_m": 2.86,
+   "peak_psi_deg": 22.63
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 10.0,
+   "lane_exit_s": 8.9,
+   "peak_dev_m": 2.86,
+   "peak_psi_deg": 22.63
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 10.0,
+   "lane_exit_s": 8.8,
+   "peak_dev_m": 2.95,
+   "peak_psi_deg": 22.37
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 10.0,
+   "lane_exit_s": 8.8,
+   "peak_dev_m": 2.97,
+   "peak_psi_deg": 23.23
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 10.0,
+   "lane_exit_s": 8.9,
+   "peak_dev_m": 2.81,
+   "peak_psi_deg": 22.27
+  }
+ },
+ "imu_scale__goal_012__t1_20261122_063652": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.2,
+   "peak_dev_m": 2.86
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.0,
+   "peak_dev_m": 3.18,
+   "peak_psi_deg": 26.01
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.0,
+   "peak_dev_m": 3.18,
+   "peak_psi_deg": 26.01
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.0,
+   "peak_dev_m": 3.17,
+   "peak_psi_deg": 25.91
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.1,
+   "peak_dev_m": 3.07,
+   "peak_psi_deg": 27.25
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.0,
+   "peak_dev_m": 3.15,
+   "peak_psi_deg": 27.55
+  }
+ },
+ "imu_scale__goal_012__t2_20261122_064449": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 43.7,
+   "peak_dev_m": 2.89
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 43.7,
+   "peak_dev_m": 3.2,
+   "peak_psi_deg": 26.5
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 43.7,
+   "peak_dev_m": 3.2,
+   "peak_psi_deg": 26.5
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 43.6,
+   "peak_dev_m": 3.21,
+   "peak_psi_deg": 26.53
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 43.8,
+   "peak_dev_m": 3.04,
+   "peak_psi_deg": 27.46
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 43.7,
+   "peak_dev_m": 3.05,
+   "peak_psi_deg": 27.5
+  }
+ },
+ "imu_scale__goal_012__t3_20261122_070401": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.9,
+   "peak_dev_m": 2.77
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.7,
+   "peak_dev_m": 3.19,
+   "peak_psi_deg": 26.02
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.7,
+   "peak_dev_m": 3.19,
+   "peak_psi_deg": 26.02
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.6,
+   "peak_dev_m": 3.21,
+   "peak_psi_deg": 26.2
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.7,
+   "peak_dev_m": 3.12,
+   "peak_psi_deg": 27.38
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.7,
+   "peak_dev_m": 3.12,
+   "peak_psi_deg": 27.56
+  }
+ },
+ "imu_stuck__goal_007__t1_20261122_070856": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 7.0,
+   "lane_exit_s": 5.9,
+   "peak_dev_m": 4.15
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 7.0,
+   "lane_exit_s": 6.0,
+   "peak_dev_m": 3.94,
+   "peak_psi_deg": 97.29
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 7.0,
+   "lane_exit_s": 6.0,
+   "peak_dev_m": 3.94,
+   "peak_psi_deg": 97.29
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 6.9,
+   "lane_exit_s": 5.8,
+   "peak_dev_m": 4.11,
+   "peak_psi_deg": 99.61
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 7.0,
+   "lane_exit_s": 6.0,
+   "peak_dev_m": 3.97,
+   "peak_psi_deg": 99.44
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 6.9,
+   "lane_exit_s": 5.8,
+   "peak_dev_m": 4.2,
+   "peak_psi_deg": 102.26
+  }
+ },
+ "imu_stuck__goal_007__t2_20261122_071728": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 42.2,
+   "lane_exit_s": 41.3,
+   "peak_dev_m": 3.72
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 42.1,
+   "lane_exit_s": 41.2,
+   "peak_dev_m": 3.71,
+   "peak_psi_deg": 94.96
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 42.1,
+   "lane_exit_s": 41.2,
+   "peak_dev_m": 3.71,
+   "peak_psi_deg": 94.96
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 42.0,
+   "lane_exit_s": 41.0,
+   "peak_dev_m": 4.03,
+   "peak_psi_deg": 101.67
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 42.1,
+   "lane_exit_s": 41.2,
+   "peak_dev_m": 3.8,
+   "peak_psi_deg": 97.42
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 42.0,
+   "lane_exit_s": 41.0,
+   "peak_dev_m": 4.13,
+   "peak_psi_deg": 104.39
+  }
+ },
+ "imu_stuck__goal_007__t3_20261122_072607": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 7.1,
+   "lane_exit_s": 6.0,
+   "peak_dev_m": 4.16
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 7.1,
+   "lane_exit_s": 6.0,
+   "peak_dev_m": 3.91,
+   "peak_psi_deg": 96.32
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 7.1,
+   "lane_exit_s": 6.0,
+   "peak_dev_m": 3.91,
+   "peak_psi_deg": 96.32
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 6.9,
+   "lane_exit_s": 5.8,
+   "peak_dev_m": 4.04,
+   "peak_psi_deg": 98.11
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 7.0,
+   "lane_exit_s": 6.1,
+   "peak_dev_m": 3.69,
+   "peak_psi_deg": 94.04
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 6.9,
+   "lane_exit_s": 5.8,
+   "peak_dev_m": 4.12,
+   "peak_psi_deg": 100.65
+  }
+ },
+ "imu_stuck__goal_012__t1_20261122_071259": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 26.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.48
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 26.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.63,
+   "peak_psi_deg": 22.05
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 26.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.63,
+   "peak_psi_deg": 22.05
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 26.2,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.52,
+   "peak_psi_deg": 13.98
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 26.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.56,
+   "peak_psi_deg": 22.64
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 26.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.56,
+   "peak_psi_deg": 20.91
+  }
+ },
+ "imu_stuck__goal_012__t2_20261122_072140": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 26.7,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.53
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 26.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.53,
+   "peak_psi_deg": 16.28
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 26.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.53,
+   "peak_psi_deg": 16.28
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 26.0,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.57,
+   "peak_psi_deg": 18.52
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 26.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.54,
+   "peak_psi_deg": 23.11
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 26.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.66,
+   "peak_psi_deg": 26.63
+  }
+ },
+ "imu_stuck__goal_012__t3_20261122_072938": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 25.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.52
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 25.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.52,
+   "peak_psi_deg": 17.91
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 25.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.52,
+   "peak_psi_deg": 17.91
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 25.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.63,
+   "peak_psi_deg": 20.44
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 26.0,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.51,
+   "peak_psi_deg": 23.01
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 25.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.55,
+   "peak_psi_deg": 21.0
+  }
+ },
+ "imu_sweep_stuck_straight__goal_007__t1_20261129_135734": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 19.6,
+   "peak_dev_m": 6.79
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 14.6,
+   "lane_exit_s": 13.6,
+   "peak_dev_m": 7.75,
+   "peak_psi_deg": 54.22
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 14.6,
+   "lane_exit_s": 13.6,
+   "peak_dev_m": 7.75,
+   "peak_psi_deg": 54.22
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 13.9,
+   "peak_dev_m": 26.83,
+   "peak_psi_deg": 138.09
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 19.2,
+   "peak_dev_m": 7.4,
+   "peak_psi_deg": 136.77
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 19.0,
+   "peak_dev_m": 8.05,
+   "peak_psi_deg": 144.26
+  }
+ },
+ "imu_sweep_stuck_straight__goal_007__t2_20261129_140259": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 18.8,
+   "peak_dev_m": 5.01
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 14.5,
+   "lane_exit_s": 13.4,
+   "peak_dev_m": 7.74,
+   "peak_psi_deg": 49.43
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 14.5,
+   "lane_exit_s": 13.4,
+   "peak_dev_m": 7.74,
+   "peak_psi_deg": 49.43
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 18.7,
+   "peak_dev_m": 5.0,
+   "peak_psi_deg": 92.81
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 15.7,
+   "lane_exit_s": 15.2,
+   "peak_dev_m": 4.36,
+   "peak_psi_deg": 56.43
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 18.3,
+   "peak_dev_m": 6.97,
+   "peak_psi_deg": 124.04
+  }
+ },
+ "imu_sweep_stuck_straight__goal_007__t3_20261129_140737": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 19.1,
+   "peak_dev_m": 8.62
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 14.5,
+   "lane_exit_s": 13.4,
+   "peak_dev_m": 7.68,
+   "peak_psi_deg": 48.41
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 14.5,
+   "lane_exit_s": 13.4,
+   "peak_dev_m": 7.68,
+   "peak_psi_deg": 48.41
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 15.7,
+   "lane_exit_s": 15.2,
+   "peak_dev_m": 4.07,
+   "peak_psi_deg": 55.52
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 19.1,
+   "peak_dev_m": 8.15,
+   "peak_psi_deg": 122.91
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 21.6,
+   "lane_exit_s": 18.4,
+   "peak_dev_m": 9.31,
+   "peak_psi_deg": 146.41
+  }
+ },
+ "imu_sweep_stuck_ttt06__goal_012__t1_20261129_134730": {
+  "split": "dev",
+  "family": "imu",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 31.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.53
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 30.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.61,
+   "peak_psi_deg": 27.6
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 30.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.61,
+   "peak_psi_deg": 27.6
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 30.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.52,
+   "peak_psi_deg": 17.71
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 30.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.73,
+   "peak_psi_deg": 33.8
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 30.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.63,
+   "peak_psi_deg": 25.92
+  }
+ },
+ "lidar_delay_top_005__goal_007__t1_20261129_174226": {
+  "split": "dev",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.11
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.12,
+   "peak_psi_deg": 0.34
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.12,
+   "peak_psi_deg": 0.34
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.29,
+   "peak_psi_deg": 0.29
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.27,
+   "peak_psi_deg": 0.42
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.18,
+   "peak_psi_deg": 0.32
+  }
+ },
+ "lidar_extr_dy_all_03__goal_007__t1_20261129_160552": {
+  "split": "dev",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.37
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 39.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.44,
+   "peak_psi_deg": 1.31
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 39.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.44,
+   "peak_psi_deg": 1.31
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 39.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.59,
+   "peak_psi_deg": 1.34
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.44,
+   "peak_psi_deg": 1.31
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.43,
+   "peak_psi_deg": 1.34
+  }
+ },
+ "lidar_extr_dy_all_10__goal_007__t1_20261129_161043": {
+  "split": "dev",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 33.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.03
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 33.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.38,
+   "peak_psi_deg": 5.05
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 33.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.38,
+   "peak_psi_deg": 5.05
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 33.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.37,
+   "peak_psi_deg": 5.05
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 33.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.39,
+   "peak_psi_deg": 5.05
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 33.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.38,
+   "peak_psi_deg": 5.05
+  }
+ },
+ "lidar_extr_yaw_all_05__goal_007__t1_20261129_155742": {
+  "split": "dev",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.12
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 0.31
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 0.31
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.25,
+   "peak_psi_deg": 0.26
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.29,
+   "peak_psi_deg": 0.31
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.21,
+   "peak_psi_deg": 0.26
+  }
+ },
+ "lidar_extr_yaw_all_20__goal_007__t1_20261129_153000": {
+  "split": "dev",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.44
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.35,
+   "peak_psi_deg": 1.32
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 2.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.34,
+   "peak_psi_deg": 0.93
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.35,
+   "peak_psi_deg": 1.32
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.36,
+   "peak_psi_deg": 1.4
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.25,
+   "peak_psi_deg": 0.97
+  }
+ },
+ "lidar_extr_yaw_all_20__goal_012__t1_20261129_182901": {
+  "split": "dev",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.44
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.28,
+   "peak_psi_deg": 0.98
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.39,
+   "peak_psi_deg": 1.32
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.28,
+   "peak_psi_deg": 0.98
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.38,
+   "peak_psi_deg": 1.04
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.39,
+   "peak_psi_deg": 1.32
+  }
+ },
+ "lidar_extr_yaw_all_50__goal_007__t1_20261129_160151": {
+  "split": "dev",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 3.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.75
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 3.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.72,
+   "peak_psi_deg": 2.42
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 3.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.72,
+   "peak_psi_deg": 2.42
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 3.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.73,
+   "peak_psi_deg": 2.41
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 3.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.71,
+   "peak_psi_deg": 2.22
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.75,
+   "peak_psi_deg": 2.23
+  }
+ },
+ "lidar_extr_yaw_all_ramp__goal_007__t1_20261129_174631": {
+  "split": "dev",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.67
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.46,
+   "peak_psi_deg": 1.51
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.46,
+   "peak_psi_deg": 1.51
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.52,
+   "peak_psi_deg": 1.5
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.5,
+   "peak_psi_deg": 1.51
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.45,
+   "peak_psi_deg": 1.49
+  }
+ },
+ "lidar_extr_yaw_top_20__goal_007__t1_20261129_161531": {
+  "split": "dev",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.38
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.32,
+   "peak_psi_deg": 1.01
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.32,
+   "peak_psi_deg": 1.01
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.28,
+   "peak_psi_deg": 0.81
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.37,
+   "peak_psi_deg": 0.99
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.31,
+   "peak_psi_deg": 0.81
+  }
+ },
+ "lidar_extr_yaw_top_50__goal_007__t1_20261129_161932": {
+  "split": "dev",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 3.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.66
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 3.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.69,
+   "peak_psi_deg": 2.77
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 3.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.69,
+   "peak_psi_deg": 2.77
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 3.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.68,
+   "peak_psi_deg": 2.42
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 3.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.7,
+   "peak_psi_deg": 2.73
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 4.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.72,
+   "peak_psi_deg": 2.42
+  }
+ },
+ "lidar_range_all_08__goal_007__t1_20261129_170341": {
+  "split": "dev",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.2
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.06,
+   "peak_psi_deg": 0.07
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.06,
+   "peak_psi_deg": 0.07
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.64,
+   "peak_psi_deg": 0.32
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.13,
+   "peak_psi_deg": 0.09
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.64,
+   "peak_psi_deg": 0.32
+  }
+ },
+ "lidar_extr_dy_all_10__goal_007__t2_20261129_215510": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 2.7,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.8
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 2.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98,
+   "peak_psi_deg": 3.17
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 2.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98,
+   "peak_psi_deg": 3.17
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 2.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.88,
+   "peak_psi_deg": 2.89
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 2.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.89,
+   "peak_psi_deg": 3.16
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 2.7,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.93,
+   "peak_psi_deg": 2.89
+  }
+ },
+ "lidar_extr_dy_all_10__goal_007__t3_20261129_215854": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 2.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.84
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 2.1,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76,
+   "peak_psi_deg": 3.17
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 2.1,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76,
+   "peak_psi_deg": 3.17
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 2.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.82,
+   "peak_psi_deg": 2.89
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 2.2,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.81,
+   "peak_psi_deg": 3.16
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 2.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.82,
+   "peak_psi_deg": 2.89
+  }
+ },
+ "lidar_extr_dy_all_10__goal_007__t4_20261129_220238": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 2.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.85
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 2.1,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76,
+   "peak_psi_deg": 3.17
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 2.1,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76,
+   "peak_psi_deg": 3.17
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 2.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.77,
+   "peak_psi_deg": 2.89
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 2.2,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.82,
+   "peak_psi_deg": 3.16
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 2.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.82,
+   "peak_psi_deg": 2.89
+  }
+ },
+ "lidar_extr_dy_all_10__goal_012__t1_20261129_204029": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 2.0,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.79
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 1.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.87,
+   "peak_psi_deg": 3.09
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 1.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.87,
+   "peak_psi_deg": 3.09
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 2.0,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.85,
+   "peak_psi_deg": 2.65
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 2.0,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.88,
+   "peak_psi_deg": 3.07
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 2.2,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.89,
+   "peak_psi_deg": 2.65
+  }
+ },
+ "lidar_extr_dy_all_10__goal_012__t2_20261129_204624": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 2.0,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.78
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 1.7,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76,
+   "peak_psi_deg": 3.05
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 1.7,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76,
+   "peak_psi_deg": 3.05
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 1.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.78,
+   "peak_psi_deg": 2.66
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 1.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.77,
+   "peak_psi_deg": 3.04
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 1.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76,
+   "peak_psi_deg": 2.66
+  }
+ },
+ "lidar_extr_dy_all_10__goal_012__t3_20261129_205211": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 2.2,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.84
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 1.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.97,
+   "peak_psi_deg": 3.05
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 1.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.97,
+   "peak_psi_deg": 3.05
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 2.0,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.94,
+   "peak_psi_deg": 2.65
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 2.0,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.98,
+   "peak_psi_deg": 3.04
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 2.1,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.91,
+   "peak_psi_deg": 2.65
+  }
+ },
+ "lidar_extr_yaw_all_05__goal_012__t2_20261129_190022": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.13
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.2,
+   "peak_psi_deg": 0.35
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.2,
+   "peak_psi_deg": 0.35
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.39,
+   "peak_psi_deg": 0.38
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.4,
+   "peak_psi_deg": 0.37
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.17,
+   "peak_psi_deg": 0.39
+  }
+ },
+ "lidar_extr_yaw_all_05__goal_012__t3_20261129_190625": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.11
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.09,
+   "peak_psi_deg": 0.28
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.09,
+   "peak_psi_deg": 0.28
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.17,
+   "peak_psi_deg": 0.36
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 0.28
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 0.37
+  }
+ },
+ "lidar_extr_yaw_all_20__goal_007__t2_20261129_211839": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.41
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.32,
+   "peak_psi_deg": 0.99
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.32,
+   "peak_psi_deg": 0.99
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.28,
+   "peak_psi_deg": 0.81
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.37,
+   "peak_psi_deg": 0.98
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.31,
+   "peak_psi_deg": 0.8
+  }
+ },
+ "lidar_extr_yaw_all_20__goal_007__t3_20261129_212251": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.41
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.32,
+   "peak_psi_deg": 1.01
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.32,
+   "peak_psi_deg": 1.01
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.28,
+   "peak_psi_deg": 0.82
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.37,
+   "peak_psi_deg": 0.99
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.31,
+   "peak_psi_deg": 0.81
+  }
+ },
+ "lidar_extr_yaw_all_20__goal_007__t4_20261129_212645": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.37
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.31,
+   "peak_psi_deg": 1.0
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.31,
+   "peak_psi_deg": 1.0
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.26,
+   "peak_psi_deg": 0.82
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.36,
+   "peak_psi_deg": 0.99
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.29,
+   "peak_psi_deg": 0.81
+  }
+ },
+ "lidar_extr_yaw_all_20__goal_012__t3_20261129_191736": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.37
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.31,
+   "peak_psi_deg": 0.93
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.31,
+   "peak_psi_deg": 0.93
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.34,
+   "peak_psi_deg": 0.79
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.46,
+   "peak_psi_deg": 0.93
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.28,
+   "peak_psi_deg": 0.79
+  }
+ },
+ "lidar_extr_yaw_all_20__goal_012__t5_20261129_201015": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.37
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.31,
+   "peak_psi_deg": 0.92
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.31,
+   "peak_psi_deg": 0.92
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.34,
+   "peak_psi_deg": 0.78
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.45,
+   "peak_psi_deg": 0.92
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.29,
+   "peak_psi_deg": 0.78
+  }
+ },
+ "lidar_extr_yaw_all_50__goal_007__t2_20261129_213057": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 4.0,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.88
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 3.2,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.7,
+   "peak_psi_deg": 2.41
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 3.2,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.7,
+   "peak_psi_deg": 2.41
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 5.0,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76,
+   "peak_psi_deg": 2.24
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 3.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.73,
+   "peak_psi_deg": 2.43
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 4.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.8,
+   "peak_psi_deg": 2.22
+  }
+ },
+ "lidar_extr_yaw_all_50__goal_007__t3_20261129_213443": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 3.7,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.8
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 3.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.75,
+   "peak_psi_deg": 2.36
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 3.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.75,
+   "peak_psi_deg": 2.36
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 4.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.72,
+   "peak_psi_deg": 2.18
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 3.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.7,
+   "peak_psi_deg": 2.36
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 4.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.78,
+   "peak_psi_deg": 2.18
+  }
+ },
+ "lidar_extr_yaw_all_50__goal_007__t4_20261129_213831": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 3.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.78
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 3.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.69,
+   "peak_psi_deg": 2.35
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 3.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.69,
+   "peak_psi_deg": 2.35
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 5.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76,
+   "peak_psi_deg": 2.2
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 3.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.72,
+   "peak_psi_deg": 2.37
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 4.7,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.79,
+   "peak_psi_deg": 2.2
+  }
+ },
+ "lidar_extr_yaw_all_50__goal_012__t1_20261129_192353": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 6.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.03
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.75,
+   "peak_psi_deg": 2.37
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.75,
+   "peak_psi_deg": 2.37
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.78,
+   "peak_psi_deg": 2.37
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.77,
+   "peak_psi_deg": 2.33
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.81,
+   "peak_psi_deg": 2.33
+  }
+ },
+ "lidar_extr_yaw_all_50__goal_012__t2_20261129_192821": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 2.7,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.67
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.72,
+   "peak_psi_deg": 2.25
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.72,
+   "peak_psi_deg": 2.25
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.73,
+   "peak_psi_deg": 2.11
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.72,
+   "peak_psi_deg": 2.25
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.74,
+   "peak_psi_deg": 2.11
+  }
+ },
+ "lidar_extr_yaw_all_50__goal_012__t3_20261129_193218": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 2.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.73,
+   "peak_psi_deg": 2.25
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.73,
+   "peak_psi_deg": 2.25
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.74,
+   "peak_psi_deg": 2.11
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.72,
+   "peak_psi_deg": 2.25
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.74,
+   "peak_psi_deg": 2.11
+  }
+ },
+ "lidar_extr_yaw_all_ramp__goal_007__t2_20261129_214234": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.7
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.49,
+   "peak_psi_deg": 1.58
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.49,
+   "peak_psi_deg": 1.58
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.54,
+   "peak_psi_deg": 1.56
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.58,
+   "peak_psi_deg": 1.58
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.51,
+   "peak_psi_deg": 1.56
+  }
+ },
+ "lidar_extr_yaw_all_ramp__goal_007__t3_20261129_214615": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.69
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.49,
+   "peak_psi_deg": 1.57
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.49,
+   "peak_psi_deg": 1.57
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.54,
+   "peak_psi_deg": 1.55
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.59,
+   "peak_psi_deg": 1.58
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.52,
+   "peak_psi_deg": 1.55
+  }
+ },
+ "lidar_extr_yaw_all_ramp__goal_007__t4_20261129_215108": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.67
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.49,
+   "peak_psi_deg": 1.6
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.49,
+   "peak_psi_deg": 1.6
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.49,
+   "peak_psi_deg": 1.61
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.53,
+   "peak_psi_deg": 1.56
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.46,
+   "peak_psi_deg": 1.57
+  }
+ },
+ "lidar_extr_yaw_all_ramp__goal_012__t1_20261129_201647": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.16
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 4.41
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 4.41
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.13,
+   "peak_psi_deg": 4.4
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 4.39
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.12,
+   "peak_psi_deg": 4.39
+  }
+ },
+ "lidar_extr_yaw_all_ramp__goal_012__t2_20261129_202443": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.15
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 4.49
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 4.49
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 4.36
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.12,
+   "peak_psi_deg": 4.49
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.09,
+   "peak_psi_deg": 4.36
+  }
+ },
+ "lidar_extr_yaw_all_ramp__goal_012__t3_20261129_203216": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.16
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 4.39
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 4.39
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.14,
+   "peak_psi_deg": 4.38
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.13,
+   "peak_psi_deg": 4.39
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.12,
+   "peak_psi_deg": 4.38
+  }
+ },
+ "lidar_extr_yaw_top_20__goal_012__t1_20261129_193627": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.4
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.3,
+   "peak_psi_deg": 0.99
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.3,
+   "peak_psi_deg": 0.99
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.41,
+   "peak_psi_deg": 0.99
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.37,
+   "peak_psi_deg": 0.89
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.29,
+   "peak_psi_deg": 0.89
+  }
+ },
+ "lidar_extr_yaw_top_20__goal_012__t2_20261129_194311": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.39
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.3,
+   "peak_psi_deg": 0.99
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.35,
+   "peak_psi_deg": 0.92
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.3,
+   "peak_psi_deg": 0.99
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.45,
+   "peak_psi_deg": 0.99
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.32,
+   "peak_psi_deg": 0.92
+  }
+ },
+ "lidar_extr_yaw_top_20__goal_012__t3_20261129_194951": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.36
+  },
+  "stored_v2": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.3,
+   "peak_psi_deg": 0.92
+  },
+  "kinematic": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.3,
+   "peak_psi_deg": 0.92
+  },
+  "identified": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.34,
+   "peak_psi_deg": 0.8
+  },
+  "kinematic_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.46,
+   "peak_psi_deg": 0.92
+  },
+  "identified_planned": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.28,
+   "peak_psi_deg": 0.8
+  }
+ },
+ "lidar_extr_yaw_top_50__goal_012__t1_20261129_195547": {
+  "split": "heldout",
+  "family": "lidar",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 16.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76
+  },
+  "stored_v2": {
+   "consequential": true,
+   "departure_s": 3.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.7,
+   "peak_psi_deg": 2.38
+  },
+  "kinematic": {
+   "consequential": true,
+   "departure_s": 3.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.7,
+   "peak_psi_deg": 2.38
+  },
+  "identified": {
+   "consequential": true,
+   "departure_s": 3.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.68,
+   "peak_psi_deg": 2.26
+  },
+  "kinematic_planned": {
+   "consequential": true,
+   "departure_s": 3.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.67,
+   "peak_psi_deg": 2.38
+  },
+  "identified_planned": {
+   "consequential": true,
+   "departure_s": 3.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.67,
+   "peak_psi_deg": 2.26
+  }
+ }
+}
