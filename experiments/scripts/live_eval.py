@@ -144,6 +144,7 @@ def main():
     ap.add_argument('--no-offline', action='store_true')
     a = ap.parse_args()
     F.LIVE_INFO = True
+    F.HOLD_NDT, F.GUARD_RELEASE_M = 'correct', 0.08      # the method's defaults since 2026-12-07
     TW.use_plant('identified_planned')
     camps = a.campaigns.split(',') if a.campaigns else sorted(
         os.path.basename(p) for p in glob.glob(os.path.join(DATA, 'live_*')))

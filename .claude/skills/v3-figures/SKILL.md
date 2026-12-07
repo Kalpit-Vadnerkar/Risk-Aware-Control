@@ -24,7 +24,7 @@ python3 experiments/scripts/plot_v3.py timeline --live-info
 
 - `--trials`: comma-separated cache-key prefixes; the first matching trial is used.
 - `--plant`: twin plant, default `identified_planned` (the method's twin).
-- `--hold-correct`: the NDT hold-out corrects instead of dropping (the method's default since 2026-12-07).
+- `--hold-correct`: the NDT hold-out corrects instead of dropping. This is the method's default since 2026-12-07, so pass it for current figures.
 - `--live-info`: twin predictions from the live speed profile instead of the recording.
 - `--out`: output directory, default `experiments/analysis/figures_v3/`.
 
@@ -52,8 +52,9 @@ ramp) and `DECISION_TRIALS` (gyro bias, NDT lateral step) at the top of the scri
   - **Gyro futures are rates.** "hold" means the heading error stops growing (rate 0).
   - **Twin colours.** In the twin figure, red marks a consequential prediction (lane exit beyond
     `LANE_EXIT_M`, or road edge crossed).
-- **Lecture.** It embeds the PNGs (base64). Re-embed them after regenerating; never edit an
-  embedded image by hand.
+- **Lecture.** It ("Sensor Error Models, Step by Step") references the PNGs as published
+  supporting files (`fig/<name>.png`, passed in the Artifact publish's `files` map). Republish
+  them after regenerating; never edit an image by hand.
 - **Paper.** It uses the PDFs.
 - **CPU.** The twin figure runs about 20 rollouts per trial (~20 s). Do not run it alongside a live
   AWSIM session.

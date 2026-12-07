@@ -1,0 +1,3796 @@
+[
+ {
+  "trial": "h2_bias005_none20__goal_007__t1_20261129_141236",
+  "wall_s": 25.8,
+  "det": 1096.283513028,
+  "side": "gyro",
+  "choice": "correct",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.95
+  },
+  "detect_s": 0.14,
+  "stages": {
+   "channels": {
+    "n": 570,
+    "mean_ms": 0.9628315586923508,
+    "max_ms": 1.3579828664660454,
+    "total_s": 0.5488139884546399
+   },
+   "detect": {
+    "n": 559,
+    "mean_ms": 0.10778421239530891,
+    "max_ms": 0.13739895075559616,
+    "total_s": 0.06025137472897768
+   },
+   "fit_all": {
+    "n": 13,
+    "mean_ms": 60.143957989147076,
+    "max_ms": 61.53501570224762,
+    "total_s": 0.781871453858912
+   },
+   "select": {
+    "n": 13,
+    "mean_ms": 0.0393460146509684,
+    "max_ms": 0.04768744111061096,
+    "total_s": 0.0005114981904625893
+   },
+   "effect": {
+    "n": 19,
+    "mean_ms": 0.10834521564998124,
+    "max_ms": 0.12588966637849808,
+    "total_s": 0.0020585590973496437
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.08808029815554619,
+    "max_ms": 0.16175955533981323,
+    "total_s": 0.00017616059631109238
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 120.79943111166358,
+    "max_ms": 226.0017553344369,
+    "total_s": 0.24159886222332716
+   },
+   "rollout": {
+    "n": 17,
+    "mean_ms": 1169.6972222450902,
+    "max_ms": 1513.7694021686912,
+    "total_s": 19.884852778166533
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 8,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 1.1,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 8,
+    "wall_s": 7.31,
+    "jobs": [
+     [
+      0.647,
+      true
+     ],
+     [
+      0.647,
+      true
+     ],
+     [
+      0.643,
+      true
+     ],
+     [
+      1.328,
+      true
+     ],
+     [
+      1.374,
+      false
+     ],
+     [
+      0.645,
+      true
+     ],
+     [
+      0.647,
+      true
+     ],
+     [
+      1.377,
+      false
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 8,
+    "wall_s": 11.06,
+    "jobs": [
+     [
+      1.381,
+      false
+     ],
+     [
+      1.377,
+      false
+     ],
+     [
+      1.382,
+      false
+     ],
+     [
+      1.38,
+      false
+     ],
+     [
+      1.379,
+      false
+     ],
+     [
+      1.393,
+      false
+     ],
+     [
+      1.385,
+      false
+     ],
+     [
+      1.387,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "gyro:b",
+   "gyro:b+c",
+   "gyro:b+d",
+   "gyro:b+d+c"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.51,
+    "jobs": [
+     [
+      1.514,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "imu_bias_003__goal_007__t1_20261122_051305",
+  "wall_s": 26.1,
+  "det": 180.533362925,
+  "side": "gyro",
+  "choice": "correct",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.54
+  },
+  "detect_s": 0.25,
+  "stages": {
+   "channels": {
+    "n": 106,
+    "mean_ms": 1.0387756826602064,
+    "max_ms": 1.1717649176716805,
+    "total_s": 0.11011022236198187
+   },
+   "detect": {
+    "n": 101,
+    "mean_ms": 0.11453065689247434,
+    "max_ms": 0.15163887292146683,
+    "total_s": 0.011567596346139908
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 58.70509626609938,
+    "max_ms": 59.70427114516497,
+    "total_s": 0.4109356738626957
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.03545092684882028,
+    "max_ms": 0.04332978278398514,
+    "total_s": 0.00024815648794174194
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.07778313010931015,
+    "max_ms": 0.08272472769021988,
+    "total_s": 0.000544481910765171
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.0762278214097023,
+    "max_ms": 0.13951677829027176,
+    "total_s": 0.0001524556428194046
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 15.1861603371799,
+    "max_ms": 15.286585316061974,
+    "total_s": 0.0303723206743598
+   },
+   "rollout": {
+    "n": 17,
+    "mean_ms": 1227.668069796089,
+    "max_ms": 1378.6533903330564,
+    "total_s": 20.87035718653351
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 8,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 8,
+    "wall_s": 9.06,
+    "jobs": [
+     [
+      1.371,
+      false
+     ],
+     [
+      1.085,
+      true
+     ],
+     [
+      0.579,
+      true
+     ],
+     [
+      0.553,
+      true
+     ],
+     [
+      1.375,
+      false
+     ],
+     [
+      1.377,
+      false
+     ],
+     [
+      1.372,
+      false
+     ],
+     [
+      1.346,
+      false
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 8,
+    "wall_s": 10.43,
+    "jobs": [
+     [
+      1.307,
+      false
+     ],
+     [
+      1.304,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.302,
+      false
+     ],
+     [
+      1.304,
+      false
+     ],
+     [
+      1.301,
+      false
+     ],
+     [
+      1.305,
+      false
+     ],
+     [
+      1.303,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "gyro:b",
+   "gyro:b+c",
+   "gyro:b+d",
+   "gyro:b+d+c"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.38,
+    "jobs": [
+     [
+      1.379,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "imu_bias_003__goal_012__t1_20261122_051725",
+  "wall_s": 28.2,
+  "det": 462.633409164,
+  "side": "gyro",
+  "choice": "correct",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.39
+  },
+  "detect_s": 0.22,
+  "stages": {
+   "channels": {
+    "n": 594,
+    "mean_ms": 0.9498358860938034,
+    "max_ms": 1.3076979666948318,
+    "total_s": 0.5642025163397193
+   },
+   "detect": {
+    "n": 589,
+    "mean_ms": 0.10396417464384199,
+    "max_ms": 0.13235118240118027,
+    "total_s": 0.06123489886522293
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 56.31212078567062,
+    "max_ms": 56.723859161138535,
+    "total_s": 0.39418484549969435
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.033202714153698513,
+    "max_ms": 0.03880169242620468,
+    "total_s": 0.0002324189990758896
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.0779743173292705,
+    "max_ms": 0.09215623140335083,
+    "total_s": 0.0005458202213048935
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.07304362952709198,
+    "max_ms": 0.13326015323400497,
+    "total_s": 0.00014608725905418396
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 133.2498462870717,
+    "max_ms": 251.863744109869,
+    "total_s": 0.2664996925741434
+   },
+   "rollout": {
+    "n": 17,
+    "mean_ms": 1282.0352027192712,
+    "max_ms": 1326.8957752734423,
+    "total_s": 21.79459844622761
+   }
+  },
+  "models_fitted": 19,
+  "hyps": 8,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 8,
+    "wall_s": 9.94,
+    "jobs": [
+     [
+      1.316,
+      false
+     ],
+     [
+      1.318,
+      false
+     ],
+     [
+      0.7,
+      true
+     ],
+     [
+      1.319,
+      false
+     ],
+     [
+      1.32,
+      false
+     ],
+     [
+      1.318,
+      false
+     ],
+     [
+      1.327,
+      false
+     ],
+     [
+      1.317,
+      false
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 8,
+    "wall_s": 10.54,
+    "jobs": [
+     [
+      1.32,
+      false
+     ],
+     [
+      1.319,
+      false
+     ],
+     [
+      1.316,
+      false
+     ],
+     [
+      1.317,
+      false
+     ],
+     [
+      1.316,
+      false
+     ],
+     [
+      1.318,
+      false
+     ],
+     [
+      1.314,
+      false
+     ],
+     [
+      1.319,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "gyro:b",
+   "gyro:b+c",
+   "gyro:b+d",
+   "gyro:b+d+c"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.32,
+    "jobs": [
+     [
+      1.322,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "imu_bias_008__goal_007__t1_20261122_055545",
+  "wall_s": 21.1,
+  "det": 702.850115206,
+  "side": "gyro",
+  "choice": "correct",
+  "autoware": {
+   "consequential": false,
+   "departure_s": 112.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.22
+  },
+  "detect_s": 0.14,
+  "stages": {
+   "channels": {
+    "n": 112,
+    "mean_ms": 1.009640741228525,
+    "max_ms": 1.155160367488861,
+    "total_s": 0.11307976301759481
+   },
+   "detect": {
+    "n": 105,
+    "mean_ms": 0.1077445401322274,
+    "max_ms": 0.12468826025724411,
+    "total_s": 0.011313176713883877
+   },
+   "fit_all": {
+    "n": 9,
+    "mean_ms": 56.0650872066617,
+    "max_ms": 57.52253159880638,
+    "total_s": 0.5045857848599553
+   },
+   "select": {
+    "n": 9,
+    "mean_ms": 0.032091927197244435,
+    "max_ms": 0.03871694207191467,
+    "total_s": 0.0002888273447751999
+   },
+   "effect": {
+    "n": 11,
+    "mean_ms": 0.09525795890526338,
+    "max_ms": 0.11401716619729996,
+    "total_s": 0.0010478375479578972
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.09104004129767418,
+    "max_ms": 0.1693563535809517,
+    "total_s": 0.00018208008259534836
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.967434573918581,
+    "max_ms": 15.071290545165539,
+    "total_s": 0.029934869147837162
+   },
+   "rollout": {
+    "n": 17,
+    "mean_ms": 1058.2885415128924,
+    "max_ms": 1312.4712957069278,
+    "total_s": 17.990905205719173
+   }
+  },
+  "models_fitted": 19,
+  "hyps": 8,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.7,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 8,
+    "wall_s": 6.21,
+    "jobs": [
+     [
+      1.026,
+      true
+     ],
+     [
+      0.468,
+      true
+     ],
+     [
+      0.43,
+      true
+     ],
+     [
+      0.424,
+      true
+     ],
+     [
+      1.309,
+      false
+     ],
+     [
+      1.026,
+      true
+     ],
+     [
+      1.031,
+      true
+     ],
+     [
+      0.499,
+      true
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 8,
+    "wall_s": 10.46,
+    "jobs": [
+     [
+      1.312,
+      false
+     ],
+     [
+      1.309,
+      false
+     ],
+     [
+      1.309,
+      false
+     ],
+     [
+      1.305,
+      false
+     ],
+     [
+      1.309,
+      false
+     ],
+     [
+      1.308,
+      false
+     ],
+     [
+      1.307,
+      false
+     ],
+     [
+      1.306,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "gyro:b",
+   "gyro:b+c",
+   "gyro:b+d",
+   "gyro:b+d+c"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.31,
+    "jobs": [
+     [
+      1.312,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": 112.9
+ },
+ {
+  "trial": "imu_bias_008__goal_012__t1_20261122_060329",
+  "wall_s": 25.1,
+  "det": 1174.250192474,
+  "side": "gyro",
+  "choice": "correct",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.97
+  },
+  "detect_s": 0.1,
+  "stages": {
+   "channels": {
+    "n": 177,
+    "mean_ms": 1.0190639792189087,
+    "max_ms": 1.1527836322784424,
+    "total_s": 0.18037432432174683
+   },
+   "detect": {
+    "n": 172,
+    "mean_ms": 0.10753616279121055,
+    "max_ms": 0.14068838208913803,
+    "total_s": 0.018496220000088215
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 56.201897295457975,
+    "max_ms": 56.67566508054733,
+    "total_s": 0.39341328106820583
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.03189540335110256,
+    "max_ms": 0.03725476562976837,
+    "total_s": 0.0002232678234577179
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.0742852155651365,
+    "max_ms": 0.07710512727499008,
+    "total_s": 0.0005199965089559555
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.07260963320732117,
+    "max_ms": 0.13339519500732422,
+    "total_s": 0.00014521926641464233
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.725295826792717,
+    "max_ms": 14.806737191975117,
+    "total_s": 0.029450591653585434
+   },
+   "rollout": {
+    "n": 17,
+    "mean_ms": 1167.6360909991406,
+    "max_ms": 1319.3946918472648,
+    "total_s": 19.849813546985388
+   }
+  },
+  "models_fitted": 19,
+  "hyps": 8,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 8,
+    "wall_s": 8.08,
+    "jobs": [
+     [
+      1.305,
+      false
+     ],
+     [
+      1.307,
+      false
+     ],
+     [
+      0.556,
+      true
+     ],
+     [
+      0.593,
+      true
+     ],
+     [
+      1.305,
+      false
+     ],
+     [
+      1.304,
+      false
+     ],
+     [
+      1.309,
+      false
+     ],
+     [
+      0.403,
+      true
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 8,
+    "wall_s": 10.45,
+    "jobs": [
+     [
+      1.311,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.303,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.305,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "gyro:b",
+   "gyro:b+c",
+   "gyro:b+d",
+   "gyro:b+d+c"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.32,
+    "jobs": [
+     [
+      1.319,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "imu_scale__goal_007__t1_20261122_063255",
+  "wall_s": 19.9,
+  "det": 2914.850477781,
+  "side": "gyro",
+  "choice": "correct",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 11.1,
+   "lane_exit_s": 9.9,
+   "peak_dev_m": 3.02
+  },
+  "detect_s": 3.82,
+  "stages": {
+   "channels": {
+    "n": 149,
+    "mean_ms": 0.8051924519990915,
+    "max_ms": 0.8993847295641899,
+    "total_s": 0.11997367534786463
+   },
+   "detect": {
+    "n": 144,
+    "mean_ms": 0.0960791302430961,
+    "max_ms": 0.12576859444379807,
+    "total_s": 0.013835394755005836
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 55.71404205901282,
+    "max_ms": 57.22428020089865,
+    "total_s": 0.38999829441308975
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.03261065908840725,
+    "max_ms": 0.03621634095907211,
+    "total_s": 0.0002282746136188507
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.07810044501508985,
+    "max_ms": 0.08162111043930054,
+    "total_s": 0.000546703115105629
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.07078144699335098,
+    "max_ms": 0.12970808893442154,
+    "total_s": 0.00014156289398670197
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.844235964119434,
+    "max_ms": 15.026131644845009,
+    "total_s": 0.02968847192823887
+   },
+   "rollout": {
+    "n": 15,
+    "mean_ms": 1122.211988766988,
+    "max_ms": 1307.2518538683653,
+    "total_s": 16.833179831504822
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 7,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 7,
+    "wall_s": 6.44,
+    "jobs": [
+     [
+      0.414,
+      true
+     ],
+     [
+      0.415,
+      true
+     ],
+     [
+      0.415,
+      true
+     ],
+     [
+      1.307,
+      false
+     ],
+     [
+      1.293,
+      false
+     ],
+     [
+      1.295,
+      false
+     ],
+     [
+      1.297,
+      false
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 7,
+    "wall_s": 9.1,
+    "jobs": [
+     [
+      1.301,
+      false
+     ],
+     [
+      1.3,
+      false
+     ],
+     [
+      1.302,
+      false
+     ],
+     [
+      1.295,
+      false
+     ],
+     [
+      1.3,
+      false
+     ],
+     [
+      1.3,
+      false
+     ],
+     [
+      1.3,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "gyro:b+c",
+   "gyro:b+d+c",
+   "gyro:c"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.3,
+    "jobs": [
+     [
+      1.299,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": 9.9
+ },
+ {
+  "trial": "imu_scale__goal_012__t1_20261122_063652",
+  "wall_s": 21.6,
+  "det": 3171.150519791,
+  "side": "gyro",
+  "choice": "correct",
+  "autoware": {
+   "consequential": true,
+   "departure_s": null,
+   "lane_exit_s": 29.2,
+   "peak_dev_m": 2.86
+  },
+  "detect_s": 20.5,
+  "stages": {
+   "channels": {
+    "n": 388,
+    "mean_ms": 0.8682837834600935,
+    "max_ms": 1.078910194337368,
+    "total_s": 0.3368941079825163
+   },
+   "detect": {
+    "n": 383,
+    "mean_ms": 0.09989240705266633,
+    "max_ms": 0.12601539492607117,
+    "total_s": 0.03825879190117121
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 55.186755556081025,
+    "max_ms": 55.95531780272722,
+    "total_s": 0.38630728889256716
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.031480565667152405,
+    "max_ms": 0.036850571632385254,
+    "total_s": 0.00022036395967006683
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.07562153041362762,
+    "max_ms": 0.08407048881053925,
+    "total_s": 0.0005293507128953934
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.07122009992599487,
+    "max_ms": 0.13035908341407776,
+    "total_s": 0.00014244019985198975
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.659395907074213,
+    "max_ms": 14.702669344842434,
+    "total_s": 0.029318791814148426
+   },
+   "rollout": {
+    "n": 15,
+    "mean_ms": 1140.651301232477,
+    "max_ms": 1196.6535039246082,
+    "total_s": 17.109769518487155
+   }
+  },
+  "models_fitted": 19,
+  "hyps": 7,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 7,
+    "wall_s": 7.56,
+    "jobs": [
+     [
+      1.192,
+      false
+     ],
+     [
+      0.401,
+      true
+     ],
+     [
+      1.193,
+      false
+     ],
+     [
+      1.197,
+      false
+     ],
+     [
+      1.193,
+      false
+     ],
+     [
+      1.196,
+      false
+     ],
+     [
+      1.193,
+      false
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 7,
+    "wall_s": 8.35,
+    "jobs": [
+     [
+      1.195,
+      false
+     ],
+     [
+      1.19,
+      false
+     ],
+     [
+      1.194,
+      false
+     ],
+     [
+      1.194,
+      false
+     ],
+     [
+      1.191,
+      false
+     ],
+     [
+      1.194,
+      false
+     ],
+     [
+      1.191,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "gyro:b",
+   "gyro:b+c",
+   "gyro:b+d"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.2,
+    "jobs": [
+     [
+      1.196,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": 29.2
+ },
+ {
+  "trial": "imu_stuck__goal_007__t1_20261122_070856",
+  "wall_s": 15.5,
+  "det": 472.950077522,
+  "side": "gyro",
+  "choice": "correct",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 7.0,
+   "lane_exit_s": 5.9,
+   "peak_dev_m": 4.15
+  },
+  "detect_s": 2.51,
+  "stages": {
+   "channels": {
+    "n": 135,
+    "mean_ms": 0.9657538875385567,
+    "max_ms": 1.072966493666172,
+    "total_s": 0.13037677481770515
+   },
+   "detect": {
+    "n": 130,
+    "mean_ms": 0.10541681056985489,
+    "max_ms": 0.11984724551439285,
+    "total_s": 0.013704185374081135
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 54.8199735847967,
+    "max_ms": 56.01463187485933,
+    "total_s": 0.3837398150935769
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.03196166029998234,
+    "max_ms": 0.03586709499359131,
+    "total_s": 0.0002237316220998764
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.1122239711029189,
+    "max_ms": 0.1375824213027954,
+    "total_s": 0.0007855677977204323
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.07151532918214798,
+    "max_ms": 0.13452395796775818,
+    "total_s": 0.00014303065836429596
+   },
+   "live_prof": {
+    "n": 1,
+    "mean_ms": 14.991329982876778,
+    "max_ms": 14.991329982876778,
+    "total_s": 0.014991329982876778
+   },
+   "rollout": {
+    "n": 12,
+    "mean_ms": 1047.6246826971571,
+    "max_ms": 1308.0555237829685,
+    "total_s": 12.571496192365885
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 6,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 6,
+    "wall_s": 4.74,
+    "jobs": [
+     [
+      0.356,
+      true
+     ],
+     [
+      0.352,
+      true
+     ],
+     [
+      1.305,
+      false
+     ],
+     [
+      1.304,
+      false
+     ],
+     [
+      0.953,
+      true
+     ],
+     [
+      0.472,
+      true
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 6,
+    "wall_s": 7.83,
+    "jobs": [
+     [
+      1.302,
+      false
+     ],
+     [
+      1.308,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.304,
+      false
+     ],
+     [
+      1.302,
+      false
+     ],
+     [
+      1.306,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "gyro:b+c",
+   "gyro:b+d+c"
+  ],
+  "budget_s": 5.9
+ },
+ {
+  "trial": "imu_stuck__goal_012__t1_20261122_071259",
+  "wall_s": 22.5,
+  "det": 716.250117402,
+  "side": "gyro",
+  "choice": "correct",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 26.9,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.48
+  },
+  "detect_s": 6.6,
+  "stages": {
+   "channels": {
+    "n": 245,
+    "mean_ms": 0.9027960311089244,
+    "max_ms": 1.1238940060138702,
+    "total_s": 0.22118502762168646
+   },
+   "detect": {
+    "n": 240,
+    "mean_ms": 0.10171962203457952,
+    "max_ms": 0.13826414942741394,
+    "total_s": 0.024412709288299084
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 55.18255329557827,
+    "max_ms": 56.37047626078129,
+    "total_s": 0.38627787306904793
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.033023101942879815,
+    "max_ms": 0.040723010897636414,
+    "total_s": 0.0002311617136001587
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.10623476867164884,
+    "max_ms": 0.10994821786880493,
+    "total_s": 0.0007436433807015419
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.0833156518638134,
+    "max_ms": 0.15731528401374817,
+    "total_s": 0.0001666313037276268
+   },
+   "live_prof": {
+    "n": 1,
+    "mean_ms": 14.609904028475285,
+    "max_ms": 14.609904028475285,
+    "total_s": 0.014609904028475285
+   },
+   "rollout": {
+    "n": 16,
+    "mean_ms": 1156.0589124565013,
+    "max_ms": 1313.9071185141802,
+    "total_s": 18.49694259930402
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 8,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 8,
+    "wall_s": 8.04,
+    "jobs": [
+     [
+      0.448,
+      true
+     ],
+     [
+      0.6,
+      true
+     ],
+     [
+      0.454,
+      true
+     ],
+     [
+      1.314,
+      false
+     ],
+     [
+      1.305,
+      false
+     ],
+     [
+      1.307,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.306,
+      false
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 8,
+    "wall_s": 10.46,
+    "jobs": [
+     [
+      1.304,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.31,
+      false
+     ],
+     [
+      1.313,
+      false
+     ],
+     [
+      1.302,
+      false
+     ],
+     [
+      1.308,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.308,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "gyro:b+c",
+   "gyro:b+d",
+   "gyro:b+d+c",
+   "gyro:spline"
+  ],
+  "budget_s": 26.9
+ },
+ {
+  "trial": "imu_sweep_stuck_straight__goal_007__t1_20261129_135734",
+  "wall_s": 1.4,
+  "det": 189.883364457,
+  "side": "steer",
+  "choice": null,
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.36
+  },
+  "detect_s": -44.09,
+  "stages": {
+   "channels": {
+    "n": 134,
+    "mean_ms": 1.0366562142300961,
+    "max_ms": 1.1681709438562393,
+    "total_s": 0.13891193270683289
+   },
+   "detect": {
+    "n": 134,
+    "mean_ms": 0.10902015492320061,
+    "max_ms": 0.1301998272538185,
+    "total_s": 0.014608700759708881
+   },
+   "fit_all": {
+    "n": 2,
+    "mean_ms": 55.30615011230111,
+    "max_ms": 55.5957593023777,
+    "total_s": 0.11061230022460222
+   },
+   "select": {
+    "n": 2,
+    "mean_ms": 0.037204939872026443,
+    "max_ms": 0.039422884583473206,
+    "total_s": 7.440987974405289e-05
+   },
+   "effect": {
+    "n": 2,
+    "mean_ms": 0.0832919031381607,
+    "max_ms": 0.08396990597248077,
+    "total_s": 0.0001665838062763214
+   }
+  },
+  "models_fitted": 20,
+  "hyps": null,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "budget_s": null
+ },
+ {
+  "trial": "imu_sweep_stuck_ttt06__goal_012__t1_20261129_134730",
+  "wall_s": 21.9,
+  "det": 189.983364474,
+  "side": "gyro",
+  "choice": "correct",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 31.3,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.53
+  },
+  "detect_s": 7.9,
+  "stages": {
+   "channels": {
+    "n": 212,
+    "mean_ms": 1.0162589737688594,
+    "max_ms": 1.1720480397343636,
+    "total_s": 0.21544690243899822
+   },
+   "detect": {
+    "n": 207,
+    "mean_ms": 0.10793579625334716,
+    "max_ms": 0.12593530118465424,
+    "total_s": 0.022342709824442863
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 55.73631889585938,
+    "max_ms": 56.651389226317406,
+    "total_s": 0.39015423227101564
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.031795618789536614,
+    "max_ms": 0.037954188883304596,
+    "total_s": 0.0002225693315267563
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.10905414819717407,
+    "max_ms": 0.11672265827655792,
+    "total_s": 0.0007633790373802185
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.07780548185110092,
+    "max_ms": 0.14668237417936325,
+    "total_s": 0.00015561096370220184
+   },
+   "live_prof": {
+    "n": 1,
+    "mean_ms": 14.732160605490208,
+    "max_ms": 14.732160605490208,
+    "total_s": 0.014732160605490208
+   },
+   "rollout": {
+    "n": 14,
+    "mean_ms": 1254.6478539838322,
+    "max_ms": 1320.1127406209707,
+    "total_s": 17.56506995577365
+   }
+  },
+  "models_fitted": 19,
+  "hyps": 7,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 7,
+    "wall_s": 8.4,
+    "jobs": [
+     [
+      0.517,
+      true
+     ],
+     [
+      1.312,
+      true
+     ],
+     [
+      1.32,
+      false
+     ],
+     [
+      1.307,
+      false
+     ],
+     [
+      1.319,
+      false
+     ],
+     [
+      1.317,
+      false
+     ],
+     [
+      1.308,
+      false
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 7,
+    "wall_s": 9.16,
+    "jobs": [
+     [
+      1.309,
+      false
+     ],
+     [
+      1.318,
+      false
+     ],
+     [
+      1.314,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.305,
+      false
+     ],
+     [
+      1.307,
+      false
+     ],
+     [
+      1.306,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "gyro:b+c",
+   "gyro:b+d",
+   "gyro:spline"
+  ],
+  "budget_s": 31.3
+ },
+ {
+  "trial": "lidar_decim_all_030__goal_007__t1_20261129_163852",
+  "wall_s": 8.6,
+  "det": null,
+  "side": null,
+  "choice": null,
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.05
+  },
+  "detect_s": null,
+  "stages": {
+   "channels": {
+    "n": 1288,
+    "mean_ms": 1.2355476403782457,
+    "max_ms": 1.468622125685215,
+    "total_s": 1.5913853608071804
+   },
+   "detect": {
+    "n": 1288,
+    "mean_ms": 0.1138962114009983,
+    "max_ms": 0.1421542838215828,
+    "total_s": 0.14669832028448582
+   }
+  },
+  "models_fitted": null,
+  "hyps": null,
+  "budget_s": null
+ },
+ {
+  "trial": "lidar_delay_all_020__goal_007__t1_20261129_173740",
+  "wall_s": 26.2,
+  "det": 2796.183791696,
+  "side": "ndt",
+  "choice": "correct",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.26
+  },
+  "detect_s": 26.11,
+  "stages": {
+   "channels": {
+    "n": 701,
+    "mean_ms": 1.1777664334134608,
+    "max_ms": 1.820215955376625,
+    "total_s": 0.8256142698228359
+   },
+   "detect": {
+    "n": 321,
+    "mean_ms": 0.10052692969083044,
+    "max_ms": 0.12292619794607162,
+    "total_s": 0.03226914443075657
+   },
+   "fit_all": {
+    "n": 113,
+    "mean_ms": 113.4601910639785,
+    "max_ms": 201.56364887952805,
+    "total_s": 12.82100159022957
+   },
+   "select": {
+    "n": 113,
+    "mean_ms": 0.03829866285081458,
+    "max_ms": 0.06395205855369568,
+    "total_s": 0.004327748902142048
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.32804693494524273,
+    "max_ms": 0.3674374893307686,
+    "total_s": 0.0022963285446166992
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.18957862630486488,
+    "max_ms": 0.2834862098097801,
+    "total_s": 0.00037915725260972977
+   },
+   "live_prof": {
+    "n": 1,
+    "mean_ms": 14.864328317344189,
+    "max_ms": 14.864328317344189,
+    "total_s": 0.014864328317344189
+   },
+   "rollout": {
+    "n": 10,
+    "mean_ms": 978.1388023868203,
+    "max_ms": 1192.9721850901842,
+    "total_s": 9.781388023868203
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 5,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 5,
+    "wall_s": 3.84,
+    "jobs": [
+     [
+      0.517,
+      true
+     ],
+     [
+      1.182,
+      false
+     ],
+     [
+      0.618,
+      true
+     ],
+     [
+      0.37,
+      true
+     ],
+     [
+      1.157,
+      true
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 5,
+    "wall_s": 5.94,
+    "jobs": [
+     [
+      1.193,
+      false
+     ],
+     [
+      1.19,
+      false
+     ],
+     [
+      1.188,
+      false
+     ],
+     [
+      1.184,
+      false
+     ],
+     [
+      1.182,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_yaw:spline"
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "lidar_dropout_all_20__goal_007__t1_20261129_163402",
+  "wall_s": 9.8,
+  "det": null,
+  "side": null,
+  "choice": null,
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.05
+  },
+  "detect_s": null,
+  "stages": {
+   "channels": {
+    "n": 1675,
+    "mean_ms": 1.1106582397400442,
+    "max_ms": 1.4352947473526,
+    "total_s": 1.8603525515645742
+   },
+   "detect": {
+    "n": 1675,
+    "mean_ms": 0.1143601892599419,
+    "max_ms": 0.15038438141345978,
+    "total_s": 0.19155331701040268
+   }
+  },
+  "models_fitted": null,
+  "hyps": null,
+  "budget_s": null
+ },
+ {
+  "trial": "lidar_extr_dy_all_10__goal_007__t1_20261129_161043",
+  "wall_s": 31.7,
+  "det": 968.783492129,
+  "side": "ndt",
+  "choice": "correct",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 33.6,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.03
+  },
+  "detect_s": 0.01,
+  "stages": {
+   "channels": {
+    "n": 869,
+    "mean_ms": 1.0835738183868358,
+    "max_ms": 1.591825857758522,
+    "total_s": 0.9416256481781602
+   },
+   "detect": {
+    "n": 268,
+    "mean_ms": 0.09617747030040222,
+    "max_ms": 0.1179426908493042,
+    "total_s": 0.025775562040507793
+   },
+   "fit_all": {
+    "n": 125,
+    "mean_ms": 107.6997382864356,
+    "max_ms": 197.62046542018652,
+    "total_s": 13.46246728580445
+   },
+   "select": {
+    "n": 125,
+    "mean_ms": 0.04347009211778641,
+    "max_ms": 1.0674931108951569,
+    "total_s": 0.005433761514723301
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.06813635783536094,
+    "max_ms": 0.07231812924146652,
+    "total_s": 0.00047695450484752655
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.20420551300048828,
+    "max_ms": 0.302240252494812,
+    "total_s": 0.00040841102600097656
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.674871228635311,
+    "max_ms": 14.707999303936958,
+    "total_s": 0.029349742457270622
+   },
+   "rollout": {
+    "n": 15,
+    "mean_ms": 789.9024279788136,
+    "max_ms": 1175.9348241612315,
+    "total_s": 11.848536419682205
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 7,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 7,
+    "wall_s": 2.56,
+    "jobs": [
+     [
+      0.367,
+      true
+     ],
+     [
+      0.365,
+      true
+     ],
+     [
+      0.365,
+      true
+     ],
+     [
+      0.368,
+      true
+     ],
+     [
+      0.366,
+      true
+     ],
+     [
+      0.365,
+      true
+     ],
+     [
+      0.366,
+      true
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 7,
+    "wall_s": 8.11,
+    "jobs": [
+     [
+      1.157,
+      false
+     ],
+     [
+      1.162,
+      false
+     ],
+     [
+      1.158,
+      false
+     ],
+     [
+      1.159,
+      false
+     ],
+     [
+      1.159,
+      false
+     ],
+     [
+      1.158,
+      false
+     ],
+     [
+      1.159,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_both:a",
+   "ndt_lat:a",
+   "ndt_lat:a+d"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.18,
+    "jobs": [
+     [
+      1.176,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": 33.6
+ },
+ {
+  "trial": "lidar_extr_dy_all_10__goal_007__t4_20261129_220238",
+  "wall_s": 31.2,
+  "det": 2808.850460406,
+  "side": "ndt",
+  "choice": "correct",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 2.8,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.85
+  },
+  "detect_s": 0.0,
+  "stages": {
+   "channels": {
+    "n": 863,
+    "mean_ms": 1.079624881352776,
+    "max_ms": 1.6191843897104263,
+    "total_s": 0.9317162726074457
+   },
+   "detect": {
+    "n": 262,
+    "mean_ms": 0.09576600215589728,
+    "max_ms": 0.11580903083086014,
+    "total_s": 0.025090692564845085
+   },
+   "fit_all": {
+    "n": 127,
+    "mean_ms": 110.95886621770896,
+    "max_ms": 201.56848803162575,
+    "total_s": 14.091776009649038
+   },
+   "select": {
+    "n": 127,
+    "mean_ms": 0.04512753601618639,
+    "max_ms": 1.1609503999352455,
+    "total_s": 0.005731197074055672
+   },
+   "effect": {
+    "n": 11,
+    "mean_ms": 0.09539596397768368,
+    "max_ms": 0.1246277242898941,
+    "total_s": 0.0010493556037545204
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.1769918017089367,
+    "max_ms": 0.24526380002498627,
+    "total_s": 0.0003539836034178734
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.567774254828691,
+    "max_ms": 14.652633108198643,
+    "total_s": 0.029135548509657383
+   },
+   "rollout": {
+    "n": 13,
+    "mean_ms": 859.1392275948937,
+    "max_ms": 1301.9896559417248,
+    "total_s": 11.168809958733618
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 6,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.7,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 6,
+    "wall_s": 2.07,
+    "jobs": [
+     [
+      0.345,
+      true
+     ],
+     [
+      0.345,
+      true
+     ],
+     [
+      0.346,
+      true
+     ],
+     [
+      0.345,
+      true
+     ],
+     [
+      0.345,
+      true
+     ],
+     [
+      0.347,
+      true
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 6,
+    "wall_s": 7.8,
+    "jobs": [
+     [
+      1.301,
+      false
+     ],
+     [
+      1.3,
+      false
+     ],
+     [
+      1.299,
+      false
+     ],
+     [
+      1.295,
+      false
+     ],
+     [
+      1.302,
+      false
+     ],
+     [
+      1.299,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_both:a",
+   "ndt_lat:a"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.3,
+    "jobs": [
+     [
+      1.299,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": 2.8
+ },
+ {
+  "trial": "lidar_extr_dy_all_10__goal_012__t3_20261129_205211",
+  "wall_s": 29.5,
+  "det": 2673.533771559,
+  "side": "ndt",
+  "choice": "correct",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 2.2,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.84
+  },
+  "detect_s": 0.09,
+  "stages": {
+   "channels": {
+    "n": 441,
+    "mean_ms": 1.0811866719334844,
+    "max_ms": 1.4949245378375053,
+    "total_s": 0.47680332232266665
+   },
+   "detect": {
+    "n": 39,
+    "mean_ms": 0.10429559132227531,
+    "max_ms": 0.4233783110976219,
+    "total_s": 0.004067528061568737
+   },
+   "fit_all": {
+    "n": 113,
+    "mean_ms": 112.02503128422309,
+    "max_ms": 204.2837180197239,
+    "total_s": 12.658828535117209
+   },
+   "select": {
+    "n": 113,
+    "mean_ms": 0.04549971493208303,
+    "max_ms": 1.1648042127490044,
+    "total_s": 0.005141467787325382
+   },
+   "effect": {
+    "n": 11,
+    "mean_ms": 0.08336607028137555,
+    "max_ms": 0.12275762856006622,
+    "total_s": 0.0009170267730951309
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.20064180716872215,
+    "max_ms": 0.2898741513490677,
+    "total_s": 0.0004012836143374443
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.739197213202715,
+    "max_ms": 14.83605895191431,
+    "total_s": 0.02947839442640543
+   },
+   "rollout": {
+    "n": 15,
+    "mean_ms": 846.9196875269215,
+    "max_ms": 1299.2540569975972,
+    "total_s": 12.703795312903821
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 7,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.7,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 7,
+    "wall_s": 2.35,
+    "jobs": [
+     [
+      0.335,
+      true
+     ],
+     [
+      0.334,
+      true
+     ],
+     [
+      0.336,
+      true
+     ],
+     [
+      0.337,
+      true
+     ],
+     [
+      0.335,
+      true
+     ],
+     [
+      0.335,
+      true
+     ],
+     [
+      0.337,
+      true
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 7,
+    "wall_s": 9.06,
+    "jobs": [
+     [
+      1.292,
+      false
+     ],
+     [
+      1.293,
+      false
+     ],
+     [
+      1.293,
+      false
+     ],
+     [
+      1.297,
+      false
+     ],
+     [
+      1.295,
+      false
+     ],
+     [
+      1.295,
+      false
+     ],
+     [
+      1.292,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_both:a",
+   "ndt_lat:a",
+   "ndt_lat:a+d"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.3,
+    "jobs": [
+     [
+      1.299,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": 2.2
+ },
+ {
+  "trial": "lidar_extr_yaw_all_05__goal_012__t3_20261129_190625",
+  "wall_s": 19.9,
+  "det": 977.016826812,
+  "side": "ndt",
+  "choice": "monitor",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.11
+  },
+  "detect_s": 0.02,
+  "stages": {
+   "channels": {
+    "n": 1023,
+    "mean_ms": 1.0633479352250244,
+    "max_ms": 1.4065969735383987,
+    "total_s": 1.0878049377352
+   },
+   "detect": {
+    "n": 1016,
+    "mean_ms": 0.1073815038530376,
+    "max_ms": 0.13945717364549637,
+    "total_s": 0.1090996079146862
+   },
+   "fit_all": {
+    "n": 9,
+    "mean_ms": 56.927171225349106,
+    "max_ms": 57.851032353937626,
+    "total_s": 0.512344541028142
+   },
+   "select": {
+    "n": 9,
+    "mean_ms": 0.034481804403993815,
+    "max_ms": 0.040558166801929474,
+    "total_s": 0.00031033623963594437
+   },
+   "effect": {
+    "n": 11,
+    "mean_ms": 0.11533143168145961,
+    "max_ms": 0.1701153814792633,
+    "total_s": 0.0012686457484960556
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.20322948694229126,
+    "max_ms": 0.2937549725174904,
+    "total_s": 0.0004064589738845825
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.631022233515978,
+    "max_ms": 14.72617406398058,
+    "total_s": 0.029262044467031956
+   },
+   "rollout": {
+    "n": 8,
+    "mean_ms": 1317.9803603561595,
+    "max_ms": 1326.321885921061,
+    "total_s": 10.543842882849276
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 7,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.7,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 7,
+    "wall_s": 9.23,
+    "jobs": [
+     [
+      1.316,
+      false
+     ],
+     [
+      1.316,
+      false
+     ],
+     [
+      1.326,
+      false
+     ],
+     [
+      1.321,
+      false
+     ],
+     [
+      1.315,
+      false
+     ],
+     [
+      1.317,
+      false
+     ],
+     [
+      1.319,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_both:a",
+   "ndt_yaw:a",
+   "ndt_yaw:a+d"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.31,
+    "jobs": [
+     [
+      1.315,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "lidar_extr_yaw_all_20__goal_007__t3_20261129_212251",
+  "wall_s": 13.3,
+  "det": 428.050070162,
+  "side": "ndt",
+  "choice": "monitor",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.41
+  },
+  "detect_s": 0.0,
+  "stages": {
+   "channels": {
+    "n": 258,
+    "mean_ms": 0.8508492470538432,
+    "max_ms": 1.020084135234356,
+    "total_s": 0.21951910573989153
+   },
+   "detect": {
+    "n": 253,
+    "mean_ms": 0.0992530603477135,
+    "max_ms": 0.11613592505455017,
+    "total_s": 0.025111024267971516
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 55.76152341174228,
+    "max_ms": 56.617818772792816,
+    "total_s": 0.39033066388219595
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.03469309636524746,
+    "max_ms": 0.04097912460565567,
+    "total_s": 0.00024285167455673218
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.11221332741635186,
+    "max_ms": 0.1265164464712143,
+    "total_s": 0.000785493291914463
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.16072439029812813,
+    "max_ms": 0.2103205770254135,
+    "total_s": 0.00032144878059625626
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.753914903849363,
+    "max_ms": 14.775400049984455,
+    "total_s": 0.029507829807698727
+   },
+   "rollout": {
+    "n": 6,
+    "mean_ms": 1303.8215503717463,
+    "max_ms": 1308.147412724793,
+    "total_s": 7.822929302230477
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 5,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 5,
+    "wall_s": 6.51,
+    "jobs": [
+     [
+      1.301,
+      false
+     ],
+     [
+      1.308,
+      false
+     ],
+     [
+      1.305,
+      false
+     ],
+     [
+      1.301,
+      false
+     ],
+     [
+      1.3,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_both:a"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.31,
+    "jobs": [
+     [
+      1.308,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "lidar_extr_yaw_all_20__goal_012__t3_20261129_191736",
+  "wall_s": 12.5,
+  "det": 1569.916923996,
+  "side": "ndt",
+  "choice": "monitor",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.37
+  },
+  "detect_s": 0.06,
+  "stages": {
+   "channels": {
+    "n": 64,
+    "mean_ms": 0.8538567926734686,
+    "max_ms": 0.9315367788076401,
+    "total_s": 0.05464683473110199
+   },
+   "detect": {
+    "n": 59,
+    "mean_ms": 0.10067090328972218,
+    "max_ms": 0.11520553380250931,
+    "total_s": 0.005939583294093609
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 55.532654880412984,
+    "max_ms": 56.703574024140835,
+    "total_s": 0.3887285841628909
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.035008814718042104,
+    "max_ms": 0.038941390812397,
+    "total_s": 0.0002450617030262947
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.10964194578783852,
+    "max_ms": 0.12472644448280334,
+    "total_s": 0.0007674936205148697
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.16100844368338585,
+    "max_ms": 0.21120905876159668,
+    "total_s": 0.0003220168873667717
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.6742002107203,
+    "max_ms": 14.692427590489388,
+    "total_s": 0.0293484004214406
+   },
+   "rollout": {
+    "n": 6,
+    "mean_ms": 1295.350603448848,
+    "max_ms": 1304.160545580089,
+    "total_s": 7.772103620693088
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 5,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 5,
+    "wall_s": 6.47,
+    "jobs": [
+     [
+      1.293,
+      false
+     ],
+     [
+      1.295,
+      false
+     ],
+     [
+      1.29,
+      false
+     ],
+     [
+      1.294,
+      false
+     ],
+     [
+      1.295,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_both:a"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.3,
+    "jobs": [
+     [
+      1.304,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "lidar_extr_yaw_all_50__goal_007__t2_20261129_213057",
+  "wall_s": 32.2,
+  "det": 910.350149217,
+  "side": "ndt",
+  "choice": "correct",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 4.0,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.88
+  },
+  "detect_s": 0.32,
+  "stages": {
+   "channels": {
+    "n": 887,
+    "mean_ms": 1.085516354100613,
+    "max_ms": 1.5870900824666023,
+    "total_s": 0.9628530060872436
+   },
+   "detect": {
+    "n": 286,
+    "mean_ms": 0.09717347126428064,
+    "max_ms": 0.1280084252357483,
+    "total_s": 0.027791612781584263
+   },
+   "fit_all": {
+    "n": 125,
+    "mean_ms": 103.1542110145092,
+    "max_ms": 189.54969849437475,
+    "total_s": 12.89427637681365
+   },
+   "select": {
+    "n": 125,
+    "mean_ms": 0.04786956310272217,
+    "max_ms": 1.6471212729811668,
+    "total_s": 0.005983695387840271
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.09502177791936058,
+    "max_ms": 0.10351743549108505,
+    "total_s": 0.000665152445435524
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.18888385966420174,
+    "max_ms": 0.27570128440856934,
+    "total_s": 0.0003777677193284035
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.556712936609983,
+    "max_ms": 14.604640193283558,
+    "total_s": 0.029113425873219967
+   },
+   "rollout": {
+    "n": 15,
+    "mean_ms": 874.3227301786344,
+    "max_ms": 1310.7015686109662,
+    "total_s": 13.114840952679515
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 7,
+  "taus": 27,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 7,
+    "wall_s": 2.67,
+    "jobs": [
+     [
+      0.373,
+      true
+     ],
+     [
+      0.384,
+      true
+     ],
+     [
+      0.373,
+      true
+     ],
+     [
+      0.388,
+      true
+     ],
+     [
+      0.385,
+      true
+     ],
+     [
+      0.385,
+      true
+     ],
+     [
+      0.385,
+      true
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 7,
+    "wall_s": 9.13,
+    "jobs": [
+     [
+      1.302,
+      false
+     ],
+     [
+      1.302,
+      false
+     ],
+     [
+      1.305,
+      false
+     ],
+     [
+      1.309,
+      false
+     ],
+     [
+      1.301,
+      false
+     ],
+     [
+      1.311,
+      false
+     ],
+     [
+      1.305,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_both:a",
+   "ndt_yaw:a",
+   "ndt_yaw:a+d"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.31,
+    "jobs": [
+     [
+      1.307,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": 4.0
+ },
+ {
+  "trial": "lidar_extr_yaw_all_50__goal_012__t1_20261129_192353",
+  "wall_s": 10.7,
+  "det": 1969.016989413,
+  "side": "ndt",
+  "choice": "monitor",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 6.5,
+   "lane_exit_s": null,
+   "peak_dev_m": 1.03
+  },
+  "detect_s": 0.09,
+  "stages": {
+   "channels": {
+    "n": 458,
+    "mean_ms": 0.8727956103673409,
+    "max_ms": 1.1688768863677979,
+    "total_s": 0.3997403895482421
+   },
+   "detect": {
+    "n": 453,
+    "mean_ms": 0.10013468686910654,
+    "max_ms": 0.13240240514278412,
+    "total_s": 0.045361013151705265
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 56.04553581880672,
+    "max_ms": 58.23630839586258,
+    "total_s": 0.392318750731647
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.034302340022155216,
+    "max_ms": 0.04118680953979492,
+    "total_s": 0.00024011638015508652
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.12304261326789856,
+    "max_ms": 0.12901518493890762,
+    "total_s": 0.0008612982928752899
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.14380039647221565,
+    "max_ms": 0.22044498473405838,
+    "total_s": 0.0002876007929444313
+   },
+   "live_prof": {
+    "n": 1,
+    "mean_ms": 14.751833863556385,
+    "max_ms": 14.751833863556385,
+    "total_s": 0.014751833863556385
+   },
+   "rollout": {
+    "n": 5,
+    "mean_ms": 1311.1655382439494,
+    "max_ms": 1314.4831517711282,
+    "total_s": 6.555827691219747
+   }
+  },
+  "models_fitted": 18,
+  "hyps": 5,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 5,
+    "wall_s": 6.55,
+    "jobs": [
+     [
+      1.31,
+      false
+     ],
+     [
+      1.309,
+      false
+     ],
+     [
+      1.308,
+      false
+     ],
+     [
+      1.314,
+      false
+     ],
+     [
+      1.314,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_both:a"
+  ],
+  "budget_s": 6.5
+ },
+ {
+  "trial": "lidar_extr_yaw_all_ramp__goal_007__t1_20261129_174631",
+  "wall_s": 37.3,
+  "det": 3339.183880668,
+  "side": "ndt",
+  "choice": "correct",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.67
+  },
+  "detect_s": 7.17,
+  "stages": {
+   "channels": {
+    "n": 922,
+    "mean_ms": 1.4062784268740978,
+    "max_ms": 2.0103957504034042,
+    "total_s": 1.296588709577918
+   },
+   "detect": {
+    "n": 321,
+    "mean_ms": 0.11259725323161604,
+    "max_ms": 0.14134030789136887,
+    "total_s": 0.03614371828734875
+   },
+   "fit_all": {
+    "n": 125,
+    "mean_ms": 112.53905832022429,
+    "max_ms": 201.20787806808949,
+    "total_s": 14.067382290028036
+   },
+   "select": {
+    "n": 125,
+    "mean_ms": 0.04681909829378128,
+    "max_ms": 1.2209685519337654,
+    "total_s": 0.00585238728672266
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.14009672616209304,
+    "max_ms": 0.14475639909505844,
+    "total_s": 0.0009806770831346512
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.1505604013800621,
+    "max_ms": 0.22975262254476547,
+    "total_s": 0.0003011208027601242
+   },
+   "live_prof": {
+    "n": 1,
+    "mean_ms": 14.555344358086586,
+    "max_ms": 14.555344358086586,
+    "total_s": 0.014555344358086586
+   },
+   "rollout": {
+    "n": 10,
+    "mean_ms": 1298.0532756075263,
+    "max_ms": 1314.2111776396632,
+    "total_s": 12.980532756075263
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 5,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 5,
+    "wall_s": 6.43,
+    "jobs": [
+     [
+      1.309,
+      false
+     ],
+     [
+      1.308,
+      false
+     ],
+     [
+      1.312,
+      false
+     ],
+     [
+      1.309,
+      false
+     ],
+     [
+      1.191,
+      true
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 5,
+    "wall_s": 6.55,
+    "jobs": [
+     [
+      1.311,
+      false
+     ],
+     [
+      1.309,
+      false
+     ],
+     [
+      1.309,
+      false
+     ],
+     [
+      1.314,
+      false
+     ],
+     [
+      1.309,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_yaw:a+d"
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "lidar_extr_yaw_all_ramp__goal_007__t4_20261129_215108",
+  "wall_s": 35.5,
+  "det": 2123.950348142,
+  "side": "ndt",
+  "choice": "correct",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.67
+  },
+  "detect_s": 5.36,
+  "stages": {
+   "channels": {
+    "n": 911,
+    "mean_ms": 1.1053941959901645,
+    "max_ms": 1.688702031970024,
+    "total_s": 1.00701411254704
+   },
+   "detect": {
+    "n": 310,
+    "mean_ms": 0.09722070047451603,
+    "max_ms": 0.12672599405050278,
+    "total_s": 0.030138417147099972
+   },
+   "fit_all": {
+    "n": 125,
+    "mean_ms": 112.14398799091578,
+    "max_ms": 199.72229097038507,
+    "total_s": 14.017998498864472
+   },
+   "select": {
+    "n": 125,
+    "mean_ms": 0.045340314507484436,
+    "max_ms": 1.2265359982848167,
+    "total_s": 0.0056675393134355545
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.1406436786055565,
+    "max_ms": 0.14956295490264893,
+    "total_s": 0.0009845057502388954
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.16480730846524239,
+    "max_ms": 0.2578720450401306,
+    "total_s": 0.00032961461693048477
+   },
+   "live_prof": {
+    "n": 1,
+    "mean_ms": 14.870673418045044,
+    "max_ms": 14.870673418045044,
+    "total_s": 0.014870673418045044
+   },
+   "rollout": {
+    "n": 10,
+    "mean_ms": 1290.9479768946767,
+    "max_ms": 1326.403227634728,
+    "total_s": 12.909479768946767
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 5,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 5,
+    "wall_s": 6.36,
+    "jobs": [
+     [
+      1.3,
+      false
+     ],
+     [
+      1.304,
+      false
+     ],
+     [
+      1.303,
+      false
+     ],
+     [
+      1.297,
+      false
+     ],
+     [
+      1.158,
+      true
+     ]
+    ]
+   },
+   {
+    "stage": "correct",
+    "n": 5,
+    "wall_s": 6.55,
+    "jobs": [
+     [
+      1.308,
+      false
+     ],
+     [
+      1.326,
+      false
+     ],
+     [
+      1.304,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.303,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_yaw:a+d"
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "lidar_extr_yaw_all_ramp__goal_012__t3_20261129_203216",
+  "wall_s": 11.2,
+  "det": 1503.533579781,
+  "side": "ndt",
+  "choice": "monitor",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.16
+  },
+  "detect_s": 8.41,
+  "stages": {
+   "channels": {
+    "n": 435,
+    "mean_ms": 0.8533353071616984,
+    "max_ms": 1.0864660143852234,
+    "total_s": 0.3712008586153388
+   },
+   "detect": {
+    "n": 430,
+    "mean_ms": 0.1002435139272102,
+    "max_ms": 0.11955015361309052,
+    "total_s": 0.04310471098870039
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 55.15414862228291,
+    "max_ms": 56.342762894928455,
+    "total_s": 0.3860790403559804
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.033218945775713236,
+    "max_ms": 0.03911647945642471,
+    "total_s": 0.00023253262042999268
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.14035869389772415,
+    "max_ms": 0.14889240264892578,
+    "total_s": 0.000982510857284069
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.16180705279111862,
+    "max_ms": 0.25307293981313705,
+    "total_s": 0.00032361410558223724
+   },
+   "live_prof": {
+    "n": 1,
+    "mean_ms": 14.897152781486511,
+    "max_ms": 14.897152781486511,
+    "total_s": 0.014897152781486511
+   },
+   "rollout": {
+    "n": 5,
+    "mean_ms": 1307.3480751365423,
+    "max_ms": 1313.5578967630863,
+    "total_s": 6.536740375682712
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 5,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 5,
+    "wall_s": 6.54,
+    "jobs": [
+     [
+      1.308,
+      false
+     ],
+     [
+      1.314,
+      false
+     ],
+     [
+      1.308,
+      false
+     ],
+     [
+      1.302,
+      false
+     ],
+     [
+      1.306,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_yaw:a+d"
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "lidar_extr_yaw_top_20__goal_012__t2_20261129_194311",
+  "wall_s": 14.5,
+  "det": 3124.617178831,
+  "side": "ndt",
+  "choice": "monitor",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.39
+  },
+  "detect_s": 0.06,
+  "stages": {
+   "channels": {
+    "n": 441,
+    "mean_ms": 0.8660238109478334,
+    "max_ms": 1.1397339403629303,
+    "total_s": 0.38191650062799454
+   },
+   "detect": {
+    "n": 436,
+    "mean_ms": 0.1004049084533792,
+    "max_ms": 0.1225937157869339,
+    "total_s": 0.04377654008567333
+   },
+   "fit_all": {
+    "n": 7,
+    "mean_ms": 55.09344049330269,
+    "max_ms": 55.76815456151962,
+    "total_s": 0.3856540834531188
+   },
+   "select": {
+    "n": 7,
+    "mean_ms": 0.034215860068798065,
+    "max_ms": 0.041493214666843414,
+    "total_s": 0.00023951102048158646
+   },
+   "effect": {
+    "n": 7,
+    "mean_ms": 0.1114846340247563,
+    "max_ms": 0.12620631605386734,
+    "total_s": 0.0007803924381732941
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.17978856340050697,
+    "max_ms": 0.24808011949062347,
+    "total_s": 0.00035957712680101395
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.600566122680902,
+    "max_ms": 14.63722251355648,
+    "total_s": 0.029201132245361805
+   },
+   "rollout": {
+    "n": 7,
+    "mean_ms": 1299.866304200675,
+    "max_ms": 1309.0622629970312,
+    "total_s": 9.099064129404724
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 6,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "settle_after_alarm_s": 0.5,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 6,
+    "wall_s": 7.79,
+    "jobs": [
+     [
+      1.294,
+      false
+     ],
+     [
+      1.306,
+      false
+     ],
+     [
+      1.298,
+      false
+     ],
+     [
+      1.3,
+      false
+     ],
+     [
+      1.297,
+      false
+     ],
+     [
+      1.295,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_both:a",
+   "ndt_yaw:a"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.31,
+    "jobs": [
+     [
+      1.309,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": null
+ },
+ {
+  "trial": "lidar_extr_yaw_top_50__goal_012__t1_20261129_195547",
+  "wall_s": 14.6,
+  "det": 3877.717302273,
+  "side": "ndt",
+  "choice": "monitor",
+  "autoware": {
+   "consequential": true,
+   "departure_s": 16.4,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.76
+  },
+  "detect_s": 0.01,
+  "stages": {
+   "channels": {
+    "n": 423,
+    "mean_ms": 0.8469267503906649,
+    "max_ms": 1.0971436277031898,
+    "total_s": 0.35825001541525126
+   },
+   "detect": {
+    "n": 403,
+    "mean_ms": 0.09985843317458411,
+    "max_ms": 0.12229941785335541,
+    "total_s": 0.040242948569357395
+   },
+   "fit_all": {
+    "n": 23,
+    "mean_ms": 57.65799829817336,
+    "max_ms": 59.97137073427439,
+    "total_s": 1.3261339608579874
+   },
+   "select": {
+    "n": 23,
+    "mean_ms": 0.03354964048966117,
+    "max_ms": 0.04954822361469269,
+    "total_s": 0.000771641731262207
+   },
+   "effect": {
+    "n": 31,
+    "mean_ms": 0.19290427406949381,
+    "max_ms": 0.6892252713441849,
+    "total_s": 0.005980032496154308
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.2070465125143528,
+    "max_ms": 0.3011748194694519,
+    "total_s": 0.0004140930250287056
+   },
+   "live_prof": {
+    "n": 2,
+    "mean_ms": 14.830003958195448,
+    "max_ms": 14.830216765403748,
+    "total_s": 0.029660007916390896
+   },
+   "rollout": {
+    "n": 8,
+    "mean_ms": 1263.122703297995,
+    "max_ms": 1269.493474625051,
+    "total_s": 10.10498162638396
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 7,
+  "taus": 30,
+  "side_after_alarm_s": 0.2,
+  "settle_after_alarm_s": 2.1,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 7,
+    "wall_s": 8.84,
+    "jobs": [
+     [
+      1.261,
+      false
+     ],
+     [
+      1.262,
+      false
+     ],
+     [
+      1.264,
+      false
+     ],
+     [
+      1.269,
+      false
+     ],
+     [
+      1.259,
+      false
+     ],
+     [
+      1.262,
+      false
+     ],
+     [
+      1.262,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "ndt_both:a",
+   "ndt_yaw:a",
+   "ndt_yaw:a+d"
+  ],
+  "early_stages": [
+   {
+    "stage": "correct",
+    "n": 1,
+    "wall_s": 1.26,
+    "jobs": [
+     [
+      1.264,
+      false
+     ]
+    ]
+   }
+  ],
+  "budget_s": 16.4
+ },
+ {
+  "trial": "lidar_noise_all_050__goal_007__t1_20261129_172807",
+  "wall_s": 0.8,
+  "det": 2220.383697282,
+  "side": "steer",
+  "choice": null,
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.08
+  },
+  "detect_s": -7.56,
+  "stages": {
+   "channels": {
+    "n": 174,
+    "mean_ms": 1.046544529668901,
+    "max_ms": 1.2097172439098358,
+    "total_s": 0.1820987481623888
+   },
+   "detect": {
+    "n": 174,
+    "mean_ms": 0.11022533450661035,
+    "max_ms": 0.13557728379964828,
+    "total_s": 0.0191792082041502
+   },
+   "fit_all": {
+    "n": 1,
+    "mean_ms": 55.45824393630028,
+    "max_ms": 55.45824393630028,
+    "total_s": 0.05545824393630028
+   },
+   "select": {
+    "n": 1,
+    "mean_ms": 0.04116073250770569,
+    "max_ms": 0.04116073250770569,
+    "total_s": 4.116073250770569e-05
+   },
+   "effect": {
+    "n": 1,
+    "mean_ms": 0.23755710572004318,
+    "max_ms": 0.23755710572004318,
+    "total_s": 0.00023755710572004318
+   }
+  },
+  "models_fitted": 20,
+  "hyps": null,
+  "taus": 30,
+  "side_after_alarm_s": 0.0,
+  "budget_s": null
+ },
+ {
+  "trial": "lidar_range_all_30__goal_007__t1_20261129_165417",
+  "wall_s": 14.5,
+  "det": 243.383373226,
+  "side": "gyro",
+  "choice": "monitor",
+  "autoware": {
+   "consequential": false,
+   "departure_s": null,
+   "lane_exit_s": null,
+   "peak_dev_m": 0.07
+  },
+  "detect_s": 48.79,
+  "stages": {
+   "channels": {
+    "n": 798,
+    "mean_ms": 1.1778021800824277,
+    "max_ms": 1.4192676171660423,
+    "total_s": 0.9398861397057772
+   },
+   "detect": {
+    "n": 738,
+    "mean_ms": 0.11390123041826211,
+    "max_ms": 0.14496222138404846,
+    "total_s": 0.08405910804867744
+   },
+   "fit_all": {
+    "n": 62,
+    "mean_ms": 60.210102658358316,
+    "max_ms": 64.66763000935316,
+    "total_s": 3.7330263648182154
+   },
+   "select": {
+    "n": 62,
+    "mean_ms": 0.033433083444833755,
+    "max_ms": 0.04319567233324051,
+    "total_s": 0.002072851173579693
+   },
+   "effect": {
+    "n": 1,
+    "mean_ms": 0.14904513955116272,
+    "max_ms": 0.14904513955116272,
+    "total_s": 0.00014904513955116272
+   },
+   "hypotheses": {
+    "n": 2,
+    "mean_ms": 0.10818988084793091,
+    "max_ms": 0.20700227469205856,
+    "total_s": 0.00021637976169586182
+   },
+   "live_prof": {
+    "n": 1,
+    "mean_ms": 14.955630525946617,
+    "max_ms": 14.955630525946617,
+    "total_s": 0.014955630525946617
+   },
+   "rollout": {
+    "n": 5,
+    "mean_ms": 1307.5579725205898,
+    "max_ms": 1315.7549584284425,
+    "total_s": 6.537789862602949
+   }
+  },
+  "models_fitted": 20,
+  "hyps": 5,
+  "taus": 30,
+  "side_after_alarm_s": 1.6,
+  "settle_after_alarm_s": 6.0,
+  "decision_stages": [
+   {
+    "stage": "monitor",
+    "n": 5,
+    "wall_s": 6.54,
+    "jobs": [
+     [
+      1.316,
+      false
+     ],
+     [
+      1.303,
+      false
+     ],
+     [
+      1.307,
+      false
+     ],
+     [
+      1.307,
+      false
+     ],
+     [
+      1.306,
+      false
+     ]
+    ]
+   }
+  ],
+  "decision_hyps": [
+   "fut:down",
+   "fut:hold",
+   "fut:trend",
+   "fut:up",
+   "gyro:spline"
+  ],
+  "budget_s": null
+ }
+]

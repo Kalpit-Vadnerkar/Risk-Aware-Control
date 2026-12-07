@@ -420,6 +420,8 @@ campaigns:
   # --lidar-relay, response_relay.py started by collect.sh). record "supervisor" adds the command
   # topic and the relay outputs. supervisor.hold: correct (default since 2026-12-07: at the NDT side
   # decision NDT is corrected with the current estimate, act first, verify after) | drop.
+  # supervisor.guard_release: margin (m) the twin needs to RELEASE a correction (default 0.08, the
+  # twin's median peak-deviation error); guard: margin on every prediction (default 0).
   # Phase 0: shadow, to compare live decisions with the offline ones before acting.
   live_shadow_nominal:
     description: "[live phase 0] Fault-free, supervisor in shadow mode: false alarms over whole drives."

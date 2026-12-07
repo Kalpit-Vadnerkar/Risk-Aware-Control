@@ -1,0 +1,87 @@
+## Counts and times (median / max over trials with a decision)
+
+- models fitted per step: 20.00 / 20.00
+- tau candidates per model: 30.00 / 30.00
+- alarm -> side decided (s of data): 0.00 / 1.60
+- alarm -> settled (s of data): 0.50 / 6.00
+- hypotheses per decision: 7.00 / 8.00
+- rollouts per decision: 12.00 / 16.00
+- rollout wall per decision, serial: 11.80 / 20.48 s; with 6 workers: 2.64 / 5.12 s
+- per rollout: 1.29 / 1.38 s
+- fit_all per 0.1 s step: 0.06 / 0.11 s (mean per trial)
+- channels per 0.1 s step: 0.00 / 0.00 s
+
+## Budget: Autoware onset -> consequence on the same trial (s)
+
+| trial | budget | alarm | side | settled | decision (6 workers) | response at (onset +) |
+|---|---|---|---|---|---|---|
+| lidar_extr_dy_all_10__goal_012__t3_20261129_2052 | 2.2 | 0.09 | 0.0 | 0.7 | 3.3 | 4.3 LATE |
+| lidar_extr_dy_all_10__goal_007__t4_20261129_2202 | 2.8 | 0.0 | 0.0 | 0.7 | 1.6 | 2.6 |
+| lidar_extr_yaw_all_50__goal_007__t2_20261129_213 | 4.0 | 0.32 | 0.0 | 0.5 | 3.4 | 4.5 LATE |
+| imu_stuck__goal_007__t1_20261122_070856 | 5.9 | 2.51 | 0.0 | 0.5 | 2.1 | 5.4 |
+| lidar_extr_yaw_all_50__goal_012__t1_20261129_192 | 6.5 | 0.09 | 0.0 | 0.5 | 1.3 | 2.2 |
+| imu_scale__goal_007__t1_20261122_063255 | 9.9 | 3.82 | 0.0 | 0.5 | 4.4 | 9.1 |
+| lidar_extr_yaw_top_50__goal_012__t1_20261129_195 | 16.4 | 0.01 | 0.2 | 2.1 | 2.5 | 4.9 |
+| imu_stuck__goal_012__t1_20261122_071259 | 26.9 | 6.6 | 0.0 | 0.5 | 4.6 | 12.0 |
+| imu_scale__goal_012__t1_20261122_063652 | 29.2 | 20.5 | 0.0 | 0.5 | 4.5 | 25.8 |
+| imu_sweep_stuck_ttt06__goal_012__t1_20261129_134 | 31.3 | 7.9 | 0.0 | 0.5 | 5.0 | 13.7 |
+| lidar_extr_dy_all_10__goal_007__t1_20261129_1610 | 33.6 | 0.01 | 0.0 | 0.5 | 3.0 | 3.9 |
+| imu_bias_008__goal_007__t1_20261122_055545 | 112.9 | 0.14 | 0.0 | 0.7 | 4.2 | 5.3 |
+
+## Counts and times (median / max over trials with a decision)
+
+- models fitted per step: 20.00 / 20.00
+- tau candidates per model: 30.00 / 30.00
+- alarm -> side decided (s of data): 0.00 / 1.60
+- alarm -> settled (s of data): 0.50 / 6.00
+- hypotheses per decision: 7.00 / 8.00
+- rollouts per decision: 12.00 / 16.00
+- rollout wall per decision, serial: 12.03 / 20.76 s; with 6 workers: 2.66 / 4.00 s
+- per rollout: 1.31 / 1.34 s
+- fit_all per 0.1 s step: 0.01 / 0.09 s (mean per trial)
+- channels per 0.1 s step: 0.00 / 0.00 s
+
+## Budget: Autoware onset -> consequence on the same trial (s)
+
+| trial | budget | alarm | side | settled | decision (6 workers) | response at (onset +) |
+|---|---|---|---|---|---|---|
+| lidar_extr_dy_all_10__goal_012__t3_20261129_2052 | 2.2 | 0.09 | 0.0 | 0.7 | 3.0 | 4.1 LATE |
+| lidar_extr_dy_all_10__goal_007__t4_20261129_2202 | 2.8 | 0.0 | 0.0 | 0.7 | 1.7 | 2.7 |
+| lidar_extr_yaw_all_50__goal_007__t2_20261129_213 | 4.0 | 0.32 | 0.0 | 0.5 | 3.0 | 4.2 LATE |
+| imu_stuck__goal_007__t1_20261122_070856 | 5.9 | 2.51 | 0.0 | 0.5 | 2.7 | 6.0 LATE |
+| lidar_extr_yaw_all_50__goal_012__t1_20261129_192 | 6.5 | 0.09 | 0.0 | 0.5 | 1.3 | 2.2 |
+| imu_scale__goal_007__t1_20261122_063255 | 9.9 | 3.82 | 0.0 | 0.5 | 3.1 | 7.7 |
+| lidar_extr_yaw_top_50__goal_012__t1_20261129_195 | 16.4 | 0.01 | 0.2 | 2.1 | 2.5 | 5.0 |
+| imu_stuck__goal_012__t1_20261122_071259 | 26.9 | 6.6 | 0.0 | 0.5 | 3.1 | 10.5 |
+| imu_scale__goal_012__t1_20261122_063652 | 29.2 | 20.5 | 0.0 | 0.5 | 2.8 | 24.1 |
+| imu_sweep_stuck_ttt06__goal_012__t1_20261129_134 | 31.3 | 7.9 | 0.0 | 0.5 | 3.2 | 11.9 |
+| lidar_extr_dy_all_10__goal_007__t1_20261129_1610 | 33.6 | 0.01 | 0.0 | 0.5 | 2.7 | 3.5 |
+| imu_bias_008__goal_007__t1_20261122_055545 | 112.9 | 0.14 | 0.0 | 0.7 | 3.1 | 4.2 |
+
+=== v3 + guard on release only Mon Dec  7 02:12:03 AM EST 2026
+| lidar | v2 | 18/27 | 11/14 | 10/11 | 3 | 3/3 | 0 | 0 / 0 of 7 | {'monitor': 7, 'correct': 2, 'stop': 1} | 0.83 | 0 |
+| lidar | v3 | 18/27 | 13/15 | 11/11 | 3 | 3/3 | 0 | 0 / 2 of 8 | {'monitor': 6, 'correct': 4, 'stop': 1} | 0.83 | 0 |
+
+| lidar | v2 | 29/29 | 29/29 | 26/29 | 10 | 8/10 | 0 | 0 / 1 of 16 | {'correct': 10, 'monitor': 16} | 1.01 | 0 |
+| lidar | v3 | 29/29 | 29/29 | 26/29 | 10 | 10/10 | 0 | 0 / 4 of 16 | {'correct': 13, 'monitor': 13} | 0.86 | 0 |
+
+| lidar | v2 | 18/27 | 11/14 | 10/11 | 3 | 3/3 | 0 | 0 / 0 of 7 | {'monitor': 7, 'correct': 2, 'stop': 1} | 0.83 | 0 |
+| lidar | v3 | 18/27 | 13/15 | 11/11 | 3 | 2/3 | 0 | 1 / 2 of 8 | {'monitor': 6, 'correct': 4, 'stop': 1} | 0.83 | 0 |
+
+| lidar | v2 | 29/29 | 29/29 | 26/29 | 10 | 8/10 | 0 | 0 / 1 of 16 | {'correct': 10, 'monitor': 16} | 1.01 | 0 |
+| lidar | v3 | 29/29 | 29/29 | 26/29 | 10 | 10/10 | 0 | 0 / 8 of 16 | {'correct': 17, 'monitor': 9} | 0.86 | 0 |
+
+=== replay hold-correct + guard-release Mon Dec  7 02:27:11 AM EST 2026
+nominal__goal_012__t1_20261121_223832 None None None None – 25.9
+## Summary
+
+- offline timing: prevented 28/29, caused 0 (of 38 harmless), on the 67 trials where the twin reproduces Autoware
+- live timing: prevented 28/29, caused 0 (of 38 harmless), on the 67 trials where the twin reproduces Autoware
+- choices: {'correct': 54, 'none': 17, 'monitor': 15, 'stop': 1}
+- decision compute latency with 6 workers: median 3.0 s, max 4.3 s
+- same choice as offline v3: 0/0
+- false alarms before onset (whole trial, armed after 20 s of driving): 2/87
+- fault-free drives with any alarm: 0/13 (none)
+- replay wall time per trial: median 21 s
+
+=== DONE Mon Dec  7 02:33:28 AM EST 2026

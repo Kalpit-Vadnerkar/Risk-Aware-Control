@@ -709,9 +709,33 @@ Benchmark table (held-out CAL, every model):
         no response, which the twin predicts at a 0.71 m peak while the real car exits.
         - With drop, monitor looked unsafe only through the drop-then-re-feed jump. So drop
           "won" that trial partly by artefact.
-        - Being tested: the twin's own error (0.08 m) as a guard only when releasing
-          (`--guard-release 0.08`). It can turn a release into a kept correction, never into a
-          stop.
+      - **Guard on release only (`--guard-release 0.08`, adopted as the default).** Releasing a
+        correction needs the twin's own error as margin; correct and stop are predicted without
+        it.
+        - Offline: recorded information 16/17, 3/3, 10/10 (29/30); live information 17/17, 2/3,
+          10/10 (29/30). 0 caused.
+        - Harmless trials: stops unchanged (0 recorded; 1 dev live, as before); kept corrections
+          up from 4 to 8 of 16 held-out (live information).
+        - Shadow replay: **28/29 prevented at live timing, equal to offline timing**, 0 caused of
+          38 harmless, 1 stop (lidar_range_all_08, harmless), monitor 15 / correct 54.
+        - Compared with the full guard (0.08 on every prediction): the same 29/30 offline,
+          without the 3 extra harmless stops.
+  - **Latency before / after (2026-12-07, `analysis/latency_profile/{before,after}.md`, 29 trials,
+    one process, idle machine).**
+    - Fit: mean 70 → 30 ms per call, including the long tracking refits.
+    - Per rollout: 1.3 s on fault trials (a fault-free rollout is 0.56 s).
+    - Decision with 6 workers: median 2.64 s (staged) vs 2.66 s (concurrent), max 5.1 → 4.0 s.
+      Concurrency only trims the tail.
+    - Budget (Autoware onset → consequence) against protection and decision times:
+
+      | fault | budget | protection starts | twin decision |
+      |---|---|---|---|
+      | lidar_extr_dy_all_10 | 2.2–2.8 s | 0.3–0.4 s | 2.7–4.1 s |
+      | lidar_extr_yaw_all_50 | 4.0 s | 0.6 s | 4.2 s |
+      | imu_stuck | 5.9 s | 2.8 s | 6.0 s |
+
+    - With the decision as the protective step, the fastest faults are lost. Act-first
+      protection is within budget on every consequential trial.
   - **One vehicle model (revision notes 1 and 11, `vehicle_model_forms.py`, `analysis/vehicle_model/forms.md`).**
     - The K witness now uses the twin's model and constants (`configs/twin_plant_v3.json`):
       K = ∫ v tanδ / (L(1 + A + B v²)) dt − ∫ g dt. It replaces the separate subtraction

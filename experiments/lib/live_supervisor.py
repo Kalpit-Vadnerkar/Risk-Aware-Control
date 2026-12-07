@@ -103,6 +103,8 @@ def main():
     ap.add_argument('--pool', type=int, default=6)
     ap.add_argument('--no-futures', action='store_true')
     ap.add_argument('--guard', type=float, default=0.0, help='prediction guard band to the road edge (m)')
+    ap.add_argument('--guard-release', type=float, default=0.08,
+                    help="guard (m) on 'monitor' only: releasing a correction needs the twin's own error as margin")
     ap.add_argument('--hold-correct', action='store_true',
                     help='NDT hold-out = correct with the estimate at the side decision (act first, verify after)')
     ap.add_argument('--log-file', default=None)
@@ -123,6 +125,7 @@ def main():
     from autoware_vehicle_msgs.msg import SteeringReport
     import supervisor_core as SC
     SC.F.HOLD_NDT = 'correct' if a.hold_correct else 'drop'
+    SC.F.GUARD_RELEASE_M = a.guard_release
 
     best = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT, durability=DurabilityPolicy.VOLATILE,
                       history=HistoryPolicy.KEEP_LAST, depth=50)
@@ -148,7 +151,7 @@ def main():
             self.create_subscription(Imu, TOPICS['imu_f'], self._on_imu, best)
             self._log('supervisor_startup', {'mode': a.mode, 'plant': a.plant, 'pool': a.pool,
                                              'futures': not a.no_futures, 'arm_s': SC.ARM_S, 'guard_m': a.guard,
-                                             'hold_ndt': SC.F.HOLD_NDT})
+                                             'hold_ndt': SC.F.HOLD_NDT, 'guard_release_m': a.guard_release})
             if a.goal:
                 self._new_core(a.goal, 'startup')
             self.running = True

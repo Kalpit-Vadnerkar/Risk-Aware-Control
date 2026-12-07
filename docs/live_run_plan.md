@@ -105,11 +105,18 @@ python3 experiments/scripts/live_preflight.py --ros --expect active      # or: -
 ## Known limits going in
 
 - **Decision latency.**
-  - Rollouts take about 1.5 s each with the numba MPC. Shadow replay with a pool of 6 gives the
-    expected wall time per decision (`live_shadow/*.md`).
-  - The hold-out is applied at the side decision, before any rollout, so the protective step does
-    not wait for the twin.
-  - The offline evaluator assumes decision + 0.3 s. The shadow replay scores both timings.
+  - A twin decision takes 2.2–4.2 s after onset on the fastest faults: about 12 rollouts of 1.3 s
+    each, 6 workers, queued together, with early exit (`analysis/latency_profile/after.md`).
+  - **Act first, verify after** (default, `supervisor.hold: correct`). At the side decision
+    (onset + 0.3–0.6 s on the LiDAR faults) the suspected sensor is already corrected: gyro
+    substituted, NDT corrected by the current estimate and re-fitted every 0.5 s. The twin only
+    confirms, releases or stops.
+  - Releasing a correction needs the twin's own error as margin (`supervisor.guard_release:
+    0.08`).
+  - Shadow replay, all fault trials: 28/29 prevented at live timing, equal to offline timing,
+    with 0 caused (`analysis/live_shadow/identified_planned_all_hc_gr8_v2sched.md`). With the old
+    drop hold-out it was 18/29 live.
+  - Still exposed: a fault that needs a stop waits for the twin (about 3 s).
 - **Speed after the decision.** The supervisor predicts with a speed prior (median nominal speed by
   route position), not the trial's future speed.
 - **CPU.** AWSIM and Autoware share the machine. `live_preflight --ros` measures rollout time under
