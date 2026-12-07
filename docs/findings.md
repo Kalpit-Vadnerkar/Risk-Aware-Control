@@ -641,6 +641,87 @@ Benchmark table (held-out CAL, every model):
     - The shadow replay found a live-only bug. The core waited on the slowest stream, so NDT
       losing lock froze it before deciding (imu_stuck). Now a stream silent for more than 0.5 s
       no longer holds the clock, and the settling reference becomes NDT's last stamp, as offline.
+  - **Guard band and v2 on the identified twin (2026-12-06 runs).**
+    - Guard 0.08 m, recorded information: 29/30 vs 28/30 without it; adds 1 harmless stop on
+      dev and 1 on held-out.
+    - Guard 0.08 m, live information: 29/30 vs 27/30; adds stops on 1 of 8 dev and 3 of 16
+      held-out harmless trials.
+    - Not adopted as the default (guard 0); kept as a sensitivity result.
+    - v2 re-scored on the same identified twin: IMU 16/17, held-out LiDAR 10/10 (v3 9/10). So on
+      the identified twin, v3's advantage over v2 is not in the prevented count. v3's case rests
+      on the per-sensor model: it covers faults outside v2's six, adds the steering witness and
+      gives one model for the twin and the relay.
+  - **Full shadow replay with the NDT-lock fix (2026-12-05, `analysis/live_shadow/identified_planned_all.md`).**
+    - Prevented 26/29 at offline timing, but 18/29 at live timing (decision + rollout compute).
+      0 caused either way.
+    - False alarms: 2/87 before onset; 0/13 fault-free drives with any alarm.
+    - Compute latency with 6 workers: median 3.5 s, max 5.7 s.
+    - All 8 trials lost at live timing are LiDAR mounting faults (lateral 1 m, yaw 5°) where
+      Autoware leaves the road 2.0–4.0 s after onset. Offline timing acts at onset + 0.8 s; live
+      timing acts at about onset + 4.5 s.
+  - **Where the time goes (2026-12-07, `latency_profile.py`).** Per 0.1 s evidence step: 20
+    models (5 gyro, 3 + 3 + 1 NDT, 3 steering, 5 splines) plus none, about 30 τ candidates each,
+    so about 455 least-squares fits per step.
+    - The per-τ loop took 113 ms per step (max 208 ms): slower than real time.
+    - A decision took 14 rollouts (7 hypotheses × monitor + correct) at 0.56–0.85 s each on an
+      idle core, and about 1.4 s under load.
+    - The side is decided at the alarm step in most trials; settling takes 0.5 s on the LiDAR
+      steps. Evidence time is not the bottleneck; rollouts are.
+  - **Speed-ups, results unchanged.**
+    - **Batched fit** (`explain_v3._fit_all_fast`): each model's τ grid is solved in one batched
+      SVD least squares, with the same minimum-norm solution and cutoff as `lstsq`. 5× faster
+      (13 ms per step). Identical side, change time, best model and plausible set on all 77
+      alarmed fault trials.
+      - It exposed an exact tie: at the alarm, a step and a ramp with one sample after τ are the
+        same column, so rounding picked the winner. Ties now go to the model listed first, the
+        simpler one.
+    - **Twin speed lookup:** interpolated once per rollout instead of every 5 ms step. Still bit
+      for bit with the frozen twin (selftest), and 22% faster per rollout.
+    - **Concurrent decision** (`supervisor_core._choose`): monitor and correct rollouts are queued
+      together, and the decision is taken at the first result that settles it; the rest are
+      cancelled. The replay computes the same schedule from per-rollout times
+      (`schedule_latency`).
+  - **Act first, verify after (NDT hold-out = correction, `--hold-correct`).** At the NDT side
+    decision, NDT comes back corrected by the estimate at that moment, re-fitted every 0.5 s.
+    Before, NDT was dropped until the twin decided. This mirrors the gyro side, where the
+    hold-out (the substitute) already is the correction. The twin then confirms, releases
+    (monitor) or stops.
+    - On the two lost lidar_extr_dy_all_10 goal_007 trials: drop departed at live timing; correct
+      gave ok at 0.19 m, and offline timing also improved from 0.26 to 0.19 m.
+    - Full evaluation: see the hold-correct runs below.
+  - **One vehicle model (revision notes 1 and 11, `vehicle_model_forms.py`, `analysis/vehicle_model/forms.md`).**
+    - The K witness now uses the twin's model and constants (`configs/twin_plant_v3.json`):
+      K = ∫ v tanδ / (L(1 + A + B v²)) dt − ∫ g dt. It replaces the separate subtraction
+      correction (A 0.0180, B 0.00193). The steering signature columns carry the same 1/D(v).
+    - σ_K: 0.210° → 0.109° on the 6 fit drives and 0.213° → 0.112° on the 7 held-out drives
+      (the old subtraction form gave 0.111°). The K alarm floor is 1.22°.
+    - Forms against AWSIM truth, held-out rms in turns (deg/s):
+
+      | form | rms in turns |
+      |---|---|
+      | kinematic | 0.480 |
+      | textbook 1 + B v² | 0.286 |
+      | slip-velocity 1 + C v | 0.262 |
+      | constant 1 + A | 0.259 |
+      | 1 + A + B v² | 0.258 |
+
+    - Sideslip prefers the textbook linear-tyre form β = s·a_lat over β ∝ r. So the slip-velocity
+      tyre hypothesis is not confirmed.
+    - Turn speeds span only 2.5–4.5 m/s, too narrow to separate v from v².
+    - AWSIM (Vehicle Physics Pro) exposes no cornering stiffness, so C_f and C_r cannot be taken
+      from parameters.
+    - Written model: the textbook understeer form, B = K_us / (g L), so K_us ≈ 3.0°/g from
+      B = 0.00191. A (1.7 %, constant) stays in code with a comment: AWSIM sets both front wheels
+      to the commanded angle (`AutowareVPPAdapter.SetWheelSteerAngleDirectly`), with no Ackermann
+      geometry.
+  - **Literature check of alternatives (independent research agent, `docs/references/fdi_alternatives/REPORT.md`).**
+    - Nothing obviously better: v3 is the textbook multi-hypothesis sliding-window GLR test
+      (Willsky & Jones 1976; Törnqvist et al. 2005).
+    - IMM, parity space, observers and Bayesian changepoint methods either reduce to it or
+      identify less.
+    - Two cheap improvements: a margin-based sequential stopping rule (MSPRT/Nikiforov), and
+      recursive sufficient statistics.
+    - Multiple faults: add pairwise hypotheses and report non-isolability.
 
 ## 6. Superseded (don't revive without a new reason)
 

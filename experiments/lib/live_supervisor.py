@@ -66,6 +66,9 @@ class ExecPool:
     def map(self, fn, jobs):
         return list(self.ex.map(fn, jobs))
 
+    def submit(self, fn, job):
+        return self.ex.submit(fn, job)
+
     def shutdown(self):
         self.ex.shutdown(wait=False, cancel_futures=True)
 
@@ -100,6 +103,8 @@ def main():
     ap.add_argument('--pool', type=int, default=6)
     ap.add_argument('--no-futures', action='store_true')
     ap.add_argument('--guard', type=float, default=0.0, help='prediction guard band to the road edge (m)')
+    ap.add_argument('--hold-correct', action='store_true',
+                    help='NDT hold-out = correct with the estimate at the side decision (act first, verify after)')
     ap.add_argument('--log-file', default=None)
     ap.add_argument('--goal', default=None, help='initial goal (otherwise wait for active_goal_id)')
     a, ros_args = ap.parse_known_args()
@@ -117,6 +122,7 @@ def main():
     from sensor_msgs.msg import Imu
     from autoware_vehicle_msgs.msg import SteeringReport
     import supervisor_core as SC
+    SC.F.HOLD_NDT = 'correct' if a.hold_correct else 'drop'
 
     best = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT, durability=DurabilityPolicy.VOLATILE,
                       history=HistoryPolicy.KEEP_LAST, depth=50)
@@ -141,7 +147,8 @@ def main():
             self.create_subscription(SteeringReport, TOPICS['steer'], self._on_steer, best)
             self.create_subscription(Imu, TOPICS['imu_f'], self._on_imu, best)
             self._log('supervisor_startup', {'mode': a.mode, 'plant': a.plant, 'pool': a.pool,
-                                             'futures': not a.no_futures, 'arm_s': SC.ARM_S, 'guard_m': a.guard})
+                                             'futures': not a.no_futures, 'arm_s': SC.ARM_S, 'guard_m': a.guard,
+                                             'hold_ndt': SC.F.HOLD_NDT})
             if a.goal:
                 self._new_core(a.goal, 'startup')
             self.running = True

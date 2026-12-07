@@ -78,6 +78,37 @@ def rollout(job):
             'lane_exit_s': s['lane_exit_s'], 'peak_dev_m': s['peak_dev_m'], 'peak_psi_deg': s['peak_psi_deg']}
 
 
+def schedule_latency(stages, workers):
+    """Wall time a pool of `workers` would take for a decision the replay ran serially: every
+    rollout queued at once (monitor first), list-scheduled in order; monitor rollouts not yet
+    started when an unsafe monitor result is known are skipped; the decision is taken when the
+    result that settles it arrives (see SupervisorCore._choose). Old-format stages (no per-job
+    times) fall back to whole rounds of the stage's mean rollout time."""
+    if not stages:
+        return 0.0
+    if any('jobs' not in s for s in stages):
+        return sum(math.ceil(s['n'] / workers) * (s['wall_s'] / max(s['n'], 1)) for s in stages)
+    mon = [tuple(j) for s in stages if s['stage'] != 'correct' for j in s['jobs']]
+    cor = [tuple(j) for s in stages if s['stage'] == 'correct' for j in s['jobs']]
+    free = [0.0] * workers
+    fin = {'m': [], 'c': []}            # (finish time, consequential)
+    for kind, (d, c) in [('m', j) for j in mon] + [('c', j) for j in cor]:
+        k = min(range(workers), key=lambda i: free[i])
+        st = free[k]
+        if kind == 'm' and any(cc and f <= st for f, cc in fin['m']):
+            continue                     # monitor already rejected: cancelled before it started
+        free[k] = st + d
+        fin[kind].append((st + d, c))
+    m_bad = [f for f, c in fin['m'] if c]
+    if mon and not m_bad:
+        return max(f for f, _ in fin['m'])
+    t_rej = min(m_bad) if mon else 0.0
+    c_bad = [f for f, c in fin['c'] if c]
+    if c_bad:
+        return max(t_rej, min(c_bad))
+    return max(t_rej, max(f for f, _ in fin['c'])) if fin['c'] else t_rej
+
+
 class SerialPool:
     def map(self, fn, jobs):
         return [fn(j) for j in jobs]
@@ -151,6 +182,8 @@ class SupervisorCore:
         self.det = self.chan = None
         self.xs = None
         self.hold_side = self.t_hold = None
+        self.hold_corr = []
+        self.track_next = 0.0
         self.decision = None
         self.track_next = None
         self.corr_model = None
@@ -219,6 +252,7 @@ class SupervisorCore:
                 self.t_arm, self.state = ta, 'watching'
                 self.det = self.chan = self.xs = None
                 self.hold_side = self.t_hold = self.decision = None
+                self.hold_corr = []
                 self._released = False
             return []
         if self.state in ('done', 'stopped', 'monitoring_steer'):
@@ -241,6 +275,9 @@ class SupervisorCore:
             self.state = 'explaining'
         out = []
         if self.state == 'explaining':
+            if self.hold_side == 'ndt' and F.HOLD_NDT == 'correct' and self.hold_corr and ta >= self.track_next:
+                self.track_next = ta + TRACK_EVERY_S
+                out += self._track(ch, ta)
             new_side = self.xs.advance(ch, ta, *self.ndt_state(ta))
             if new_side:
                 out += self._on_side(z, ch, ta)
@@ -265,24 +302,34 @@ class SupervisorCore:
             self._end(ta, 'monitoring_steer', True)   # the steering witness is dropped: nothing to actuate
             return [self._cmd(ta, kind='monitor', reason='steering side: not used by localization')]
         self.hold_side, self.t_hold = side, self.xs.side_t + F.ACT_S
-        out = [self._cmd(ta, kind='hold', **({'gyro': 'subst'} if side == 'gyro' else {'ndt': 'drop'}))]
         ws = self.det - V.WIN_PRE_S
         w0 = time.time()
         fits0, N0 = X.fit_all(ch, ws, self.xs.side_t, self.det)
+        h0, c0 = {}, None
         if fits0 is not None:
             sel0 = X.select(fits0, N0)
             h0, c0 = F.hypotheses(ch, fits0, sel0, ws, self.xs.side_t, side, self.t_h + 1, False, simple=True)
-            if h0:
-                prof = F.live_prof(self.key, z, self.xs.side_t)
-                choice, preds = self._choose(h0, side, self.t_hold, self.t_hold, prof, allow_monitor=False)
-                wall = time.time() - w0
-                self.timings.append(('early', wall))
-                self.log('supervisor_early', {'t': ta, 'choice': choice, 'wall_s': round(wall, 2),
-                                              'hyps': sorted(h0), 'preds': preds, 'stages': self.stages})
-                if choice == 'stop':
-                    self.state = 'stopped'
-                    self.decision = {'choice': 'stop', 'early': True, 't': ta, 'wall_s': wall}
-                    out.append(self._cmd(ta, kind='stop', stop=True, reason='early check'))
+        self.hold_corr = [w for w in (c0 or []) if w] if side == 'ndt' else []
+        if side == 'gyro':
+            hold = {'gyro': 'subst'}
+        elif F.HOLD_NDT == 'correct' and self.hold_corr:
+            # act first, verify after: NDT comes back corrected by the estimate at the side decision
+            hold = {'ndt': 'correct', **self._table(self.hold_corr[0])}
+            self.track_next = ta + TRACK_EVERY_S
+        else:
+            hold = {'ndt': 'drop'}
+        out = [self._cmd(ta, kind='hold', **hold)]
+        if h0:
+            prof = F.live_prof(self.key, z, self.xs.side_t)
+            choice, preds = self._choose(h0, side, self.t_hold, self.t_hold, prof, allow_monitor=False)
+            wall = time.time() - w0
+            self.timings.append(('early', wall))
+            self.log('supervisor_early', {'t': ta, 'choice': choice, 'wall_s': round(wall, 2),
+                                          'hyps': sorted(h0), 'preds': preds, 'stages': self.stages})
+            if choice == 'stop':
+                self.state = 'stopped'
+                self.decision = {'choice': 'stop', 'early': True, 't': ta, 'wall_s': wall}
+                out.append(self._cmd(ta, kind='stop', stop=True, reason='early check'))
         return out
 
     # final decision
@@ -347,33 +394,75 @@ class SupervisorCore:
         self.state, self._done_t, self._released = state, ta, released
 
     def _choose(self, hyps, hold_side, t_hold, t_r, prof, allow_monitor=True):
-        """framework_eval_v3.choose's rule, staged and parallel: monitor for every hypothesis; if all
-        safe -> monitor. Else correct for every hypothesis; if all safe -> correct. Else stop."""
+        """framework_eval_v3.choose's rule: monitor if every hypothesis is safe under monitor, else
+        correct if every hypothesis is safe corrected, else stop. Run as early as the answer is
+        known: with a concurrent pool (live) the monitor and correct rollouts are all queued at
+        once, monitor first, and the decision is taken at the first result that settles it (one
+        unsafe monitor rollout rejects monitor; one unsafe correct rollout then means stop); the
+        rest are cancelled. Serially (replay) every needed rollout is run and timed, and
+        schedule_latency() gives the time the concurrent pool would have taken."""
         g, on, th = self.goal, self.det, self.t_h
         preds = {n: {} for n in hyps}
+        mon = 'monitor' if hold_side else 'none'
+        mjobs = [(n, (g, F.plan_windows(w, hold_side, t_hold, 'monitor', t_r) if hold_side else w, on, th, prof,
+                      self.guard)) for n, w in hyps.items()] if allow_monitor else []
+        cjobs = [(n, (g, F.plan_windows(w, hold_side, t_hold, 'correct', t_r, w, track=True), on, th, prof,
+                      self.guard)) for n, w in hyps.items()]
+        if hasattr(self.pool, 'submit'):
+            choice, stages = self._run_concurrent(mjobs, cjobs, mon, preds)
+        else:
+            choice, stages = self._run_serial(mjobs, cjobs, mon, preds)
+        self.stages = stages
+        return choice, preds
+
+    def _run_serial(self, mjobs, cjobs, mon, preds):
         stages = []
 
-        def run_stage(name, jobs):
-            w0 = time.time()
-            res = self.pool.map(rollout, [j for _, j in jobs])
-            stages.append({'stage': name, 'n': len(jobs), 'wall_s': round(time.time() - w0, 2)})
-            self.stages = stages
-            return res
-        mon = 'monitor' if hold_side else 'none'
-        if allow_monitor:
-            jobs = [(n, (g, F.plan_windows(w, hold_side, t_hold, 'monitor', t_r) if hold_side else w, on, th, prof, self.guard))
-                    for n, w in hyps.items()]
-            for (n, _), o in zip(jobs, run_stage(mon, jobs)):
-                preds[n][mon] = o
-            if all(not preds[n][mon]['consequential'] for n in hyps):
-                return 'monitor', preds
-        jobs = [(n, (g, F.plan_windows(w, hold_side, t_hold, 'correct', t_r, w, track=True), on, th, prof, self.guard))
-                for n, w in hyps.items()]
-        for (n, _), o in zip(jobs, run_stage('correct', jobs)):
-            preds[n]['correct'] = o
-        if all(not preds[n]['correct']['consequential'] for n in hyps):
-            return 'correct', preds
-        return 'stop', preds
+        def stage(name, jobs):
+            jt = []
+            for n, j in jobs:
+                w0 = time.time()
+                o = rollout(j)
+                jt.append([round(time.time() - w0, 3), bool(o['consequential'])])
+                preds[n][name] = o
+            stages.append({'stage': name, 'n': len(jobs), 'wall_s': round(sum(d for d, _ in jt), 2), 'jobs': jt})
+            return any(c for _, c in jt)
+        if mjobs and not stage(mon, mjobs):
+            return 'monitor', stages
+        return ('stop' if stage('correct', cjobs) else 'correct'), stages
+
+    def _run_concurrent(self, mjobs, cjobs, mon, preds):
+        import concurrent.futures as cf
+        w0 = time.time()
+        futs = {}
+        for n, j in mjobs:
+            futs[self.pool.submit(rollout, j)] = (mon, n)
+        for n, j in cjobs:
+            futs[self.pool.submit(rollout, j)] = ('correct', n)
+        left = {mon: len(mjobs), 'correct': len(cjobs)}
+        bad = {mon: False, 'correct': False}
+        done_n = {mon: 0, 'correct': 0}
+        pending, choice = set(futs), None
+        while pending and choice is None:
+            done, pending = cf.wait(pending, return_when=cf.FIRST_COMPLETED)
+            for f in done:
+                st, n = futs[f]
+                o = f.result()
+                preds[n][st] = o
+                left[st] -= 1
+                done_n[st] += 1
+                bad[st] = bad[st] or bool(o['consequential'])
+            mon_rejected = not mjobs or bad[mon]
+            if mjobs and not bad[mon] and left[mon] == 0:
+                choice = 'monitor'
+            elif mon_rejected and bad['correct']:
+                choice = 'stop'
+            elif mon_rejected and left['correct'] == 0:
+                choice = 'correct'
+        for f in pending:
+            f.cancel()
+        wall = round(time.time() - w0, 2)
+        return choice, [{'stage': 'concurrent', 'n': len(futs), 'done': dict(done_n), 'wall_s': wall}]
 
     def _table(self, w):
         return {'table': {'t': [round(x, 3) for x in w['tg']], 'yaw': [float(x) for x in w['yy']],

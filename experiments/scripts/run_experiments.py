@@ -287,6 +287,8 @@ def start_supervisor(campaign, log_file, timeout_s=180.0):
         args.append('--no-futures')
     if sv.get('guard'):
         args += ['--guard', str(sv['guard'])]
+    if sv.get('hold', 'correct') == 'correct':
+        args += ['--hold-correct']
     proc = _start('live_supervisor.py', args, 'Live supervisor',
                   os.path.join(os.path.dirname(log_file), 'live_supervisor.log'))
     # the rollout pool (spawned workers, numba warm-up) is ready when the node logs its startup

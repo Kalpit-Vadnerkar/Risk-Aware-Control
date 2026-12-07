@@ -45,29 +45,54 @@ def extra(z, ch):
     tq = np.arange(max(est[0, 0], st[0, 0]), min(est[-1, 0], st[-1, 0]), 0.02)
     v = np.interp(tq, est[:, 0], est[:, 4])
     d = np.interp(tq, st[:, 0], st[:, 1])
-    g = v / (P.P['L'] * np.cos(d) ** 2)
+    g = v / (P.P['L'] * np.cos(d) ** 2 * slip_div(v))   # d w_k / d delta (slip-aware when SLIP)
     cum = lambda x: np.interp(ch['t'], tq, np.r_[0.0, np.cumsum(np.diff(tq) * x[1:])])
     ch['Qb'] = cum(g)            # integral of v / (L cos^2 d)      (steer bias column)
     ch['Qc'] = cum(g * d)        # integral of v d / (L cos^2 d)    (steer scale column)
     return ch
 
 
-# slip-aware K (review notes section 1): kinematic yaw rate minus gyro = (A + B v^2) w_kin in
-# fault-free driving (steering scale + understeer), fitted on the 6 nominal drives
-# (review_lateral_accel.py, tested on the 7 relay-nominal drives). Off by default; the
-# explain_v3s module switches it on.
+# Slip-aware vehicle model (revision notes 1, 2026-12-07): ONE identified model for the K witness,
+# the twin plant and the gyro substitute,
+#     w_k = v tan(delta) / (L (1 + A + B v^2))
+# with A, B from experiments/configs/twin_plant_v3.json (fitted once on the 6 nominal drives, tested
+# on the 7 relay-nominal drives; twin_fidelity_v3.py identify). B v^2 is the textbook understeer
+# gradient term (B = K_us / (g L)); A is a small constant steering-gain term of the simulator (AWSIM
+# sets both front wheels to the commanded angle, AutowareVPPAdapter.SetWheelSteerAngleDirectly, so no
+# Ackermann geometry) and is kept here, not in the written model. The K witness is then
+# K = integral(w_k) - integral(gyro) directly (was: kinematic K minus a fitted (A + B v^2) w_kin
+# correction with separate constants 0.0180 / 0.001932, superseded). Off by default; explain_v3s
+# switches it on.
 SLIP = False
-SLIP_A, SLIP_B = 0.0180, 0.001932
+_PLANT = None
+
+
+def plant_ab():
+    global _PLANT
+    if _PLANT is None:
+        d = json.load(open(os.path.join(P.REPO_DIR, 'experiments', 'configs', 'twin_plant_v3.json')))
+        _PLANT = (float(d['A']), float(d['B']))
+    return _PLANT
+
+
+def slip_div(v):
+    """D(v) = 1 + A + B v^2 (1 when SLIP is off)."""
+    if not SLIP:
+        return np.ones_like(v)
+    A, B = plant_ab()
+    return 1.0 + A + B * v ** 2
 
 
 def channels(z):
     ch = extra(z, V.channels(z))
     if SLIP:
+        # v2's K is integral(v tan(delta) / L) - integral(gyro); w_k divides the first by D(v), i.e.
+        # subtracts integral(w_kin (1 - 1/D))
         est, st = z['est'], z['steer']
         tq = np.arange(max(est[0, 0], st[0, 0]), min(est[-1, 0], st[-1, 0]), 0.02)
         v = np.interp(tq, est[:, 0], est[:, 4])
         wk = v * np.tan(np.interp(tq, st[:, 0], st[:, 1])) / P.P['L']
-        corr = np.r_[0.0, np.cumsum(np.diff(tq) * ((SLIP_A + SLIP_B * v[1:] ** 2) * wk[1:]))]
+        corr = np.r_[0.0, np.cumsum(np.diff(tq) * ((1.0 - 1.0 / slip_div(v[1:])) * wk[1:]))]
         ch['K'] = ch['K'] - np.degrees(np.interp(ch['t'], tq, corr))
     return ch
 
@@ -199,7 +224,103 @@ def cols(ch, m, sensor, terms, tau, ws, te):
     return _level_cols(ch, m, tau, terms, 'yaw' if sensor == 'ndt_yaw' else 'lat')
 
 
+FAST_FIT = True    # batched tau search (_fit_all_fast); False = the original per-tau loop
+
+
+def _tau_cols(ch, m, sensor, terms, taus):
+    """cols() for every tau at once: (T, 3n, k). Same columns as _rate_cols / _level_cols."""
+    t = ch['t'][m]
+    n = len(t)
+    a = t[None, :] >= taus[:, None]                     # (T, n)
+    dt_ = np.where(a, t[None, :] - taus[:, None], 0.0)
+    Z = np.zeros((len(taus), n))
+    out = []
+
+    def lvl(h, comp):
+        if comp == 'yaw':
+            dS = np.r_[0.0, np.diff(ch['S'][m])]
+            return np.concatenate([np.degrees(h), Z, -np.cumsum(h * dS[None, :], axis=1)], axis=1)
+        return np.concatenate([Z, Z, h], axis=1)
+    if sensor == 'gyro':
+        for k in terms:
+            if k == 'b':
+                I = dt_
+            elif k == 'd':
+                I = 0.5 * dt_ ** 2
+            else:
+                I = np.where(a, ch['Wk'][m][None, :] - np.interp(taus, ch['t'], ch['Wk'])[:, None], 0.0)
+            x = np.degrees(-I)
+            out.append(np.concatenate([x, x, Z], axis=1))
+    elif sensor == 'steer':
+        for k in terms:
+            Q = ch['Qb'] if k == 'b' else ch['Qc']
+            I = np.where(a, Q[m][None, :] - np.interp(taus, ch['t'], Q)[:, None], 0.0)
+            out.append(np.concatenate([Z, np.degrees(I), Z], axis=1))
+    else:
+        comps = {'ndt_yaw': ('yaw',), 'ndt_lat': ('lat',), 'ndt_both': ('yaw', 'lat')}[sensor]
+        for c in comps:
+            for k in terms:
+                out.append(lvl(np.where(a, 1.0, 0.0) if k == 'a' else dt_, c))
+    return np.stack(out, axis=2)
+
+
+def _fit_all_fast(ch, ws, te, det):
+    """fit_all with each model's tau grid solved in one batched SVD least squares (the same
+    minimum-norm solution and cutoff as np.linalg.lstsq(rcond=None)); 10-20x faster."""
+    t = ch['t']
+    m = (t >= ws) & (t <= te + 1e-9)
+    n = int(m.sum())
+    if n < 8:
+        return None, 0
+    S = sig()
+    wv = np.r_[np.full(n, 1 / S['C']), np.full(n, 1 / S['K']), np.full(n, 1 / S['Y'])]
+    y = np.r_[ch['C'][m], ch['K'][m], ch['Y'][m]] * wv
+    off = np.zeros((3 * n, 3))
+    for i in range(3):
+        off[i * n:(i + 1) * n, i] = 1.0
+    off *= wv[:, None]
+    b, *_ = np.linalg.lstsq(off, y, rcond=None)
+    res = {'none': {'J': float(np.sum((y - off @ b) ** 2)), 'p': 0, 'theta': [], 'tau': None,
+                    'sensor': 'none', 'terms': ()}}
+    tm = t[m]
+    taus = 0.5 * (tm[1:] + tm[:-1])
+    taus = np.r_[tm[0], taus[taus <= det + 1e-9]]
+    for sensor, terms in MODELS:
+        if terms == 'spline':
+            Xs = np.column_stack(cols(ch, m, sensor, terms, ws, ws, te))[None]
+            tz = np.array([ws])
+        else:
+            Xs = _tau_cols(ch, m, sensor, terms, taus)
+            tz = taus
+        ok = np.any(Xs != 0, axis=(1, 2))
+        if not ok.any():
+            continue
+        Xs, tz = Xs[ok], tz[ok]
+        k = Xs.shape[2]
+        Xw = np.concatenate([Xs * wv[None, :, None], np.broadcast_to(off, (len(tz),) + off.shape)], axis=2)
+        U, sv, Vt = np.linalg.svd(Xw, full_matrices=False)
+        cut = np.finfo(float).eps * max(Xw.shape[1:]) * sv[:, :1]
+        inv = np.where(sv > cut, 1.0 / np.where(sv > cut, sv, 1.0), 0.0)
+        bb = np.einsum('tij,ti->tj', Vt, inv * np.einsum('tki,k->ti', U, y))     # V diag(1/s) U^T y
+        r = y[None, :] - np.einsum('tkj,tj->tk', Xw, bb)
+        J = np.sum(r * r, axis=1)
+        if C_MAX is not None and sensor == 'gyro' and 'c' in terms:
+            J = np.where(np.abs(bb[:, list(terms).index('c')]) > C_MAX, np.inf, J)
+        i = int(np.argmin(J))
+        if not np.isfinite(J[i]):
+            continue
+        res[name(sensor, terms)] = {'J': float(J[i]), 'theta': [float(v) for v in bb[i, :k]], 'tau': float(tz[i]),
+                                    'p': k + (0 if terms == 'spline' else 1), 'sensor': sensor, 'terms': terms}
+    return res, 3 * n
+
+
 def fit_all(ch, ws, te, det):
+    if FAST_FIT:
+        return _fit_all_fast(ch, ws, te, det)
+    return _fit_all_loop(ch, ws, te, det)
+
+
+def _fit_all_loop(ch, ws, te, det):
     t = ch['t']
     m = (t >= ws) & (t <= te + 1e-9)
     n = int(m.sum())
@@ -244,7 +365,10 @@ def select(fits, N):
     pb = min(fits.values(), key=lambda f: f['J'])['p']
     s2 = max(1.0, jb / max(N - 3 - pb, 1))
     bic = {k: f['J'] / s2 + f['p'] * math.log(N) for k, f in fits.items()}
-    best = min(bic, key=bic.get)
+    # exact ties (e.g. at the alarm a step and a ramp with one sample after tau are the same
+    # column) go to the model listed first (simpler terms first), not to rounding noise
+    b0 = min(bic.values())
+    best = next(k for k in bic if bic[k] <= b0 + 1e-9 * max(1.0, abs(b0)))
     side = SIDE[fits[best]['sensor']]
     other = min((v for k, v in bic.items() if SIDE[fits[k]['sensor']] != side), default=float('inf'))
     plaus = sorted(k for k, v in bic.items() if v <= bic[best] + DELTA)

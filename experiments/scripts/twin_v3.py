@@ -211,8 +211,18 @@ def simulate(route, sdf, prof, t0, t1, windows, seed=0, a=None, stop_after_dep=2
     mpc_fail = False
     ndt_pub = 0
     ndt_pending = []
+    # the exogenous speed at every plant step, interpolated once (bit-identical to the per-step
+    # np.interp: same times, accumulated the same way, same routine)
+    ts_ = []
+    tt_ = t0
+    while tt_ < t1:
+        ts_.append(tt_)
+        tt_ += dt
+    v_all = np.interp(np.array(ts_), tp, vp).tolist()
+    k_ = 0
     while t < t1:
-        v = float(np.interp(t, tp, vp))
+        v = v_all[k_]
+        k_ += 1
         # plant
         if nbuf:
             delta_cmd = buf.pop(0); buf.append(cmd)

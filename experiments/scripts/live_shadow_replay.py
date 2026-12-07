@@ -44,9 +44,9 @@ def streams(z):
 
 
 def latency(stages, pool):
-    """Wall time of a decision's rollouts with `pool` workers: per stage, ceil(n / pool) rounds of
-    the stage's mean rollout time (the replay runs them serially)."""
-    return sum(math.ceil(s['n'] / pool) * (s['wall_s'] / max(s['n'], 1)) for s in stages)
+    """Wall time of a decision's rollouts with `pool` workers (supervisor_core.schedule_latency:
+    all rollouts queued at once, decision at the first result that settles it)."""
+    return SC.schedule_latency(stages, pool)
 
 
 def replay(key):
@@ -124,15 +124,16 @@ def score(key, z, core, cmds):
         if d.get('early'):
             t_r = th + (lat if name == 'live_timing' else 0.0)
         if choice == 'monitor':
-            res[name] = F.run(key, F.plan_windows(wins, hs, th, 'monitor', t_r), onset, t_h) if hs else out['autoware']
+            res[name] = F.run(key, F.plan_windows(wins, hs, th, 'monitor', t_r, hold_corr=core.hold_corr), onset, t_h) \
+                if hs else out['autoware']
         elif choice == 'correct':
             corr = None
             if hs == 'ndt':
                 c = next((c for c in cmds if c['kind'] == 'correct'), None)
                 corr = core_corr_window(core) if c else None
-            res[name] = F.run(key, F.plan_windows(wins, hs, th, 'correct', t_r, corr), onset, t_h)
+            res[name] = F.run(key, F.plan_windows(wins, hs, th, 'correct', t_r, corr, hold_corr=core.hold_corr), onset, t_h)
         else:
-            res[name] = F.run(key, F.plan_windows(wins, hs, th, 'stop', t_r), onset, t_h,
+            res[name] = F.run(key, F.plan_windows(wins, hs, th, 'stop', t_r, hold_corr=core.hold_corr), onset, t_h,
                               prof=V.stop_profile(gt, t_r, 'gate'))
     out['outcome'] = res
     return out
@@ -199,8 +200,11 @@ def main():
     ap.add_argument('--only', default=None)
     ap.add_argument('--no-nominal', action='store_true')
     ap.add_argument('--offline', default=None, help='framework_eval_v3 json to compare with')
+    ap.add_argument('--hold-correct', action='store_true', help='NDT hold-out = correct with the current estimate')
+    ap.add_argument('--tag', default='')
     a = ap.parse_args()
     PLANT, POOL = a.plant, a.pool
+    F.HOLD_NDT = 'correct' if a.hold_correct else 'drop'
     TW.use_plant(PLANT)
     ks, ctrl = E.keys_for(['imu', 'lidar'], a.split)
     if not a.no_nominal:
@@ -218,7 +222,7 @@ def main():
                   V.tag((r.get('outcome') or {}).get('live_timing')), r['replay_wall_s'], flush=True)
     rows.sort(key=lambda r: r['trial'])
     os.makedirs(OUT, exist_ok=True)
-    tag = f"{PLANT}_{a.split}" + (f"_{a.only}" if a.only else '')
+    tag = f"{PLANT}_{a.split}" + ('_hc' if a.hold_correct else '') + (f"_{a.only}" if a.only else '') + a.tag
     json.dump({'plant': PLANT, 'pool': POOL, 'rows': rows}, open(os.path.join(OUT, tag + '.json'), 'w'),
               indent=1, default=P._json)
     offline = json.load(open(a.offline))['rows'] if a.offline and os.path.exists(a.offline) else []

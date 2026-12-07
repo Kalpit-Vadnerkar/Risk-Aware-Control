@@ -84,6 +84,8 @@ TRACK_S = E.EVID_S      # after 'correct' the NDT estimate keeps being re-fitted
 SIMPLE = ('gyro:b', 'gyro:c', 'ndt_yaw:a', 'ndt_lat:a')   # early-check models (v2's level models)
 PLANT_NAME = 'kinematic'
 LIVE_INFO = False
+HOLD_NDT = 'drop'       # --hold-correct: at the NDT side decision, 'correct' NDT with the current
+                        # estimate (act first, verify after) instead of 'drop'ping it until the decision
 GUARD_M = 0.0           # --guard: predictions (not the scoring) treat the road edge as this much closer
 PRIOR_TAU_S = 2.0       # live speed prior: current speed relaxes to the prior with this time constant
 
@@ -261,9 +263,13 @@ def _cut(w, cuts):
     return [dict(w, on=lo, off=hi) for lo, hi in pieces if hi > lo]
 
 
-def plan_windows(wins, hold_side, t_hold, action, t_r, corr=None, track=False):
+def plan_windows(wins, hold_side, t_hold, action, t_r, corr=None, track=False, hold_corr=None):
     """v2's plan_windows for sensor-space windows. corr: the best estimate's windows, used by
-    'correct' on the NDT side (subtracted from t_r on)."""
+    'correct' on the NDT side (subtracted from t_r on).
+    NDT hold-out (t_hold to the action at t_r; to the end for stop): HOLD_NDT 'drop' = NDT lost;
+    'correct' = NDT corrected by hold_corr (the estimate at the side decision, untracked, for
+    counterfactual scoring) or, when hold_corr is None (predictions), by the hypothesis' own windows
+    tracked from t_hold; hold_corr == [] falls back to drop."""
     if action == 'none':
         return _with_flag([dict(w) for w in wins])
     end_hold = t_r if action in ('monitor', 'correct') else float('inf')
@@ -289,7 +295,15 @@ def plan_windows(wins, hold_side, t_hold, action, t_r, corr=None, track=False):
                     cc.update(track_from=t_r, lag=TRACK_S)
                 out.append(cc)
     if hold_side == 'ndt' and t_hold is not None and end_hold > t_hold:
-        out.append({'kind': 'ndt_lost', 'on': t_hold, 'off': end_hold})
+        hc = None
+        if HOLD_NDT == 'correct':
+            hc = [dict(w, track_from=t_hold, lag=TRACK_S) for w in wins if w.get('kind') == 'ndt_gen'] \
+                if hold_corr is None else [dict(w) for w in hold_corr if w and w.get('kind') == 'ndt_gen']
+        if hc:
+            for c in hc:
+                out.append(dict(c, sign=-1.0, on=max(c['on'], t_hold), off=min(c['off'], end_hold)))
+        else:
+            out.append({'kind': 'ndt_lost', 'on': t_hold, 'off': end_hold})
     # gyro held out / corrected: the slip-aware kinematic yaw rate replaces it (twin_v3 'subst';
     # exact with the kinematic plant, so v3's earlier results are unchanged there)
     subs = []
@@ -456,6 +470,7 @@ def evaluate(key):
             true_wins = [{'on': gap[1], 'off': gap[2], 'kind': 'ndt_lost'}]
         hyps = {'ndt_lost': [{'kind': 'ndt_lost', 'on': det - 0.5, 'off': t_h + 1}]}
         corr, hold_side, t_hold = None, None, None
+        hold_corr = []
         t_r = det + ACT_S
         pg_h = pg_r = live_prof(key, z, det) if LIVE_INFO else gt
         p_on = det if LIVE_INFO else onset
@@ -492,9 +507,11 @@ def evaluate(key):
                            'plausible': sorted(hyps), 'side_margin': sel['side_margin']}
         # early check at the hold-out (as v2): if correcting from the hold-out already fails, stop
         fits0, N0 = X.fit_all(ch, ws, side_t, det)
+        hold_corr = []
         if fits0 is not None:
             sel0 = X.select(fits0, N0)
             h0, c0w = hypotheses(ch, fits0, sel0, ws, side_t, side, t_h + 1, False, simple=True)
+            hold_corr = [w for w in (c0w or []) if w]
             if h0:
                 c0, _ = choose(key, pg_h, h0, c0w, hold_side, t_hold, t_hold, p_on, t_h, allow_monitor=False)
                 res['early'] = c0
@@ -522,9 +539,11 @@ def evaluate(key):
         res['fidelity_true_none'] = run(key, true_wins, onset, t_h)
         cf = {}
         if hold_side:
-            cf['monitor'] = run(key, plan_windows(true_wins, hold_side, t_hold, 'monitor', t_r), onset, t_h)
-            cf['correct'] = run(key, plan_windows(true_wins, hold_side, t_hold, 'correct', t_r, corr), onset, t_h)
-        cf['stop_gate'] = run(key, plan_windows(true_wins, hold_side, t_hold, 'stop', t_r), onset, t_h,
+            cf['monitor'] = run(key, plan_windows(true_wins, hold_side, t_hold, 'monitor', t_r, hold_corr=hold_corr),
+                                onset, t_h)
+            cf['correct'] = run(key, plan_windows(true_wins, hold_side, t_hold, 'correct', t_r, corr, hold_corr=hold_corr),
+                                onset, t_h)
+        cf['stop_gate'] = run(key, plan_windows(true_wins, hold_side, t_hold, 'stop', t_r, hold_corr=hold_corr), onset, t_h,
                               prof=V.stop_profile(gt, t_r, 'gate'))
         res['cf'] = cf
         res['chosen_outcome'] = (cf.get('monitor', res['autoware_horizon']) if choice == 'monitor' else
@@ -612,15 +631,17 @@ def main():
     ap.add_argument('--plant', default='kinematic', choices=('kinematic', 'identified', 'kinematic_planned', 'identified_planned'))
     ap.add_argument('--live-info', action='store_true')
     ap.add_argument('--guard', type=float, default=0.0, help='prediction guard band to the road edge (m)')
+    ap.add_argument('--hold-correct', action='store_true', help="NDT hold-out = correct with the current estimate")
     a = ap.parse_args()
-    global PLANT_NAME, LIVE_INFO, GUARD_M
+    global PLANT_NAME, LIVE_INFO, GUARD_M, HOLD_NDT
+    HOLD_NDT = 'correct' if a.hold_correct else 'drop'
     FUTURES = not a.no_futures
     PLANT_NAME, LIVE_INFO, GUARD_M = a.plant, a.live_info, a.guard
     TW.use_plant(PLANT_NAME)        # before the Pool forks: every worker runs this twin
     tg = ('' if a.split == 'dev' else '_' + a.split) + ('' if FUTURES else '_nofut') + \
          {'kinematic': '', 'identified': '_id', 'kinematic_planned': '_kp', 'identified_planned': '_idp'}[PLANT_NAME] + \
          ('_live' if LIVE_INFO else '') + (f'_g{int(round(GUARD_M * 100))}' if GUARD_M > 0 else '') + \
-         ('' if not a.only else '_' + a.only)
+         ('_hc' if HOLD_NDT == 'correct' else '') + ('' if not a.only else '_' + a.only)
     v2f = os.path.join(OUT, 'v2_eval' + ('' if a.split == 'dev' else '_' + a.split) + '.json')
     v2rows = json.load(open(v2f))['rows'] if os.path.exists(v2f) else []
     jf = os.path.join(OUT, f'v3_eval{tg}.json')
@@ -637,7 +658,8 @@ def main():
                 rows.append(r)
                 print(r['trial'], r.get('detect_s'), r.get('side'), (r.get('estimate') or {}).get('kind'),
                       r.get('choice'), V.tag(r.get('chosen_outcome')), flush=True)
-        json.dump({'split': a.split, 'futures': FUTURES, 'plant': PLANT_NAME, 'live_info': LIVE_INFO, 'rows': rows}, open(jf, 'w'), indent=1, default=P._json)
+        json.dump({'split': a.split, 'futures': FUTURES, 'plant': PLANT_NAME, 'live_info': LIVE_INFO,
+                   'guard_m': GUARD_M, 'hold_ndt': HOLD_NDT, 'rows': rows}, open(jf, 'w'), indent=1, default=P._json)
     md = report(rows, v2rows, a.split, FUTURES)
     open(jf[:-5] + '.md', 'w').write(md)
     print(md[md.index('## Summary'):])
