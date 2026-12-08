@@ -125,7 +125,7 @@ from the one being driven.
    - **PASS:** forward Autoware's serialized bytes unchanged.
    - **OVERRIDE:**
      - Republish the latest supervisor plan every 0.1 s.
-     - If the plan is stale (> 0.5 s), fall back to a stop on that same plan.
+     - If the plan is stale (> 1.0 s, two supervisor cycles; 0.5 s fired on every late cycle), fall back to a stop on that same plan.
      - Validate before publishing: finite; ≥ 5.5 s and ≥ 30 m ahead; points behind the ego; no
        v ≈ 0 behind the ego; yaw consistent; curvature and lateral-acceleration bounds;
        acceleration filled.

@@ -7,7 +7,8 @@
   "speed_mps": 1.4,
   "tta_trigger_s": 2.0
  },
- "title": "Pedestrian steps out (time to arrive 2 s)",
+ "title": "Pedestrian steps out from the right (2 s before the car arrives)",
+ "oracle": "onset",
  "arms": {
   "stock": {
    "tier": "consequential",
@@ -17,34 +18,43 @@
    "stops": 0,
    "max_lat_m": 0.0,
    "peak_decel": 2.5,
-   "actions": {}
+   "actions": {},
+   "collision_frame_t": 11.7,
+   "takeovers": []
   },
   "levers": {
-   "tier": "injected",
-   "collision": false,
-   "min_gap_m": 2.3383636828120724,
-   "time_lost_s": 9.1,
-   "stops": 1,
+   "tier": "consequential",
+   "collision": true,
+   "min_gap_m": 0.0,
+   "time_lost_s": 0.1,
+   "stops": 0,
    "max_lat_m": 0.0,
-   "peak_decel": 2.4,
+   "peak_decel": 2.5,
    "actions": {
-    "follow": 38,
-    "stop": 4,
-    "estop": 11
-   }
+    "follow": 35
+   },
+   "collision_frame_t": 11.7,
+   "takeovers": []
   },
   "edits": {
    "tier": "manifested",
    "collision": false,
-   "min_gap_m": 0.7848776494258348,
-   "time_lost_s": -0.5,
+   "min_gap_m": 0.49547573360964864,
+   "time_lost_s": -1.7,
    "stops": 0,
-   "max_lat_m": 2.0,
-   "peak_decel": 2.5,
+   "max_lat_m": 2.4,
+   "peak_decel": 0.0,
    "actions": {
-    "follow": 24,
-    "shift-2.0": 10
-   }
+    "follow": 27,
+    "swerve-2.5": 4
+   },
+   "collision_frame_t": null,
+   "takeovers": [
+    [
+     10.0,
+     "swerve-2.5"
+    ]
+   ]
   }
  }
 }

@@ -614,15 +614,15 @@ campaigns:
   # H1 cut-in from the adjacent lane (spots with a same-direction neighbour lane); prediction fault
   # = a straight constant-velocity path (no lane-change intent for obstacle_cruise).
   s2_h1_cutin:
-    description: "[step 2] H1 cut-in: adjacent-lane car 30 m ahead at 0.8x ego speed moves in over 2.5 s when its TTC is 2 s."
+    description: "[step 2] H1 cut-in: adjacent-lane car 20 m ahead at 0.8x ego speed moves in over 2.5 s when its TTC is 2 s."
     goals: [goal_007, goal_012]
     record: [base, perception]
-    scenario: {kind: cut_in, gap_m: 30, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
+    scenario: {kind: cut_in, gap_m: 20, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
   s2_h1_cutin_predcv:
     description: "[step 2] H1 cut-in; planning gets a straight constant-velocity prediction for the cutting car."
     goals: [goal_007, goal_012]
     record: [base, perception]
-    scenario: {kind: cut_in, gap_m: 30, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
+    scenario: {kind: cut_in, gap_m: 20, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
     fault: {object_fault: pred_cv, object_params: {target: hazard}}
   # Ghost: a stopped car that does not exist, 30 m ahead on a clear straight, for 10 s.
   s2_ghost:
@@ -697,7 +697,7 @@ campaigns:
     description: "[risk live 1] H1 cut-in at TTC 2 s, risk supervisor ACTIVE (control: s2_h1_cutin)."
     goals: [goal_007, goal_012]
     record: [base, perception, risk]
-    scenario: {kind: cut_in, gap_m: 30, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
+    scenario: {kind: cut_in, gap_m: 20, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
     risk_supervisor: {mode: active, responses: edits}
   rs_h4_crossing_walk:
     description: "[risk live 1] H4 pedestrian walks out at TTA 3 s, risk supervisor ACTIVE (control: s2_h4_crossing_walk)."

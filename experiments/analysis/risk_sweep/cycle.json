@@ -1,0 +1,482 @@
+[
+ {
+  "param": "cycle",
+  "value": 0.1,
+  "params": {
+   "cycle_s": 0.1,
+   "on_cycles": 6,
+   "off_cycles": 6
+  },
+  "levers": {
+   "runs": 52,
+   "collisions": 5,
+   "consequential": 7,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 1,
+    "crossing": 4
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 2,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 401.7,
+   "stops": 18,
+   "override_share": 0.018
+  },
+  "edits": {
+   "runs": 52,
+   "collisions": 1,
+   "consequential": 3,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 1,
+    "crossing": 0
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 2,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 85.1,
+   "stops": 1,
+   "override_share": 0.119
+  },
+  "nominal": {
+   "hours": 3.51,
+   "episodes": 24,
+   "per_hour": 6.83,
+   "time_overriding_pct": 0.47,
+   "step_ms_mean": 17.3,
+   "step_ms_p95": 30.8,
+   "step_ms_p99": 45.0,
+   "agents_mean": 0.8,
+   "cpu_share": 0.173
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.2,
+  "params": {
+   "cycle_s": 0.2,
+   "on_cycles": 4,
+   "off_cycles": 4
+  },
+  "levers": {
+   "runs": 52,
+   "collisions": 10,
+   "consequential": 11,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 3,
+    "cut_in": 3,
+    "crossing": 4
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 1,
+    "cut_in": 0,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 401.5,
+   "stops": 18,
+   "override_share": 0.018
+  },
+  "edits": {
+   "runs": 52,
+   "collisions": 3,
+   "consequential": 3,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 3,
+    "crossing": 0
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 0,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 86.1,
+   "stops": 1,
+   "override_share": 0.137
+  },
+  "nominal": {
+   "hours": 3.51,
+   "episodes": 20,
+   "per_hour": 5.69,
+   "time_overriding_pct": 0.44,
+   "step_ms_mean": 17.0,
+   "step_ms_p95": 30.0,
+   "step_ms_p99": 42.8,
+   "agents_mean": 0.8,
+   "cpu_share": 0.085
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.3,
+  "params": {
+   "cycle_s": 0.3,
+   "on_cycles": 3,
+   "off_cycles": 3
+  },
+  "levers": {
+   "runs": 52,
+   "collisions": 10,
+   "consequential": 11,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 3,
+    "cut_in": 3,
+    "crossing": 4
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 1,
+    "cut_in": 0,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 400.9,
+   "stops": 18,
+   "override_share": 0.02
+  },
+  "edits": {
+   "runs": 52,
+   "collisions": 3,
+   "consequential": 3,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 3,
+    "crossing": 0
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 0,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 82.0,
+   "stops": 1,
+   "override_share": 0.128
+  },
+  "nominal": {
+   "hours": 3.51,
+   "episodes": 20,
+   "per_hour": 5.69,
+   "time_overriding_pct": 0.43,
+   "step_ms_mean": 17.0,
+   "step_ms_p95": 29.9,
+   "step_ms_p99": 43.0,
+   "agents_mean": 0.8,
+   "cpu_share": 0.057
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.4,
+  "params": {
+   "cycle_s": 0.4,
+   "on_cycles": 2,
+   "off_cycles": 2
+  },
+  "levers": {
+   "runs": 52,
+   "collisions": 9,
+   "consequential": 11,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 2,
+    "cut_in": 3,
+    "crossing": 4
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 2,
+    "cut_in": 0,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 401.4,
+   "stops": 18,
+   "override_share": 0.018
+  },
+  "edits": {
+   "runs": 52,
+   "collisions": 4,
+   "consequential": 4,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 3,
+    "crossing": 1
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 0,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 74.9,
+   "stops": 1,
+   "override_share": 0.145
+  },
+  "nominal": {
+   "hours": 3.52,
+   "episodes": 26,
+   "per_hour": 7.39,
+   "time_overriding_pct": 0.47,
+   "step_ms_mean": 16.9,
+   "step_ms_p95": 29.7,
+   "step_ms_p99": 42.3,
+   "agents_mean": 0.8,
+   "cpu_share": 0.042
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.5,
+  "params": {
+   "cycle_s": 0.5,
+   "on_cycles": 2,
+   "off_cycles": 2
+  },
+  "levers": {
+   "runs": 52,
+   "collisions": 9,
+   "consequential": 11,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 2,
+    "cut_in": 3,
+    "crossing": 4
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 2,
+    "cut_in": 0,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 400.7,
+   "stops": 18,
+   "override_share": 0.023
+  },
+  "edits": {
+   "runs": 52,
+   "collisions": 3,
+   "consequential": 3,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 3,
+    "crossing": 0
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 0,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 80.7,
+   "stops": 1,
+   "override_share": 0.149
+  },
+  "nominal": {
+   "hours": 3.52,
+   "episodes": 21,
+   "per_hour": 5.97,
+   "time_overriding_pct": 0.47,
+   "step_ms_mean": 17.1,
+   "step_ms_p95": 30.1,
+   "step_ms_p99": 42.9,
+   "agents_mean": 0.8,
+   "cpu_share": 0.034
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.6,
+  "params": {
+   "cycle_s": 0.6,
+   "on_cycles": 2,
+   "off_cycles": 2
+  },
+  "levers": {
+   "runs": 52,
+   "collisions": 9,
+   "consequential": 12,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 2,
+    "cut_in": 3,
+    "crossing": 4
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 2,
+    "cut_in": 1,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 400.6,
+   "stops": 18,
+   "override_share": 0.022
+  },
+  "edits": {
+   "runs": 52,
+   "collisions": 5,
+   "consequential": 6,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 3,
+    "crossing": 2
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 1,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 78.6,
+   "stops": 1,
+   "override_share": 0.133
+  },
+  "nominal": {
+   "hours": 3.52,
+   "episodes": 19,
+   "per_hour": 5.4,
+   "time_overriding_pct": 0.41,
+   "step_ms_mean": 17.0,
+   "step_ms_p95": 29.7,
+   "step_ms_p99": 43.0,
+   "agents_mean": 0.8,
+   "cpu_share": 0.028
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.8,
+  "params": {
+   "cycle_s": 0.8,
+   "on_cycles": 2,
+   "off_cycles": 2
+  },
+  "levers": {
+   "runs": 52,
+   "collisions": 9,
+   "consequential": 11,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 2,
+    "cut_in": 3,
+    "crossing": 4
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 2,
+    "cut_in": 0,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 401.8,
+   "stops": 18,
+   "override_share": 0.017
+  },
+  "edits": {
+   "runs": 52,
+   "collisions": 5,
+   "consequential": 6,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 3,
+    "crossing": 2
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 0,
+    "crossing": 1
+   },
+   "time_lost_sum_s": 91.1,
+   "stops": 2,
+   "override_share": 0.128
+  },
+  "nominal": {
+   "hours": 3.52,
+   "episodes": 20,
+   "per_hour": 5.68,
+   "time_overriding_pct": 0.49,
+   "step_ms_mean": 16.8,
+   "step_ms_p95": 29.6,
+   "step_ms_p99": 42.3,
+   "agents_mean": 0.8,
+   "cpu_share": 0.021
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 1.0,
+  "params": {
+   "cycle_s": 1.0,
+   "on_cycles": 2,
+   "off_cycles": 2
+  },
+  "levers": {
+   "runs": 52,
+   "collisions": 9,
+   "consequential": 11,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 2,
+    "cut_in": 3,
+    "crossing": 4
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 2,
+    "cut_in": 0,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 400.3,
+   "stops": 18,
+   "override_share": 0.031
+  },
+  "edits": {
+   "runs": 52,
+   "collisions": 3,
+   "consequential": 3,
+   "by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 3,
+    "crossing": 0
+   },
+   "near_by_kind": {
+    "stalled": 0,
+    "lead_brake": 0,
+    "cut_in": 0,
+    "crossing": 0
+   },
+   "time_lost_sum_s": 69.5,
+   "stops": 0,
+   "override_share": 0.166
+  },
+  "nominal": {
+   "hours": 3.52,
+   "episodes": 18,
+   "per_hour": 5.11,
+   "time_overriding_pct": 0.51,
+   "step_ms_mean": 16.8,
+   "step_ms_p95": 29.2,
+   "step_ms_p99": 42.2,
+   "agents_mean": 0.8,
+   "cpu_share": 0.017
+  }
+ }
+]

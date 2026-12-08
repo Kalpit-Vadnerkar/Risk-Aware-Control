@@ -80,7 +80,10 @@ def gt_futures(obj, by_track, tracks, t, T):
 
 
 def run_trial(args):
-    key, cfg_name, cycle = args
+    key, cfg_name, cycle = args[:3]
+    extra = args[3] if len(args) > 3 else {}
+    import time as _time
+    step_ms = []
     sc = np.load(os.path.join(SCENE, key + '.npz'), allow_pickle=True)
     pl = np.load(os.path.join(PLAN, key + '.npz'))
     ego, obj = sc['ego'], sc['obj']
@@ -88,7 +91,7 @@ def run_trial(args):
     for r in np.argsort(obj[:, 0], kind='stable'):
         by_track.setdefault(int(obj[r, 1]), []).append(r)
     by_track = {k: np.array(v) for k, v in by_track.items()}
-    p = RL.Params(**CONFIGS[cfg_name])
+    p = RL.Params(**{**CONFIGS[cfg_name], **extra})
     loop = RL.Loop(p)
     T = int(round((p.horizon_s + 12.0) / RL.DT))          # horizon + longest terminal tail
     t0 = max(ego[0, 0], pl['t'][0])
@@ -106,7 +109,9 @@ def run_trial(args):
         A, tracks = agents_at(obj, e[0])
         F = gt_futures(obj, by_track, tracks, e[0], T)
         try:
+            t_w = _time.perf_counter()
             act, res, ef, af = loop.step((e[1], e[2], e[3], e[4]), plan, A, F)
+            step_ms.append(((_time.perf_counter() - t_w) * 1e3, len(A)))
         except ValueError:
             t += cycle
             continue
@@ -123,6 +128,8 @@ def run_trial(args):
         fe = ef['follow']
         for h in (2.0, 4.0, 8.0):
             i = int(round(h / RL.DT)) - 1
+            if i >= len(fe):                  # a short horizon (sweep) does not reach this far
+                continue
             kk = int(np.searchsorted(ego[:, 0], e[0] + h))
             if kk >= len(ego) or abs(ego[kk, 0] - e[0] - h) > 0.15:
                 continue
@@ -130,6 +137,8 @@ def run_trial(args):
             c, s_ = math.cos(fe[i, 2]), math.sin(fe[i, 2])
             fid.append((h, float(c * dx + s_ * dy), float(-s_ * dx + c * dy), float(e[4])))
         t += cycle
+    if len(args) > 3:
+        return key, cfg_name, rows, fid, step_ms
     return key, cfg_name, rows, fid
 
 

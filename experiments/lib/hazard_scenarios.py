@@ -252,6 +252,14 @@ class Scenario:
     def step(self, t: float, ego_s: float, ego_d: float, ego_v: float) -> List[Event]:
         raise NotImplementedError
 
+    def freeze_intent(self) -> 'Scenario':
+        """For a COPY used as the scene oracle (2026-12-08): a manoeuvre that has not started yet
+        never starts (the lead keeps cruising, the cut-in car keeps its lane, the pedestrian keeps
+        standing). Once it has started, the copy plays it out exactly. A predictor can know what
+        an actor is doing, not when it will decide to do it; without this the oracle foresaw the
+        trigger, which no learned predictor could. Returns self."""
+        return self
+
 
 class Stalled(Scenario):
     """H3: a stopped vehicle in the ego's lane.
@@ -392,6 +400,11 @@ class LeadBrake(Scenario):
             self._despawn_guard(t, ev)
         return ev
 
+    def freeze_intent(self):
+        if self.t_brake is None:
+            self.cruise = math.inf
+        return self
+
     def _move_data(self):
         x, y, yaw = self.actor_pose()
         return {'x': x, 'y': y, 'yaw': yaw, 'label': SPAWN_LABEL[self.label_name],
@@ -417,6 +430,15 @@ class CutIn(Scenario):
         self.v_lead = 0.0
         self.t_lat: Optional[float] = None
         self._t = None
+        # latest cut-in (2026-12-08): the manoeuvre must finish inside the straight; a slow ego
+        # never brings the TTC down to the trigger and the actor otherwise drove on at the lane
+        # offset into the next turn (off the road)
+        self.latest_s = self.spot_end - 5.0
+
+    def freeze_intent(self):
+        if self.t_lat is None:
+            self.ttc_trigger, self.cruise, self.latest_s = None, math.inf, math.inf
+        return self
 
     def step(self, t, ego_s, ego_d, ego_v):
         ev: List[Event] = []
@@ -443,6 +465,7 @@ class CutIn(Scenario):
             ttc = gap / closing if closing > 0.1 else math.inf
             go = (t - self.t_spawn >= self.cruise) if self.ttc_trigger is None else \
                 (t - self.t_spawn >= 0.5 and ttc <= float(self.ttc_trigger))
+            go = go or a.s + a.v * self.lat_dur >= self.latest_s
             if go:
                 self.t_lat = t
                 ev.append(Event('phase', t, {'phase': 'cut_in', 'gap_m': gap, 'ttc_s': ttc,
@@ -494,6 +517,11 @@ class Crossing(Scenario):
         self.t_walk: Optional[float] = None
         self.t_done: Optional[float] = None
         self._t = None
+
+    def freeze_intent(self):
+        if self.t_walk is None:
+            self.tta, self.trigger_dist, self.max_wait = -math.inf, -math.inf, math.inf
+        return self
 
     def _pose(self):
         a = self.actor

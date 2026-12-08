@@ -322,8 +322,10 @@ class HazardDirector(Node):
     def _publish_future(self, t, ego_s, ego_v):
         """Ground-truth future of the actor: a copy of the scenario stepped forward with the ego
         carrying on along the route at its current speed (what happens if nothing changes). For
-        the risk supervisor's scene prediction (oracle; a learned predictor replaces it)."""
-        c = copy.deepcopy(self._sc)
+        the risk supervisor's scene prediction (oracle; a learned predictor replaces it).
+        Intent is frozen (Scenario.freeze_intent): a manoeuvre appears in the future only once it
+        has started."""
+        c = copy.deepcopy(self._sc).freeze_intent()
         msg = Path()
         msg.header.stamp = self.get_clock().now().to_msg()
         msg.header.frame_id = 'map'

@@ -26,7 +26,7 @@ hazard_director ── /rac/hazard/ground_truth, /rac/hazard/future (scripted ac
 | Relay | `experiments/lib/trajectory_relay.py` | PASS (byte-identical) / OVERRIDE / HANDBACK; steps aside on MRM |
 | Trajectory helpers | `experiments/lib/risk_traj.py` | message build, validation, handback speed blend |
 | Launch switch | `Run_Autoware_Headless.sh --traj-relay` | README Autoware Modifications 12 |
-| Scene prediction | `hazard_director.py` publishes the actor's ground-truth future | other traffic: constant velocity (stand-in for a learned predictor); `scene_delay_s` emulates its latency |
+| Scene prediction | `hazard_director.py` publishes the actor's future, its manoeuvre only once started (`freeze_intent`) | other traffic: constant velocity (stand-in for a learned predictor); `scene_delay_s` emulates its latency |
 | Runner | `run_experiments.py` | starts the relay for every campaign in a relay launch, and the supervisor for `risk_supervisor:` campaigns; refuses an active campaign without the relay |
 | Checks | `risk_preflight.py`, `test_risk_live_ros.py` | before; the closed-loop ROS test without AWSIM |
 
@@ -34,8 +34,11 @@ hazard_director ── /rac/hazard/ground_truth, /rac/hazard/future (scripted ac
 
 0. **Offline, done** (2026-12-07):
    - `test_risk_loop.py`: 20 tests.
-   - `risk_bench.py`: 156 closed-loop runs. Edits arm: 0 collisions, 0 near misses.
-   - `risk_loop_offline.py`: 78 nominal drives, 5.7 override episodes per hour, mostly small shifts.
+   - `risk_bench.py`: 156 closed-loop runs, onset scene oracle (2026-12-08). Collisions: stock 9,
+     levers 9, edits 3 (cut-ins at TTC 2 s).
+   - `risk_loop_offline.py`: 78 nominal drives, 6.0 override episodes per hour, mostly small shifts;
+     `risk_episode_audit.py`: 2 needed, 13 pre-empted Autoware's own replanning, 4 precautionary.
+   - `risk_sweep.py`: decision period, horizon and deferral margin swept.
    - `test_risk_live_ros.py`, isolated ROS domain, all passing:
      - byte-identical passthrough;
      - the edit reaches the controller through the relay;
@@ -43,6 +46,8 @@ hazard_director ── /rac/hazard/ground_truth, /rac/hazard/future (scripted ac
      - handback;
      - MRM → passthrough.
    - `risk_preflight.py`: all pass.
+   - 2026-12-08: re-run after the loop fixes and the live timing fix (fixed-rate supervisor, relay
+     stale guard 1.0 s): both ROS tests pass (pass + handback, 0.65 m clearance; MRM mid-pass).
 1. **Pilot of the scripted actors**, stock launch: `hazard_pilot.py`, then `s2_pilot_*`
    (`docs/step2_perception_scenarios.md` §E).
 2. **Control arms**, stock launch: `s2_h3_stalled_o03 s2_h3_stalled_c00 s2_h3_stalled_o12
@@ -94,7 +99,8 @@ python3 experiments/scripts/label_hazard_trials.py --campaign rs_h3_stalled_o03
 
 ## Known limits going in
 
-- **Scene prediction.** Ground truth for the scripted actor; constant velocity for other traffic.
+- **Scene prediction.** The scripted actor's future is known once its manoeuvre starts, never
+  before (onset oracle); constant velocity for other traffic.
   In `rs_nominal` the constant-velocity predictor is what drives any false intervention, so report
   it as such.
 - **The keep-going pass ignores Autoware's planned stops.** It is gated by the planning-factor stop
@@ -105,11 +111,8 @@ python3 experiments/scripts/label_hazard_trials.py --campaign rs_h3_stalled_o03
   avoidance module) is UNCONFIRMED; see `docs/autoware_trajectory_override.md`.
 - **The deferral margin trades safety against false interventions:**
 
-  | Deferral margin | Bench collisions (edits) | Fault-free override episodes per hour |
-  |---|---|---|
-  | 0 m | 1 | 2.3 |
-  | 0.25 m (default) | 0 | 5.7 |
-  | 0.5 m | 0 | 7.1 |
+  `experiments/analysis/risk_sweep/margin.md` (onset oracle, current rules; the 2026-12-07 table
+  used the clairvoyant oracle).
 
 - **The bench's "stock" is a stand-in** built from the source reading. The control arms measure real
   Autoware.

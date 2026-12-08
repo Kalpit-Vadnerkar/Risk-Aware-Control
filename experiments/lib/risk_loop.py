@@ -58,7 +58,8 @@ agent alongside: tracked-box noise for a car passing in the next lane) only just
 emergency need a clear conflict.
 
 Choice with hysteresis: override after on_cycles consecutive cycles in which follow is unsafe
-AND some response helps (is safe, or beats follow by improve_m); release after off_cycles without.
+AND some response helps (is safe, or beats follow by improve_m), or at once when the conflict is
+predicted within urgent_s (3 s; 2026-12-08); release after off_cycles without.
 """
 from __future__ import annotations
 
@@ -105,6 +106,10 @@ class Params:
     tail_decel: float = 1.0
     improve_m: float = 0.5
     on_cycles: int = 2
+    urgent_s: float = 3.0                 # a conflict predicted within this time engages at once
+                                          # (no on_cycles confirmation: by the next cycle the
+                                          # helpful responses may be gone; deferral already asked
+                                          # whether waiting is safe)
     off_cycles: int = 2
     cycle_s: float = 0.5
     defer_margin_m: float = 0.25          # ... and only while that later response keeps this margin
@@ -494,12 +499,17 @@ class Loop:
         x, y, yaw, v = ego
         self._ego_xy = (x, y)
         path = PlanPath(plan['xy'], plan['yaw'], plan['v'], plan['n'], (x, y), yaw)
-        # the latency applies to engaging an override; once the relay is engaged, switching
-        # between edits (or handing back) takes one step
-        eng = -(p.latency_s - DT) if (self.overriding or self.passing) else 0.0
+        # the latency applies to engaging an override. Once the relay is engaged, a re-issued or
+        # switched edit starts from the current state at once (2026-12-08: it used to spend its
+        # first 0.1 s on Autoware's plan, which at a 0.1 s cycle held a stopped car stopped forever)
+        eng = -p.latency_s if (self.overriding or self.passing) else 0.0
         ef, af, res = self._eval(path, v, agents, futures, x, y, yaw, extra=eng)
         self.follow_safe = res['follow']['gap'] >= p.gap_min_m
-        self.actionable = (not self.follow_safe) and helps(res, p)
+        # a pass in progress is not pre-empted by an override: following Autoware is unsafe
+        # mid-pass by construction (its plan steers back into what we are passing), and the pass
+        # carries its own safety check below; if no pass is safe any more it ends, and the
+        # override can engage on the next cycle (2026-12-08, with the urgent rule they fought)
+        self.actionable = (not self.follow_safe) and helps(res, p) and not self.passing
         # defer: if deciding one cycle later still leaves a response of no higher cost, let
         # Autoware react first (only before an override has started)
         self.deferred = False
@@ -511,7 +521,9 @@ class Loop:
                 self.actionable, self.deferred = False, True
         self.unsafe_run = self.unsafe_run + 1 if self.actionable else 0
         self.safe_run = 0 if self.actionable else self.safe_run + 1
-        if not self.overriding and self.unsafe_run >= p.on_cycles:
+        t_conf = res['follow']['t']
+        need = 1 if (t_conf is not None and t_conf <= p.urgent_s) else p.on_cycles
+        if not self.overriding and self.unsafe_run >= need:
             self.overriding = True
         elif self.overriding and self.safe_run >= p.off_cycles:
             self.overriding = False
@@ -538,6 +550,11 @@ class Loop:
                 self.action, self.passing = ok[0], True
                 ef = {**ef, **efp}
                 res = {**res, **resp_}
+        if was_passing and not self.passing and not self.follow_safe and helps(res, p):
+            # a pass that ends with Autoware's plan unsafe hands over to an override at once
+            self.overriding, self.unsafe_run, self.safe_run = True, max(self.unsafe_run, 1), 0
+            self.actionable = True
+            self.action = choose(res, p, exclude_follow=True)
         self._commit(ef, agents, af)
         return self.action, res, ef, af
 
@@ -548,6 +565,10 @@ class Loop:
             return start
         lo, hi = max(0, start - 10), min(len(fut), start + 30)
         d = np.hypot(fut[lo:hi, 0] - self._ego_xy[0], fut[lo:hi, 1] - self._ego_xy[1])
+        # ties (a stopped car: many points at one place) go to the LAST of them, where the motion
+        # starts: the first one pulled a pass from standstill back to its stationary start every
+        # cycle, and the car never moved (live ROS test, 2026-12-08)
+        d = d - 1e-4 * np.arange(hi - lo)
         return lo + int(np.argmin(d)) if len(d) else start
 
     def _commit(self, ef, agents, af):
@@ -560,7 +581,10 @@ class Loop:
             return
         prev = self._committed
         if prev is not None:
-            prev = (prev[0], prev[1], self._anchor(prev[1], prev[2] + steps) - steps)
+            # the ego is AT the anchor point now; the remainder starts at the next one (2026-12-08:
+            # starting at the anchor repeated one 0.1 s step per cycle, so a committed edit ran at
+            # 80 % of its speed at 0.5 s cycles and froze a stopped car at 0.1 s)
+            prev = (prev[0], prev[1], self._anchor(prev[1], prev[2] + steps - 1) + 1 - steps)
         if prev is not None and prev[0] != self.action and self.action != 'follow':
             # stability: keep the response in progress while its remainder is predicted safe
             rem = prev[1][prev[2] + steps:]

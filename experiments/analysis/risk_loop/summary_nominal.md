@@ -4,7 +4,8 @@
 
 | config | hours | follow unsafe (cycles) | actionable | override episodes | per hour | time overriding | responses (cycles) | trigger hypotheses | median episode s |
 |---|---|---|---|---|---|---|---|---|---|
-| gt_edits | 3.52 | 264 (1.0 %) | 125 | 20 | 5.7 | 0.4 % | {'shift-2.5': 31, 'shift-1.0': 14, 'shift-0.5': 12, 'shift+2.5': 9, 'shift+1.0': 8, 'shift+0.5': 7} | {'gt': 264} | 2.0 |
+| gt_edits | 3.52 | 263 (1.0 %) | 126 | 21 | 6.0 | 0.5 % | {'shift-2.5': 30, 'shift-1.0': 14, 'cap_d2': 12, 'shift-0.5': 12, 'shift+0.5': 11, 'shift+1.0': 9} | {'gt': 263} | 2.5 |
+| gt_levers | 3.52 | 262 (1.0 %) | 59 | 12 | 3.4 | 0.2 % | {'cap_d2': 29, 'estop': 14, 'stop': 11, 'cap_d4': 6} | {'gt': 262} | 1.75 |
 
 ## "Follow Autoware" ego prediction vs the real ego
 

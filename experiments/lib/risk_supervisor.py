@@ -186,7 +186,11 @@ class RiskSupervisor(Node):
             return self._ego, plan, A, futures, stop_factor
 
     def _run(self):
-        while not self._stop.wait(self.p.cycle_s):
+        # fixed rate: the next cycle is due cycle_s after the previous one was due, not cycle_s
+        # after it finished (2026-12-08: waiting after the compute made every period 0.5 s + step)
+        due = time.monotonic() + self.p.cycle_s
+        while not self._stop.wait(max(0.0, due - time.monotonic())):
+            due = max(due + self.p.cycle_s, time.monotonic())
             try:
                 self._cycle()
             except Exception as exc:

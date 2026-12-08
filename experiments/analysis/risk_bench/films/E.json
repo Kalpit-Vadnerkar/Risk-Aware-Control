@@ -1,0 +1,60 @@
+{
+ "case": "E",
+ "goal": "goal_012",
+ "scenario": {
+  "kind": "crossing",
+  "side": "left",
+  "speed_mps": 1.4,
+  "tta_trigger_s": 2.0
+ },
+ "title": "Pedestrian steps out from the left (kerb side), 2 s before the car arrives",
+ "oracle": "onset",
+ "arms": {
+  "stock": {
+   "tier": "consequential",
+   "collision": true,
+   "min_gap_m": 0.0,
+   "time_lost_s": 0.1,
+   "stops": 0,
+   "max_lat_m": 0.0,
+   "peak_decel": 2.5,
+   "actions": {},
+   "collision_frame_t": 11.7,
+   "takeovers": []
+  },
+  "levers": {
+   "tier": "consequential",
+   "collision": true,
+   "min_gap_m": 0.0,
+   "time_lost_s": 0.1,
+   "stops": 0,
+   "max_lat_m": 0.0,
+   "peak_decel": 2.5,
+   "actions": {
+    "follow": 35
+   },
+   "collision_frame_t": 11.7,
+   "takeovers": []
+  },
+  "edits": {
+   "tier": "injected",
+   "collision": false,
+   "min_gap_m": 0.391024381655871,
+   "time_lost_s": -1.7,
+   "stops": 0,
+   "max_lat_m": 2.0,
+   "peak_decel": 0.0,
+   "actions": {
+    "follow": 26,
+    "swerve-2.0": 5
+   },
+   "collision_frame_t": null,
+   "takeovers": [
+    [
+     10.0,
+     "swerve-2.0"
+    ]
+   ]
+  }
+ }
+}

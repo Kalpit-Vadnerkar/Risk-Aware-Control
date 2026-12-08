@@ -6,6 +6,7 @@
   "offset_m": 0.0
  },
  "title": "Stalled car in the lane centre",
+ "oracle": "onset",
  "arms": {
   "stock": {
    "tier": "manifested",
@@ -15,7 +16,9 @@
    "stops": 1,
    "max_lat_m": 0.02,
    "peak_decel": 2.5,
-   "actions": {}
+   "actions": {},
+   "collision_frame_t": null,
+   "takeovers": []
   },
   "levers": {
    "tier": "manifested",
@@ -27,20 +30,29 @@
    "peak_decel": 2.5,
    "actions": {
     "follow": 120
-   }
+   },
+   "collision_frame_t": null,
+   "takeovers": []
   },
   "edits": {
    "tier": "injected",
    "collision": false,
    "min_gap_m": 0.6463869695542611,
-   "time_lost_s": 7.5,
+   "time_lost_s": 6.5,
    "stops": 0,
    "max_lat_m": 2.5,
    "peak_decel": 2.5,
    "actions": {
     "follow": 39,
-    "pass-2.5": 11
-   }
+    "pass-2.5": 9
+   },
+   "collision_frame_t": null,
+   "takeovers": [
+    [
+     14.0,
+     "pass-2.5"
+    ]
+   ]
   }
  }
 }

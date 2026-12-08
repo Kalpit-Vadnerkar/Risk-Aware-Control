@@ -138,9 +138,22 @@ class StandIn:
         return np.sqrt(np.maximum(2 * a * (s_stop - s), 0.0))
 
 
-def actor_future(sc, ego_fut, frame, ego_s0, t0, T):
-    """Ground-truth actor future: a copy of the scenario stepped with the ego on `ego_fut`."""
+def actor_future(sc, ego_fut, frame, ego_s0, t0, T, oracle='onset'):
+    """Ground-truth actor future: a copy of the scenario stepped with the ego on `ego_fut`.
+    oracle 'onset' (default since 2026-12-08): a manoeuvre that has not started yet does not
+    appear (Scenario.freeze_intent: the predictor knows what the actor is doing, not when it will
+    decide to brake / cut in / step out); 'full': the copy also foresees the trigger (clairvoyant,
+    the bench before 2026-12-08); 'cv': no oracle at all, constant velocity from the actor's
+    current state (the floor any learned predictor must beat)."""
+    if oracle == 'cv':
+        g = sc.ground_truth(t0)
+        if g is None:
+            return np.zeros((0, 3))
+        tt = (np.arange(T) + 1) * DT
+        return np.stack([g['x'] + g['vx'] * tt, g['y'] + g['vy'] * tt, np.full(T, g['yaw'])], 1)
     c = copy.deepcopy(sc)
+    if oracle == 'onset':
+        c.freeze_intent()
     out = np.full((T, 3), np.nan)
     prog_s = ego_s0
     for i in range(T):
@@ -160,6 +173,10 @@ def actor_future(sc, ego_fut, frame, ego_s0, t0, T):
 def run_case(args):
     goal, scen, arm, seed = args[:4]
     record = len(args) > 4 and args[4]
+    opts = args[5] if len(args) > 5 else {}
+    oracle = opts.get('oracle', 'onset')
+    import time as _time
+    step_ms = []
     frames = []
     arcs = json.load(open(ARCS))['goals']
     spots = json.load(open(SPOTS))
@@ -172,8 +189,11 @@ def run_case(args):
         cfg['max_active_s'] = 1e9
     sc = HS.make_scenario(cfg, frame)
     stand = StandIn(frame)
-    p = RL.Params(mode='levers' if arm == 'levers' else 'edits')
+    p = RL.Params(mode='levers' if arm == 'levers' else 'edits', **opts.get('params', {}))
     loop = RL.Loop(p)
+    n_dec = max(1, int(round(p.cycle_s / DT)))         # decide every cycle_s (on the 0.1 s grid)
+    phase = int(opts.get('phase', 0)) % n_dec           # offset of the decision clock, in 0.1 s steps
+    k_step = 0
     v0 = float(scen.get('v0', 10.0))
     start = cfg['spot_s'] - (130.0 if cfg['kind'] in ('stalled', 'crossing') else 20.0)
     ego_s, ego_d, v = start, 0.0, v0
@@ -195,14 +215,33 @@ def run_case(args):
         reasons[reason] += 1
         path = RL.PlanPath(plan['xy'], plan['yaw'], plan['v'], plan['n'], (x, y))
         follow = RL.ego_futures(path, v, RL.Params(mode='levers'))['follow']
-        if arm != 'stock' and abs((t / 0.5) - round(t / 0.5)) < 1e-6:
+        cands = dec = None
+        if arm != 'stock' and (k_step + phase) % n_dec == 0:
             cycles += 1
             A, F = np.zeros((0, 7)), []
             if gt is not None:
                 spd = math.hypot(gt['vx'], gt['vy'])
                 A = np.array([[gt['x'], gt['y'], gt['yaw'], spd, gt['label'], shape[0], shape[1]]])
-                F = [actor_future(sc, follow, frame, ego_s, t, len(follow))]
+                F = [actor_future(sc, follow, frame, ego_s, t, len(follow), oracle)]
+            t_w = _time.perf_counter()
             act, res, ef, _ = loop.step((x, y, yaw, v), plan, A, F)
+            step_ms.append((_time.perf_counter() - t_w) * 1e3)
+            if record and len(A):
+                # candidate futures the loop weighed this cycle (the plain shifts / swerves, follow, stop)
+                cands = [(nm, ef[nm][:int(round(p.horizon_s / DT)):3, :2].copy(),
+                          bool(np.isfinite(r['gap']) and r['gap'] >= p.gap_min_m))
+                         for nm, r in res.items() if nm in ef and (nm in ('follow', 'stop', 'cap_d4')
+                                                                   or ('shift' in nm and 'cap' not in nm))]
+            if record:
+                cost = p.cost()
+                fr = res['follow']
+                dec = {'follow_gap': round(float(fr['gap']), 2) if np.isfinite(fr['gap']) else None,
+                       'follow_t': fr['t'], 'action': loop.action, 'overriding': bool(loop.overriding),
+                       'passing': bool(loop.passing), 'deferred': bool(loop.deferred),
+                       'actionable': bool(loop.actionable), 'unsafe_run': loop.unsafe_run,
+                       'table': sorted([(nm, round(cost.get(nm, float('nan')), 1),
+                                         round(float(r['gap']), 2) if np.isfinite(r['gap']) else None)
+                                        for nm, r in res.items()], key=lambda z: (z[1], z[0]))}
             actions[act] += 1
             if loop.overriding or loop.passing:
                 override_cycles += 1
@@ -218,12 +257,14 @@ def run_case(args):
                            'mode': 'pass' if (arm != 'stock' and loop.passing) else
                                    ('override' if (arm != 'stock' and loop.overriding) else 'autoware'),
                            'action': loop.action if arm != 'stock' else 'follow', 'reason': reason,
-                           'follow': follow[:60:3, :2].copy(), 'cmd': traj[i:i + 60:3, :2].copy()})
+                           'follow': follow[:60:3, :2].copy(), 'cmd': traj[i:i + 60:3, :2].copy(),
+                           'cands': cands, 'dec': dec})
         x, y, yaw, v = traj[min(i, len(traj) - 1)]
         if cmd is not None:
             cmd_i += 1
         ego_tr.append([t + DT, x, y, yaw, v])
         t += DT
+        k_step += 1
         if sc.phase == 'done' and ego_s > cfg['spot_s'] + 40:
             break
         if ego_s > cfg.get('spot_end_s', cfg['spot_s']) + 80:
@@ -246,6 +287,9 @@ def run_case(args):
             'stops': stops, 'min_v': round(float(vel.min()), 2), 'peak_decel': round(float(max(0, -acc.min())), 2),
             'max_lat_m': round(float(max(d_tr)), 2), 'override_share': round(override_cycles / max(cycles, 1), 2),
             'actions': dict(actions), 'standin': dict(reasons), 'end': sc.end_reason,
+            'oracle': oracle, 'params': opts.get('params', {}),
+            'step_ms_mean': round(float(np.mean(step_ms)), 1) if step_ms else None,
+            'step_ms_p95': round(float(np.percentile(step_ms, 95)), 1) if step_ms else None,
             **({'trace': frames, 'spot_xy': frame.pose(cfg['spot_s'])[:2]} if record else {})}
 
 
@@ -254,8 +298,10 @@ SWEEPS = {
         *[{'kind': 'stalled', 'offset_m': o} for o in (0.0, 0.3, 0.5, 1.2)],
         *[{'kind': 'lead_brake', 'gap_m': g, 'decel_mps2': a, 'cruise_s': 4, 'hold_s': 8}
           for g in (15, 25) for a in (3.0, 6.0, 8.0)],
+        # gap per speed ratio so the TTC trigger is reached inside the 98 m straight (goal_007):
+        # at 0.8 x from 30 m it came only past the straight (2026-12-08: latest cut-in trigger)
         *[{'kind': 'cut_in', 'gap_m': g, 'speed_ratio': r, 'lat_dur_s': 2.5, 'ttc_trigger_s': tt}
-          for g in (30,) for r in (0.6, 0.8) for tt in (2.0, 3.5)],
+          for g, r in ((30, 0.6), (20, 0.8)) for tt in (2.0, 3.5)],
         *[{'kind': 'crossing', 'side': sd, 'speed_mps': sp, 'tta_trigger_s': tt}
           for sd in ('left', 'right') for sp in (1.4, 3.0) for tt in (2.0, 3.0, 4.0)],
     ],
@@ -269,8 +315,13 @@ def main():
     ap.add_argument('--arms', default='stock,levers,edits')
     ap.add_argument('--jobs', type=int, default=6)
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--oracle', default='onset', choices=('onset', 'full', 'cv'),
+                    help="scene oracle: 'onset' = an actor's manoeuvre is known once it starts (default); "
+                         "'full' = also foreseen before it starts (clairvoyant, the pre-2026-12-08 bench)")
+    ap.add_argument('--tag', default='', help='output name suffix')
     a = ap.parse_args()
-    cases = [(g, s, arm, 0) for g in a.goals.split(',') for s in SWEEPS[a.sweep] for arm in a.arms.split(',')]
+    cases = [(g, s, arm, 0, False, {'oracle': a.oracle}) for g in a.goals.split(',') for s in SWEEPS[a.sweep]
+             for arm in a.arms.split(',')]
     if a.limit:
         cases = cases[:a.limit]
     os.makedirs(OUT, exist_ok=True)
@@ -278,12 +329,14 @@ def main():
     with Pool(min(a.jobs, 6)) as pool:
         for r in pool.imap_unordered(run_case, cases):
             rows.append(r)
-    json.dump(rows, open(os.path.join(OUT, f'{a.sweep}.json'), 'w'), indent=1, default=str)
+    name = a.sweep + (f'_{a.tag}' if a.tag else '') + {'full': '_fulloracle', 'cv': '_cvpred'}.get(a.oracle, '')
+    json.dump(rows, open(os.path.join(OUT, f'{name}.json'), 'w'), indent=1, default=str)
     # summary: per scenario kind x arm
     def key(r):
         sc = r['scenario']
         return sc['kind']
-    lines = [f'# Risk bench ({a.sweep}): stock Autoware stand-in vs risk loop (levers / edits)', '',
+    lines = [f'# Risk bench ({name}): stock Autoware stand-in vs risk loop (levers / edits)', '',
+             f'Scene oracle: {a.oracle}.', '',
              f'{len(rows)} runs on {a.goals}. Consequential = collision or near miss (front gap < 0.5 m '
              'closing); disruption = time lost vs free flow, stops, peak deceleration, lateral excursion.', '',
              '| kind | arm | runs | consequential | collisions | min gap p10 m | time lost median s | '
@@ -306,8 +359,8 @@ def main():
         acts = {k: v for k, v in r['actions'].items() if k != 'follow'}
         lines.append(f"| {r['goal']} | {r['scenario']['kind']} {sc} | {r['arm']} | {r['tier']} | {r['min_gap_m']} | "
                      f"{r['time_lost_s']} | {r['stops']} | {r['peak_decel']} | {r['max_lat_m']} | {acts} |")
-    open(os.path.join(OUT, f'{a.sweep}.md'), 'w').write('\n'.join(lines) + '\n')
-    print('\n'.join(lines[:6 + len(groups) + 2]))
+    open(os.path.join(OUT, f'{name}.md'), 'w').write('\n'.join(lines) + '\n')
+    print('\n'.join(lines[:8 + len(groups) + 2]))
 
 
 if __name__ == '__main__':

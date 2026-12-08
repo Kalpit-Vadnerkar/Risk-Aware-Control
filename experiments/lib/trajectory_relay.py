@@ -8,7 +8,8 @@ Autoware launched with ./Run_Autoware_Headless.sh --traj-relay writes its valida
   PASS      Autoware's serialized message, byte for byte, on arrival (default)
   OVERRIDE  the risk supervisor's edit of Autoware's trajectory (/rac/risk/trajectory), re-stamped
             and republished every 0.1 s while /rac/risk/command says override / pass. A plan
-            older than 0.5 s -> a stop along that plan (the supervisor died mid-manoeuvre).
+            older than STALE_S (1.0 s, two supervisor cycles) -> a stop along that plan (the
+            supervisor died mid-manoeuvre).
             An invalid plan (risk_traj.validate) is rejected and logged; the relay hands back.
   HANDBACK  Autoware's trajectory with its speed capped by what the ego can reach from its current
             speed at 1 m/s^2 (the velocity smoother remembers its own speed, not the ego's), until
@@ -52,7 +53,8 @@ EGO_TOPIC = '/localization/kinematic_state'
 MRM_TOPIC = '/system/fail_safe/mrm_state'
 CONTROLLER_HINT = 'controller'
 VALIDATOR_HINT = 'planning_validator'
-STALE_S = 0.5
+STALE_S = 1.0      # two 0.5 s supervisor cycles. 0.5 s (one cycle) fired on every late cycle
+                   # (0.50-0.57 s with 70-85 ms of compute) and stopped a pass (ROS test, 2026-12-08)
 HANDBACK_TIMEOUT_S = 5.0
 QOS = QoSProfile(reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.VOLATILE,
                  history=HistoryPolicy.KEEP_LAST, depth=1)
