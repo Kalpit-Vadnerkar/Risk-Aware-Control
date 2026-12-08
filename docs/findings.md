@@ -720,6 +720,19 @@ Benchmark table (held-out CAL, every model):
           38 harmless, 1 stop (lidar_range_all_08, harmless), monitor 15 / correct 54.
         - Compared with the full guard (0.08 on every prediction): the same 29/30 offline,
           without the 3 extra harmless stops.
+  - **NDT correction on the point clouds (2026-12-08, `--ndt-fix cloud`, `live_run_plan.md`).** A LiDAR
+    mount error reaches NDT and perception alike, so a pose correction leaves every perceived object
+    displaced (by the mount error, and the more so after the correction moves the ego). The LiDAR
+    relay now applies v3's estimated NDT error E to the clouds in base_link instead; the supervisor
+    adds E back on the NDT it reads, so v3 itself is unchanged.
+    - Recorded trials confirm the frame algebra E = T_bk F^-1 T_bk^-1: 5° mount yaw → NDT error
+      −5.00° / +0.07 m (predicted −5.00° / +0.08 m); 1 m shift → −0.99 m (predicted −1.00 m).
+    - Fault then correction: points back within 6 cm out to 40 m (E's longitudinal part is not
+      estimated). Uncorrected, 5° displaces a point at 40 m by 3.5 m.
+    - Gyro faults are different: the LiDAR is intact, so objects are placed through the wrong EKF
+      pose and the gap error is about heading error × range, near zero at contact; the gyro
+      substitute removes it (independent review, 2026-12-08; not yet measured).
+    - ROS-tested on an isolated domain (`test_lidar_cloud_correction_ros.py`); not yet run in AWSIM.
   - **Latency before / after (2026-12-07, `analysis/latency_profile/{before,after}.md`, 29 trials,
     one process, idle machine).**
     - Fit: mean 70 → 30 ms per call, including the long tracking refits.

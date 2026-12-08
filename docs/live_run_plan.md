@@ -38,6 +38,25 @@ nothing changes for any other campaign. Both are symlinked into `install/`, so n
 | `core/autoware_core/localization/autoware_gyro_odometer/launch/gyro_odometer.launch.xml` | `input_imu_topic` default `$(env RAC_IMU_INPUT_TOPIC /sensing/imu/imu_data_faulted)` |
 | `launcher/autoware_launch/tier4_universe_launch/tier4_localization_launch/launch/pose_twist_fusion_filter/pose_twist_fusion_filter.launch.xml` | `input_pose_with_cov_name` `$(env RAC_NDT_POSE_TOPIC /localization/pose_estimator/pose_with_covariance)` |
 
+## NDT correction on the point clouds (2026-12-08)
+
+`supervisor.ndt_fix: cloud` (campaigns `live_lidar_extr_*_cloud`; `live_supervisor.py --ndt-fix cloud`).
+A LiDAR mount error reaches NDT AND perception, so correcting NDT's pose (the default, `pose`)
+leaves every perceived object displaced by the full error. In `cloud` mode the supervisor sends the
+same correction table to the LiDAR relay (`{"lidar": "correct", ...}`, NDT passes), which applies the
+estimated NDT error E = (e_yaw, e_lat) to every point in base_link (`lidar_faults.correction_affine`).
+NDT and perception then both read corrected clouds. The supervisor adds the commanded error back
+onto the NDT pose it reads, so detection, explain and tracking see what NDT would report
+uncorrected, unchanged. Needs `--lidar-relay`; without the LiDAR relay subscribed to the command
+topic the supervisor logs `supervisor_cloud_unavailable` and falls back to pose correction.
+
+- Sign check on recorded trials: a 5 deg mount yaw gives an NDT error of -5.00 deg / +0.07 m
+  (predicted -5.00 / +0.08); a 1 m shift gives -0.99 m (predicted -1.00).
+- Fault then correction returns the points to within 6 cm out to 40 m (the longitudinal part of E,
+  not estimated by v3).
+- `test_lidar_cloud_correction_ros.py`: the real relay on an isolated domain, passthrough, correction
+  per sensor following the table in time, release: all pass. Not yet run with AWSIM.
+
 ## Order of work
 
 0. **Offline, done before any session.**

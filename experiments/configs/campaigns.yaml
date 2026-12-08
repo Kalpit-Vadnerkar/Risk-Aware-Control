@@ -478,6 +478,23 @@ campaigns:
     record: [base, supervisor, lidar_raw]
     fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dy_m: 1.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
     supervisor: {mode: active, plant: identified_planned, pool: 6}
+  # 2026-12-08: the same LiDAR mount faults with the NDT correction applied to the POINT CLOUDS by the
+  # LiDAR relay (supervisor.ndt_fix: cloud), so perception is corrected too; the pose-correction
+  # campaigns above are the comparison arm. Needs ./Run_Autoware_Headless.sh --supervisor --lidar-relay.
+  live_lidar_extr_yaw_all_50_cloud:
+    description: "[live phase 1] lidar_extr_yaw_all_50, supervisor ACTIVE, NDT correction on the point clouds (perception corrected too)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor, lidar_raw]
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    supervisor: {mode: active, plant: identified_planned, pool: 6, ndt_fix: cloud}
+  live_lidar_extr_dy_all_10_cloud:
+    description: "[live phase 1] lidar_extr_dy_all_10, supervisor ACTIVE, NDT correction on the point clouds (perception corrected too)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor, lidar_raw]
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dy_m: 1.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    supervisor: {mode: active, plant: identified_planned, pool: 6, ndt_fix: cloud}
   live_lidar_extr_yaw_all_20:
     description: "[live phase 1] lidar_extr_yaw_all_20 with the supervisor ACTIVE (control arm: lidar_extr_yaw_all_20)."
     goals: [goal_007, goal_012]
@@ -725,3 +742,126 @@ campaigns:
     record: [base, perception, risk]
     scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 3.0, tta_trigger_s: 2.0}
     risk_supervisor: {mode: active, responses: levers}
+
+  # 2026-12-08, PHM paper. Harmless-fault arm with the supervisor ACTIVE (silence on harmless
+  # faults; control arm: imu_bias_003), and a held-out sweep with the supervisor in SHADOW on stock
+  # Autoware (consequences are real; decisions logged). Freeze v3 before the sweep
+  # (experiments/scripts/freeze_v3.py) and score it once.
+  live_imu_bias_003:
+    description: "[PHM] imu_bias_003 (harmless in stock Autoware at goal_012, grazes at goal_007 corners) with the supervisor ACTIVE (control arm: imu_bias_003)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.03, on_seconds: 20, off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_shadow_sweep_nominal:
+    description: "[PHM held-out] imu_sweep_nominal on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_001:
+    description: "[PHM held-out] imu_sweep_bias_001 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.01, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_002:
+    description: "[PHM held-out] imu_sweep_bias_002 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.02, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_003:
+    description: "[PHM held-out] imu_sweep_bias_003 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.03, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_005:
+    description: "[PHM held-out] imu_sweep_bias_005 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.05, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_008:
+    description: "[PHM held-out] imu_sweep_bias_008 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.08, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_012:
+    description: "[PHM held-out] imu_sweep_bias_012 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.12, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_scale_13:
+    description: "[PHM held-out] imu_sweep_scale_13 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 1.3, off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_scale_18:
+    description: "[PHM held-out] imu_sweep_scale_18 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 1.8, off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_scale_22:
+    description: "[PHM held-out] imu_sweep_scale_22 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 2.2, off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_scale_straight:
+    description: "[PHM held-out] imu_sweep_scale_straight on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 2.2, on_seconds: 30, off_seconds: 10, onset_gate: {mode: none_within, none_s: 20}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_stuck_ttt03:
+    description: "[PHM held-out] imu_sweep_stuck_ttt03 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_stuck_at, imu_params: {off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 3}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_stuck_ttt06:
+    description: "[PHM held-out] imu_sweep_stuck_ttt06 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_stuck_at, imu_params: {off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 6}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_stuck_straight:
+    description: "[PHM held-out] imu_sweep_stuck_straight on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_stuck_at, imu_params: {on_seconds: 30, off_seconds: 10, onset_gate: {mode: none_within, none_s: 20}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_drift:
+    description: "[PHM held-out] imu_sweep_drift on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias_ramp, imu_params: {gyro_bias_rate_rads_per_s: 0.000833, max_gyro_bias_rads: 0.05, ramp_log_interval_s: 5.0, off_after_s: 90}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_pulse:
+    description: "[PHM held-out] imu_sweep_pulse on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.08, on_seconds: 8, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 6}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}

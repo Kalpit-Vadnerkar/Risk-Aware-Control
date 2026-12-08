@@ -290,6 +290,8 @@ def start_supervisor(campaign, log_file, timeout_s=180.0):
     if sv.get('hold', 'correct') == 'correct':
         args += ['--hold-correct']
     args += ['--guard-release', str(sv.get('guard_release', 0.08))]
+    if sv.get('ndt_fix'):
+        args += ['--ndt-fix', sv['ndt_fix']]       # 'cloud' needs the LiDAR relay (--lidar-relay)
     proc = _start('live_supervisor.py', args, 'Live supervisor',
                   os.path.join(os.path.dirname(log_file), 'live_supervisor.log'))
     # the rollout pool (spawned workers, numba warm-up) is ready when the node logs its startup

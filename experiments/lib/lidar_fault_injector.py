@@ -41,6 +41,14 @@ Fault models (experiments/lib/lidar_faults.py; params in lidar_params):
                                                      frame: kit (default) | sensor
   delay      header stamp shifted                    delay_s (negative = stamp older)
 
+Correction (2026-12-08), commanded by the live supervisor on /rac/supervisor/command:
+  {"lidar": "correct", "table": {"t", "yaw", "lat"}, "rate": [..]}   the estimated NDT pose error
+      (yaw, lateral; the same table the response relay's 'ndt correct' takes) is undone on every
+      cloud, in base_link, after any fault: NDT and perception both read corrected clouds
+      (lidar_faults.correction_affine). Uses only the command, never the fault truth.
+  {"lidar": "pass"}                                                 correction off
+  Runs whenever this relay runs (fault or passthrough); a passthrough cloud is then deserialized.
+
 Silent no-op guard (CLAUDE.md "Fault-injection topic wiring can silently
 no-op"): a self-check at 5 s, 15 s, 30 s and then every 30 s, and again at
 fault onset, logs `lidar_selfcheck` with, per sensor, the publisher count on
@@ -78,6 +86,7 @@ from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPo
 
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import PointCloud2
+from std_msgs.msg import String
 from tf2_msgs.msg import TFMessage
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -85,6 +94,7 @@ import lidar_faults as LF  # noqa: E402
 
 IN_TOPIC = '/sensing/lidar/{}/pointcloud_raw_ex'
 OUT_TOPIC = '/sensing/lidar/{}/pointcloud_raw_ex_faulted'
+CMD_TOPIC = '/rac/supervisor/command'
 EXPECTED_CONSUMER = 'crop_box_filter_self'
 GT_TOPIC = '/awsim/ground_truth/localization/kinematic_state'
 VEL_TOPIC = '/vehicle/status/velocity_status'
@@ -97,6 +107,8 @@ RUNWAY_MIN_SPEED = 0.5
 # SensorDataQoS (BEST_EFFORT). Mirror it on both sides.
 _CLOUD_QOS = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT, durability=DurabilityPolicy.VOLATILE,
                         history=HistoryPolicy.KEEP_LAST, depth=5)
+_CMD_QOS = QoSProfile(reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.VOLATILE,
+                      history=HistoryPolicy.KEEP_LAST, depth=10)
 _GT_QOS = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT, durability=DurabilityPolicy.VOLATILE,
                      history=HistoryPolicy.KEEP_LAST, depth=5)
 _TF_STATIC_QOS = QoSProfile(reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL,
@@ -150,6 +162,11 @@ class LidarFaultInjector(Node):
         # preferred; the recorded values are the fallback)
         self._kit_tf = {s: LF.kit_to_sensor_fallback(s) for s in LF.SENSORS}
         self._kit_tf_source = 'fallback'
+        self._base_kit = LF.base_to_kit_fallback()
+        self._base_kit_source = 'fallback'
+        # supervisor-commanded correction (None = off)
+        self._corr: Optional[dict] = None
+        self._n_corrected = 0
 
         # arming state
         self._gen = 0
@@ -198,6 +215,7 @@ class LidarFaultInjector(Node):
                                      (lambda raw, s=s: self._on_cloud(s, raw)), _CLOUD_QOS, raw=True)
         self.create_subscription(Odometry, GT_TOPIC, self._on_gt, _GT_QOS)
         self.create_subscription(TFMessage, '/tf_static', self._on_tf_static, _TF_STATIC_QOS)
+        self.create_subscription(String, CMD_TOPIC, self._on_cmd, _CMD_QOS)
 
         self._t_start = time.time()
         self._checks_at = [5.0, 15.0, 30.0]
@@ -280,6 +298,11 @@ class LidarFaultInjector(Node):
     # ── inputs ──────────────────────────────────────────────────────────────
     def _on_tf_static(self, msg: TFMessage):
         tf = {t.child_frame_id: t for t in msg.transforms}
+        bk = tf.get('sensor_kit_base_link')
+        if bk is not None and bk.header.frame_id == 'base_link':
+            q, tr = bk.transform.rotation, bk.transform.translation
+            self._base_kit = (LF.quat_matrix(q.x, q.y, q.z, q.w), np.array([tr.x, tr.y, tr.z]))
+            self._base_kit_source = 'tf_static'
         for s in LF.SENSORS:
             t = tf.get(f'velodyne_{s}_base_link')
             if t is None or t.header.frame_id != 'sensor_kit_base_link':
@@ -411,29 +434,74 @@ class LidarFaultInjector(Node):
             return 0.0
         return LF.magnitude(now - on - sc['start_s'], sc['duration_s'], sc['ramp_s'])
 
+    # ── supervisor correction ───────────────────────────────────────────────
+    def _on_cmd(self, msg: String):
+        try:
+            c = json.loads(msg.data)
+        except Exception:
+            return
+        mode = c.get('lidar')
+        if mode is None:
+            return
+        if mode == 'correct':
+            if not c.get('table'):
+                self._log('lidar_bad_command', {'reason': 'correct without table'}, level='error')
+                return
+            first = self._corr is None
+            with self._lock:
+                self._corr = c
+            if first or c.get('kind') != 'track':
+                self._log('lidar_correction', {'mode': 'correct', 'kind': c.get('kind'), 'seq': c.get('seq'),
+                                               'yaw_end': c['table']['yaw'][-1], 'lat_end': c['table']['lat'][-1],
+                                               'base_kit': self._base_kit_source})
+        elif mode == 'pass':
+            with self._lock:
+                self._corr = None
+            self._log('lidar_correction', {'mode': 'pass', 'seq': c.get('seq'),
+                                           'clouds_corrected': self._n_corrected})
+
+    def _corr_affine(self, sensor: str, raw) -> Optional[tuple]:
+        corr = self._corr
+        if corr is None:
+            return None
+        e_yaw, e_lat = LF.table_error(corr, LF.cloud_stamp(raw))
+        R, t = self._kit_tf[sensor]
+        return LF.correction_affine(e_yaw, e_lat, R, t, *self._base_kit)
+
     # ── relay ───────────────────────────────────────────────────────────────
     def _on_cloud(self, sensor: str, raw: bytes):
         st = self._stats[sensor]
         st.n_in += 1
         st.last_in_wall = time.time()
         k = self._k(sensor, st.last_in_wall) if self._fault else 0.0
-        if k <= 0.0:
+        corr = self._corr_affine(sensor, raw) if self._corr is not None else None
+        if k <= 0.0 and corr is None:
             self._pubs[sensor].publish(raw)
             st.n_out += 1
             return
         t0 = time.perf_counter()
-        affine = None
-        if self._fault == 'extrinsic':
-            R, t = self._kit_tf[sensor]
-            affine = LF.extrinsic_affine(k, self._p, R, t)
         try:
-            out, n_in, n_out = LF.apply_raw(raw, self._fault, k, self._p, self._rng, affine)
+            if k <= 0.0:                              # correction only
+                out, n_in, n_out = LF.apply_raw(raw, 'extrinsic', 1.0, {}, self._rng, corr)
+            elif self._fault == 'extrinsic':          # fault then correction, one affine
+                R, t = self._kit_tf[sensor]
+                affine = LF.extrinsic_affine(k, self._p, R, t)
+                if corr is not None:
+                    affine = LF.compose(corr, affine)
+                out, n_in, n_out = LF.apply_raw(raw, self._fault, k, self._p, self._rng, affine)
+            else:
+                out, n_in, n_out = LF.apply_raw(raw, self._fault, k, self._p, self._rng, None)
+                if out is not None and corr is not None:
+                    out, _, n_out = LF.apply_raw(out, 'extrinsic', 1.0, {}, self._rng, corr)
+            if corr is not None:
+                self._n_corrected += 1
         except Exception as exc:     # never stall the sensor stream on a bug: pass through, log loudly
             self._log('lidar_fault_error', {'sensor': sensor, 'error': repr(exc)}, level='error')
             self._pubs[sensor].publish(raw)
             st.n_out += 1
             return
-        st.n_faulted += 1
+        if k > 0.0:
+            st.n_faulted += 1
         if out is None:
             st.n_dropped += 1
         else:
@@ -447,7 +515,8 @@ class LidarFaultInjector(Node):
 
     def shutdown_log(self):
         self._stop.set()
-        self._log('lidar_shutdown', {s: st.summary() for s, st in self._stats.items()})
+        self._log('lidar_shutdown', {**{s: st.summary() for s, st in self._stats.items()},
+                                     'clouds_corrected': self._n_corrected})
         if self._log_fh:
             try:
                 self._log_fh.close()

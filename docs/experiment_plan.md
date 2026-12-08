@@ -5,6 +5,30 @@ Residual Envelope Framework", Google Drive) and his decisions of 2026-11-26.
 The headline claim is in `architecture.md` ("The question"). Everything here
 exists to test it.
 
+## Live queue from 2026-12-09 (priority order)
+
+Decided 2026-12-08: finish the PHM 2027 paper first ("Knowing a Fault Exists versus Knowing It
+Needs Action"; full paper due 18 Apr 2027) on live AWSIM results, then decide the next paper. The
+working extension of the title: *whether a fault needs action depends on the scene*. Hours assume
+~5.5 min of AWSIM per trial.
+
+| # | Block | Launch | Campaigns (trials) | Hours | Ready? | Serves |
+|---|---|---|---|---|---|---|
+| 1 | Preflights | stock | `live_preflight.py --ros --expect shadow`; `risk_preflight.py --ros --expect stock` | 0.1 | yes (offline: 8/8, 4/4 pass) | all |
+| 2 | v3 phase 0, shadow. Go/no-go: no alarm on fault-free drives, decisions match an offline run of the same bags, rollout time under AWSIM load, no `supervisor_error` | stock | `live_shadow_nominal` (4), `live_shadow_imu_bias_008` (2) | 0.6 | yes | PHM |
+| 3 | Hazard pilot | stock | `hazard_pilot.py`, `s2_pilot_stalled`, `s2_pilot_lead_brake` | 0.4 | yes | dissertation |
+| 4 | v3 phase 1, IMU, active (incl. the harmless arm) | `--supervisor` | `live_nominal`, `live_imu_bias_008`, `live_imu_scale`, `live_imu_stuck`, `live_imu_bias_003` (6 each) | 2.7 | yes | PHM |
+| 5 | v3 phase 1, LiDAR mount faults, pose vs point-cloud correction. First `_cloud` trial: check `lidar_correction` events in the trial log and `verify_lidar_fault_delivery.py` | `--supervisor --lidar-relay` | `live_lidar_extr_yaw_all_50`, `live_lidar_extr_yaw_all_50_cloud`, `live_lidar_extr_dy_all_10`, `live_lidar_extr_dy_all_10_cloud` (6 each) | 2.2 | yes (cloud correction ROS-tested without AWSIM) | PHM, big paper |
+| 6 | Freeze v3, then the held-out sweep in shadow on stock Autoware (consequences real) | stock | `freeze_v3.py freeze` (after commit); 16 `live_shadow_sweep_*` (4 each) | 5.8 | yes | PHM |
+| 7 | Risk loop: control arms, relay passthrough, active | stock, then `--traj-relay` | `s2_h*` controls; `rs_shadow_nominal`; `rs_nominal`, `rs_h*` (runbook `risk_loop_live_plan.md`) | ~11 | yes; defaults still 0.5 s / 0.25 m (Pareto: 0.2 s / 0 m) | dissertation |
+| 8 | Frame physics, fault x hazard, both supervisors in shadow, cv scene: {stalled o12, pedestrian} x {none, gyro 0.03, gyro 0.08, dy 0.3, dy 1.0, yaw 5 deg} x 2 | stock + `--lidar-relay` | to be defined | 2.2 | **no**: needs an onset gate keyed to the hazard spot and fault+scenario campaigns | decision gate for the join |
+| 9 | Phase 2, shapes outside v2's library | `--supervisor --lidar-relay` | `live_imu_sweep_drift`, `live_lidar_extr_yaw_all_ramp`, `live_imu_sweep_pulse`, `live_h2_bias005_curve` | 2.2 | yes | PHM (optional), dissertation |
+| 10 | Targeted fault x hazard arms (only if block 8 shows a decision-changing error > 0.3 m): 3 cells x {stock, v3 alone, loop alone, v3 then loop, v3 then loop with cloud correction, joint} x 4 | mixed | to be defined | 6.5 | **no** (join not built) | big paper |
+
+Not ready, deferred: steering-report fault injector; same-session stock controls (existing control
+campaigns are complete, so this needs copies under new names); multiple simultaneous faults;
+learned scene predictor (not enough data: `findings.md`); AWSIM density rebuild.
+
 ## Validation gates (in order; closed loop waits for all of them)
 
 1. **Forecast ablation.** Does the learned predictor earn its place in the
