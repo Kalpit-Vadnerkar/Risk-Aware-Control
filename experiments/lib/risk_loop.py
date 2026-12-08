@@ -119,12 +119,55 @@ class Params:
     blocked_s: float = 3.0                # ... behind a stationary obstacle for this long
     blocked_frac: float = 0.3             # follow covers < this share of v_ref x horizon
     v_ref: float = 8.33
+    # candidate set (2026-12-08): 'templates' = the hand-named family below (shift at the comfort
+    # limit, swerve at the emergency limit, a few speed variants); 'lattice' = the full product
+    # lateral target d x lateral-acceleration level x speed profile, every member priced by one
+    # separable formula (cost_of): a swerve is then just the high-lateral-acceleration row of the
+    # lattice, chosen only when every cheaper member is predicted unsafe
+    candidates: str = 'templates'
+    lat_levels: Tuple[float, ...] = (1.5, 2.5, 4.0)
+    lon_levels: Tuple[str, ...] = ('keep', 'cap_d2', 'cap_d4', 'stop', 'estop')
     pass_speed: float = 5.0               # m/s, speed of a pass edit
     progress_gain_m: float = 10.0
+
+    LON = {'keep': (None, 0.0), 'cap_d2': (2.0, 2.0), 'cap_d4': (4.0, 4.0),
+           'stop': ('stop', 8.0), 'estop': ('estop', 20.0)}
+
+    def lat_cost(self, a: float) -> float:
+        """Severity of a lateral entry at peak lateral acceleration a: 0 at the comfort limit
+        (lat_accel), swerve_cost at the emergency limit (swerve_lat_accel), linear between."""
+        lo, hi = self.lat_accel, self.swerve_lat_accel
+        return self.swerve_cost * min(max((a - lo) / (hi - lo), 0.0), 1.0)
+
+    def cost_of(self, d: float, a: float, lon: str) -> float:
+        """Lattice cost = offset term + lateral severity + longitudinal severity."""
+        return (self.shift_cost * abs(d) + (self.lat_cost(a) if abs(d) > 0 else 0.0)
+                + self.LON[lon][1])
+
+    def lattice(self) -> List[tuple]:
+        out = []
+        for lon in self.lon_levels:
+            cap = self.LON[lon][0]
+            sfx = '' if lon == 'keep' else '_' + lon
+            out.append((('follow' if lon == 'keep' else lon), 0.0, cap, self.cost_of(0, 0, lon),
+                        self.lat_accel))
+            if self.mode != 'edits':
+                continue
+            for d in self.shifts:
+                for sgn in (1, -1):
+                    dd = sgn * d
+                    for a in self.lat_levels:
+                        kind = 'shift' if a <= self.lat_accel else 'swerve'
+                        tag = f'{kind}{dd:+.1f}' + ('' if a in (self.lat_accel, self.swerve_lat_accel)
+                                                    else f'_a{a:g}') + sfx
+                        out.append((tag, dd, cap, self.cost_of(dd, a, lon), a))
+        return sorted(out, key=lambda r: r[3])
 
     def responses(self) -> List[tuple]:
         """(name, lateral offset, cap (None | m/s delta | 'stop' | 'estop' | 'pass'), cost,
         lateral acceleration of the entry), sorted by cost."""
+        if self.candidates == 'lattice':
+            return self.lattice()
         out = [('follow', 0.0, None, 0.0)]
         out += [(f'cap_d{int(k)}', 0.0, k, k) for k in self.caps]
         out += [('stop', 0.0, 'stop', 8.0), ('estop', 0.0, 'estop', 20.0)]

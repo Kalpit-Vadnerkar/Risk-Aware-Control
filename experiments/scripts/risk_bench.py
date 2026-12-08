@@ -319,8 +319,9 @@ def main():
                     help="scene oracle: 'onset' = an actor's manoeuvre is known once it starts (default); "
                          "'full' = also foreseen before it starts (clairvoyant, the pre-2026-12-08 bench)")
     ap.add_argument('--tag', default='', help='output name suffix')
+    ap.add_argument('--params', default='{}', help='JSON overrides of risk_loop.Params, e.g. \'{"candidates": "lattice"}\'')
     a = ap.parse_args()
-    cases = [(g, s, arm, 0, False, {'oracle': a.oracle}) for g in a.goals.split(',') for s in SWEEPS[a.sweep]
+    cases = [(g, s, arm, 0, False, {'oracle': a.oracle, 'params': json.loads(a.params)}) for g in a.goals.split(',') for s in SWEEPS[a.sweep]
              for arm in a.arms.split(',')]
     if a.limit:
         cases = cases[:a.limit]

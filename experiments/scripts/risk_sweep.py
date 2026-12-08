@@ -43,10 +43,21 @@ VALUES = {
     'cycle': [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0],
     'horizon': [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0],
     'margin': [0.0, 0.25, 0.5],
+    # joint grid for the Pareto front (edits arm only): every combination of the three settings
+    # and the candidate set, scored on all objectives at once
+    # (ordered so the 8 s horizon, both candidate sets, comes first; the run resumes from
+    # pareto.partial.json)
+    'pareto': [{'cycle': c, 'margin': m, 'horizon': h, 'candidates': k}
+               for h in (8.0, 4.0) for k in ('templates', 'lattice')
+               for c in (0.2, 0.5, 0.1, 0.3, 1.0) for m in (0.0, 0.25, 0.5)],
 }
 
 
 def params_for(param, val):
+    if param == 'pareto':
+        out = params_for('cycle', val['cycle'])
+        out.update(defer_margin_m=val['margin'], horizon_s=val['horizon'], candidates=val['candidates'])
+        return out
     if param == 'cycle':
         n = 1 + int(math.floor(0.5 / val + 0.5))          # confirmation ~0.5 s of time
         return {'cycle_s': val, 'on_cycles': n, 'off_cycles': n}
@@ -57,26 +68,34 @@ def params_for(param, val):
     raise ValueError(param)
 
 
-def run(param, jobs, tag=''):
+def run(param, jobs, tag='', resume=True):
     goals = ['goal_007', 'goal_012']
     keys = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(O.PLAN, 'nominal__*.npz'))
                   if os.path.exists(os.path.join(O.SCENE, os.path.basename(f))))
     out = []
+    arms = ('edits',) if param == 'pareto' else ('levers', 'edits')
+    part = os.path.join(OUT, f'{param}{tag}.partial.json')
+    if resume and os.path.exists(part):
+        out = json.load(open(part))
+    done = [json.dumps(r['value'], sort_keys=True) for r in out]
+    os.makedirs(OUT, exist_ok=True)
     with Pool(min(jobs, 6)) as pool:
         for val in VALUES[param]:
+            if json.dumps(val, sort_keys=True) in done:
+                continue
             pp = params_for(param, val)
             # the decision clock's phase against the hazard's trigger decides a few tight cases;
             # average over up to 5 evenly spaced phase offsets so the period is compared fairly
             n_dec = max(1, int(round(pp.get('cycle_s', 0.5) / RL.DT)))
             phases = sorted(set(int(round(i * n_dec / 5)) for i in range(5))) if n_dec > 1 else [0]
             cases = [(g, s, arm, 0, False, {'oracle': 'onset', 'params': pp, 'phase': ph})
-                     for g in goals for s in B.SWEEPS['default'] for arm in ('levers', 'edits') for ph in phases]
+                     for g in goals for s in B.SWEEPS['default'] for arm in arms for ph in phases]
             bench = list(pool.imap_unordered(B.run_case, cases))
             npha = len(phases)
             cyc = pp.get('cycle_s', 0.5)
             nom = list(pool.imap_unordered(O.run_trial, [(k, 'gt_edits', cyc, pp) for k in keys]))
             row = {'param': param, 'value': val, 'params': pp}
-            for arm in ('levers', 'edits'):
+            for arm in arms:
                 g = [r for r in bench if r['arm'] == arm]
                 # per 52 hazard runs, averaged over the phase offsets
                 row[arm] = {
@@ -105,9 +124,10 @@ def run(param, jobs, tag=''):
                               'agents_mean': round(float(ms[:, 1].mean()), 1),
                               'cpu_share': round(float(ms[:, 0].mean()) / (cyc * 1e3), 3)}
             out.append(row)
+            json.dump(out, open(part, 'w'), indent=1)
             e, n = row['edits'], row['nominal']
             print(f"{param} {val}: edits collisions {e['collisions']} consequential {e['consequential']} "
-                  f"lost {e['time_lost_sum_s']} | levers collisions {row['levers']['collisions']} | "
+                  f"lost {e['time_lost_sum_s']} | levers collisions {row.get('levers', {}).get('collisions')} | "
                   f"nominal {n['per_hour']}/h {n['time_overriding_pct']} % | step {n['step_ms_mean']} ms "
                   f"(p95 {n['step_ms_p95']})", flush=True)
     os.makedirs(OUT, exist_ok=True)
@@ -121,7 +141,7 @@ def run(param, jobs, tag=''):
     for r in out:
         e, n = r['edits'], r['nominal']
         lines.append(f"| {r['value']} | {e['collisions']} {e['by_kind']} | {e['consequential'] - e['collisions']} | "
-                     f"{e['time_lost_sum_s']} | {r['levers']['collisions']} | {n['per_hour']} | "
+                     f"{e['time_lost_sum_s']} | {r.get('levers', {}).get('collisions', '-')} | {n['per_hour']} | "
                      f"{n['time_overriding_pct']} % | {n['step_ms_mean']} / {n['step_ms_p95']} | {n['cpu_share']} |")
     open(os.path.join(OUT, f'{param}{tag}.md'), 'w').write('\n'.join(lines) + '\n')
     print('\n'.join(lines))
@@ -178,17 +198,94 @@ def plot():
     print(os.path.join(OUT, 'sweep.png'))
 
 
+def pareto_front(rows, keys):
+    """Indices of rows not dominated on keys (all minimised)."""
+    out = []
+    for i, a in enumerate(rows):
+        dom = any(all(b[k] <= a[k] for k in keys) and any(b[k] < a[k] for k in keys)
+                  for j, b in enumerate(rows) if j != i)
+        if not dom:
+            out.append(i)
+    return out
+
+
+def plot_pareto(tag=''):
+    """Joint grid: collisions vs intrusiveness and vs time lost; Pareto front marked."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    src = os.path.join(OUT, f'pareto{tag}.json')
+    if not os.path.exists(src):
+        src = os.path.join(OUT, f'pareto{tag}.partial.json')
+    rows = json.load(open(src))
+    pts = []
+    for r in rows:
+        v, e, n = r['value'], r['edits'], r['nominal']
+        pts.append({**v, 'coll': e['collisions'], 'cons': e['consequential'], 'eph': n['per_hour'],
+                    'lost': e['time_lost_sum_s'], 'p95': n['step_ms_p95'],
+                    # live budget: the offline p95 step x 3 (live cycles measured 25-85 ms against
+                    # 17-30 ms offline) must fit in the cycle
+                    'fits': n['step_ms_p95'] * 3 <= v['cycle'] * 1e3})
+    feas = [q for q in pts if q['fits']]
+    front = [feas[i] for i in pareto_front(feas, ('coll', 'eph', 'lost'))]
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.8))
+    cyc = sorted({q['cycle'] for q in pts})
+    cmap = plt.get_cmap('viridis')
+    col = {c: cmap(i / max(len(cyc) - 1, 1)) for i, c in enumerate(cyc)}
+    mk = {'templates': 'o', 'lattice': 's'}
+    for ax, xk, xl in ((axes[0], 'eph', 'override episodes per hour, fault-free drives'),
+                       (axes[1], 'lost', 'time lost over the 52 hazard runs (s)')):
+        for q in pts:
+            onf = q in front
+            ax.scatter(q[xk], q['coll'], s=30 + 40 * (q['horizon'] == 8.0) + 40 * (q['margin'] / 0.25),
+                       marker=mk[q['candidates']], facecolor=col[q['cycle']] if onf else 'none',
+                       edgecolor=col[q['cycle']] if q['fits'] else '#bbb', lw=1.2, alpha=0.9, zorder=3 if onf else 2)
+        fr = sorted(front, key=lambda q: (q[xk], q['coll']))
+        # the 2-D front of this projection (lower-left staircase)
+        stair, best = [], float('inf')
+        for q in sorted(feas, key=lambda q: (q[xk], q['coll'])):
+            if q['coll'] < best:
+                stair.append(q)
+                best = q['coll']
+        ax.step([q[xk] for q in stair], [q['coll'] for q in stair], where='post', color='#c2410c', lw=1, alpha=0.6)
+        d = [q for q in pts if q['cycle'] == 0.5 and q['margin'] == 0.25 and q['horizon'] == 8.0
+             and q['candidates'] == 'templates']
+        if d:
+            ax.annotate('current default', (d[0][xk], d[0]['coll']), xytext=(12, 12), textcoords='offset points',
+                        fontsize=8, arrowprops=dict(arrowstyle='->', lw=0.7))
+        ax.set_xlabel(xl)
+        ax.set_ylabel('collisions per 52 hazard runs (edits)')
+        ax.grid(alpha=0.25)
+    from matplotlib.lines import Line2D
+    h = [Line2D([], [], ls='', marker='o', mfc=col[c], mec=col[c], label=f'period {c:g} s') for c in cyc]
+    h += [Line2D([], [], ls='', marker=mk[k], mfc='none', mec='k', label=f'{k} candidates') for k in mk]
+    h += [Line2D([], [], ls='', marker='o', mfc='k', mec='k', label='filled = Pareto-optimal'),
+          Line2D([], [], ls='', marker='o', mfc='none', mec='#bbb', label='grey edge = over the live budget'),
+          Line2D([], [], ls='', marker='o', mfc='none', mec='k', ms=9, label='bigger = longer horizon / margin')]
+    fig.legend(handles=h, loc='lower center', ncol=5, fontsize=7.5, frameon=False)
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    for ext in ('png', 'pdf'):
+        fig.savefig(os.path.join(OUT, f'pareto{tag}.{ext}'), dpi=160)
+    json.dump({'points': pts, 'front': front}, open(os.path.join(OUT, f'pareto{tag}_front.json'), 'w'), indent=1)
+    print(os.path.join(OUT, f'pareto{tag}.png'))
+    for q in sorted(front, key=lambda q: (q['coll'], q['eph'])):
+        print(q)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--param', choices=sorted(VALUES))
     ap.add_argument('--jobs', type=int, default=6)
     ap.add_argument('--plot', action='store_true')
+    ap.add_argument('--plot-pareto', action='store_true')
     ap.add_argument('--tag', default='', help='output name suffix')
     a = ap.parse_args()
     if a.param:
         run(a.param, a.jobs, a.tag)
     if a.plot:
         plot()
+    if a.plot_pareto:
+        plot_pareto(a.tag)
 
 
 if __name__ == '__main__':

@@ -86,10 +86,17 @@ def pretty(action):
             out.append({'pass': f'keep going: pass {abs(d):.1f} m {side}',
                         'swerve': f'swerve {abs(d):.1f} m {side}',
                         'shift': f'shift {abs(d):.1f} m {side}'}[kind])
+    if '_a' in action:
+        out[-1] += f" at {action.split('_a')[1].split('_')[0]} m/s² lateral"
     if action.endswith('_cap_d2'):
         out.append('slow 2 m/s')
-    if action.endswith('_stop'):
+    if action.endswith('_cap_d4'):
+        out.append('slow 4 m/s')
+    if action.endswith('_estop') or (action.startswith('swerve') and action.endswith('_stop')
+                                     and '_a' not in action and action.count('_') == 1):
         out.append('brake hard')
+    elif action.endswith('_stop'):
+        out.append('stop')
     return ' + '.join(out) or action
 
 
