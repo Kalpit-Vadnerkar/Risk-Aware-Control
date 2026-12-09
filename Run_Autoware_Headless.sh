@@ -3,7 +3,7 @@
 # Autoware Launch Script for AWSIM Labs (HEADLESS MODE)
 # This script launches Autoware WITHOUT RViz for automated experiments.
 #
-# Usage: ./Run_Autoware_Headless.sh [--lidar-relay] [--supervisor]
+# Usage: ./Run_Autoware_Headless.sh [--lidar-relay] [--supervisor] [--traj-relay]
 # Must be run after AWSIM is started.
 #
 #   --lidar-relay  LiDAR chain reads /sensing/lidar/*/pointcloud_raw_ex_faulted
@@ -18,13 +18,20 @@
 #                  Autoware has no IMU and no NDT input. Launch-file switches (env defaults keep the
 #                  normal topics): autoware_gyro_odometer/launch/gyro_odometer.launch.xml and
 #                  tier4_localization_launch/.../pose_twist_fusion_filter.launch.xml.
+#   --traj-relay   planning_validator writes /planning/trajectory_autoware and
+#                  experiments/lib/trajectory_relay.py owns /planning/trajectory (passthrough, or the
+#                  risk supervisor's edit of it). collect.sh starts the relay for EVERY campaign then;
+#                  without it the controller has no trajectory. Needed for risk-supervisor campaigns
+#                  (`risk_supervisor:` block). Switch: tier4_planning_launch/launch/planning.launch.xml.
 #
 # Environment variables:
 #   SET_INITIAL_POSE=true  - Force initial pose setting (default: false, not needed if AWSIM spawns correctly)
 
 LIDAR_RELAY=false
 SUPERVISOR=false
+TRAJ_RELAY=false
 for arg in "$@"; do
+    [[ "$arg" == "--traj-relay" ]] && TRAJ_RELAY=true
     [[ "$arg" == "--lidar-relay" ]] && LIDAR_RELAY=true
     [[ "$arg" == "--supervisor" ]] && SUPERVISOR=true
 done
@@ -33,6 +40,11 @@ if [ "$SUPERVISOR" = "true" ]; then
     export RAC_NDT_POSE_TOPIC=/localization/pose_estimator/pose_with_covariance_supervised
 else
     unset RAC_IMU_INPUT_TOPIC RAC_NDT_POSE_TOPIC
+fi
+if [ "$TRAJ_RELAY" = "true" ]; then
+    export RAC_PLANNING_TRAJ_TOPIC=/planning/trajectory_autoware
+else
+    unset RAC_PLANNING_TRAJ_TOPIC
 fi
 if [ "$LIDAR_RELAY" = "true" ]; then
     export RAC_LIDAR_INPUT_TOPIC=pointcloud_raw_ex_faulted

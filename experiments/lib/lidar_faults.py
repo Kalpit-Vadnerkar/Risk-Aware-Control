@@ -164,6 +164,60 @@ def extrinsic_affine(k: float, p: dict, R_ks: Optional[np.ndarray] = None,
     return A, b
 
 
+# ── Correction (2026-12-08): undo an estimated pose error on the cloud ─────
+#
+# A rigid mount error F (kit frame) makes NDT report the pose P' = P E with, in the true base_link
+# frame, E = T_bk F^-1 T_bk^-1. The supervisor (framework v3) estimates E as (e_yaw, e_lat): the
+# NDT pose error, yaw and lateral along the left normal (the response relay's 'ndt correct' table).
+# Applying E to every point in base_link, q_c = R(e_yaw) q' + (0, e_lat), undoes F for NDT AND for
+# perception (both read these clouds), where correcting the NDT pose alone would leave every
+# perceived object displaced. Only the command is used, never the fault truth.
+
+# base_link -> sensor_kit_base_link, awsim_labs_sensor_kit_description sensors_calibration.yaml
+# (x, y, z m; roll, pitch, yaw rad). Fallback only: the relay uses the live /tf_static.
+BASE_TO_KIT_FALLBACK = ((0.9, 0.0, 2.0), (-0.001, 0.015, -0.0364))
+
+
+def base_to_kit_fallback() -> Tuple[np.ndarray, np.ndarray]:
+    t, rpy = BASE_TO_KIT_FALLBACK
+    return rpy_matrix(*rpy), np.array(t)
+
+
+def table_error(cmd: dict, t: float) -> Tuple[float, float]:
+    """(e_yaw rad, e_lat m) at time t from a supervisor 'correct' command: the sampled table,
+    held before its start and continued at its last rate past its end (as response_relay)."""
+    tb = cmd['table']
+    ts, ys, ls = tb['t'], tb['yaw'], tb['lat']
+    if t <= ts[0]:
+        return ys[0], ls[0]
+    if t >= ts[-1]:
+        ry, rl = cmd.get('rate', [0.0, 0.0])
+        return ys[-1] + ry * (t - ts[-1]), ls[-1] + rl * (t - ts[-1])
+    i = int(np.searchsorted(ts, t))
+    f = (t - ts[i - 1]) / (ts[i] - ts[i - 1])
+    return ys[i - 1] + f * (ys[i] - ys[i - 1]), ls[i - 1] + f * (ls[i] - ls[i - 1])
+
+
+def correction_affine(e_yaw: float, e_lat: float, R_ks: np.ndarray, t_ks: np.ndarray,
+                      R_bk: np.ndarray, t_bk: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """(A, b) with p_corrected = A @ p + b in the sensor frame: E applied in base_link.
+    sensor -> kit: R_ks p + t_ks; kit -> base: R_bk p + t_bk."""
+    R_bs, t_bs = R_bk @ R_ks, R_bk @ t_ks + t_bk
+    R_E = rpy_matrix(0.0, 0.0, e_yaw)
+    t_E = np.array([0.0, e_lat, 0.0])
+    return R_bs.T @ R_E @ R_bs, R_bs.T @ (R_E @ t_bs + t_E - t_bs)
+
+
+def compose(outer: Tuple[np.ndarray, np.ndarray], inner: Tuple[np.ndarray, np.ndarray]):
+    """outer o inner for affines p -> A p + b."""
+    return outer[0] @ inner[0], outer[0] @ inner[1] + outer[1]
+
+
+def cloud_stamp(buf) -> float:
+    sec, nsec = struct.unpack_from('<iI', bytes(buf[:12]), 4)
+    return sec + nsec * 1e-9
+
+
 # ── Faults ───────────────────────────────────────────────────────────────────
 
 def corrupt_points(pts: np.ndarray, fault: str, k: float, p: dict, rng: np.random.Generator,

@@ -2,7 +2,9 @@
 """Risk loop on recorded drives, offline (2026-12-07).
 
 Replays experiments/lib/risk_loop.py over recorded trials at its cycle rate (default 2 Hz) using
-  experiments/analysis/scene_cache/<trial>.npz   ego truth, perceived objects, Autoware predictions
+  experiments/analysis/scene_cache/<trial>.npz   ego truth and perceived objects; each object's
+                                                 RECORDED future is the scene prediction (ground
+                                                 truth oracle; Autoware's predictions are not used)
   experiments/analysis/plan_cache/<trial>.npz    Autoware's planned trajectory (extract_plans.py)
 and reports, per configuration of the plausible set:
 
@@ -36,74 +38,107 @@ PLAN = os.path.join(REPO, 'experiments', 'analysis', 'plan_cache')
 OUT = os.path.join(REPO, 'experiments', 'analysis', 'risk_loop')
 
 CONFIGS = {
-    'aw':            dict(hypotheses=('aw',)),
-    'aw_cv':         dict(hypotheses=('aw', 'cv')),
-    'aw_cv_react':   dict(hypotheses=('aw', 'cv', 'react')),
-    'aw_cv_react_b3': dict(hypotheses=('aw', 'cv', 'react', 'brake'), brake_mps2=3.0),
-    'aw_cv_react_b6': dict(hypotheses=('aw', 'cv', 'react', 'brake'), brake_mps2=6.0),
+    # scene prediction = ground truth (the recorded track's actual future), never Autoware's own
+    'gt_levers':      dict(mode='levers', hypotheses=('gt',)),
+    'gt_edits':       dict(mode='edits', hypotheses=('gt',)),
+    'gt_cv_edits':    dict(mode='edits', hypotheses=('gt', 'cv')),
+    'gt_brake4_edits': dict(mode='edits', hypotheses=('gt', 'brake'), brake_mps2=4.0),
 }
 
 
-def agents_at(obj, pred, t, window=0.15):
+def agents_at(obj, t, window=0.15):
+    """Latest row per track in (t - window, t]: agents (n, 7) and their track ids."""
     w = (obj[:, 0] <= t + 1e-6) & (obj[:, 0] > t - window)
-    rows = np.where(w)[0]
     latest = {}
-    for r in rows:
+    for r in np.where(w)[0]:
         tr = int(obj[r, 1])
         if tr not in latest or obj[r, 0] > obj[latest[tr], 0]:
             latest[tr] = r
     idx = sorted(latest.values())
     if not idx:
-        return np.zeros((0, 7)), np.zeros((0, 16, 2)), []
-    A = obj[idx][:, [2, 3, 4, 5, 6, 7, 8]]
-    return A, pred[idx], [int(obj[r, 1]) for r in idx]
+        return np.zeros((0, 7)), []
+    return obj[idx][:, [2, 3, 4, 5, 6, 7, 8]], [int(obj[r, 1]) for r in idx]
+
+
+def gt_futures(obj, by_track, tracks, t, T):
+    """Each track's recorded future at DT steps from t + DT (interpolated; stops where the track
+    ends, risk_loop extrapolates the rest at constant velocity)."""
+    tq = t + (np.arange(T) + 1) * RL.DT
+    out = []
+    for tr in tracks:
+        rows = by_track[tr]
+        ts = obj[rows, 0]
+        k = tq <= ts[-1] + 1e-6
+        if not k.any():
+            out.append(np.zeros((0, 3)))
+            continue
+        x = np.interp(tq[k], ts, obj[rows, 2])
+        y = np.interp(tq[k], ts, obj[rows, 3])
+        yaw = np.interp(tq[k], ts, np.unwrap(obj[rows, 4]))
+        out.append(np.stack([x, y, yaw], -1))
+    return out
 
 
 def run_trial(args):
-    key, cfg_name, cycle = args
+    key, cfg_name, cycle = args[:3]
+    extra = args[3] if len(args) > 3 else {}
+    import time as _time
+    step_ms = []
     sc = np.load(os.path.join(SCENE, key + '.npz'), allow_pickle=True)
     pl = np.load(os.path.join(PLAN, key + '.npz'))
-    ego, obj, pred = sc['ego'], sc['obj'], sc['pred']
-    p = RL.Params(**CONFIGS[cfg_name])
+    ego, obj = sc['ego'], sc['obj']
+    by_track = {}
+    for r in np.argsort(obj[:, 0], kind='stable'):
+        by_track.setdefault(int(obj[r, 1]), []).append(r)
+    by_track = {k: np.array(v) for k, v in by_track.items()}
+    p = RL.Params(**{**CONFIGS[cfg_name], **extra})
     loop = RL.Loop(p)
+    T = int(round((p.horizon_s + 12.0) / RL.DT))          # horizon + longest terminal tail
     t0 = max(ego[0, 0], pl['t'][0])
     t1 = min(ego[-1, 0], pl['t'][-1])
     rows, fid = [], []
     t = t0
     while t <= t1:
-        k = int(np.searchsorted(ego[:, 0], t))
-        k = min(k, len(ego) - 1)
+        k = min(int(np.searchsorted(ego[:, 0], t)), len(ego) - 1)
         e = ego[k]
         j = int(np.searchsorted(pl['t'], t, side='right') - 1)
         if j < 0 or pl['n'][j] < 2 or abs(pl['t'][j] - t) > 1.0:
             t += cycle
             continue
         plan = {'xy': pl['xy'][j], 'yaw': pl['yaw'][j], 'v': pl['v'][j], 'n': pl['n'][j]}
-        A, P, tracks = agents_at(obj, pred, e[0])
+        A, tracks = agents_at(obj, e[0])
+        F = gt_futures(obj, by_track, tracks, e[0], T)
         try:
-            act, res, ef, af = loop.step((e[1], e[2], e[3], e[4]), plan, A, P)
+            t_w = _time.perf_counter()
+            act, res, ef, af = loop.step((e[1], e[2], e[3], e[4]), plan, A, F)
+            step_ms.append(((_time.perf_counter() - t_w) * 1e3, len(A)))
         except ValueError:
             t += cycle
             continue
         f = res['follow']
         rows.append({'t': round(float(e[0]), 2), 'v': round(float(e[4]), 2), 'action': act,
-                     'override': loop.overriding, 'follow_gap': round(f['gap'], 2),
-                     'actionable': bool(loop.actionable),
-                     'hyp': f['hyp'], 'agent_label': int(A[f['agent'], 4]) if f['agent'] is not None else None,
+                     'override': loop.overriding, 'actionable': bool(loop.actionable),
+                     'follow_gap': round(f['gap'], 2), 'hyp': f['hyp'],
+                     'agent_label': int(A[f['agent'], 4]) if f['agent'] is not None else None,
                      'agent_track': tracks[f['agent']] if f['agent'] is not None else None,
                      't_ahead': f['t'], 'n_agents': len(A),
-                     'gaps': {a: round(r['gap'], 2) for a, r in res.items()}})
-        # fidelity of "follow": predicted vs real ego position
+                     'gaps': {a: (round(r['gap'], 2) if np.isfinite(r['gap']) else str(r['gap']))
+                              for a, r in res.items() if a in ('follow', 'cap_d2', 'cap_d4', 'stop', 'estop')
+                              or a == act}})
         fe = ef['follow']
         for h in (2.0, 4.0, 8.0):
             i = int(round(h / RL.DT)) - 1
+            if i >= len(fe):                  # a short horizon (sweep) does not reach this far
+                continue
             kk = int(np.searchsorted(ego[:, 0], e[0] + h))
             if kk >= len(ego) or abs(ego[kk, 0] - e[0] - h) > 0.15:
                 continue
             dx, dy = ego[kk, 1] - fe[i, 0], ego[kk, 2] - fe[i, 1]
-            c, s = math.cos(fe[i, 2]), math.sin(fe[i, 2])
-            fid.append((h, float(c * dx + s * dy), float(-s * dx + c * dy), float(e[4])))
+            c, s_ = math.cos(fe[i, 2]), math.sin(fe[i, 2])
+            fid.append((h, float(c * dx + s_ * dy), float(-s_ * dx + c * dy), float(e[4])))
         t += cycle
+    if len(args) > 3:
+        return key, cfg_name, rows, fid, step_ms
     return key, cfg_name, rows, fid
 
 
@@ -137,7 +172,18 @@ def main():
     ap.add_argument('--cycle', type=float, default=0.5)
     ap.add_argument('--jobs', type=int, default=6)
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--build-sdf', action='store_true',
+                    help='build experiments/analysis/risk_loop/sdf_full.npz from the lanelet2 map (ROS + venv)')
     a = ap.parse_args()
+    if a.build_sdf:
+        sys.path.insert(0, HERE)
+        import margin as M
+        from compute_turn_zones import DEFAULT_MAP_FILE
+        da = M.DrivableArea(M.load_map(DEFAULT_MAP_FILE))
+        os.makedirs(os.path.dirname(RL.SDF_FILE), exist_ok=True)
+        np.savez_compressed(RL.SDF_FILE, sdf=da.sdf.astype(np.float16), x0=da.x0, y0=da.y0, res=da.res)
+        print(f'wrote {RL.SDF_FILE} {da.sdf.shape}')
+        return
     keys = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(PLAN, a.campaign + '__*.npz'))
                   if os.path.exists(os.path.join(SCENE, os.path.basename(f))))
     if a.limit:
@@ -168,7 +214,7 @@ def main():
         med = np.median([e['dur_s'] for e in eps]) if eps else 0
         act_n = sum(1 for v in tr.values() for r in v['rows'] if r.get('actionable'))
         lines.append(f'| {c} | {hours:.2f} | {unsafe} ({100 * unsafe / max(n_cyc, 1):.1f} %) | {act_n} | {len(eps)} | '
-                     f'{len(eps) / max(hours, 1e-9):.1f} | {100 * ov / max(n_cyc, 1):.1f} % | {dict(acts)} | '
+                     f'{len(eps) / max(hours, 1e-9):.1f} | {100 * ov / max(n_cyc, 1):.1f} % | {dict(acts.most_common(6))} | '
                      f'{dict(hyps)} | {med} |')
         json.dump({k: {'rows': v['rows'], 'episodes': episodes(v['rows'], a.cycle)} for k, v in tr.items()},
                   open(os.path.join(OUT, f'{a.campaign}_{c}.json'), 'w'), default=str)

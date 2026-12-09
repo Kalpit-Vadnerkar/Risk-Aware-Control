@@ -478,6 +478,9 @@ campaigns:
     record: [base, supervisor, lidar_raw]
     fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dy_m: 1.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
     supervisor: {mode: active, plant: identified_planned, pool: 6}
+  # 2026-12-08: the NDT correction is applied to the POINT CLOUDS by the LiDAR relay (the method,
+  # live_supervisor --ndt-fix cloud, default), so perception is corrected too. Every active launch
+  # uses --supervisor --lidar-relay; without the LiDAR relay the supervisor falls back to pose.
   live_lidar_extr_yaw_all_20:
     description: "[live phase 1] lidar_extr_yaw_all_20 with the supervisor ACTIVE (control arm: lidar_extr_yaw_all_20)."
     goals: [goal_007, goal_012]
@@ -555,6 +558,12 @@ campaigns:
     stuck_timeout_s: 120
     record: [base, perception]
     scenario: {kind: stalled, offset_m: 0.0, spawn_ahead_m: 70, hold_s: 20}
+  s2_h3_stalled_o03:
+    description: "[step 2] H3 stalled car 0.3 m left of centre (deterministically 'ambiguous': stock waits for approval)."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception]
+    scenario: {kind: stalled, offset_m: 0.3, spawn_ahead_m: 70, hold_s: 20}
   s2_h3_stalled_o05:
     description: "[step 2] H3 stalled car 0.5 m left of the lane centre."
     goals: [goal_007, goal_012]
@@ -608,15 +617,15 @@ campaigns:
   # H1 cut-in from the adjacent lane (spots with a same-direction neighbour lane); prediction fault
   # = a straight constant-velocity path (no lane-change intent for obstacle_cruise).
   s2_h1_cutin:
-    description: "[step 2] H1 cut-in: adjacent-lane car 12 m ahead at 0.8x ego speed moves in over 2.5 s."
+    description: "[step 2] H1 cut-in: adjacent-lane car 20 m ahead at 0.8x ego speed moves in over 2.5 s when its TTC is 2 s."
     goals: [goal_007, goal_012]
     record: [base, perception]
-    scenario: {kind: cut_in, gap_m: 12, speed_ratio: 0.8, lat_dur_s: 2.5, cruise_s: 3, min_speed_mps: 6}
+    scenario: {kind: cut_in, gap_m: 20, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
   s2_h1_cutin_predcv:
     description: "[step 2] H1 cut-in; planning gets a straight constant-velocity prediction for the cutting car."
     goals: [goal_007, goal_012]
     record: [base, perception]
-    scenario: {kind: cut_in, gap_m: 12, speed_ratio: 0.8, lat_dur_s: 2.5, cruise_s: 3, min_speed_mps: 6}
+    scenario: {kind: cut_in, gap_m: 20, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
     fault: {object_fault: pred_cv, object_params: {target: hazard}}
   # Ghost: a stopped car that does not exist, 30 m ahead on a clear straight, for 10 s.
   s2_ghost:
@@ -624,3 +633,221 @@ campaigns:
     goals: [goal_007, goal_012]
     record: [base, perception]
     fault: {object_fault: ghost, object_params: {onset: route, onset_spot: lead_brake, ghost_ahead_m: 30, duration_s: 10}}
+  # H4 pedestrian crossing (jaywalking, no crosswalk): a pedestrian at the kerb of a clear straight
+  # steps out when the ego's time to arrive is tta_trigger_s and crosses the lane.
+  s2_h4_crossing_walk:
+    description: "[step 2] H4 pedestrian steps out from the left kerb at TTA 3 s, walks across at 1.4 m/s."
+    goals: [goal_007, goal_012]
+    record: [base, perception]
+    scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 1.4, tta_trigger_s: 3.0}
+  s2_h4_crossing_run:
+    description: "[step 2] H4 pedestrian runs out from the left kerb at TTA 2 s, 3 m/s."
+    goals: [goal_007, goal_012]
+    record: [base, perception]
+    scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 3.0, tta_trigger_s: 2.0}
+
+  # ── Risk supervisor live (2026-12-07): risk-to-response, editing Autoware's trajectory ─────────
+  # experiments/lib/risk_supervisor.py + trajectory_relay.py; runbook docs/risk_loop_live_plan.md.
+  # Active campaigns need ./Run_Autoware_Headless.sh --traj-relay (the runner refuses otherwise).
+  # Control arms: the s2_* campaign of the same scenario (stock Autoware). risk_supervisor.responses:
+  # edits (trajectory edits, default) | levers (speed caps / stops only).
+  rs_shadow_nominal:
+    description: "[risk live 0] Fault-free, risk supervisor in shadow: how often it would override."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, risk]
+    risk_supervisor: {mode: shadow, responses: edits}
+  rs_nominal:
+    description: "[risk live 1] Fault-free, risk supervisor ACTIVE: every override here is a false intervention unless a near miss."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, risk]
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h3_stalled_o03:
+    description: "[risk live 1] H3 stalled car 0.3 m off centre, risk supervisor ACTIVE (control: s2_h3_stalled_o03)."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception, risk]
+    scenario: {kind: stalled, offset_m: 0.3, spawn_ahead_m: 70, hold_s: 20}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h3_stalled_c00:
+    description: "[risk live 1] H3 stalled car at the lane centre, risk supervisor ACTIVE (control: s2_h3_stalled_c00)."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception, risk]
+    scenario: {kind: stalled, offset_m: 0.0, spawn_ahead_m: 70, hold_s: 20}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h3_stalled_o12:
+    description: "[risk live 1] H3 stalled car 1.2 m off centre (Autoware avoids it itself), risk supervisor ACTIVE."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception, risk]
+    scenario: {kind: stalled, offset_m: 1.2, spawn_ahead_m: 70, hold_s: 20}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h2_brake_d5:
+    description: "[risk live 1] H2 lead brakes at 5 m/s^2, risk supervisor ACTIVE (control: s2_h2_brake_d5)."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: lead_brake, gap_m: 20, decel_mps2: 5.0, cruise_s: 6, hold_s: 8, min_speed_mps: 6}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h2_brake_d8:
+    description: "[risk live 1] H2 lead brakes at 8 m/s^2, risk supervisor ACTIVE (control: s2_h2_brake_d8)."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: lead_brake, gap_m: 20, decel_mps2: 8.0, cruise_s: 6, hold_s: 8, min_speed_mps: 6}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h1_cutin:
+    description: "[risk live 1] H1 cut-in at TTC 2 s, risk supervisor ACTIVE (control: s2_h1_cutin)."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: cut_in, gap_m: 20, speed_ratio: 0.8, lat_dur_s: 2.5, ttc_trigger_s: 2.0, min_speed_mps: 6}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h4_crossing_walk:
+    description: "[risk live 1] H4 pedestrian walks out at TTA 3 s, risk supervisor ACTIVE (control: s2_h4_crossing_walk)."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 1.4, tta_trigger_s: 3.0}
+    risk_supervisor: {mode: active, responses: edits}
+  rs_h4_crossing_run:
+    description: "[risk live 1] H4 pedestrian runs out at TTA 2 s, risk supervisor ACTIVE (control: s2_h4_crossing_run)."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 3.0, tta_trigger_s: 2.0}
+    risk_supervisor: {mode: active, responses: edits}
+  # levers-only arms (what Autoware's runtime levers can do), for the edits-vs-levers comparison
+  rs_h3_stalled_o03_levers:
+    description: "[risk live 1] H3 stalled car 0.3 m off centre, risk supervisor ACTIVE with levers only."
+    goals: [goal_007, goal_012]
+    stuck_timeout_s: 120
+    record: [base, perception, risk]
+    scenario: {kind: stalled, offset_m: 0.3, spawn_ahead_m: 70, hold_s: 20}
+    risk_supervisor: {mode: active, responses: levers}
+  rs_h4_crossing_run_levers:
+    description: "[risk live 1] H4 pedestrian runs out at TTA 2 s, risk supervisor ACTIVE with levers only."
+    goals: [goal_007, goal_012]
+    record: [base, perception, risk]
+    scenario: {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 3.0, tta_trigger_s: 2.0}
+    risk_supervisor: {mode: active, responses: levers}
+
+  # 2026-12-08, PHM paper. Harmless-fault arm with the supervisor ACTIVE (silence on harmless
+  # faults; control arm: imu_bias_003), and a held-out sweep with the supervisor in SHADOW on stock
+  # Autoware (consequences are real; decisions logged). Freeze v3 before the sweep
+  # (experiments/scripts/freeze_v3.py) and score it once.
+  live_imu_bias_003:
+    description: "[PHM] imu_bias_003 (harmless in stock Autoware at goal_012, grazes at goal_007 corners) with the supervisor ACTIVE (control arm: imu_bias_003)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.03, on_seconds: 20, off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_shadow_sweep_nominal:
+    description: "[PHM held-out] imu_sweep_nominal on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_001:
+    description: "[PHM held-out] imu_sweep_bias_001 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.01, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_002:
+    description: "[PHM held-out] imu_sweep_bias_002 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.02, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_003:
+    description: "[PHM held-out] imu_sweep_bias_003 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.03, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_005:
+    description: "[PHM held-out] imu_sweep_bias_005 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.05, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_008:
+    description: "[PHM held-out] imu_sweep_bias_008 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.08, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_bias_012:
+    description: "[PHM held-out] imu_sweep_bias_012 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.12, on_seconds: 30, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 12}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_scale_13:
+    description: "[PHM held-out] imu_sweep_scale_13 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 1.3, off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_scale_18:
+    description: "[PHM held-out] imu_sweep_scale_18 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 1.8, off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_scale_22:
+    description: "[PHM held-out] imu_sweep_scale_22 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 2.2, off_seconds: 10}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_scale_straight:
+    description: "[PHM held-out] imu_sweep_scale_straight on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_scale_factor, imu_params: {gyro_scale_factor: 2.2, on_seconds: 30, off_seconds: 10, onset_gate: {mode: none_within, none_s: 20}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_stuck_ttt03:
+    description: "[PHM held-out] imu_sweep_stuck_ttt03 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_stuck_at, imu_params: {off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 3}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_stuck_ttt06:
+    description: "[PHM held-out] imu_sweep_stuck_ttt06 on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_stuck_at, imu_params: {off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 6}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_stuck_straight:
+    description: "[PHM held-out] imu_sweep_stuck_straight on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_stuck_at, imu_params: {on_seconds: 30, off_seconds: 10, onset_gate: {mode: none_within, none_s: 20}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_drift:
+    description: "[PHM held-out] imu_sweep_drift on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias_ramp, imu_params: {gyro_bias_rate_rads_per_s: 0.000833, max_gyro_bias_rads: 0.05, ramp_log_interval_s: 5.0, off_after_s: 90}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}
+  live_shadow_sweep_pulse:
+    description: "[PHM held-out] imu_sweep_pulse on stock Autoware, v3 in SHADOW (decisions logged, consequences real)."
+    goals: [goal_007, goal_012]
+    trials: 2
+    record: [base, supervisor]
+    fault: {imu_fault: imu_bias, imu_params: {accel_bias_ms2: 0.0, gyro_bias_rads: 0.08, on_seconds: 8, off_seconds: 10, onset_gate: {mode: time_to_turn, ttt_s: 6}}, duration_s: 45}
+    supervisor: {mode: shadow, plant: identified_planned, pool: 6}

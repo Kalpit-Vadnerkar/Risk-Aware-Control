@@ -45,6 +45,8 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(REPO, 'experiments', 'scripts'))
+sys.path.insert(0, HERE)
+import lidar_faults as LFX  # noqa: E402  (table_error for --ndt-fix cloud; numpy only)
 
 CMD_TOPIC = '/rac/supervisor/command'
 STOP_SRV = '/control/vehicle_cmd_gate/service/external_emergency_stop'
@@ -107,6 +109,13 @@ def main():
                     help="guard (m) on 'monitor' only: releasing a correction needs the twin's own error as margin")
     ap.add_argument('--hold-correct', action='store_true',
                     help='NDT hold-out = correct with the estimate at the side decision (act first, verify after)')
+    ap.add_argument('--ndt-fix', choices=('pose', 'cloud'), default='cloud',
+                    help="how an NDT-side correction is applied: 'cloud' (the method, 2026-12-08) = the LiDAR "
+                         "relay undoes it on the point clouds (NDT and perception both corrected; needs "
+                         "--lidar-relay, else falls back to 'pose'); 'pose' = the response relay corrects NDT's "
+                         "pose (perceived objects keep the error; kept for replays of older runs). In 'cloud' the "
+                         "NDT pose this node reads has the commanded error added back, so detection, explain and "
+                         "tracking see what NDT would report uncorrected")
     ap.add_argument('--log-file', default=None)
     ap.add_argument('--goal', default=None, help='initial goal (otherwise wait for active_goal_id)')
     a, ros_args = ap.parse_known_args()
@@ -140,6 +149,8 @@ def main():
             self.core = None
             self.goal = None
             self.last_xy = None
+            self.lidar_cmd = None                  # --ndt-fix cloud: the correction in force (command dict)
+            self.lidar_t = None                    # sim time from which NDT poses come from corrected clouds
             self.declare_parameter('active_goal_id', a.goal or '')
             self.add_on_set_parameters_callback(self._on_param)
             self.cmd_pub = self.create_publisher(String, CMD_TOPIC, rel)
@@ -151,7 +162,8 @@ def main():
             self.create_subscription(Imu, TOPICS['imu_f'], self._on_imu, best)
             self._log('supervisor_startup', {'mode': a.mode, 'plant': a.plant, 'pool': a.pool,
                                              'futures': not a.no_futures, 'arm_s': SC.ARM_S, 'guard_m': a.guard,
-                                             'hold_ndt': SC.F.HOLD_NDT, 'guard_release_m': a.guard_release})
+                                             'hold_ndt': SC.F.HOLD_NDT, 'guard_release_m': a.guard_release,
+                                             'ndt_fix': a.ndt_fix})
             if a.goal:
                 self._new_core(a.goal, 'startup')
             self.running = True
@@ -199,7 +211,15 @@ def main():
         def _on_ndt(self, m):
             if self.core:
                 p = m.pose.pose.position
-                self.core.add('ndt', (_st(m.header.stamp), p.x, p.y, _yaw(m.pose.pose.orientation)))
+                t, x, y, yaw = _st(m.header.stamp), p.x, p.y, _yaw(m.pose.pose.orientation)
+                lc = self.lidar_cmd
+                if lc is not None and self.lidar_t is not None and t >= self.lidar_t:
+                    # NDT matched a corrected cloud: add the commanded error back (inverse of
+                    # response_relay.correct_pose) so the core sees the uncorrected NDT it was built on
+                    e_yaw, e_lat = LFX.table_error(lc, t)
+                    x, y = x - math.sin(yaw) * e_lat, y + math.cos(yaw) * e_lat
+                    yaw = yaw + e_yaw
+                self.core.add('ndt', (t, x, y, yaw))
 
         def _on_steer(self, m):
             if self.core:
@@ -210,9 +230,36 @@ def main():
                 self.core.add('imu_f', (_st(m.header.stamp), m.angular_velocity.z))
 
         # outputs
+        def _cloud_ready(self):
+            try:
+                return any(i.node_name == 'lidar_fault_injector'
+                           for i in self.get_subscriptions_info_by_topic(CMD_TOPIC))
+            except Exception:
+                return False
+
+        def _to_cloud(self, c):
+            """--ndt-fix cloud: an NDT 'correct' goes to the LiDAR relay; NDT itself passes."""
+            if c.get('ndt') == 'correct' and c.get('table'):
+                if not self._cloud_ready():
+                    self._log('supervisor_cloud_unavailable', {'seq': c.get('seq'),
+                                                               'fallback': 'pose correction'})
+                    return c
+                if self.lidar_cmd is None:
+                    # NDT poses from clouds stamped after the relay receives this are corrected;
+                    # one scan period (0.1 s) of slack
+                    self.lidar_t = self._now() + 0.15
+                self.lidar_cmd = c
+                return {**c, 'ndt': 'pass', 'lidar': 'correct'}
+            if c.get('ndt') in ('pass', 'drop') and self.lidar_cmd is not None:
+                self.lidar_cmd, self.lidar_t = None, None
+                return {**c, 'lidar': 'pass'}
+            return c
+
         def _send(self, c):
             if a.mode != 'active':
                 return
+            if a.ndt_fix == 'cloud':
+                c = self._to_cloud(c)
             self.cmd_pub.publish(String(data=json.dumps(c, default=float)))
 
         def _call(self, cli, name):

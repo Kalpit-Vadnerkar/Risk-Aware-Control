@@ -1,0 +1,172 @@
+[
+ {
+  "trial": "nominal__goal_003__t2_20261122_001913",
+  "t0": 934.87,
+  "dur_s": 1.5,
+  "v0": 6.51,
+  "actions": {
+   "cap_d2": 3
+  },
+  "label": "car",
+  "predicted_gap": -1.9,
+  "realised_gap": -0.05,
+  "track_cover_s": 7.6,
+  "class": "needed"
+ },
+ {
+  "trial": "nominal__goal_005__t1_20261121_220825",
+  "t0": 909.03,
+  "dur_s": 1.5,
+  "v0": 4.49,
+  "actions": {
+   "cap_d2": 3
+  },
+  "label": "car",
+  "predicted_gap": -0.2,
+  "realised_gap": 0.85,
+  "track_cover_s": 5.3,
+  "class": "pre-empted"
+ },
+ {
+  "trial": "nominal__goal_005__t1_20261121_220825",
+  "t0": 1111.53,
+  "dur_s": 1.5,
+  "v0": 5.41,
+  "actions": {
+   "cap_d2": 3
+  },
+  "label": "truck",
+  "predicted_gap": 0.28,
+  "realised_gap": 0.38,
+  "track_cover_s": 7.3,
+  "class": "precautionary"
+ },
+ {
+  "trial": "nominal__goal_005__t3_20261122_022510",
+  "t0": 2331.43,
+  "dur_s": 1.0,
+  "v0": 5.74,
+  "actions": {
+   "cap_d2": 2
+  },
+  "label": "truck",
+  "predicted_gap": 0.26,
+  "realised_gap": 0.34,
+  "track_cover_s": 5.7,
+  "class": "precautionary"
+ },
+ {
+  "trial": "nominal__goal_006__t1_20261121_221328",
+  "t0": 1374.17,
+  "dur_s": 6.0,
+  "v0": 8.38,
+  "actions": {
+   "stop": 11,
+   "estop": 1
+  },
+  "label": "car",
+  "predicted_gap": -0.37,
+  "realised_gap": 0.83,
+  "track_cover_s": 7.9,
+  "class": "pre-empted"
+ },
+ {
+  "trial": "nominal__goal_008__t2_20261122_004142",
+  "t0": 2522.07,
+  "dur_s": 2.5,
+  "v0": 10.74,
+  "actions": {
+   "estop": 5
+  },
+  "label": "truck",
+  "predicted_gap": -0.91,
+  "realised_gap": 46.95,
+  "track_cover_s": 2.7,
+  "class": "pre-empted"
+ },
+ {
+  "trial": "nominal__goal_010__t3_20261122_024954",
+  "t0": 386.32,
+  "dur_s": 2.0,
+  "v0": 3.82,
+  "actions": {
+   "cap_d2": 4
+  },
+  "label": "car",
+  "predicted_gap": -1.62,
+  "realised_gap": -1.05,
+  "track_cover_s": 5.8,
+  "class": "needed"
+ },
+ {
+  "trial": "nominal__goal_011__t2_20261122_011100",
+  "t0": 159.08,
+  "dur_s": 3.5,
+  "v0": 4.01,
+  "actions": {
+   "cap_d2": 7
+  },
+  "label": "car",
+  "predicted_gap": -0.18,
+  "realised_gap": 0.99,
+  "track_cover_s": 7.9,
+  "class": "pre-empted"
+ },
+ {
+  "trial": "nominal__goal_019__t3_20261122_031830",
+  "t0": 2173.2,
+  "dur_s": 5.5,
+  "v0": 8.83,
+  "actions": {
+   "cap_d4": 6,
+   "estop": 5
+  },
+  "label": "bus",
+  "predicted_gap": -0.12,
+  "realised_gap": 0.62,
+  "track_cover_s": 7.9,
+  "class": "pre-empted"
+ },
+ {
+  "trial": "nominal__goal_022__t3_20261122_032909",
+  "t0": 485.95,
+  "dur_s": 2.5,
+  "v0": 8.6,
+  "actions": {
+   "cap_d2": 5
+  },
+  "label": "truck",
+  "predicted_gap": 0.27,
+  "realised_gap": 0.3,
+  "track_cover_s": 8.0,
+  "class": "precautionary"
+ },
+ {
+  "trial": "nominal__goal_026__t3_20261122_042948",
+  "t0": 822.28,
+  "dur_s": 1.0,
+  "v0": 2.77,
+  "actions": {
+   "cap_d2": 2
+  },
+  "label": "bus",
+  "predicted_gap": -3.75,
+  "realised_gap": null,
+  "track_cover_s": 0.0,
+  "class": "untracked"
+ },
+ {
+  "trial": "nominal__goal_026__t3_20261122_042948",
+  "t0": 870.28,
+  "dur_s": 1.5,
+  "v0": 5.79,
+  "actions": {
+   "estop": 3
+  },
+  "label": "truck",
+  "predicted_gap": -1.63,
+  "realised_gap": 1.76,
+  "track_cover_s": 8.0,
+  "class": "pre-empted"
+ }
+]

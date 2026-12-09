@@ -720,6 +720,21 @@ Benchmark table (held-out CAL, every model):
           38 harmless, 1 stop (lidar_range_all_08, harmless), monitor 15 / correct 54.
         - Compared with the full guard (0.08 on every prediction): the same 29/30 offline,
           without the 3 extra harmless stops.
+  - **NDT correction on the point clouds (2026-12-08, `--ndt-fix cloud`, `live_run_plan.md`).** A LiDAR
+    mount error reaches NDT and perception alike, so a pose correction leaves every perceived object
+    displaced (by the mount error, and the more so after the correction moves the ego). The LiDAR
+    relay now applies v3's estimated NDT error E to the clouds in base_link instead; the supervisor
+    adds E back on the NDT it reads, so v3 itself is unchanged.
+    - Recorded trials confirm the frame algebra E = T_bk F^-1 T_bk^-1: 5° mount yaw → NDT error
+      −5.00° / +0.07 m (predicted −5.00° / +0.08 m); 1 m shift → −0.99 m (predicted −1.00 m).
+    - Fault then correction: points back within 6 cm out to 40 m (E's longitudinal part is not
+      estimated). Uncorrected, 5° displaces a point at 40 m by 3.5 m.
+    - Gyro faults are different: the LiDAR is intact, so objects are placed through the wrong EKF
+      pose and the gap error is about heading error × range, near zero at contact; the gyro
+      substitute removes it (independent review, 2026-12-08; not yet measured).
+    - ROS-tested on an isolated domain (`test_lidar_cloud_correction_ros.py`); not yet run in AWSIM.
+    - Adopted as the method (default `--ndt-fix cloud`), not compared live against the pose
+      correction (decision 2026-12-08).
   - **Latency before / after (2026-12-07, `analysis/latency_profile/{before,after}.md`, 29 trials,
     one process, idle machine).**
     - Fit: mean 70 → 30 ms per call, including the long tracking refits.
@@ -795,56 +810,193 @@ Benchmark table (held-out CAL, every model):
     is still > 50 m away (a red light between spawn and spot broke it on goal_012). Blocked time
     beyond ~30 s near the actor is censored.
 
-- **Risk loop core: risk-to-response, fault-free, offline** (2026-12-07).
-  - **What it is** (`experiments/lib/risk_loop.py`, `risk_loop_offline.py`, 13 tests in
-    `test_risk_loop.py`). Every 0.5 s it predicts the ego and the road users 8 s ahead for each
-    candidate response and picks the least disruptive one that keeps a footprint gap ≥ 0.3 m.
-    - **Ego "follow Autoware".** A ride along Autoware's own `/planning/trajectory`
-      (`extract_plans.py` → `analysis/plan_cache/`). The trajectory is ~35 m + 5 s × speed long,
-      so Autoware itself plans about 8 s ahead.
-    - **Responses.** What the existing levers can do, along Autoware's path: speed caps at
-      ≤ 1 m/s², a comfortable stop at 1 m/s², and the gate emergency at 2.4 m/s², each after
-      0.3 s latency.
-    - **Road users.** Autoware's own predictions (no separate scene model), plus plausible
-      variations:
-      - constant velocity;
-      - a lead braking at 3 or 6 m/s²;
-      - a follower that reacts to the ego after 1 s, at up to 4 m/s².
-    - **Terminal condition.** Every future ends with a can-still-stop tail at 1 m/s², so "cap now,
-      crash after the horizon" is not judged safe.
-  - **Fault-free driving, 78 nominal drives (3.5 h, 25 k cycles):**
+- **Risk loop: risk-to-response, fault-free, offline** (2026-12-07; `experiments/lib/risk_loop.py`,
+  `risk_loop_offline.py`, `risk_bench.py`; 20 tests in `test_risk_loop.py`).
+  - **Design.**
+    - **Autoware stays the planner.** Every 0.5 s the loop predicts 8 s ahead (Autoware's own
+      trajectory covers ~35 m + 5 s × speed).
+    - **Minimal intervention.** Only when following Autoware is predicted unsafe does it hand
+      Autoware's controller the least disruptive safe *edit of Autoware's own trajectory*. Ranked
+      by disruption cost:
+      - speed caps;
+      - lateral shifts within the drivable area (entered at ≤ 1.5 m/s²), with or without a cap;
+      - a comfortable stop;
+      - emergency swerves (≤ 4 m/s²);
+      - the gate emergency stop.
 
-    | Plausible set | Follow predicted unsafe | Override episodes | per hour | Time overriding |
+      Every edit starts from the car's current offset and lateral rate, and blends back to
+      Autoware's path.
+    - **Keep going.** When Autoware is safe but blocked behind a stationary obstacle for 3 s
+      (Autoware's own ambiguous-vehicle threshold) and no stop factor is ahead, a pass edit is
+      offered.
+    - **Let Autoware react first.** Deferral: wait while a response of no higher cost will still be
+      available one cycle later.
+    - **Commitment and stability.** Keep the response in progress while it stays safe, and continue
+      an issued trajectory instead of restarting it.
+    - **Hysteresis**, and an override only if it actually reduces the risk.
+    - **Terminal check:** every future must end able to stop comfortably.
+    - **Scene prediction is ground truth.** The recorded track's actual future, or the scripted
+      actor. Never Autoware's predictions, which would be circular. No follower case.
+    - **Mechanism:** the trajectory relay (`docs/autoware_trajectory_override.md`).
+  - **Further rules (later 2026-12-07):**
+    - **Proportionality.** A marginal side-by-side conflict justifies only mild responses: follow's
+      gap better than −0.5 m, with a parallel vehicle alongside, which is tracked-box noise for a
+      car in the next lane.
+    - **Deferral margin.** Defer only while the later response keeps 0.25 m beyond the minimum gap.
+      Waiting into thin margins ended in a collision.
+    - **No mid-manoeuvre handback.** An override never drops to an unsafe Autoware plan.
+    - **Re-anchoring.** A committed plan is re-anchored to the ego's actual position. Live cycles
+      are not exactly 0.5 s of sim time apart.
+    - **Pedestrian time cap.** A crossing pedestrian crosses at the latest 8 s after appearing (not
+      waiting forever for a car that stopped).
+  - **Honest scene oracle and loop fixes (2026-12-08).** Read this before any number below.
+    - **The bench oracle was clairvoyant.** The scripted actor's "ground-truth future" was a copy of
+      the scenario run forward, so it also foresaw *when* the lead would brake, the car cut in or the
+      pedestrian step out, before anything visible happened. Now `Scenario.freeze_intent()`: a
+      manoeuvre appears in the future only once it has started (`--oracle onset`, the default; the
+      live hazard director publishes the same). `--oracle full` reproduces the old bench, `--oracle cv`
+      is constant velocity from the actor's state (no oracle).
+    - **Urgent engage** (`urgent_s` 3.0): a conflict predicted within 3 s engages on the first
+      unsafe cycle. With the 2-cycle confirmation, the helpful swerve was gone by the second cycle.
+      Off: 5 bench collisions instead of 3 (two pedestrians).
+    - **Committed-edit off-by-one** (`Loop._commit`): the remainder started at the point the ego was
+      already at, so every cycle repeated one 0.1 s step. A committed edit ran at 80 % of its speed
+      at 0.5 s cycles (this had acted as a hidden brake in cut-ins) and froze a stopped car at
+      0.1 s cycles. Also, once engaged, a re-issued edit now starts at once (no 0.1 s on
+      Autoware's plan).
+    - **A pass is not pre-empted** by an override while some pass is safe (following Autoware is
+      unsafe mid-pass by construction); a pass that ends with Autoware's plan unsafe hands over to
+      an override in the same cycle. Committed-trajectory anchor ties (a car at standstill) go to
+      the last tied point, where the motion starts.
+    - **Live timing** (found by `test_risk_live_ros.py`): the supervisor slept 0.5 s *after* each
+      70–85 ms step, and the relay's stale guard was 0.5 s, so it fired on most cycles and stopped
+      a pass. Now the supervisor runs at a fixed rate and the relay's `STALE_S` is 1.0 s (two
+      cycles). Both ROS tests (pass + handback; MRM mid-pass) pass again.
+    - **Cut-in scenario**: a latest trigger (`latest_s` = straight end − 5 m), so the cut-in
+      completes inside the straight. At 0.8 × speed from 30 m the TTC trigger came only past the
+      straight, and the actor drove on at the lane offset into the turn, off the road (the film C
+      "map frame bug"). Sweep and `s2_h1_cutin` / `rs_h1_*` now use gap 20 m at 0.8 ×.
+  - **Closed-loop scenario bench** (`risk_bench.py`, `analysis/risk_bench/default*.md`; films
+    `analysis/risk_bench/films/`, `plot_risk_bench_film.py`, map render cache
+    `build_map_render_cache.py`).
+    - **Setup.** 156 runs on goal_007/012: 26 scenario settings × 3 arms. The car executes the chosen
+      trajectory perfectly. "Stock" is an Autoware **stand-in** from the source reading:
+      - stop 5 m behind, at ≤ 2.5 m/s²;
+      - RSS cruise, braking at ≤ 2 m/s²;
+      - avoid a parked car (≥ 1.0 m off centre) automatically;
+      - wait behind an ambiguous one;
+      - react to a cut-in only once it is predicted in the corridor within 1 s;
+      - stop for pedestrians using constant-velocity prediction;
+      - 0.3 s perception latency;
+      - no occlusion.
+
+    | Scenario (runs) | Stock | Levers | Edits | Edits: time lost (median), stops |
     |---|---|---|---|---|
-    | Autoware's predictions only | 3.1 % of cycles | 5 | 1.4 | 0.1 % |
-    | + constant velocity | 3.7 % | 13 | 3.7 | 0.2 % |
-    | + constant velocity + reacting follower | 0.7 % | 7 | 2.0 | 0.1 % |
-    | + lead braking at 3 / 6 m/s² | 0.9 % | 17 / 14 | 4.8 / 4.0 | 0.3 % |
+    | Stalled car, 0 / 0.3 / 0.5 / 1.2 m (8) | 0, waits 48.2 s | 0, 48.2 s | 0 | **6.5 s, 0 stops** (passes) |
+    | Lead brakes 3 / 6 / 8 m/s², gap 15 / 25 m (12) | 2 | 2 (+2 near) | **0** | 1.2 s, 1 stop (stock 7.2 s, 12) |
+    | Cut-in, 30 m at 0.6 × / 20 m at 0.8 ×, TTC 2 / 3.5 s (8) | 3 | 3 | 3 | 1.9 s |
+    | Pedestrian, left / right, 1.4 / 3 m/s, TTA 2 / 3 / 4 s (24) | 4 | 4 | **0** | −0.9 s |
+    | **All (52)** | **9** | **9** | **3** | |
 
-  - **Fixes that brought it there.** The first version gave 20–38 episodes per hour, from:
-    - a follower that never reacted to an already-stopped ego;
-    - overriding when no response reduces the risk (now an override must make the scene safe, or
-      gain ≥ 0.5 m);
-    - the terminal tail dragging moving cars straight through curves (now only stopped cars and
-      same-direction leads);
-    - stale plans from the previous goal (now a plan must pass within 3 m of the ego).
-  - **Remaining 7 episodes** (Autoware's predictions + constant velocity + reacting follower):
-    - 2 at intersections while pulling away: Autoware's prediction has a crossing car, and the
-      loop escalated to an emergency stop. In AWSIM the NPCs yield to the ego, which the
-      prediction does not know.
-    - 2 one-cycle flickers from the constant-velocity variation alone, ending in an emergency stop.
-    - 2 brief waits (cap at 0 m/s) for a predicted crossing pedestrian or trailer at start-off.
-    - 1 follower artefact in the tail.
+    Collisions, onset oracle. The 3 edits collisions are cut-ins at TTC 2 s: once the cut-in is
+    visible, every response including the emergency stop is predicted to touch (film C).
+    - **What the scene predictor is worth** (collisions; stock 9 in every row):
 
-    Next: make response severity proportional to how plausible the triggering variation is (an
-    emergency stop needs Autoware's own prediction, or persistence).
-  - **Ego prediction vs truth** (along-track error at 2 / 4 / 8 s, p90 1.4 / 4.7 / 13.4 m;
-    cross-track p90 0.16 / 0.17 / 0.25 m). It is biased one way: the real ego ends up behind the
-    prediction (median −1.6 m at ≥ 5 m/s, −4.9 m at 0.5–5 m/s), because Autoware later adds stops
-    and slows for leads. That errs safe for obstacles ahead.
+      | Scene future | Levers | Edits |
+      |---|---|---|
+      | full (foresees the trigger; the bench before 2026-12-08) | 0 | 0 |
+      | **onset** (known once it starts) | 9 | 3 |
+      | cv (constant velocity) | 9 | 4 |
+    - **How edits avoided** (52 runs). It steered around the hazard in **28**:
+      - stalled car: 6 passes, 2 shifts;
+      - lead brake: 6 shifts, 3 passes, 1 pass + shift, 1 pass + swerve, 1 swerve;
+      - cut-in: 1 shift, 1 swerve, 1 shift + swerve;
+      - pedestrian: 4 swerves, 1 shift.
+
+      Emergency swerves in 8 runs. 6 runs used speed only; in 18 it did nothing (the stand-in
+      handled them).
+    - **What it took to get edits safe** (2026-12-07). The first edits arm collided *more* than
+      levers (9 vs 2): re-planning a lateral edit every cycle restarted its flat entry; responses
+      flip-flopped and lost their lateral rate; comfort-rate dodges are too slow for late hazards;
+      deferring into thin margins; dropping to Autoware mid-manoeuvre. Fixed by commitment and
+      stability, Hermite blends from the current lateral rate, emergency swerves, the deferral
+      margin, and no mid-manoeuvre handback.
+  - **Fault-free driving** (78 nominal drives, 3.5 h, recorded futures). Edits: **6.0 override
+    episodes per hour**, 0.5 % of the time, mostly shifts of 0.5–2.5 m; levers 3.4 per hour. No pass
+    fired. Ego prediction along the track at 2 / 4 / 8 s: p90 1.4 / 4.7 / 13.4 m.
+    - **Were they needed?** (`risk_episode_audit.py`, `analysis/risk_loop/episode_audit_*.md`.) Each
+      episode against what Autoware actually did next: the realised gap between the recorded ego
+      and the triggering agent over 8 s.
+
+      | Class | Edits (/ h) | Levers (/ h) |
+      |---|---|---|
+      | needed: the recorded car came within 0.3 m | 2 (0.6) | 2 (0.6) |
+      | pre-empted: contact on the plan of the moment, Autoware's replanning kept clear | 13 (3.7) | 6 (1.7) |
+      | precautionary: predicted gap 0–0.3 m restored | 4 (1.1) | 3 (0.9) |
+      | untracked: the agent's track ends | 2 (0.6) | 1 (0.3) |
+
+      Pre-empted is redundancy with Autoware, not a wrong prediction (the futures are recorded).
+      Next: model Autoware's replanning, or defer longer when the conflict is far. The 2 needed
+      episodes have realised gaps of −0.05 and −1.05 m between perceived boxes (partly box noise).
+    - **Margin.** Proposed (not built): tie the safety margin to the scene predictor's calibrated
+      error per agent class and look-ahead, not to drive quality. A comfort-driven margin is a
+      separate "comfort mode" claim.
+  - **Settings swept** (`risk_sweep.py`, `analysis/risk_sweep/*.md`, `sweep.png`). Each on the 52
+    bench hazards (onset oracle, averaged over 5 phase offsets of the decision clock) and the 78
+    fault-free drives; confirmation held at ~0.5 s of time.
+    - **Decision period** 0.1 / 0.2 / 0.3 / 0.4 / 0.5 / 0.6 / 0.8 / 1.0 s: edits collisions
+      1.0 / 2.3 / 2.7 / 3.3 / 3.2 / 3.6 / 3.4 / 4.6. Levers ~9–10, except 5 at 0.1 s. Fault-free
+      overrides 5–7 per hour throughout. Step 17 ms mean, 30 ms p95, flat in the period; live ROS
+      cycles 25–85 ms, preflight two-agent scene ~100 ms. **0.2 s is affordable and safer than the
+      0.5 s default; 0.1 s is not reliably within budget.**
+    - **Horizon** 1–8 s: collisions 3.0–3.2 throughout (the can-stop tail, ~11 s at 11 m/s,
+      carries the safety). Below 4 s the keep-going pass never fires: time lost ~330 s vs ~70 s.
+      Compute 12.6 → 16.5 ms. **4 s is the knee.**
+    - **Deferral margin** 0 / 0.25 / 0.5 m: collisions 3.2 at all three; fault-free overrides
+      2.6 / 6.0 / 7.7 per hour. The 0.25 m default came from one collision at 0 m under the
+      clairvoyant oracle; with the onset oracle it buys nothing. **0 m, or an uncertainty-based
+      margin.**
+    - **Joint Pareto grid** (`--param pareto`, 8 s horizon, cycle × margin × candidate set): the
+      0.5 s / 0.25 m default was dominated. Defaults changed 2026-12-08 to 0.2 s / 0 m (confirmation
+      4 cycles ≈ 0.6 s), templates kept (the lattice costs 98 ms p95 per step). Bench at the new
+      defaults (phase 0): stock 9, levers 10, edits 3 collisions (`risk_bench/default.md`; the 0.5 s
+      run is kept as `default_c05.md`).
+    - **Live ROS test at 0.2 s** first failed: the pass handed back while the car was still beside
+      the stalled vehicle, and the test's vehicle stand-in placed itself onto Autoware's path (a
+      2.5 m sideways jump). The stand-in now steers by pure pursuit; 0.2 s and 0.5 s both pass
+      (0.61–0.69 m clearance, 3 runs).
+    - **MRM mid-pass (fixed 2026-12-08).** With realistic steering, an MRM mid-pass put the relay in
+      PASS and Autoware's path steered back into the stalled car (collision at 0.2 s and 0.5 s; the
+      old teleporting stand-in hid it). Not rare live: the MRM state flaps NORMAL/OPERATING in
+      ~100 ms blips (38 in one trial). Now an MRM during OVERRIDE keeps the supervisor's path and
+      brakes along it at 2.5 m/s^2 (held 1 s after the MRM clears); PASS / HANDBACK are unchanged,
+      and the supervisor's commands are still obeyed. ROS test, MRM at 1 s and 2.5 s into the pass:
+      no collision (stopped 5.2 m short / alongside at 0.67 m), relay never steps aside.
+  - **Scene predictor data** (2026-12-08). The 78 nominal drives hold 2.8 track-hours (1.5 h of
+    moving vehicles), median perceived track 1.1 s, ~1 min of a leader and ~4 min of an adjacent
+    car; no NPC ground truth in the bags. Not enough for a learned predictor (public sets:
+    ~570–760 h). The rule model `lane_ego` (`scene_baselines.py`: ADE@8 s vehicles 5.5 m vs cv 8.6,
+    Autoware 7.4) is the honest oracle replacement now.
+  - **Live chain** (`risk_supervisor.py`, `trajectory_relay.py`, `risk_traj.py`; the Autoware launch
+    switch is README modification 12; `test_risk_live_ros.py`; runbook `docs/risk_loop_live_plan.md`).
+    Closed-loop ROS test on an isolated domain, no AWSIM, all checks passing:
+    - byte-identical passthrough;
+    - the supervisor's pass reaches the controller through the relay;
+    - the stalled car is passed (0.65 m clearance, no stop);
+    - handback to Autoware;
+    - an MRM mid-pass keeps the pass's path and brakes on it (no longer steps aside, 2026-12-08).
+  - **Limits:**
+    - the bench's stock arm is a model of Autoware;
+    - the pass ignores Autoware's planned stops, so it is gated live by Autoware's stop factors
+      (traffic light, stop line, crosswalk, ...);
+    - perfect tracking on the bench;
+    - the scripted actor's future is known once its manoeuvre starts (onset oracle); constant velocity for other traffic live;
+    - no occlusion;
+    - shifts into the adjacent lane assume it is free when the bench has no other traffic;
+    - a lead that stops in our lane is passed after 3 s (right for a breakdown, not for traffic).
   - **Trajectory override study:** `docs/autoware_trajectory_override.md`. A one-line launch patch
-    plus a relay lets a supervisor replace the trajectory with stock MPC/PID and AEB on our path.
-    The care points are speed blending at handback, the stale-message guard, and yielding to MRM.
+    plus a relay. The care points are speed blending at handback, the stale-message guard, and
+    MRM handling (brake along the override path, not yield).
 
 ## 6. Superseded (don't revive without a new reason)
 

@@ -1,0 +1,63 @@
+{
+ "case": "C",
+ "goal": "goal_012",
+ "scenario": {
+  "kind": "cut_in",
+  "gap_m": 30,
+  "speed_ratio": 0.6,
+  "lat_dur_s": 2.5,
+  "ttc_trigger_s": 2.0
+ },
+ "title": "Cut-in from the next lane at TTC 2 s: a case the loop does NOT save",
+ "oracle": "onset",
+ "arms": {
+  "stock": {
+   "tier": "consequential",
+   "collision": true,
+   "min_gap_m": 0.0,
+   "time_lost_s": 4.2,
+   "stops": 0,
+   "max_lat_m": 0.0,
+   "peak_decel": 2.5,
+   "actions": {},
+   "collision_frame_t": 8.1,
+   "takeovers": []
+  },
+  "levers": {
+   "tier": "consequential",
+   "collision": true,
+   "min_gap_m": 0.0,
+   "time_lost_s": 4.2,
+   "stops": 0,
+   "max_lat_m": 0.0,
+   "peak_decel": 2.5,
+   "actions": {
+    "follow": 39
+   },
+   "collision_frame_t": 8.1,
+   "takeovers": []
+  },
+  "edits": {
+   "tier": "consequential",
+   "collision": true,
+   "min_gap_m": 0.0,
+   "time_lost_s": 2.2,
+   "stops": 0,
+   "max_lat_m": 2.53,
+   "peak_decel": 2.5,
+   "actions": {
+    "follow": 18,
+    "swerve-3.0_stop": 2,
+    "swerve-3.0": 2,
+    "shift-2.5": 17
+   },
+   "collision_frame_t": 8.0,
+   "takeovers": [
+    [
+     7.0,
+     "swerve-3.0_stop"
+    ]
+   ]
+  }
+ }
+}

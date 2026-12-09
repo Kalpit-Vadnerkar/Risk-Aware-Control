@@ -1,0 +1,498 @@
+[
+ {
+  "param": "cycle",
+  "value": 0.1,
+  "params": {
+   "cycle_s": 0.1,
+   "on_cycles": 6,
+   "off_cycles": 6
+  },
+  "levers": {
+   "runs": 52,
+   "phases": 1,
+   "collisions": 5.0,
+   "consequential": 7.0,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 1.0,
+    "crossing": 4.0
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 2.0,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 401.7,
+   "stops": 18.0,
+   "override_share": 0.018
+  },
+  "edits": {
+   "runs": 52,
+   "phases": 1,
+   "collisions": 1.0,
+   "consequential": 3.0,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 1.0,
+    "crossing": 0.0
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 2.0,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 85.1,
+   "stops": 1.0,
+   "override_share": 0.119
+  },
+  "nominal": {
+   "hours": 3.51,
+   "episodes": 24,
+   "per_hour": 6.83,
+   "time_overriding_pct": 0.47,
+   "step_ms_mean": 16.5,
+   "step_ms_p95": 29.0,
+   "step_ms_p99": 41.5,
+   "agents_mean": 0.8,
+   "cpu_share": 0.165
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.2,
+  "params": {
+   "cycle_s": 0.2,
+   "on_cycles": 4,
+   "off_cycles": 4
+  },
+  "levers": {
+   "runs": 156,
+   "phases": 3,
+   "collisions": 10.0,
+   "consequential": 11.0,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 3.0,
+    "cut_in": 3.0,
+    "crossing": 4.0
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 1.0,
+    "cut_in": 0.0,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 401.4,
+   "stops": 18.0,
+   "override_share": 0.018
+  },
+  "edits": {
+   "runs": 156,
+   "phases": 3,
+   "collisions": 2.33,
+   "consequential": 3.0,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 2.33,
+    "crossing": 0.0
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 0.67,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 87.8,
+   "stops": 1.33,
+   "override_share": 0.135
+  },
+  "nominal": {
+   "hours": 3.51,
+   "episodes": 20,
+   "per_hour": 5.69,
+   "time_overriding_pct": 0.44,
+   "step_ms_mean": 17.2,
+   "step_ms_p95": 30.5,
+   "step_ms_p99": 43.4,
+   "agents_mean": 0.8,
+   "cpu_share": 0.086
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.3,
+  "params": {
+   "cycle_s": 0.3,
+   "on_cycles": 3,
+   "off_cycles": 3
+  },
+  "levers": {
+   "runs": 156,
+   "phases": 3,
+   "collisions": 9.67,
+   "consequential": 11.0,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 2.67,
+    "cut_in": 3.0,
+    "crossing": 4.0
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 1.33,
+    "cut_in": 0.0,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 401.1,
+   "stops": 18.0,
+   "override_share": 0.018
+  },
+  "edits": {
+   "runs": 156,
+   "phases": 3,
+   "collisions": 2.67,
+   "consequential": 3.33,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 2.33,
+    "crossing": 0.33
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 0.67,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 87.0,
+   "stops": 1.0,
+   "override_share": 0.135
+  },
+  "nominal": {
+   "hours": 3.51,
+   "episodes": 20,
+   "per_hour": 5.69,
+   "time_overriding_pct": 0.43,
+   "step_ms_mean": 17.8,
+   "step_ms_p95": 31.4,
+   "step_ms_p99": 45.0,
+   "agents_mean": 0.8,
+   "cpu_share": 0.059
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.4,
+  "params": {
+   "cycle_s": 0.4,
+   "on_cycles": 2,
+   "off_cycles": 2
+  },
+  "levers": {
+   "runs": 208,
+   "phases": 4,
+   "collisions": 9.5,
+   "consequential": 11.0,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 2.5,
+    "cut_in": 3.0,
+    "crossing": 4.0
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 1.5,
+    "cut_in": 0.0,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 400.7,
+   "stops": 18.0,
+   "override_share": 0.016
+  },
+  "edits": {
+   "runs": 208,
+   "phases": 4,
+   "collisions": 3.25,
+   "consequential": 3.75,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 2.5,
+    "crossing": 0.75
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 0.5,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 78.4,
+   "stops": 1.25,
+   "override_share": 0.138
+  },
+  "nominal": {
+   "hours": 3.52,
+   "episodes": 26,
+   "per_hour": 7.39,
+   "time_overriding_pct": 0.47,
+   "step_ms_mean": 17.7,
+   "step_ms_p95": 31.3,
+   "step_ms_p99": 45.2,
+   "agents_mean": 0.8,
+   "cpu_share": 0.044
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.5,
+  "params": {
+   "cycle_s": 0.5,
+   "on_cycles": 2,
+   "off_cycles": 2
+  },
+  "levers": {
+   "runs": 260,
+   "phases": 5,
+   "collisions": 9.4,
+   "consequential": 11.6,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 2.4,
+    "cut_in": 3.0,
+    "crossing": 4.0
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 1.6,
+    "cut_in": 0.6,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 400.5,
+   "stops": 18.0,
+   "override_share": 0.02
+  },
+  "edits": {
+   "runs": 260,
+   "phases": 5,
+   "collisions": 3.2,
+   "consequential": 4.2,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 2.6,
+    "crossing": 0.6
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 1.0,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 82.0,
+   "stops": 2.0,
+   "override_share": 0.147
+  },
+  "nominal": {
+   "hours": 3.52,
+   "episodes": 21,
+   "per_hour": 5.97,
+   "time_overriding_pct": 0.47,
+   "step_ms_mean": 17.7,
+   "step_ms_p95": 31.2,
+   "step_ms_p99": 44.9,
+   "agents_mean": 0.8,
+   "cpu_share": 0.035
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.6,
+  "params": {
+   "cycle_s": 0.6,
+   "on_cycles": 2,
+   "off_cycles": 2
+  },
+  "levers": {
+   "runs": 260,
+   "phases": 5,
+   "collisions": 9.2,
+   "consequential": 11.6,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 2.2,
+    "cut_in": 3.0,
+    "crossing": 4.0
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 1.8,
+    "cut_in": 0.6,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 400.5,
+   "stops": 18.0,
+   "override_share": 0.019
+  },
+  "edits": {
+   "runs": 260,
+   "phases": 5,
+   "collisions": 3.6,
+   "consequential": 5.0,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 2.6,
+    "crossing": 1.0
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.2,
+    "cut_in": 1.2,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 82.5,
+   "stops": 1.8,
+   "override_share": 0.141
+  },
+  "nominal": {
+   "hours": 3.52,
+   "episodes": 19,
+   "per_hour": 5.4,
+   "time_overriding_pct": 0.41,
+   "step_ms_mean": 17.8,
+   "step_ms_p95": 31.3,
+   "step_ms_p99": 45.2,
+   "agents_mean": 0.8,
+   "cpu_share": 0.03
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 0.8,
+  "params": {
+   "cycle_s": 0.8,
+   "on_cycles": 2,
+   "off_cycles": 2
+  },
+  "levers": {
+   "runs": 260,
+   "phases": 5,
+   "collisions": 9.2,
+   "consequential": 11.4,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 2.2,
+    "cut_in": 3.0,
+    "crossing": 4.0
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 1.8,
+    "cut_in": 0.4,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 400.4,
+   "stops": 18.0,
+   "override_share": 0.022
+  },
+  "edits": {
+   "runs": 260,
+   "phases": 5,
+   "collisions": 3.4,
+   "consequential": 4.6,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 2.6,
+    "crossing": 0.8
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 1.0,
+    "crossing": 0.2
+   },
+   "time_lost_sum_s": 85.4,
+   "stops": 1.2,
+   "override_share": 0.147
+  },
+  "nominal": {
+   "hours": 3.52,
+   "episodes": 20,
+   "per_hour": 5.68,
+   "time_overriding_pct": 0.49,
+   "step_ms_mean": 17.7,
+   "step_ms_p95": 31.4,
+   "step_ms_p99": 44.9,
+   "agents_mean": 0.8,
+   "cpu_share": 0.022
+  }
+ },
+ {
+  "param": "cycle",
+  "value": 1.0,
+  "params": {
+   "cycle_s": 1.0,
+   "on_cycles": 2,
+   "off_cycles": 2
+  },
+  "levers": {
+   "runs": 260,
+   "phases": 5,
+   "collisions": 9.2,
+   "consequential": 11.4,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 2.2,
+    "cut_in": 3.0,
+    "crossing": 4.0
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 1.8,
+    "cut_in": 0.4,
+    "crossing": 0.0
+   },
+   "time_lost_sum_s": 400.6,
+   "stops": 18.0,
+   "override_share": 0.02
+  },
+  "edits": {
+   "runs": 260,
+   "phases": 5,
+   "collisions": 4.6,
+   "consequential": 5.2,
+   "by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 3.0,
+    "crossing": 1.6
+   },
+   "near_by_kind": {
+    "stalled": 0.0,
+    "lead_brake": 0.0,
+    "cut_in": 0.4,
+    "crossing": 0.2
+   },
+   "time_lost_sum_s": 92.3,
+   "stops": 1.2,
+   "override_share": 0.147
+  },
+  "nominal": {
+   "hours": 3.52,
+   "episodes": 18,
+   "per_hour": 5.11,
+   "time_overriding_pct": 0.51,
+   "step_ms_mean": 17.7,
+   "step_ms_p95": 31.0,
+   "step_ms_p99": 45.0,
+   "agents_mean": 0.8,
+   "cpu_share": 0.018
+  }
+ }
+]

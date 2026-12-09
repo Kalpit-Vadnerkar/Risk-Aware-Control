@@ -28,6 +28,10 @@ Scenario kinds (the `scenario:` block of a campaign in campaigns.yaml):
               over `lat_dur_s` (cosine profile, peak lateral speed pi/2 * offset / dur).
               {kind: cut_in, spot_s: 300, lane_offset_m: 3.2, gap_m: 12, speed_ratio: 0.8,
                lat_dur_s: 2.5, cruise_s: 3, min_speed_mps: 6}
+  crossing    H4. A pedestrian standing at the kerb (`side`, `kerb_offset_m`) at `spot_s` steps out
+              and crosses the ego's lane at `speed_mps` when the ego's time to arrive falls to
+              `tta_trigger_s` (jaywalking: no crosswalk).
+              {kind: crossing, side: left, kerb_offset_m: 2.6, speed_mps: 1.4, tta_trigger_s: 3.0}
 
 The ground truth of the actor is what the director commands; there is no AWSIM
 ground-truth object topic in this build. All poses are map frame (= AWSIM's MGRS frame:
@@ -248,6 +252,14 @@ class Scenario:
     def step(self, t: float, ego_s: float, ego_d: float, ego_v: float) -> List[Event]:
         raise NotImplementedError
 
+    def freeze_intent(self) -> 'Scenario':
+        """For a COPY used as the scene oracle (2026-12-08): a manoeuvre that has not started yet
+        never starts (the lead keeps cruising, the cut-in car keeps its lane, the pedestrian keeps
+        standing). Once it has started, the copy plays it out exactly. A predictor can know what
+        an actor is doing, not when it will decide to do it; without this the oracle foresaw the
+        trigger, which no learned predictor could. Returns self."""
+        return self
+
 
 class Stalled(Scenario):
     """H3: a stopped vehicle in the ego's lane.
@@ -388,6 +400,11 @@ class LeadBrake(Scenario):
             self._despawn_guard(t, ev)
         return ev
 
+    def freeze_intent(self):
+        if self.t_brake is None:
+            self.cruise = math.inf
+        return self
+
     def _move_data(self):
         x, y, yaw = self.actor_pose()
         return {'x': x, 'y': y, 'yaw': yaw, 'label': SPAWN_LABEL[self.label_name],
@@ -413,6 +430,15 @@ class CutIn(Scenario):
         self.v_lead = 0.0
         self.t_lat: Optional[float] = None
         self._t = None
+        # latest cut-in (2026-12-08): the manoeuvre must finish inside the straight; a slow ego
+        # never brings the TTC down to the trigger and the actor otherwise drove on at the lane
+        # offset into the next turn (off the road)
+        self.latest_s = self.spot_end - 5.0
+
+    def freeze_intent(self):
+        if self.t_lat is None:
+            self.ttc_trigger, self.cruise, self.latest_s = None, math.inf, math.inf
+        return self
 
     def step(self, t, ego_s, ego_d, ego_v):
         ev: List[Event] = []
@@ -439,6 +465,7 @@ class CutIn(Scenario):
             ttc = gap / closing if closing > 0.1 else math.inf
             go = (t - self.t_spawn >= self.cruise) if self.ttc_trigger is None else \
                 (t - self.t_spawn >= 0.5 and ttc <= float(self.ttc_trigger))
+            go = go or a.s + a.v * self.lat_dur >= self.latest_s
             if go:
                 self.t_lat = t
                 ev.append(Event('phase', t, {'phase': 'cut_in', 'gap_m': gap, 'ttc_s': ttc,
@@ -460,7 +487,98 @@ class CutIn(Scenario):
         return ev
 
 
-KINDS = {c.kind: c for c in (Stalled, LeadBrake, CutIn)}
+class Crossing(Scenario):
+    """H4: a pedestrian steps off the kerb and crosses the ego's path.
+
+    Spawned standing at the kerb (`side` left | right of the ego's lane, `kerb_offset_m` from the
+    lane centre) at `spot_s` when the ego is `spawn_ahead_m` away. It starts walking straight across
+    (perpendicular to the lane) at `speed_mps` when the ego's time to arrive at the crossing line
+    first falls to `tta_trigger_s` (or the ego is within `trigger_dist_m`, or at the latest
+    `max_wait_s` (8 s) after appearing: it does not wait for a car that stopped), and walks `cross_m`
+    (default: kerb to the far side of the lane plus 1 m), then stands. AWSIM label 7; the spawner's
+    own walker script is removed by the first move."""
+    kind = 'crossing'
+
+    def __init__(self, cfg, frame):
+        cfg = dict(cfg)
+        cfg.setdefault('label', 'pedestrian')
+        super().__init__(cfg, frame)
+        self.spot_s = float(cfg['spot_s'])
+        self.side = 1.0 if cfg.get('side', 'left') == 'left' else -1.0
+        self.kerb = float(cfg.get('kerb_offset_m', 2.6))
+        self.speed = float(cfg.get('speed_mps', 1.4))
+        self.tta = float(cfg.get('tta_trigger_s', 3.0))
+        self.trigger_dist = float(cfg.get('trigger_dist_m', 8.0))
+        self.max_wait = float(cfg.get('max_wait_s', 8.0))     # crosses anyway this long after appearing
+        self.cross = float(cfg.get('cross_m', 2 * self.kerb + 1.0))
+        self.ahead = float(cfg.get('spawn_ahead_m', 60.0))
+        self.min_ahead = float(cfg.get('min_spawn_ahead_m', 20.0))
+        self.hold = float(cfg.get('hold_s', 6.0))
+        self.t_walk: Optional[float] = None
+        self.t_done: Optional[float] = None
+        self._t = None
+
+    def freeze_intent(self):
+        if self.t_walk is None:
+            self.tta, self.trigger_dist, self.max_wait = -math.inf, -math.inf, math.inf
+        return self
+
+    def _pose(self):
+        a = self.actor
+        x, y, h = self.f.pose(a.s, a.d)
+        walk_dir = -self.side                      # from the kerb towards and across the lane
+        return x, y, h + walk_dir * math.pi / 2
+
+    def actor_pose(self):
+        return self._pose()
+
+    def actor_velocity_xy(self):
+        h = self.f.heading(self.actor.s)
+        return (-self.actor.vd * math.sin(h), self.actor.vd * math.cos(h))
+
+    def step(self, t, ego_s, ego_d, ego_v):
+        ev: List[Event] = []
+        dist = self.spot_s - ego_s
+        if self.phase == 'wait':
+            if dist < self.min_ahead:
+                self._finish(t, 'missed_spawn_window', ev)
+                return ev
+            if dist <= self.ahead:
+                self.actor = ActorState(self.spot_s, self.side * self.kerb, 0.0)
+                self.trigger = {'ego_s': ego_s, 'ego_v': ego_v, 'dist_m': dist}
+                self._spawn(t, ev)
+                self._t = t
+            return ev
+        if self.phase != 'active':
+            return ev
+        dt = max(0.0, t - self._t)
+        self._t = t
+        a = self.actor
+        if self.t_walk is None:
+            tta = dist / ego_v if ego_v > 0.3 else math.inf
+            if tta <= self.tta or dist <= self.trigger_dist or t - self.t_spawn >= self.max_wait:
+                self.t_walk = t
+                ev.append(Event('phase', t, {'phase': 'walk', 'tta_s': tta, 'dist_m': dist,
+                                             'ego_v': ego_v, 'speed_mps': self.speed}))
+        if self.t_walk is not None and self.t_done is None:
+            walked = min(self.cross, self.speed * (t - self.t_walk))
+            a.d = self.side * (self.kerb - walked)
+            a.vd = -self.side * self.speed
+            if walked >= self.cross:
+                a.vd = 0.0
+                self.t_done = t
+            ev.append(Event('move', t, {'x': self._pose()[0], 'y': self._pose()[1], 'yaw': self._pose()[2],
+                                        'label': SPAWN_LABEL[self.label_name], 's': a.s, 'd': a.d, 'v': 0.0}))
+        if ego_s > self.spot_s + 8.0 and (self.t_done is not None or self.t_walk is None):
+            self._finish(t, 'passed', ev)
+        elif self.t_done is not None and t - self.t_done > self.hold:
+            self._finish(t, 'hold_elapsed', ev)
+        else:
+            self._despawn_guard(t, ev)
+        return ev
+
+
+KINDS = {c.kind: c for c in (Stalled, LeadBrake, CutIn, Crossing)}
 
 
 def make_scenario(cfg: dict, frame: RouteFrame) -> Scenario:
@@ -479,12 +597,13 @@ def resolve_spot(cfg: dict, goal_id: str, spots: Optional[dict]) -> dict:
     name = cfg.get('spot')
     if not spots or goal_id not in spots.get('goals', {}):
         raise ValueError(f'no scenario spots for {goal_id}')
-    cands = [s for s in spots['goals'][goal_id]['spots'] if s['kind'] == cfg['kind']
+    want = {'crossing': 'lead_brake'}.get(cfg['kind'], cfg['kind'])   # crossing: on a clear straight
+    cands = [s for s in spots['goals'][goal_id]['spots'] if s['kind'] == want
              and (name is None or s['name'] == name)]
     if not cands:
         raise ValueError(f'{goal_id}: no {cfg["kind"]} spot named {name!r}')
     sp = cands[0]
-    cfg['spot_s'] = sp['s']
+    cfg['spot_s'] = sp['s'] + (min(60.0, 0.6 * sp.get('length_m', 100.0)) if cfg['kind'] == 'crossing' else 0.0)
     cfg.setdefault('spot_end_s', sp.get('s_end', sp['s'] + 150.0))
     if cfg['kind'] == 'cut_in' and 'lane_offset_m' not in cfg and sp.get('adjacent_offset_m'):
         cfg['lane_offset_m'] = sp['adjacent_offset_m']

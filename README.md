@@ -331,6 +331,18 @@ default is the topic used before, so every other campaign is unchanged:
 `./Run_Autoware_Headless.sh --supervisor` sets both to the `_supervised` topics published by
 `experiments/lib/response_relay.py`, which the runner then starts for every campaign. See
 `docs/live_run_plan.md`; `experiments/scripts/live_preflight.py` checks the switches are present.
+### 12. Trajectory relay for the risk supervisor (added 2026-12-07)
+
+| File (under `autoware/src`) | Change |
+|------|--------|
+| `launcher/autoware_launch/tier4_universe_launch/tier4_planning_launch/launch/planning.launch.xml` | planning_validator `output_trajectory` `$(env RAC_PLANNING_TRAJ_TOPIC /planning/trajectory)` |
+
+`./Run_Autoware_Headless.sh --traj-relay` sets it to `/planning/trajectory_autoware`;
+`experiments/lib/trajectory_relay.py` then owns `/planning/trajectory` (byte-identical passthrough,
+or the risk supervisor's edit of Autoware's trajectory), so the stock MPC/PID, AEB's predicted
+path and the lane-departure checker all follow what is driven. Unset = stock. Design and pitfalls:
+`docs/autoware_trajectory_override.md`; runbook: `docs/risk_loop_live_plan.md`.
+
 ## Data Collection Campaigns
 
 Defined in `experiments/configs/campaigns.yaml` (name, goals, trials per

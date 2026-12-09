@@ -1,0 +1,68 @@
+{
+ "case": "B",
+ "goal": "goal_012",
+ "scenario": {
+  "kind": "lead_brake",
+  "gap_m": 15,
+  "decel_mps2": 8.0,
+  "cruise_s": 4,
+  "hold_s": 8
+ },
+ "title": "Lead car brakes at 8 m/s\u00b2 (15 m gap)",
+ "oracle": "onset",
+ "arms": {
+  "stock": {
+   "tier": "consequential",
+   "collision": true,
+   "min_gap_m": 0.0,
+   "time_lost_s": 6.9,
+   "stops": 1,
+   "max_lat_m": 0.0,
+   "peak_decel": 2.5,
+   "actions": {},
+   "collision_frame_t": 9.2,
+   "takeovers": []
+  },
+  "levers": {
+   "tier": "consequential",
+   "collision": true,
+   "min_gap_m": 0.0,
+   "time_lost_s": 7.1,
+   "stops": 1,
+   "max_lat_m": 0.0,
+   "peak_decel": 2.5,
+   "actions": {
+    "follow": 27,
+    "estop": 3,
+    "cap_d2": 1
+   },
+   "collision_frame_t": 9.9,
+   "takeovers": [
+    [
+     6.0,
+     "estop"
+    ]
+   ]
+  },
+  "edits": {
+   "tier": "manifested",
+   "collision": false,
+   "min_gap_m": 0.3522455865477549,
+   "time_lost_s": -0.2,
+   "stops": 0,
+   "max_lat_m": 2.63,
+   "peak_decel": 2.5,
+   "actions": {
+    "follow": 14,
+    "shift-3.0": 6
+   },
+   "collision_frame_t": null,
+   "takeovers": [
+    [
+     6.0,
+     "shift-3.0"
+    ]
+   ]
+  }
+ }
+}
