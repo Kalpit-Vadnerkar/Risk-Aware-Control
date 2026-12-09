@@ -23,7 +23,7 @@ hazard_director ── /rac/hazard/ground_truth, /rac/hazard/future (scripted ac
 |---|---|---|
 | Loop | `experiments/lib/risk_loop.py` | responses, deferral, commitment, proportionality, pass |
 | Supervisor node | `experiments/lib/risk_supervisor.py` | `--mode shadow` (log only) / `active`; `--responses edits\|levers` |
-| Relay | `experiments/lib/trajectory_relay.py` | PASS (byte-identical) / OVERRIDE / HANDBACK; steps aside on MRM |
+| Relay | `experiments/lib/trajectory_relay.py` | PASS (byte-identical) / OVERRIDE / HANDBACK; brakes along its path on MRM |
 | Trajectory helpers | `experiments/lib/risk_traj.py` | message build, validation, handback speed blend |
 | Launch switch | `Run_Autoware_Headless.sh --traj-relay` | README Autoware Modifications 12 |
 | Scene prediction | `hazard_director.py` publishes the actor's future, its manoeuvre only once started (`freeze_intent`) | other traffic: constant velocity (stand-in for a learned predictor); `scene_delay_s` emulates its latency |

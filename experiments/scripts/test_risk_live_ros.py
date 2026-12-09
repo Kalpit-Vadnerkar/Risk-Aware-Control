@@ -14,7 +14,7 @@ and plays the rest of the world:
     and the AWSIM ground truth, plus /clock
 Checks: byte-identical passthrough before any override; the supervisor's edit reaches the
 "controller" through the relay (mode OVERRIDE); the outcome (stalled car passed, no collision; stock
-waits); handback to PASS; an injected MRM puts the relay in PASS.
+waits); handback to PASS; an MRM injected mid-pass keeps the edit's path and brakes on it (no collision).
 
   source /opt/ros/humble/setup.bash && source ../autoware/install/setup.bash
   python3 experiments/scripts/test_risk_live_ros.py [--scenario '{"kind": "stalled", "offset_m": 0.0}']
@@ -44,6 +44,7 @@ def main():
     ap.add_argument('--goal', default='goal_012')
     ap.add_argument('--scenario', default='{"kind": "stalled", "offset_m": 0.0}')
     ap.add_argument('--t-max', type=float, default=45.0)
+    ap.add_argument('--params', default='{}', help='risk_loop.Params overrides for the supervisor (JSON)')
     ap.add_argument('--mrm-at', type=float, default=None, help='inject MRM_OPERATING at this sim time')
     a = ap.parse_args()
     os.environ['ROS_DOMAIN_ID'] = DOMAIN
@@ -80,7 +81,7 @@ def main():
         subprocess.Popen(['python3', os.path.join(LIB, 'trajectory_relay.py'), '--log-file', logs['relay']],
                          env=env, stdout=open(os.path.join(tmp, 'relay.out'), 'w'), stderr=subprocess.STDOUT),
         subprocess.Popen(['python3', os.path.join(LIB, 'risk_supervisor.py'), '--mode', 'active', '--responses', 'edits',
-                          '--log-file', logs['risk']],
+                          '--log-file', logs['risk'], '--params', a.params],
                          env=env, stdout=open(os.path.join(tmp, 'risk.out'), 'w'), stderr=subprocess.STDOUT),
     ]
     rclpy.init()
@@ -185,11 +186,19 @@ def main():
             i = int(np.argmin(d))
             v_t = tr[min(i + 1, len(tr) - 1), 3]
             v = max(0.0, min(v + 1.0 * 0.1, max(v - 2.5 * 0.1, v_t)))
+            # steer onto the trajectory with pure pursuit (lookahead max(4 m, 1.2 s), wheel angle
+            # <= 0.6 rad, wheelbase 2.79 m) instead of placing the car on it: a switch of trajectory
+            # (handback to Autoware's path mid-pass) is then driven, not teleported (2026-12-08)
             s_tr = np.r_[0, np.cumsum(np.hypot(*np.diff(tr[:, :2], axis=0).T))]
-            s_new = s_tr[i] + v * 0.1
-            x = float(np.interp(s_new, s_tr, tr[:, 0]))
-            y = float(np.interp(s_new, s_tr, tr[:, 1]))
-            yaw = float(np.interp(s_new, s_tr, np.unwrap(tr[:, 2])))
+            look = max(4.0, 1.2 * v)
+            tx = float(np.interp(s_tr[i] + look, s_tr, tr[:, 0]))
+            ty = float(np.interp(s_tr[i] + look, s_tr, tr[:, 1]))
+            alpha = math.atan2(ty - y, tx - x) - yaw
+            alpha = (alpha + math.pi) % (2 * math.pi) - math.pi
+            kappa = float(np.clip(2 * math.sin(alpha) / max(math.hypot(tx - x, ty - y), 1e-3),
+                                  -math.tan(0.6) / 2.79, math.tan(0.6) / 2.79))
+            yaw = yaw + v * kappa * 0.1
+            x, y = x + v * math.cos(yaw) * 0.1, y + v * math.sin(yaw) * 0.1
         ego_tr.append([t, x, y, yaw, v])
         t += 0.1
         k += 1
@@ -229,7 +238,10 @@ def main():
         check(any(m[0] in ('OVERRIDE', 'HANDBACK') and m[1] == 'PASS' for m in modes), 'handed back to Autoware (PASS)')
         check(lab and not lab['collision'] and lab['passed'], 'stalled car passed without a collision')
     else:
-        check(any(m[1] == 'PASS' and 'MRM' in m[2] for m in modes), 'MRM put the relay in PASS')
+        mr = [e for e in ev.get('relay', []) if e['event'] == 'traj_relay_mrm']
+        check(mr and mr[0]['mode'] == 'OVERRIDE', f"MRM arrived mid-pass ({mr[0]['mode'] if mr else 'not seen'})")
+        check(not any('MRM' in m[2] for m in modes), 'MRM did not make the relay step aside')
+        check(lab and not lab['collision'], f"no collision under MRM (min gap {lab.get('min_gap_m')})")
     check('traj_relay_reject' not in names.get('relay', []), 'no supervisor plan was rejected')
     print('logs:', tmp)
     print('ALL PASS' if ok else 'SOME CHECKS FAILED')

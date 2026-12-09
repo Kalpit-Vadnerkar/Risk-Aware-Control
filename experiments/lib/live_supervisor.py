@@ -109,10 +109,11 @@ def main():
                     help="guard (m) on 'monitor' only: releasing a correction needs the twin's own error as margin")
     ap.add_argument('--hold-correct', action='store_true',
                     help='NDT hold-out = correct with the estimate at the side decision (act first, verify after)')
-    ap.add_argument('--ndt-fix', choices=('pose', 'cloud'), default='pose',
-                    help="how an NDT-side correction is applied: 'pose' = the response relay corrects NDT's "
-                         "pose (perceived objects keep the error); 'cloud' = the LiDAR relay undoes it on the "
-                         "point clouds (NDT and perception both corrected; needs --lidar-relay). In 'cloud' the "
+    ap.add_argument('--ndt-fix', choices=('pose', 'cloud'), default='cloud',
+                    help="how an NDT-side correction is applied: 'cloud' (the method, 2026-12-08) = the LiDAR "
+                         "relay undoes it on the point clouds (NDT and perception both corrected; needs "
+                         "--lidar-relay, else falls back to 'pose'); 'pose' = the response relay corrects NDT's "
+                         "pose (perceived objects keep the error; kept for replays of older runs). In 'cloud' the "
                          "NDT pose this node reads has the commanded error added back, so detection, explain and "
                          "tracking see what NDT would report uncorrected")
     ap.add_argument('--log-file', default=None)

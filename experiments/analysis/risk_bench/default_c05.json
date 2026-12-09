@@ -1,0 +1,5499 @@
+[
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.3
+  },
+  "arm": "edits",
+  "spot_s": 311.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.3335704491047509,
+  "min_ttc_s": 3.444002034364652,
+  "blocked_s": 0.0,
+  "time_lost_s": 6.5,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 2.38,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.01,
+  "override_share": 0.19,
+  "actions": {
+   "follow": 39,
+   "pass-2.0": 9
+  },
+  "standin": {
+   "free": 114,
+   "ambiguous_wait": 123
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 26.1,
+  "step_ms_p95": 32.1
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.0
+  },
+  "arm": "edits",
+  "spot_s": 311.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.5329528585492139,
+  "min_ttc_s": 3.443777019163808,
+  "blocked_s": 0.0,
+  "time_lost_s": 6.6,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 2.38,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.51,
+  "override_share": 0.19,
+  "actions": {
+   "follow": 39,
+   "pass-2.5": 9
+  },
+  "standin": {
+   "free": 114,
+   "ambiguous_wait": 123
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 26.5,
+  "step_ms_p95": 34.0
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.3
+  },
+  "arm": "stock",
+  "spot_s": 311.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.970099162094483,
+  "min_ttc_s": 4.083028629576782,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.0
+  },
+  "arm": "stock",
+  "spot_s": 311.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.963660573913362,
+  "min_ttc_s": 4.080272943082426,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.3
+  },
+  "arm": "levers",
+  "spot_s": 311.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.970099162094483,
+  "min_ttc_s": 4.083028629576782,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 120
+  },
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.3,
+  "step_ms_p95": 4.5
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.0
+  },
+  "arm": "levers",
+  "spot_s": 311.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.963660573913362,
+  "min_ttc_s": 4.080272943082426,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 120
+  },
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.3,
+  "step_ms_p95": 4.5
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 1.2
+  },
+  "arm": "stock",
+  "spot_s": 311.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.16124103499928505,
+  "min_ttc_s": 0.9176027975308315,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.7,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 10.1,
+  "peak_decel": 0.0,
+  "max_lat_m": 1.15,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 92,
+   "avoid_parked": 63
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 1.2
+  },
+  "arm": "levers",
+  "spot_s": 311.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.16124103499928505,
+  "min_ttc_s": 0.9176027975308315,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.7,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 10.1,
+  "peak_decel": 0.0,
+  "max_lat_m": 1.15,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 31
+  },
+  "standin": {
+   "free": 92,
+   "avoid_parked": 63
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.5,
+  "step_ms_p95": 5.8
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 307.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.985193053761119,
+  "min_ttc_s": 4.172706011825071,
+  "blocked_s": 4.7,
+  "time_lost_s": 8.8,
+  "dist_m": 90.7,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 80
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.5
+  },
+  "arm": "edits",
+  "spot_s": 311.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.5335704491003108,
+  "min_ttc_s": 3.6957119272315873,
+  "blocked_s": 0.0,
+  "time_lost_s": 6.5,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 2.38,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.01,
+  "override_share": 0.19,
+  "actions": {
+   "follow": 39,
+   "pass-2.0": 9
+  },
+  "standin": {
+   "free": 114,
+   "ambiguous_wait": 123
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 26.1,
+  "step_ms_p95": 32.0
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.5
+  },
+  "arm": "stock",
+  "spot_s": 311.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.974391554234241,
+  "min_ttc_s": 4.084865753906512,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 1.2
+  },
+  "arm": "edits",
+  "spot_s": 311.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.6605170280065504,
+  "min_ttc_s": 1.4133067942241864,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.7,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 10.1,
+  "peak_decel": 0.0,
+  "max_lat_m": 1.65,
+  "override_share": 0.35,
+  "actions": {
+   "follow": 20,
+   "shift-0.5": 11
+  },
+  "standin": {
+   "free": 92,
+   "avoid_parked": 63
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 31.3,
+  "step_ms_p95": 44.2
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.5
+  },
+  "arm": "levers",
+  "spot_s": 311.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.974391554234241,
+  "min_ttc_s": 4.084865753906512,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 120
+  },
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.3,
+  "step_ms_p95": 4.5
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 307.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.5691850110114723,
+  "min_ttc_s": 0.6789323310277517,
+  "blocked_s": 5.5,
+  "time_lost_s": 7.4,
+  "dist_m": 85.9,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 79
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 307.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.985193053761119,
+  "min_ttc_s": 4.172706011825071,
+  "blocked_s": 4.7,
+  "time_lost_s": 8.8,
+  "dist_m": 90.7,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 36
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 80
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.9,
+  "step_ms_p95": 10.0
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 307.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.6313490120215794,
+  "min_ttc_s": 4.98462612349134,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.2,
+  "dist_m": 114.4,
+  "stops": 0,
+  "min_v": 7.58,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.5,
+  "override_share": 0.35,
+  "actions": {
+   "follow": 17,
+   "shift-2.5": 9
+  },
+  "standin": {
+   "free": 36,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 13
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 32.9,
+  "step_ms_p95": 44.4
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 307.0,
+  "tier": "consequential",
+  "collision": false,
+  "min_gap_m": 0.17519188634604224,
+  "min_ttc_s": 0.3678988896288871,
+  "blocked_s": 5.5,
+  "time_lost_s": 7.4,
+  "dist_m": 86.3,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.12,
+  "actions": {
+   "follow": 28,
+   "estop": 3,
+   "cap_d2": 1
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 79
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.6,
+  "step_ms_p95": 8.3
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 307.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.06474569246834712,
+  "blocked_s": 0.0,
+  "time_lost_s": 6.9,
+  "dist_m": 85.9,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 78
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 307.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.5843691577935286,
+  "min_ttc_s": 2.9270175043929916,
+  "blocked_s": 0.0,
+  "time_lost_s": 7.2,
+  "dist_m": 88.2,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.46,
+  "override_share": 0.41,
+  "actions": {
+   "follow": 19,
+   "swerve-2.5_stop": 9,
+   "pass-2.5": 4
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 79
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 23.8,
+  "step_ms_p95": 37.5
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 307.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.06293551701871183,
+  "blocked_s": 0.0,
+  "time_lost_s": 7.1,
+  "dist_m": 84.2,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.13,
+  "actions": {
+   "follow": 27,
+   "estop": 3,
+   "cap_d2": 1
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 78
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.4,
+  "step_ms_p95": 6.2
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 307.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.982881014914999,
+  "min_ttc_s": 4.086466469822784,
+  "blocked_s": 3.1,
+  "time_lost_s": 7.8,
+  "dist_m": 100.7,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 80
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 307.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.34130288165391853,
+  "min_ttc_s": 1.2784896433569712,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.5,
+  "dist_m": 101.5,
+  "stops": 0,
+  "min_v": 8.01,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.67,
+  "override_share": 0.32,
+  "actions": {
+   "follow": 15,
+   "shift-3.0_cap_d2": 7
+  },
+  "standin": {
+   "free": 35,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 16
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 32.4,
+  "step_ms_p95": 40.2
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 307.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.982881014914999,
+  "min_ttc_s": 4.086466469822784,
+  "blocked_s": 3.1,
+  "time_lost_s": 7.8,
+  "dist_m": 100.7,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 36
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 80
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.9,
+  "step_ms_p95": 9.8
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 307.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.81032024544887,
+  "min_ttc_s": 2.155739027469751,
+  "blocked_s": 5.3,
+  "time_lost_s": 6.9,
+  "dist_m": 90.6,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 79
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 307.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 3.2353704390116524,
+  "min_ttc_s": 1.6098882916831543,
+  "blocked_s": 4.8,
+  "time_lost_s": 6.4,
+  "dist_m": 90.6,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 78
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 307.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.81032024544887,
+  "min_ttc_s": 2.155739027469751,
+  "blocked_s": 5.3,
+  "time_lost_s": 6.9,
+  "dist_m": 90.6,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 32
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 79
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.8,
+  "step_ms_p95": 10.3
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 307.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.6220385927540084,
+  "min_ttc_s": 3.51866522750235,
+  "blocked_s": 0.0,
+  "time_lost_s": 5.6,
+  "dist_m": 122.8,
+  "stops": 0,
+  "min_v": 2.08,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.5,
+  "override_share": 0.25,
+  "actions": {
+   "follow": 27,
+   "pass-2.5": 9
+  },
+  "standin": {
+   "free": 40,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 62
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 23.0,
+  "step_ms_p95": 40.6
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 307.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 2.8005131678917863,
+  "min_ttc_s": 1.4975604559951337,
+  "blocked_s": 4.8,
+  "time_lost_s": 6.4,
+  "dist_m": 91.1,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.1,
+  "actions": {
+   "follow": 28,
+   "estop": 3
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 78
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.5,
+  "step_ms_p95": 8.3
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 307.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.38069413325345436,
+  "min_ttc_s": 0.5866934692914023,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.3,
+  "dist_m": 113.9,
+  "stops": 0,
+  "min_v": 1.41,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.5,
+  "override_share": 0.28,
+  "actions": {
+   "follow": 23,
+   "shift-2.5": 2,
+   "pass-2.5": 7
+  },
+  "standin": {
+   "free": 43,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 55
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 22.6,
+  "step_ms_p95": 40.9
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 307.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.6256070635192327,
+  "min_ttc_s": 1.0912356222396475,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.3,
+  "dist_m": 110.9,
+  "stops": 0,
+  "min_v": 1.29,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.5,
+  "override_share": 0.32,
+  "actions": {
+   "follow": 21,
+   "estop": 3,
+   "pass-2.5": 7
+  },
+  "standin": {
+   "free": 42,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 57
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 20.8,
+  "step_ms_p95": 35.7
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 308.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.04486913684019462,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.2,
+  "dist_m": 150.6,
+  "stops": 0,
+  "min_v": 4.11,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 75,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 308.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.04486913684019462,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.2,
+  "dist_m": 150.6,
+  "stops": 0,
+  "min_v": 4.11,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 39
+  },
+  "standin": {
+   "free": 75,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.6,
+  "step_ms_p95": 5.5
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "stock",
+  "spot_s": 308.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 4.031286988482381,
+  "min_ttc_s": 1.8076146157885122,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.0,
+  "dist_m": 138.6,
+  "stops": 0,
+  "min_v": 4.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 60,
+   "cruise": 119
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "levers",
+  "spot_s": 308.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 4.031286988482381,
+  "min_ttc_s": 1.8076146157885122,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.0,
+  "dist_m": 138.6,
+  "stops": 0,
+  "min_v": 4.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 36
+  },
+  "standin": {
+   "free": 60,
+   "cruise": 119
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.8,
+  "step_ms_p95": 10.6
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 308.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.0927056741059675,
+  "min_ttc_s": 1.1071420554701714,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 181.7,
+  "stops": 0,
+  "min_v": 6.71,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 82,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 308.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.03204538774449556,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.3,
+  "dist_m": 149.9,
+  "stops": 0,
+  "min_v": 4.33,
+  "peak_decel": 2.4,
+  "max_lat_m": 2.87,
+  "override_share": 0.15,
+  "actions": {
+   "follow": 33,
+   "swerve-3.0_stop": 6
+  },
+  "standin": {
+   "free": 75,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 19.4,
+  "step_ms_p95": 26.1
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "edits",
+  "spot_s": 308.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 4.031286988482381,
+  "min_ttc_s": 1.8076146157885122,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.0,
+  "dist_m": 138.6,
+  "stops": 0,
+  "min_v": 4.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 36
+  },
+  "standin": {
+   "free": 60,
+   "cruise": 119
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 19.5,
+  "step_ms_p95": 37.0
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "stock",
+  "spot_s": 308.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.0927056741059675,
+  "min_ttc_s": 1.1071420554701714,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 181.7,
+  "stops": 0,
+  "min_v": 6.71,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 82,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 308.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.051385254877932,
+  "min_ttc_s": 1.0836614886791618,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 181.8,
+  "stops": 0,
+  "min_v": 6.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.07,
+  "actions": {
+   "follow": 37,
+   "estop": 3
+  },
+  "standin": {
+   "free": 82,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.7,
+  "step_ms_p95": 6.1
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 308.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.051385254877932,
+  "min_ttc_s": 1.0836614886791618,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 181.8,
+  "stops": 0,
+  "min_v": 6.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.07,
+  "actions": {
+   "follow": 37,
+   "estop": 3
+  },
+  "standin": {
+   "free": 82,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 17.3,
+  "step_ms_p95": 21.6
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.01181007949005584,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.1,
+  "dist_m": 171.3,
+  "stops": 0,
+  "min_v": 5.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 151,
+   "run_out": 21
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "levers",
+  "spot_s": 308.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.051385254877932,
+  "min_ttc_s": 1.0836614886791618,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 181.8,
+  "stops": 0,
+  "min_v": 6.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.07,
+  "actions": {
+   "follow": 37,
+   "estop": 3
+  },
+  "standin": {
+   "free": 82,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.7,
+  "step_ms_p95": 6.1
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "edits",
+  "spot_s": 308.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.051385254877932,
+  "min_ttc_s": 1.0836614886791618,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 181.8,
+  "stops": 0,
+  "min_v": 6.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.07,
+  "actions": {
+   "follow": 37,
+   "estop": 3
+  },
+  "standin": {
+   "free": 82,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 17.1,
+  "step_ms_p95": 20.9
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.01181007949005584,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.1,
+  "dist_m": 171.3,
+  "stops": 0,
+  "min_v": 5.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 35
+  },
+  "standin": {
+   "free": 151,
+   "run_out": 21
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.6
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.11142232366632594,
+  "min_ttc_s": 4.991781982125633,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.3,
+  "dist_m": 171.4,
+  "stops": 0,
+  "min_v": 5.59,
+  "peak_decel": 2.4,
+  "max_lat_m": 2.59,
+  "override_share": 0.14,
+  "actions": {
+   "follow": 30,
+   "swerve-3.0_stop": 5
+  },
+  "standin": {
+   "free": 154,
+   "run_out": 20
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 17.7,
+  "step_ms_p95": 24.7
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.6116607260049565,
+  "min_ttc_s": 0.8948015654759156,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.9,
+  "dist_m": 171.4,
+  "stops": 0,
+  "min_v": 3.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 160,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5345856029740674,
+  "min_ttc_s": 0.8463113304101345,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 171.1,
+  "stops": 0,
+  "min_v": 3.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.05,
+  "actions": {
+   "follow": 36,
+   "estop": 2
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.4,
+  "step_ms_p95": 5.6
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.338766360408359,
+  "min_ttc_s": 2.9297297229366244,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5345856029740674,
+  "min_ttc_s": 0.8463113304101345,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 171.1,
+  "stops": 0,
+  "min_v": 3.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.05,
+  "actions": {
+   "follow": 36,
+   "estop": 2
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 17.2,
+  "step_ms_p95": 21.5
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.338766360408359,
+  "min_ttc_s": 2.9297297229366244,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 38
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.7
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5029915187187006,
+  "min_ttc_s": 0.4752318328417377,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5029915187187006,
+  "min_ttc_s": 0.4752318328417377,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.3,
+  "step_ms_p95": 5.6
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.338766360408359,
+  "min_ttc_s": 2.9297297229366244,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 38
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 16.5,
+  "step_ms_p95": 21.0
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.338011140168614,
+  "min_ttc_s": 1.7289917753604034,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.338011140168614,
+  "min_ttc_s": 1.7289917753604034,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.5
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5029915187187006,
+  "min_ttc_s": 0.4752318328417377,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 16.4,
+  "step_ms_p95": 20.8
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.338011140168614,
+  "min_ttc_s": 1.7289917753604034,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 16.4,
+  "step_ms_p95": 21.2
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3402842991006345,
+  "min_ttc_s": 2.60941461555127,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3402842991006345,
+  "min_ttc_s": 2.60941461555127,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 32
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.6
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.011689583913658201,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.1,
+  "dist_m": 171.3,
+  "stops": 0,
+  "min_v": 5.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 151,
+   "run_out": 21
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3402842991006345,
+  "min_ttc_s": 2.60941461555127,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 32
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 16.2,
+  "step_ms_p95": 20.9
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.011689583913658201,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.1,
+  "dist_m": 171.3,
+  "stops": 0,
+  "min_v": 5.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 35
+  },
+  "standin": {
+   "free": 151,
+   "run_out": 21
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.7
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.6423425643194485,
+  "min_ttc_s": 0.9492659096518693,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.9,
+  "dist_m": 171.4,
+  "stops": 0,
+  "min_v": 3.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 160,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.5837265082144616,
+  "min_ttc_s": 0.356830599686287,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.2,
+  "dist_m": 171.8,
+  "stops": 0,
+  "min_v": 6.29,
+  "peak_decel": 2.5,
+  "max_lat_m": 1.75,
+  "override_share": 0.12,
+  "actions": {
+   "follow": 30,
+   "swerve-2.0_stop": 4
+  },
+  "standin": {
+   "free": 150,
+   "run_out": 20
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 17.5,
+  "step_ms_p95": 24.6
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5469044525897067,
+  "min_ttc_s": 0.9037199209982598,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 171.1,
+  "stops": 0,
+  "min_v": 3.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.05,
+  "actions": {
+   "follow": 36,
+   "estop": 2
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.4,
+  "step_ms_p95": 5.8
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3430263636508735,
+  "min_ttc_s": 2.9297297229366244,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3430263636508735,
+  "min_ttc_s": 2.9297297229366244,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 38
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.5
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.8673773663011071,
+  "min_ttc_s": 0.47286162835353446,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.8,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 4.81,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.23,
+  "override_share": 0.06,
+  "actions": {
+   "follow": 34,
+   "shift-0.5_cap_d2": 2
+  },
+  "standin": {
+   "free": 150,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 17.3,
+  "step_ms_p95": 22.1
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5374171022732654,
+  "min_ttc_s": 0.4749779334093065,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5374171022732654,
+  "min_ttc_s": 0.4749779334093065,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.6
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3430263636508735,
+  "min_ttc_s": 2.9297297229366244,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 38
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 16.4,
+  "step_ms_p95": 20.5
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.330966626343412,
+  "min_ttc_s": 1.7290429344936458,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5374171022732654,
+  "min_ttc_s": 0.4749779334093065,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 16.3,
+  "step_ms_p95": 20.8
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.330966626343412,
+  "min_ttc_s": 1.7290429344936458,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.5
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "stock",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.331739869588446,
+  "min_ttc_s": 2.5850269922680615,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "levers",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.331739869588446,
+  "min_ttc_s": 2.5850269922680615,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 32
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.5
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.330966626343412,
+  "min_ttc_s": 1.7290429344936458,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 16.3,
+  "step_ms_p95": 21.0
+ },
+ {
+  "goal": "goal_007",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "edits",
+  "spot_s": 367.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.331739869588446,
+  "min_ttc_s": 2.5850269922680615,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 32
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 15.9,
+  "step_ms_p95": 20.7
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.0
+  },
+  "arm": "edits",
+  "spot_s": 421.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.6463869695542611,
+  "min_ttc_s": 3.4402379473564033,
+  "blocked_s": 0.0,
+  "time_lost_s": 6.5,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 2.38,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.5,
+  "override_share": 0.19,
+  "actions": {
+   "follow": 39,
+   "pass-2.5": 9
+  },
+  "standin": {
+   "free": 114,
+   "ambiguous_wait": 123
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 19.7,
+  "step_ms_p95": 33.7
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.3
+  },
+  "arm": "edits",
+  "spot_s": 421.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.4463869695652226,
+  "min_ttc_s": 3.44040406787983,
+  "blocked_s": 0.0,
+  "time_lost_s": 6.6,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 2.38,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.0,
+  "override_share": 0.19,
+  "actions": {
+   "follow": 39,
+   "pass-2.0": 9
+  },
+  "standin": {
+   "free": 114,
+   "ambiguous_wait": 123
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 19.2,
+  "step_ms_p95": 31.3
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.0
+  },
+  "arm": "stock",
+  "spot_s": 421.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.984116952841207,
+  "min_ttc_s": 4.088761496293488,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.3
+  },
+  "arm": "stock",
+  "spot_s": 421.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.984115770947543,
+  "min_ttc_s": 4.088761496293115,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.0
+  },
+  "arm": "levers",
+  "spot_s": 421.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.984116952841207,
+  "min_ttc_s": 4.088761496293488,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 120
+  },
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.3,
+  "step_ms_p95": 4.5
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.3
+  },
+  "arm": "levers",
+  "spot_s": 421.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.984115770947543,
+  "min_ttc_s": 4.088761496293115,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 120
+  },
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 4.4
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 1.2
+  },
+  "arm": "stock",
+  "spot_s": 421.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.16905238170705525,
+  "min_ttc_s": 1.1154804327208814,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.6,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 10.1,
+  "peak_decel": 0.0,
+  "max_lat_m": 1.15,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 92,
+   "avoid_parked": 63
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 1.2
+  },
+  "arm": "levers",
+  "spot_s": 421.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.16905238170705525,
+  "min_ttc_s": 1.1154804327208814,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.6,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 10.1,
+  "peak_decel": 0.0,
+  "max_lat_m": 1.15,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 31
+  },
+  "standin": {
+   "free": 92,
+   "avoid_parked": 63
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.5,
+  "step_ms_p95": 6.0
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.5
+  },
+  "arm": "edits",
+  "spot_s": 421.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.6463869695542611,
+  "min_ttc_s": 3.6896529587247904,
+  "blocked_s": 0.0,
+  "time_lost_s": 6.6,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 2.38,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.0,
+  "override_share": 0.19,
+  "actions": {
+   "follow": 39,
+   "pass-2.0": 9
+  },
+  "standin": {
+   "free": 114,
+   "ambiguous_wait": 123
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 19.5,
+  "step_ms_p95": 31.2
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.986431094418052,
+  "min_ttc_s": 4.173786701635809,
+  "blocked_s": 4.7,
+  "time_lost_s": 8.8,
+  "dist_m": 90.7,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 80
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.5
+  },
+  "arm": "stock",
+  "spot_s": 421.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.984115770944915,
+  "min_ttc_s": 4.088761496293115,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 1.2
+  },
+  "arm": "edits",
+  "spot_s": 421.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.6699378537303322,
+  "min_ttc_s": 1.4140502604804037,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.6,
+  "dist_m": 171.5,
+  "stops": 0,
+  "min_v": 10.1,
+  "peak_decel": 0.0,
+  "max_lat_m": 1.65,
+  "override_share": 0.39,
+  "actions": {
+   "follow": 19,
+   "shift-0.5": 12
+  },
+  "standin": {
+   "free": 92,
+   "avoid_parked": 63
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 21.1,
+  "step_ms_p95": 37.5
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.986431094418052,
+  "min_ttc_s": 4.173786701635809,
+  "blocked_s": 4.7,
+  "time_lost_s": 8.8,
+  "dist_m": 90.7,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 36
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 80
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 5.0,
+  "step_ms_p95": 10.1
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 211.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.612459170313989,
+  "min_ttc_s": 0.7011868010474736,
+  "blocked_s": 5.5,
+  "time_lost_s": 7.4,
+  "dist_m": 85.8,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 79
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.6469533862292829,
+  "min_ttc_s": 4.9989163248323125,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.2,
+  "dist_m": 114.3,
+  "stops": 0,
+  "min_v": 7.57,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.5,
+  "override_share": 0.35,
+  "actions": {
+   "follow": 17,
+   "shift-2.5": 9
+  },
+  "standin": {
+   "free": 36,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 13
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 21.8,
+  "step_ms_p95": 47.1
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 211.0,
+  "tier": "consequential",
+  "collision": false,
+  "min_gap_m": 0.20944511537702207,
+  "min_ttc_s": 0.4124965419698565,
+  "blocked_s": 5.5,
+  "time_lost_s": 7.4,
+  "dist_m": 86.2,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.12,
+  "actions": {
+   "follow": 28,
+   "estop": 3,
+   "cap_d2": 1
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 79
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.6,
+  "step_ms_p95": 8.1
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.6437676305907267,
+  "min_ttc_s": 2.6491848674254825,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.2,
+  "dist_m": 104.5,
+  "stops": 0,
+  "min_v": 8.82,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.5,
+  "override_share": 0.27,
+  "actions": {
+   "follow": 16,
+   "swerve-2.5": 6
+  },
+  "standin": {
+   "free": 34,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 21.4,
+  "step_ms_p95": 48.8
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "stalled",
+   "offset_m": 0.5
+  },
+  "arm": "levers",
+  "spot_s": 421.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 5.984115770944915,
+  "min_ttc_s": 4.088761496293115,
+  "blocked_s": 42.9,
+  "time_lost_s": 48.2,
+  "dist_m": 118.0,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 120
+  },
+  "standin": {
+   "free": 59,
+   "ambiguous_wait": 541
+  },
+  "end": null,
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 4.5
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 211.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.07390904005828951,
+  "blocked_s": 0.0,
+  "time_lost_s": 6.9,
+  "dist_m": 85.8,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 78
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 211.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.3522455865477549,
+  "min_ttc_s": 1.2973074090665315,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.2,
+  "dist_m": 102.2,
+  "stops": 0,
+  "min_v": 9.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.63,
+  "override_share": 0.3,
+  "actions": {
+   "follow": 14,
+   "shift-3.0": 6
+  },
+  "standin": {
+   "free": 33,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 12
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 19.6,
+  "step_ms_p95": 27.7
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 15,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 211.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.0032798652578810614,
+  "blocked_s": 0.0,
+  "time_lost_s": 7.1,
+  "dist_m": 84.1,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.13,
+  "actions": {
+   "follow": 27,
+   "estop": 3,
+   "cap_d2": 1
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 78
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.4,
+  "step_ms_p95": 6.2
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.980703692667825,
+  "min_ttc_s": 4.088039756244274,
+  "blocked_s": 3.0,
+  "time_lost_s": 7.8,
+  "dist_m": 100.7,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 80
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.981866363016028,
+  "min_ttc_s": 2.2905470290835797,
+  "blocked_s": 4.7,
+  "time_lost_s": 7.0,
+  "dist_m": 90.5,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 79
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.980703692667825,
+  "min_ttc_s": 4.088039756244274,
+  "blocked_s": 3.0,
+  "time_lost_s": 7.8,
+  "dist_m": 100.7,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 36
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 80
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.9,
+  "step_ms_p95": 9.8
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 5.981866363016028,
+  "min_ttc_s": 2.2905470290835797,
+  "blocked_s": 4.7,
+  "time_lost_s": 7.0,
+  "dist_m": 90.5,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 32
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 79
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.8,
+  "step_ms_p95": 10.5
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "stock",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 3.977421670547913,
+  "min_ttc_s": 1.7839866553932575,
+  "blocked_s": 4.9,
+  "time_lost_s": 6.5,
+  "dist_m": 89.9,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 22,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 78
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 6.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.5351116807470669,
+  "min_ttc_s": 2.603132385594444,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.1,
+  "dist_m": 113.7,
+  "stops": 0,
+  "min_v": 9.23,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.5,
+  "override_share": 0.35,
+  "actions": {
+   "follow": 15,
+   "shift-2.5": 8
+  },
+  "standin": {
+   "free": 33,
+   "cruise": 54,
+   "obstacle_stop": 5,
+   "ambiguous_wait": 21
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 21.2,
+  "step_ms_p95": 47.8
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 3.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.6352644888489339,
+  "min_ttc_s": 3.497336060650395,
+  "blocked_s": 0.0,
+  "time_lost_s": 5.6,
+  "dist_m": 122.8,
+  "stops": 0,
+  "min_v": 2.15,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.5,
+  "override_share": 0.25,
+  "actions": {
+   "follow": 27,
+   "pass-2.5": 9
+  },
+  "standin": {
+   "free": 40,
+   "cruise": 67,
+   "obstacle_stop": 10,
+   "ambiguous_wait": 62
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 24.9,
+  "step_ms_p95": 45.0
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "edits",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.3785553410168731,
+  "min_ttc_s": 1.6719467660013767,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.1,
+  "dist_m": 111.2,
+  "stops": 0,
+  "min_v": 9.23,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.44,
+  "override_share": 0.32,
+  "actions": {
+   "follow": 15,
+   "shift-2.5": 7
+  },
+  "standin": {
+   "free": 33,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 22
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 20.3,
+  "step_ms_p95": 48.8
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "lead_brake",
+   "gap_m": 25,
+   "decel_mps2": 8.0,
+   "cruise_s": 4,
+   "hold_s": 8
+  },
+  "arm": "levers",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 3.550192185926855,
+  "min_ttc_s": 1.686502559387166,
+  "blocked_s": 4.8,
+  "time_lost_s": 6.5,
+  "dist_m": 90.3,
+  "stops": 1,
+  "min_v": 0.0,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.1,
+  "actions": {
+   "follow": 28,
+   "estop": 3
+  },
+  "standin": {
+   "free": 22,
+   "cruise": 51,
+   "obstacle_stop": 4,
+   "ambiguous_wait": 78
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.6,
+  "step_ms_p95": 8.4
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 211.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.06612873568873222,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.2,
+  "dist_m": 150.6,
+  "stops": 0,
+  "min_v": 4.11,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 75,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "stock",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 4.034054842672307,
+  "min_ttc_s": 1.820797928197811,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.0,
+  "dist_m": 138.6,
+  "stops": 0,
+  "min_v": 4.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 60,
+   "cruise": 119
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 211.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.06612873568873222,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.2,
+  "dist_m": 150.6,
+  "stops": 0,
+  "min_v": 4.11,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 39
+  },
+  "standin": {
+   "free": 75,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.6,
+  "step_ms_p95": 5.5
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "levers",
+  "spot_s": 211.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 4.034054842672307,
+  "min_ttc_s": 1.820797928197811,
+  "blocked_s": 0.0,
+  "time_lost_s": 4.0,
+  "dist_m": 138.6,
+  "stops": 0,
+  "min_v": 4.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 36
+  },
+  "standin": {
+   "free": 60,
+   "cruise": 119
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.9,
+  "step_ms_p95": 10.8
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 211.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.028890985280451423,
+  "blocked_s": 0.0,
+  "time_lost_s": 2.2,
+  "dist_m": 170.6,
+  "stops": 0,
+  "min_v": 6.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 2.53,
+  "override_share": 0.54,
+  "actions": {
+   "follow": 18,
+   "swerve-3.0_stop": 2,
+   "swerve-3.0": 2,
+   "shift-2.5": 17
+  },
+  "standin": {
+   "free": 152,
+   "cruise": 41
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 25.3,
+  "step_ms_p95": 31.5
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 30,
+   "speed_ratio": 0.6,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "edits",
+  "spot_s": 211.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.35255913744641415,
+  "min_ttc_s": 0.6193429785023465,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.3,
+  "dist_m": 146.8,
+  "stops": 0,
+  "min_v": 9.11,
+  "peak_decel": 2.5,
+  "max_lat_m": 3.0,
+  "override_share": 0.41,
+  "actions": {
+   "follow": 17,
+   "shift-3.0_cap_d2": 12
+  },
+  "standin": {
+   "free": 103,
+   "cruise": 41
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 26.0,
+  "step_ms_p95": 42.2
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 211.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.11889395898588746,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.9,
+  "dist_m": 197.4,
+  "stops": 0,
+  "min_v": 6.36,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 98,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 211.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 110.86014810673112,
+  "blocked_s": 0.0,
+  "time_lost_s": 2.0,
+  "dist_m": 196.4,
+  "stops": 0,
+  "min_v": 6.49,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.07,
+  "actions": {
+   "follow": 41,
+   "estop": 3
+  },
+  "standin": {
+   "free": 98,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.8,
+  "step_ms_p95": 6.2
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "stock",
+  "spot_s": 211.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.8679732718613916,
+  "min_ttc_s": 0.9777127177563933,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 182.6,
+  "stops": 0,
+  "min_v": 6.65,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 83,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.013027357556895276,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.1,
+  "dist_m": 171.2,
+  "stops": 0,
+  "min_v": 5.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 151,
+   "run_out": 21
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 211.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 110.86014810673112,
+  "blocked_s": 0.0,
+  "time_lost_s": 2.0,
+  "dist_m": 196.4,
+  "stops": 0,
+  "min_v": 6.49,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.02,
+  "override_share": 0.07,
+  "actions": {
+   "follow": 41,
+   "estop": 3
+  },
+  "standin": {
+   "free": 98,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 21.6,
+  "step_ms_p95": 27.5
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "levers",
+  "spot_s": 211.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.048266507715078,
+  "min_ttc_s": 1.204984096397894,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 182.6,
+  "stops": 0,
+  "min_v": 6.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.07,
+  "actions": {
+   "follow": 38,
+   "estop": 3
+  },
+  "standin": {
+   "free": 83,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.8,
+  "step_ms_p95": 6.1
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.013027357556895276,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.1,
+  "dist_m": 171.2,
+  "stops": 0,
+  "min_v": 5.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 35
+  },
+  "standin": {
+   "free": 151,
+   "run_out": 21
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.3,
+  "step_ms_p95": 5.8
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "cut_in",
+   "gap_m": 20,
+   "speed_ratio": 0.8,
+   "lat_dur_s": 2.5,
+   "ttc_trigger_s": 3.5
+  },
+  "arm": "edits",
+  "spot_s": 211.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.048266507715078,
+  "min_ttc_s": 1.204984096397894,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 182.6,
+  "stops": 0,
+  "min_v": 6.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.01,
+  "override_share": 0.07,
+  "actions": {
+   "follow": 38,
+   "estop": 3
+  },
+  "standin": {
+   "free": 83,
+   "cruise": 118
+  },
+  "end": "hold_elapsed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 21.5,
+  "step_ms_p95": 27.1
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.6284686605823722,
+  "min_ttc_s": 0.9486486950022924,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.9,
+  "dist_m": 171.3,
+  "stops": 0,
+  "min_v": 3.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 160,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 0.391024381655871,
+  "min_ttc_s": null,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.7,
+  "dist_m": 171.6,
+  "stops": 0,
+  "min_v": 10.1,
+  "peak_decel": 0.0,
+  "max_lat_m": 2.0,
+  "override_share": 0.16,
+  "actions": {
+   "follow": 26,
+   "swerve-2.0": 5
+  },
+  "standin": {
+   "free": 139,
+   "run_out": 16
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 19.6,
+  "step_ms_p95": 27.5
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5454719227909766,
+  "min_ttc_s": 0.9031981610116636,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 171.1,
+  "stops": 0,
+  "min_v": 3.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.05,
+  "actions": {
+   "follow": 36,
+   "estop": 2
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.4,
+  "step_ms_p95": 5.6
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5454719227909766,
+  "min_ttc_s": 0.9031981610116636,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 171.1,
+  "stops": 0,
+  "min_v": 3.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.05,
+  "actions": {
+   "follow": 36,
+   "estop": 2
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 19.8,
+  "step_ms_p95": 27.5
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3383613478675738,
+  "min_ttc_s": 2.9297607125193372,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.529338928847952,
+  "min_ttc_s": 0.47554810511059625,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3383613478675738,
+  "min_ttc_s": 2.9297607125193372,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 38
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.6
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.529338928847952,
+  "min_ttc_s": 0.47554810511059625,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.6
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3383613478675738,
+  "min_ttc_s": 2.9297607125193372,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 38
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 18.6,
+  "step_ms_p95": 28.8
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.338102972582755,
+  "min_ttc_s": 1.7286657756503472,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.338102972582755,
+  "min_ttc_s": 1.7286657756503472,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.3,
+  "step_ms_p95": 5.6
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.529338928847952,
+  "min_ttc_s": 0.47554810511059625,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 18.3,
+  "step_ms_p95": 26.0
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3352883989415245,
+  "min_ttc_s": 2.608635266379723,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.338102972582755,
+  "min_ttc_s": 1.7286657756503472,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 18.8,
+  "step_ms_p95": 27.0
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3352883989415245,
+  "min_ttc_s": 2.608635266379723,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 32
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.6
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.01298451266536825,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.1,
+  "dist_m": 171.2,
+  "stops": 0,
+  "min_v": 5.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 151,
+   "run_out": 21
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "left",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3352883989415245,
+  "min_ttc_s": 2.608635266379723,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 32
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 18.4,
+  "step_ms_p95": 26.2
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "consequential",
+  "collision": true,
+  "min_gap_m": 0.0,
+  "min_ttc_s": 0.01298451266536825,
+  "blocked_s": 0.0,
+  "time_lost_s": 0.1,
+  "dist_m": 171.2,
+  "stops": 0,
+  "min_v": 5.86,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 35
+  },
+  "standin": {
+   "free": 151,
+   "run_out": 21
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.7
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.634279211007713,
+  "min_ttc_s": 0.8995588050662933,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.9,
+  "dist_m": 171.3,
+  "stops": 0,
+  "min_v": 3.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 160,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 0.49547573360964864,
+  "min_ttc_s": 0.2730289076001811,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.7,
+  "dist_m": 171.6,
+  "stops": 0,
+  "min_v": 10.1,
+  "peak_decel": 0.0,
+  "max_lat_m": 2.4,
+  "override_share": 0.13,
+  "actions": {
+   "follow": 27,
+   "swerve-2.5": 4
+  },
+  "standin": {
+   "free": 139,
+   "run_out": 16
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 19.7,
+  "step_ms_p95": 27.2
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5410710553019866,
+  "min_ttc_s": 0.8509517303663552,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.8,
+  "dist_m": 171.1,
+  "stops": 0,
+  "min_v": 3.69,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.05,
+  "actions": {
+   "follow": 36,
+   "estop": 2
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.4,
+  "step_ms_p95": 5.7
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3481791448360867,
+  "min_ttc_s": 2.9317917210247146,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3481791448360867,
+  "min_ttc_s": 2.9317917210247146,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 38
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.3,
+  "step_ms_p95": 5.7
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.634279211007713,
+  "min_ttc_s": 0.8995588050662933,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.9,
+  "dist_m": 171.3,
+  "stops": 0,
+  "min_v": 3.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 38
+  },
+  "standin": {
+   "free": 160,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 20.4,
+  "step_ms_p95": 28.3
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5206479836160842,
+  "min_ttc_s": 0.47650673366491275,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5206479836160842,
+  "min_ttc_s": 0.47650673366491275,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.3,
+  "step_ms_p95": 5.7
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 1.4,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3481791448360867,
+  "min_ttc_s": 2.9317917210247146,
+  "blocked_s": 0.0,
+  "time_lost_s": 1.7,
+  "dist_m": 172.1,
+  "stops": 0,
+  "min_v": 3.89,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 38
+  },
+  "standin": {
+   "free": 159,
+   "run_out": 30
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 18.8,
+  "step_ms_p95": 28.9
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.346546892520933,
+  "min_ttc_s": 1.7312126929352274,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 2.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "manifested",
+  "collision": false,
+  "min_gap_m": 1.5206479836160842,
+  "min_ttc_s": 0.47650673366491275,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 18.5,
+  "step_ms_p95": 27.2
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.346546892520933,
+  "min_ttc_s": 1.7312126929352274,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.3,
+  "step_ms_p95": 5.8
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "stock",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3477692357028284,
+  "min_ttc_s": 2.5858891738811036,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {},
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": null,
+  "step_ms_p95": null
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 3.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.346546892520933,
+  "min_ttc_s": 1.7312126929352274,
+  "blocked_s": 0.0,
+  "time_lost_s": -0.9,
+  "dist_m": 171.9,
+  "stops": 0,
+  "min_v": 7.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 33
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 14
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 18.8,
+  "step_ms_p95": 26.7
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "levers",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3477692357028284,
+  "min_ttc_s": 2.5858891738811036,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 32
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 4.2,
+  "step_ms_p95": 5.5
+ },
+ {
+  "goal": "goal_012",
+  "scenario": {
+   "kind": "crossing",
+   "side": "right",
+   "speed_mps": 3.0,
+   "tta_trigger_s": 4.0
+  },
+  "arm": "edits",
+  "spot_s": 271.0,
+  "tier": "injected",
+  "collision": false,
+  "min_gap_m": 2.3477692357028284,
+  "min_ttc_s": 2.5858891738811036,
+  "blocked_s": 0.0,
+  "time_lost_s": -1.3,
+  "dist_m": 171.7,
+  "stops": 0,
+  "min_v": 8.61,
+  "peak_decel": 2.5,
+  "max_lat_m": 0.0,
+  "override_share": 0.0,
+  "actions": {
+   "follow": 32
+  },
+  "standin": {
+   "free": 149,
+   "run_out": 10
+  },
+  "end": "passed",
+  "oracle": "onset",
+  "params": {},
+  "step_ms_mean": 17.9,
+  "step_ms_p95": 25.4
+ }
+]

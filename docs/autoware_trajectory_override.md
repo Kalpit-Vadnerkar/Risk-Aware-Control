@@ -131,7 +131,7 @@ from the one being driven.
        acceleration filled.
    - **HANDBACK:** splice with the speed ramp; switch when lateral error < 0.3 m, heading error
      < 0.1 rad, |Δv| < 1 m/s and the validator is valid; time out after 5 s.
-   - **Any MRM:** PASS.
+   - **Any MRM:** in OVERRIDE, brake along the override path at 2.5 m/s² (held 1 s); PASS / HANDBACK unchanged (2026-12-08; stepping aside mid-pass steered back into the obstacle).
    - **Logging:** every mode change to `fault_log.jsonl`. A watchdog checks the relay is running.
 3. **Tests against a silent no-op:**
    1. Exactly one publisher on `/planning/trajectory`, with the expected subscribers.
@@ -140,7 +140,7 @@ from the one being driven.
    4. A 5 m/s plan brings the ego to 5 ± 0.3 m/s.
    5. Handback from an 11 → 6 m/s gap with acceleration ≤ 1.5 m/s².
    6. Killing the relay is caught.
-   7. MRM during override → PASS.
+   7. MRM during override → stop along the override path, no collision.
    8. Invalid plans are rejected and logged.
 
 ## Ranked

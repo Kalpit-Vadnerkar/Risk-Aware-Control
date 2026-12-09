@@ -8,7 +8,7 @@
 Offline
   launch switch    planning.launch.xml reads RAC_PLANNING_TRAJ_TOPIC (README Autoware Modifications 12)
   drivable area    experiments/analysis/risk_loop/sdf_full.npz exists (else: risk_loop_offline.py --build-sdf)
-  loop             risk_loop imports; one cycle on a synthetic scene, wall time vs the 0.5 s cycle
+  loop             risk_loop imports; one cycle on a synthetic scene, wall time vs the cycle
   campaigns        every rs_* campaign loads; its scenario block equals its s2_* control arm's
 With --ros (AWSIM + Autoware up; collect.sh not yet running)
   launch mode      planning_validator publishes /planning/trajectory_autoware (relay launch) or
@@ -56,7 +56,9 @@ def offline():
         for _ in range(3):
             loop.step((0.0, 0.0, 0.0, 10.0), plan, A, F)
         ms = (time.perf_counter() - t0) / 3 * 1e3
-        check('loop cycle', ms < 300, f'{ms:.0f} ms per cycle with 2 agents (cycle 500 ms)', warn=ms >= 300)
+        budget = 1e3 * RL.Params().cycle_s
+        check('loop cycle', ms < budget, f'{ms:.0f} ms per cycle with 2 agents, conflict + defer (cycle {budget:.0f} ms)',
+              warn=ms >= 0.6 * budget)
     except Exception as exc:
         check('loop cycle', False, repr(exc))
     import config

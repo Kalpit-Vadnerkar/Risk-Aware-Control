@@ -14,8 +14,11 @@ Autoware launched with ./Run_Autoware_Headless.sh --traj-relay writes its valida
   HANDBACK  Autoware's trajectory with its speed capped by what the ego can reach from its current
             speed at 1 m/s^2 (the velocity smoother remembers its own speed, not the ego's), until
             |speed gap| < 1 m/s and the ego is within 0.3 m of Autoware's path, or 5 s.
-Any MRM (mrm_state not NORMAL) -> PASS immediately (the MRM comfortable stop acts on Autoware's
-trajectory through the velocity limit, so the relay must step aside).
+MRM (mrm_state not NORMAL): in PASS / HANDBACK nothing changes (Autoware's own stop arrives in its
+trajectory). In OVERRIDE the relay keeps the supervisor's path and brakes along it at MRM_DECEL_MPS2,
+held MRM_HOLD_S after the MRM clears (the MRM state flaps in ~100 ms blips). Until 2026-12-08 any MRM
+put the relay in PASS: mid-pass that steered the car back onto Autoware's path, into the stalled car
+(ROS test with pure-pursuit steering). The supervisor's commands are still obeyed during an MRM.
 
 Log (JSONL; the runner merges it into fault_log.jsonl): traj_relay_startup, traj_relay_mode
 (every change), traj_relay_reject, traj_relay_stale, traj_relay_selfcheck, traj_relay_wiring_error.
@@ -56,6 +59,8 @@ VALIDATOR_HINT = 'planning_validator'
 STALE_S = 1.0      # two 0.5 s supervisor cycles. 0.5 s (one cycle) fired on every late cycle
                    # (0.50-0.57 s with 70-85 ms of compute) and stopped a pass (ROS test, 2026-12-08)
 HANDBACK_TIMEOUT_S = 5.0
+MRM_DECEL_MPS2 = 2.5   # Autoware's MRM emergency stop deceleration
+MRM_HOLD_S = 1.0
 QOS = QoSProfile(reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.VOLATILE,
                  history=HistoryPolicy.KEEP_LAST, depth=1)
 BEST = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT, durability=DurabilityPolicy.VOLATILE,
@@ -76,6 +81,7 @@ class TrajectoryRelay(Node):
         self._cmd = {'mode': 'follow'}
         self._ego = None
         self._mrm = False
+        self._t_mrm = -1e9            # wall time the MRM was last seen active
         self._t_handback = None
         self.n_pass = self.n_override = self.n_handback = 0
         self._pub = self.create_publisher(Trajectory, OUT_TOPIC, QOS)
@@ -147,8 +153,6 @@ class TrajectoryRelay(Node):
             return
         with self._lock:
             self._cmd = cmd
-            if self._mrm:
-                return
             if cmd.get('mode') in ('override', 'pass') and self._sup is not None:
                 self._set_mode('OVERRIDE', f"{cmd.get('mode')}: {cmd.get('action')}")
             elif cmd.get('mode') == 'follow' and self.mode == 'OVERRIDE':
@@ -161,8 +165,12 @@ class TrajectoryRelay(Node):
     def _on_mrm(self, m):
         with self._lock:
             mrm = m.state not in (MrmState.NORMAL, MrmState.UNKNOWN)
-            if mrm and not self._mrm:
-                self._set_mode('PASS', f'MRM state {m.state}: the relay steps aside')
+            if mrm:
+                self._t_mrm = time.time()
+            if mrm != self._mrm:
+                self._log('traj_relay_mrm', {'state': int(m.state), 'mode': self.mode,
+                                             'action': 'brake along the override path' if self.mode == 'OVERRIDE'
+                                             else 'none (Autoware stops on its own trajectory)'})
             self._mrm = mrm
 
     # ── output loop (10 Hz) ───────────────────────────────────────────────
@@ -183,19 +191,20 @@ class TrajectoryRelay(Node):
             if self.mode == 'OVERRIDE' and self._sup is not None:
                 age = time.time() - self._sup[0]
                 path = self._sup[1]
-                if age > STALE_S:
-                    # stop along the last plan at <= 2.5 m/s^2 from the ego
+                braking = self._mrm or time.time() - self._t_mrm < MRM_HOLD_S
+                if age > STALE_S or braking:
+                    # stop along the plan at <= 2.5 m/s^2 from the ego (stale plan, or an MRM)
                     if self._ego is not None:
                         d = np.hypot(path[:, 0] - self._ego[0], path[:, 1] - self._ego[1])
                         i = int(np.argmin(d))
                         s = np.r_[0, np.cumsum(np.hypot(*np.diff(path[:, :2], axis=0).T))]
-                        v_stop = np.sqrt(np.maximum(self._ego[2] ** 2 - 2 * 2.5 * np.maximum(s - s[i], 0), 0))
+                        v_stop = np.sqrt(np.maximum(self._ego[2] ** 2 - 2 * MRM_DECEL_MPS2 * np.maximum(s - s[i], 0), 0))
                         path = path.copy()
                         path[:, 3] = np.where(np.arange(len(path)) < i, path[:, 3], np.minimum(path[:, 3], v_stop))
-                    if not getattr(self, '_stale_logged', False):
+                    if age > STALE_S and not getattr(self, '_stale_logged', False):
                         self._stale_logged = True
                         self._log('traj_relay_stale', {'age_s': age}, level='error')
-                else:
+                if age <= STALE_S:
                     self._stale_logged = False
                 self._pub.publish(RT.to_msg(path, stamp))
                 self.n_override += 1

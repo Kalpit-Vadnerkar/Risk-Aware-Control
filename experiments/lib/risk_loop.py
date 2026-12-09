@@ -105,14 +105,18 @@ class Params:
     tail: bool = True
     tail_decel: float = 1.0
     improve_m: float = 0.5
-    on_cycles: int = 2
+    on_cycles: int = 4                    # confirmation ~0.6 s at the 0.2 s cycle (0.5 s at 0.5 s / 2)
     urgent_s: float = 3.0                 # a conflict predicted within this time engages at once
                                           # (no on_cycles confirmation: by the next cycle the
                                           # helpful responses may be gone; deferral already asked
                                           # whether waiting is safe)
-    off_cycles: int = 2
-    cycle_s: float = 0.5
-    defer_margin_m: float = 0.25          # ... and only while that later response keeps this margin
+    off_cycles: int = 4
+    cycle_s: float = 0.2                  # 2026-12-08 Pareto sweep (risk_sweep.py --param pareto): 0.5 s
+                                          # with 0.25 m was dominated; 0.2 s / 0 m is on the front and
+                                          # within the live compute budget
+    defer_margin_m: float = 0.0           # ... and only while that later response keeps this margin
+                                          # (the margin never changed collisions; 0.25 m tripled
+                                          # fault-free overrides)
     defer: bool = True                    # let Autoware react first: wait while a response of no
                                           # higher cost will still be available one cycle later
     progress: bool = True                 # keep going: offer a pass when Autoware is blocked

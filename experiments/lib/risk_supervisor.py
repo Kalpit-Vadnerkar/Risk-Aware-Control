@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Risk supervisor: the risk loop live, editing Autoware's trajectory when needed (2026-12-07).
 
-Every cycle (0.5 s) runs experiments/lib/risk_loop.Loop on:
+Every cycle (Params.cycle_s, 0.2 s since 2026-12-08) runs experiments/lib/risk_loop.Loop on:
   Autoware's plan   /planning/trajectory_autoware (with --traj-relay), else /planning/trajectory
   ego               /localization/kinematic_state (the stack's own estimate)
   road users        /perception/object_recognition/objects: current states only. Their futures
@@ -64,11 +64,11 @@ def _yaw(q):
 
 class RiskSupervisor(Node):
 
-    def __init__(self, mode, responses, log_file, scene_delay, plan_topic):
+    def __init__(self, mode, responses, log_file, scene_delay, plan_topic, params=None):
         super().__init__('risk_supervisor', parameter_overrides=[
             rclpy.Parameter('use_sim_time', rclpy.Parameter.Type.BOOL, True)])
         self.mode = mode
-        self.p = RL.Params(mode=responses)
+        self.p = RL.Params(mode=responses, **(params or {}))
         self.loop = RL.Loop(self.p)
         self.scene_delay = scene_delay
         self._fh = open(log_file, 'a') if log_file else None
@@ -216,7 +216,7 @@ class RiskSupervisor(Node):
         f = res['follow']
         dec = {'mode': mode, 'action': act, 'seq': self._seq, 'follow_gap': f['gap'] if np.isfinite(f['gap']) else None,
                'hyp': f['hyp'], 't_ahead': f['t'], 'deferred': self.loop.deferred, 'stop_factor': stop_factor,
-               'n_agents': int(len(A)), 'step_ms': round(step_ms, 1)}
+               'n_agents': int(len(A)), 'step_ms': round(step_ms, 1), 'v': round(float(ego[3]), 2)}
         self._seq += 1
         if self.mode == 'active' and mode != 'follow' and self.loop.command is not None:
             path = RT.resample_xyv(np.c_[self.loop.command[:, :2], self.loop.command[:, 3]])
@@ -254,13 +254,15 @@ def main():
     ap.add_argument('--scene-delay', type=float, default=0.0, help='emulated scene-predictor latency, s')
     ap.add_argument('--plan-topic', default='/planning/trajectory_autoware')
     ap.add_argument('--log-file', default='/tmp/rac_risk_log.jsonl')
+    ap.add_argument('--params', default='{}', help='JSON overrides of risk_loop.Params, e.g. \'{"cycle_s": 0.5}\'')
     a = ap.parse_args()
     with open(a.log_file, 'w') as f:
         f.write(json.dumps({'event': 'risk_startup', 'mode': a.mode, 'responses': a.responses,
                             'scene_delay_s': a.scene_delay, 'plan_topic': a.plan_topic,
+                            'params': json.loads(a.params),
                             'wall_time': time.time()}) + '\n')
     rclpy.init()
-    node = RiskSupervisor(a.mode, a.responses, a.log_file, a.scene_delay, a.plan_topic)
+    node = RiskSupervisor(a.mode, a.responses, a.log_file, a.scene_delay, a.plan_topic, json.loads(a.params))
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

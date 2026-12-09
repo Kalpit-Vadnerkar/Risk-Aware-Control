@@ -478,23 +478,9 @@ campaigns:
     record: [base, supervisor, lidar_raw]
     fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dy_m: 1.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
     supervisor: {mode: active, plant: identified_planned, pool: 6}
-  # 2026-12-08: the same LiDAR mount faults with the NDT correction applied to the POINT CLOUDS by the
-  # LiDAR relay (supervisor.ndt_fix: cloud), so perception is corrected too; the pose-correction
-  # campaigns above are the comparison arm. Needs ./Run_Autoware_Headless.sh --supervisor --lidar-relay.
-  live_lidar_extr_yaw_all_50_cloud:
-    description: "[live phase 1] lidar_extr_yaw_all_50, supervisor ACTIVE, NDT correction on the point clouds (perception corrected too)."
-    goals: [goal_007, goal_012]
-    trials: 3
-    record: [base, supervisor, lidar_raw]
-    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
-    supervisor: {mode: active, plant: identified_planned, pool: 6, ndt_fix: cloud}
-  live_lidar_extr_dy_all_10_cloud:
-    description: "[live phase 1] lidar_extr_dy_all_10, supervisor ACTIVE, NDT correction on the point clouds (perception corrected too)."
-    goals: [goal_007, goal_012]
-    trials: 3
-    record: [base, supervisor, lidar_raw]
-    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dy_m: 1.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
-    supervisor: {mode: active, plant: identified_planned, pool: 6, ndt_fix: cloud}
+  # 2026-12-08: the NDT correction is applied to the POINT CLOUDS by the LiDAR relay (the method,
+  # live_supervisor --ndt-fix cloud, default), so perception is corrected too. Every active launch
+  # uses --supervisor --lidar-relay; without the LiDAR relay the supervisor falls back to pose.
   live_lidar_extr_yaw_all_20:
     description: "[live phase 1] lidar_extr_yaw_all_20 with the supervisor ACTIVE (control arm: lidar_extr_yaw_all_20)."
     goals: [goal_007, goal_012]

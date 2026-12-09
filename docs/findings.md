@@ -733,6 +733,8 @@ Benchmark table (held-out CAL, every model):
       pose and the gap error is about heading error × range, near zero at contact; the gyro
       substitute removes it (independent review, 2026-12-08; not yet measured).
     - ROS-tested on an isolated domain (`test_lidar_cloud_correction_ros.py`); not yet run in AWSIM.
+    - Adopted as the method (default `--ndt-fix cloud`), not compared live against the pose
+      correction (decision 2026-12-08).
   - **Latency before / after (2026-12-07, `analysis/latency_profile/{before,after}.md`, 29 trials,
     one process, idle machine).**
     - Fit: mean 70 → 30 ms per call, including the long tracking refits.
@@ -954,7 +956,22 @@ Benchmark table (held-out CAL, every model):
       2.6 / 6.0 / 7.7 per hour. The 0.25 m default came from one collision at 0 m under the
       clairvoyant oracle; with the onset oracle it buys nothing. **0 m, or an uncertainty-based
       margin.**
-    - Defaults left at 0.5 s / 8 s / 0.25 m pending a decision.
+    - **Joint Pareto grid** (`--param pareto`, 8 s horizon, cycle × margin × candidate set): the
+      0.5 s / 0.25 m default was dominated. Defaults changed 2026-12-08 to 0.2 s / 0 m (confirmation
+      4 cycles ≈ 0.6 s), templates kept (the lattice costs 98 ms p95 per step). Bench at the new
+      defaults (phase 0): stock 9, levers 10, edits 3 collisions (`risk_bench/default.md`; the 0.5 s
+      run is kept as `default_c05.md`).
+    - **Live ROS test at 0.2 s** first failed: the pass handed back while the car was still beside
+      the stalled vehicle, and the test's vehicle stand-in placed itself onto Autoware's path (a
+      2.5 m sideways jump). The stand-in now steers by pure pursuit; 0.2 s and 0.5 s both pass
+      (0.61–0.69 m clearance, 3 runs).
+    - **MRM mid-pass (fixed 2026-12-08).** With realistic steering, an MRM mid-pass put the relay in
+      PASS and Autoware's path steered back into the stalled car (collision at 0.2 s and 0.5 s; the
+      old teleporting stand-in hid it). Not rare live: the MRM state flaps NORMAL/OPERATING in
+      ~100 ms blips (38 in one trial). Now an MRM during OVERRIDE keeps the supervisor's path and
+      brakes along it at 2.5 m/s^2 (held 1 s after the MRM clears); PASS / HANDBACK are unchanged,
+      and the supervisor's commands are still obeyed. ROS test, MRM at 1 s and 2.5 s into the pass:
+      no collision (stopped 5.2 m short / alongside at 0.67 m), relay never steps aside.
   - **Scene predictor data** (2026-12-08). The 78 nominal drives hold 2.8 track-hours (1.5 h of
     moving vehicles), median perceived track 1.1 s, ~1 min of a leader and ~4 min of an adjacent
     car; no NPC ground truth in the bags. Not enough for a learned predictor (public sets:
@@ -967,7 +984,7 @@ Benchmark table (held-out CAL, every model):
     - the supervisor's pass reaches the controller through the relay;
     - the stalled car is passed (0.65 m clearance, no stop);
     - handback to Autoware;
-    - an MRM puts the relay in passthrough.
+    - an MRM mid-pass keeps the pass's path and brakes on it (no longer steps aside, 2026-12-08).
   - **Limits:**
     - the bench's stock arm is a model of Autoware;
     - the pass ignores Autoware's planned stops, so it is gated live by Autoware's stop factors
@@ -979,7 +996,7 @@ Benchmark table (held-out CAL, every model):
     - a lead that stops in our lane is passed after 3 s (right for a breakdown, not for traffic).
   - **Trajectory override study:** `docs/autoware_trajectory_override.md`. A one-line launch patch
     plus a relay. The care points are speed blending at handback, the stale-message guard, and
-    yielding to MRM.
+    MRM handling (brake along the override path, not yield).
 
 ## 6. Superseded (don't revive without a new reason)
 
