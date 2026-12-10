@@ -55,7 +55,7 @@ def _run(key):
     t_end = float(z['gt'][-1, 0])
     out = {'trial': key, 'events': [e for e in ev if e['event'] in (
         'supervisor_alarm', 'supervisor_side', 'supervisor_decision', 'supervisor_release', 'supervisor_change',
-        'supervisor_change_ignored', 'supervisor_rearm')], 't_end': t_end}
+        'supervisor_change_ignored', 'supervisor_rearm', 'supervisor_monitor_hold')], 't_end': t_end}
     if key.split('__')[0].endswith('nominal'):
         out['alarms'] = sum(e['event'] == 'supervisor_alarm' for e in ev)
         return out
@@ -77,7 +77,9 @@ def _run(key):
                          'premature': bool(on_now),
                          'delay_s': round(e['t'] - max(w[1] for w in ended), 2) if ended and not on_now else None})
     out['releases'] = rows
-    held = [e for e in ev if e['event'] == 'supervisor_decision' and e.get('choice') == 'correct']
+    held = [e for e in ev if (e['event'] == 'supervisor_decision' and e.get('choice') == 'correct')
+            or e['event'] == 'supervisor_monitor_hold']
+    out['monitor_holds'] = sum(e['event'] == 'supervisor_monitor_hold' for e in ev)
     last_off = max((w[1] for w in out['windows']), default=None)
     # recorded without v3: when NDT stopped (lost lock) before the fault ended, nothing can be judged
     out['ndt_end'] = float(z['ndt'][-1, 0])
@@ -106,7 +108,7 @@ def main():
             rows.append(r)
             print(r['trial'], 'alarms' if 'alarms' in r else '', r.get('alarms', ''),
                   [(x['side'], 'PREMATURE' if x['premature'] else x['delay_s']) for x in r.get('releases', [])],
-                  'HELD' if r.get('held_at_end') else '', 'NDT-ended' if r.get('not_judgeable') else '',
+                  'HELD' if r.get('held_at_end') else '', f"mon-hold {r['monitor_holds']}" if r.get('monitor_holds') else '', 'NDT-ended' if r.get('not_judgeable') else '',
                   r.get('error', ''), flush=True)
     rows.sort(key=lambda r: r['trial'])
     out = os.path.join(LR.OUT, f'release_check_{a.split}')
@@ -125,6 +127,8 @@ def main():
              f'(not judgeable, NDT stopped in the recording before the fault ended: '
              f'{sum(bool(r.get("not_judgeable")) for r in F_)})',
              f'- fault-free drives {len(N_)}, with an alarm: {sum(r["alarms"] > 0 for r in N_)}',
+             f'- monitor verdicts held until the fault cleared (2026-12-10): {sum(r.get("monitor_holds", 0) for r in F_)} in '
+             f'{sum(bool(r.get("monitor_holds")) for r in F_)} trials',
              f'- crashed: {[r["trial"] for r in rows if r.get("error")]}', '',
              '| trial | releases (side: delay s / PREMATURE) | held at end |', '|---|---|---|']
     F_ = sorted(F_, key=lambda r: r['trial'])

@@ -36,6 +36,10 @@ only the bookkeeping that the offline evaluator does with hindsight is made caus
                     does not cancel it is logged and ignored: re-sizing a held correction is a new
                     fault, outside v3. Excursions within CMD_GUARD_S of a correction command are
                     ignored (the switch to corrected clouds glitches one NDT sample).
+              MONITOR (2026-12-10): a monitor verdict while a hold is in place does not release it;
+              the hold continues as a correction from the best model until the rule above says
+              the fault has gone (supervisor_monitor_hold). Fault detected -> correct; fault gone
+              -> release; the twin decides whether correcting is enough (else stop).
               A release re-arms the detector REARM_S later. Before 2026-12-09 nothing was released:
               the live LiDAR pilot kept correcting clean clouds by 5 deg after the fault ended.
 
@@ -103,8 +107,16 @@ def rollout(job):
     finally:
         P.P['half_width'] = hw
     if not np.any(np.asarray(L['t']) >= onset):
+        if len(L['margin']) and float(np.min(L['margin'])) < 0:
+            # (2026-12-10) the twin left the road while replaying the drive BEFORE the fault window
+            # (live imu_stuck goal_007 t3: the 0.08 m guard and the live estimate's start; the sim
+            # stops 2 s after a departure): the twin cannot judge this episode. Not 'no
+            # consequence': _choose counts it as unsafe for monitor and as no evidence against
+            # correct (consequential None).
+            return {'consequential': None, 'departure_s': None, 'lane_exit_s': None, 'peak_dev_m': None,
+                    'peak_psi_deg': None, 'empty': True, 'twin_failed': True}
         # the twin reached the end of the route before the window starts (an episode at the very end
-        # of a drive, possible since releases re-arm after 1 s): no future left to put at risk
+        # of a drive): no future left to put at risk
         return {'consequential': False, 'departure_s': None, 'lane_exit_s': None, 'peak_dev_m': None,
                 'peak_psi_deg': None, 'empty': True}
     s = P.summarize_series(L['t'], L['psi'], L['lat_err'], L['tlat'], L['margin'],
@@ -112,6 +124,13 @@ def rollout(job):
     return {'consequential': bool(s['departure'] or s['lane_exit']), 'departure_s': s['departure_s'],
             'lane_exit_s': s['lane_exit_s'], 'peak_dev_m': s['peak_dev_m'], 'peak_psi_deg': s['peak_psi_deg']}
 
+
+def _unsafe(o, monitor_stage):
+    """A rollout's verdict for _choose. consequential None = the twin could not judge (it left the
+    road before the fault window): unsafe for monitor (no evidence the fault is harmless), not
+    unsafe for correct (no evidence the correction fails, so it does not escalate to stop)."""
+    c = o['consequential']
+    return bool(monitor_stage) if c is None else bool(c)
 
 def schedule_latency(stages, workers):
     """Wall time a pool of `workers` would take for a decision the replay ran serially: every
@@ -274,8 +293,15 @@ class SupervisorCore:
         if c.get('ndt') is not None and c.get('kind') not in ('track', 'freeze'):
             # (a freeze holds the level already applied: the clouds do not change, no glitch; it
             # fires at the horizon, which the 60 s LiDAR schedules end on, so it must not mask that end)
-            # the switch to (or between) corrected clouds glitches the residuals for ~1 s
-            self.watch_from = max(self.watch_from or 0.0, float(t) + CMD_GUARD_S)
+            # the switch to (or between) corrected clouds glitches the residuals for ~1 s. Guard from
+            # the data time at which the command is ISSUED: live, data keep arriving while the
+            # decision's rollouts run, so a decision taken at data time t goes out seconds later
+            # (2026-12-10, live LiDAR yaw_all_50 goal_012 t1: decision 3.3 s, the guard from t had
+            # expired, the switch read as an error change and froze tracking 3 s after the start).
+            # In the serial replay no data arrive meanwhile, so this is t.
+            t_now = self.t_avail()
+            t_iss = max(float(t), t_now if t_now is not None else float(t))
+            self.watch_from = max(self.watch_from or 0.0, t_iss + CMD_GUARD_S)
         if self.emit is not None and c.get('kind') == 'hold':
             self.emit(c)                 # act first: publish now, before the early check runs
             c = dict(c, emitted=True)
@@ -560,9 +586,19 @@ class SupervisorCore:
                          'hyps': sorted(hyps)}
         self.log('supervisor_decision', {'t': ta, 'te': te, 'choice': choice, 'best': sel['best'],
                                          'wall_s': round(wall, 2), 'preds': preds, 'stages': self.stages})
+        mon = ''
         if choice == 'monitor':
-            self._end(ta, 'done', True)
-            return [self._cmd(ta, kind='release', **({'gyro': 'pass'} if side == 'gyro' else {'ndt': 'pass'}))]
+            if not self.hold_side:
+                self._end(ta, 'done', True)
+                return [self._cmd(ta, kind='release', **({'gyro': 'pass'} if side == 'gyro' else {'ndt': 'pass'}))]
+            # MONITOR-HOLD (2026-12-10): a hold is released only on evidence that the fault has gone
+            # (the release rule), never on a no-consequence verdict: the twin judges only the models
+            # the data supports so far, and a scale / stuck gyro is not identifiable before a turn
+            # (live imu_scale goal_012 t3: no scale fit at the decision, released mid-turn, the EKF
+            # lost 21 deg, the car stuck). The hold continues as a correction from the best model;
+            # the twin's verdict stays in supervisor_decision.
+            mon = 'monitor: held until the fault clears'
+            self.log('supervisor_monitor_hold', {'t': ta, 'side': side, 'best': sel['best']})
         if choice == 'stop':
             self.state = 'stopped'
             return [self._cmd(ta, kind='stop', stop=True)]
@@ -571,17 +607,17 @@ class SupervisorCore:
             fb = fits.get(sel['best'])
             self.held_gyro = fb if fb is not None and fb['sensor'] == 'gyro' else None
             self.state, self.watch_from = 'holding', ta
-            return [self._cmd(ta, kind='correct', gyro='subst')]
+            return [self._cmd(ta, kind='correct', gyro='subst', **({'reason': mon} if mon else {}))]
         self.corr_model = sel['best']
         if not corr or corr[0] is None:
             # 'correct' chosen but no correction window from the model: hold NDT out instead and
             # release when its residuals are back inside the band (2026-12-09; crashed the step before)
             self.log('supervisor_no_correction', {'t': ta, 'best': sel['best']})
             self.state, self.held = 'holding', None
-            return [self._cmd(ta, kind='correct', ndt='drop', reason='no correction model')]
+            return [self._cmd(ta, kind='correct', ndt='drop', reason=mon or 'no correction model')]
         self.state = 'tracking'
         self.track_next = ta + TRACK_EVERY_S
-        cmd = self._cmd(ta, kind='correct', ndt='correct', **self._table(corr[0]))
+        cmd = self._cmd(ta, kind='correct', ndt='correct', **self._table(corr[0]), **({'reason': mon} if mon else {}))
         self.held = cmd
         return [cmd]
 
@@ -634,7 +670,7 @@ class SupervisorCore:
             for n, j in jobs:
                 w0 = time.time()
                 o = rollout(j)
-                jt.append([round(time.time() - w0, 3), bool(o['consequential'])])
+                jt.append([round(time.time() - w0, 3), _unsafe(o, name == mon)])
                 preds[n][name] = o
             stages.append({'stage': name, 'n': len(jobs), 'wall_s': round(sum(d for d, _ in jt), 2), 'jobs': jt})
             return any(c for _, c in jt)
@@ -662,7 +698,7 @@ class SupervisorCore:
                 preds[n][st] = o
                 left[st] -= 1
                 done_n[st] += 1
-                bad[st] = bad[st] or bool(o['consequential'])
+                bad[st] = bad[st] or _unsafe(o, st == mon)
             mon_rejected = not mjobs or bad[mon]
             if mjobs and not bad[mon] and left[mon] == 0:
                 choice = 'monitor'

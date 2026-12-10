@@ -495,6 +495,25 @@ campaigns:
     record: [base, supervisor, lidar_raw]
     fault: {lidar_fault: dropout, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, onset_delay_s: 20, schedule: {top: {duration_s: 20}, left: {duration_s: 20}, right: {duration_s: 20}}}}
     supervisor: {mode: active, plant: identified_planned, pool: 6}
+  # 2026-12-10: the twin's own live decisions. With monitor-hold a detected fault is always corrected,
+  # so live the twin changes the action only by choosing stop (correction predicted not enough) or,
+  # when NDT is lost (no hold), continue vs stop. Offline (release_check 2026-12-10) the twin chose
+  # stop on these two, while their stock control trials reached the goal (lateral RMSE 0.15 / 0.27 m):
+  # run them to see whether the live twin stops, and whether that stop is justified.
+  live_lidar_range_all_08:
+    description: "[live phase 1, twin decision] lidar_range_all_08 with the supervisor ACTIVE (control arm: lidar_range_all_08)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor, lidar_raw]
+    fault: {lidar_fault: range, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, max_range_m: 8.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}, left: {duration_s: 60}, right: {duration_s: 60}}}}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
+  live_lidar_extr_yaw_top_50:
+    description: "[live phase 1, twin decision] lidar_extr_yaw_top_50 with the supervisor ACTIVE (control arm: lidar_extr_yaw_top_50)."
+    goals: [goal_007, goal_012]
+    trials: 3
+    record: [base, supervisor, lidar_raw]
+    fault: {lidar_fault: extrinsic, lidar_params: {onset_gate: {mode: none_within, none_s: 8, min_speed_mps: 6, clear_of: [turn, tl]}, dyaw_deg: 5.0, onset_delay_s: 20, schedule: {top: {duration_s: 60}}}}
+    supervisor: {mode: active, plant: identified_planned, pool: 6}
   # Phase 2: active, error shapes v2's six named models do not describe (drift, ramp, short
   # pulses at curve entry). Steering-sensor faults need a steering-report injector first.
   live_imu_sweep_drift:

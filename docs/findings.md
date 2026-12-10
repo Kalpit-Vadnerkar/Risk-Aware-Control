@@ -811,6 +811,48 @@ Benchmark table (held-out CAL, every model):
       trial's localization re-initialised 4.1 m / 8.6° off, planning gave a 2-point zero-speed
       trajectory and the car never moved (invalid, the runner stopped). The runner now pauses the
       supervisor (active_goal_id none: no core, all pass, stop cleared) as soon as a trial ends.
+    - **Monitor-hold + twin-failed rule (2026-12-10, IMU block, 30 trials).** 28 trials: every
+      decision correct, every fault period released after it ended. The 2 stuck trials are the
+      only monitor verdicts; both released the gyro hold mid-drive with the fault still on
+      (kept in `<campaign>/_superseded/`):
+      - imu_scale goal_012 t3: no turn since onset, so no scale fit existed (not dropped by BIC:
+        not fitted); every bias-type rollout was harmless → monitor → released mid-turn with
+        the 1.8x scale still on; EKF yaw error 0.4 → 21.6° in 4 s, NDT lost lock, stuck.
+        Testing every single-term model would not have helped (tested: same verdict).
+      - imu_stuck goal_007 t3 (3rd period): every monitor rollout was 'empty' = harmless; the
+        twin, started 15 s before the window from the live EKF history, left the road with the
+        0.08 m guard before the fault window began and stopped. The empty rule was meant for an
+        episode at the route's end (140 m remained). On nominal ground truth the twin drives
+        this stretch fine.
+      - Fix 1, monitor-hold: a monitor verdict while a hold is in place keeps the hold, as a
+        correction from the best model, until the release rule says the fault has gone. The
+        rule is now: fault detected → correct; fault gone (residuals) → release; the twin
+        decides whether correcting is enough (else stop). 'Monitor' stays logged and is the
+        consequence prediction reported; live it no longer changes the action.
+      - Fix 2, twin-failed: a rollout that departs before the fault window returns
+        consequential None: unsafe for monitor, no evidence against correct (no stop).
+        Replayed, stuck t3's 3rd period → correct (correct rollouts 0.26 m peak).
+      - Offline release check with both (87 fault trials, 13 nominal): 84 releases, 0 premature,
+        median delay 2.95 s, 0 alarms on nominal drives; 16 monitor-holds, 13 released after
+        the fault ended, 3 held to the end (a stuck gyro on a straight, the last period of one
+        bias trial, one 2° yaw trial).
+      - The other 28 IMU trials had no monitor verdict, so their actions are unchanged: kept;
+        only the 2 are re-run.
+      - Re-runs: imu_stuck goal_007 t3: 3 periods, each correct, released 3.0 s after it ended;
+        imu_scale goal_012 t3: correct, held to the end (as t1 / t2: a scale fault shows only
+        in turns, so its end is not confirmed), goal reached.
+    - **First live LiDAR trial with monitor-hold (2026-12-10, yaw_all_50 goal_012 t1).** Alarm
+      0.1 s after onset; decision correct (ndt_yaw:a+d; twin: monitor → 1.04 m peak deviation,
+      10.5 m on the 'down' future; corrected → 0.22 m); released 3.0 s after the fault ended;
+      goal reached, lateral RMSE 0.19 m. Its stock control arm: 3/3 stuck, lateral RMSE
+      0.36-0.38 m. The twin's monitor prediction agrees with the stock outcome (evidence that
+      the prediction is right, not that it changed the action: monitor-hold corrects either way).
+      - **CMD_GUARD timed from the decision's data time (fixed):** the decision took 3.3 s, so the
+        guard (t + 2 s) had expired when the correction went out; the switch to corrected clouds
+        read as an error change, was ignored, and froze tracking 3 s after the start (frozen at
+        5.16° against the 5° fault: harmless for a step, wrong for a ramp). The guard now runs
+        from the data time at which the command is issued (live, data keep arriving during the
+        rollouts; serial replay unchanged).
     - These replays show the code is safe to run (no crash, nothing released early); they are not
       evidence of release timing: recorded without v3, a trial's state after a consequence differs
       from a corrected one. The live trials are.
