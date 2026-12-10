@@ -118,8 +118,8 @@ def online(a):
     check('Autoware wiring', mode == want, f'{mode} launch (gyro_odometer / ekf_localizer subscriptions: '
                                             f'{json.dumps({k.split("/")[-1]: v for k, v in subs.items()})})')
     names = dict(n.get_service_names_and_types())
-    for s in ('/control/vehicle_cmd_gate/service/external_emergency_stop',
-              '/control/vehicle_cmd_gate/service/clear_external_emergency_stop'):
+    for s in ('/control/vehicle_cmd_gate/external_emergency_stop',
+              '/control/vehicle_cmd_gate/clear_external_emergency_stop'):
         check(f'service {s.split("/")[-1]}', s in names, 'available' if s in names else 'missing')
     cnt = {k: [] for k in ('est', 'ndt', 'steer', 'imu_f', 'clock')}
     n.create_subscription(Odometry, '/localization/kinematic_state', lambda m: cnt['est'].append(time.time()), qos_profile_sensor_data)
@@ -135,7 +135,15 @@ def online(a):
     while time.time() - t0 < 5.0:
         rclpy.spin_once(n, timeout_sec=0.05)
     hz = {k: len(v) / 5.0 for k, v in cnt.items() if k != 'clock'}
+    # --lidar-relay launch: NDT reads the relay's *_faulted clouds, which exist only while collect.sh
+    # runs the LiDAR relay, so NDT is silent between campaigns (2026-12-09)
+    lidar_relay = bool(n.get_subscriptions_info_by_topic('/sensing/lidar/top/pointcloud_raw_ex_faulted')) and \
+        not n.get_publishers_info_by_topic('/sensing/lidar/top/pointcloud_raw_ex_faulted')
     for k, lo in (('est', 30), ('ndt', 5), ('steer', 20)):
+        if k == 'ndt' and hz[k] < lo and lidar_relay:
+            check('input ndt', False, f'{hz[k]:.1f} Hz (normal with --lidar-relay before collect.sh starts '
+                                      'the LiDAR relay)', warn=True)
+            continue
         check(f'input {k}', hz[k] >= lo, f'{hz[k]:.1f} Hz')
     check('input imu_f (faulted IMU)', hz['imu_f'] >= 20, f"{hz['imu_f']:.1f} Hz" +
           ('' if hz['imu_f'] >= 20 else ' (normal before collect.sh starts the fault injector)'), warn=True)

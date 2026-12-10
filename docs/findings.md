@@ -735,6 +735,59 @@ Benchmark table (held-out CAL, every model):
     - ROS-tested on an isolated domain (`test_lidar_cloud_correction_ros.py`); not yet run in AWSIM.
     - Adopted as the method (default `--ndt-fix cloud`), not compared live against the pose
       correction (decision 2026-12-08).
+  - **Live pilot, 2026-12-09 (goal_007, one trial each, `--supervisor --lidar-relay`).**
+    - Fault-free (`live_nominal` t2): no alarm, no action, goal reached. The first attempt was
+      `engage_failed` (moved to `_invalid` by the runner).
+    - Gyro bias 0.08 (`live_imu_bias_008` t1): alarm 0.1 s after onset, gyro substituted, decision
+      correct (monitor would have left the lane at 12.7 s); EKF within 0.02 m / 0.9° for the rest
+      of the trial. Its two stops were Autoware's: a red light (group 1464, red 433-465.5 s) and a
+      yield to a car crossing at 12-13 m/s on green (~4 m/s² brake).
+    - LiDAR mount yaw 5° (`live_lidar_extr_yaw_all_50` t1): the cloud correction worked (NDT within
+      0.2° of truth while the fault was on), but **nothing released it**: the episode ended at
+      alarm + HORIZON_S (60 s), the same moment the fault's 60 s schedule ended, and the relay kept
+      rotating clean clouds by 5°. NDT +5.1°, EKF +4.7°, the car stopped on a green light and the
+      trial ended `stuck`. Not caught offline: the offline evaluation stops at the 60 s horizon.
+    - **Hold published late:** the "act first" hold went out only after the early check's
+      rollouts, 2.3 s after it was decided, in both fault trials (the twin assumed 0.3 s).
+    - **Wrong service names** (found before the first trial): the gate's emergency stop / clear
+      services are `/control/vehicle_cmd_gate/<name>`, not `.../service/<name>`. The supervisor's
+      stop would have been a silent no-op; the runner hung on the clear call.
+  - **Release (2026-12-09, `supervisor_core.py`).** A held correction is released when the fault goes
+    away, judged by the residuals and band (nominal floors R1 0.30°, L1 0.14 m) that raised the alarm:
+    - gyro: the raw gyro's 1 s residual back inside the band for 2 s, where the held error model
+      says the fault would show (a scale gyro on a straight shows nothing), and the raw gyro alive
+      (sd > 5.5e-8 rad/s: a stuck gyro is exactly constant, ~1e-19; a healthy one at a standstill
+      ~1e-6 — a frozen gyro agrees with NDT whenever the true rate equals the frozen value);
+    - NDT: a heading error keeps the 1 s sideways residual L1 out of the band while moving (pilot:
+      0.6-0.9 m against 0.14 m for the whole fault, back inside at its end), so the same rule
+      applies; a pure lateral step shows only when it changes, so its end is a new excursion, fitted
+      3 s later and released when the change goes back toward zero by at least half the held size
+      (the tracked level of a 1 m shift drifted to -0.5 m; the change at the end was +1.04 m). A
+      change that does not end it is not re-sized (that is a new fault): tracking stops and the
+      level is held constant, as it is after the 60 s horizon (a refit across a change, or the
+      relay extrapolating the last rate, reached 3.4 m). Excursions within 2 s of a correction command are
+      ignored (the switch to corrected clouds glitches one sample); holding the level constant is
+      not such a command (it fired at the horizon, the moment the 60 s LiDAR schedules end, and
+      masked their end).
+    - After a release the detector re-arms 1 s later (was 10 s: the gyro bias came back 2.9 s
+      before the re-arm in the pilot replay).
+    - The hold is now published the moment it is decided, before the early check.
+    - Replays of the pilot trials (`replay_live_trial.py`, the live add-back included): LiDAR
+      released 3.0 s after the fault ended; gyro: all 4 bias periods caught within 0.1 s and
+      released 2.9 s after each ended; fault-free: no alarm.
+    - Robustness: an episode at the very end of a drive (the twin runs out of route) is scored
+      harmless instead of crashing the step; a 'correct' with no correction window holds NDT out
+      and releases on its residuals; the release checks skip silent streams.
+    - Over every cached fault trial (`release_check.py`, `analysis/live_shadow/release_check_all.md`):
+      87 fault trials, 72 releases (gyro 44, NDT 28), **0 while the fault was still on**, no
+      crash, no alarm on the 13 fault-free drives. All 14 trials of the LiDAR faults in the live
+      block (yaw 5°, shift 1 m) released 2.9-3.1 s after the fault ended (one 0.4 s). Still held
+      to the end: 4 small LiDAR faults (shift 0.3 m, yaw 0.5° / 2°, delay 5 ms) and 2 gyro trials
+      ending in a monitored episode. 35 trials are not judgeable (recorded without v3, NDT lost
+      lock before the fault ended).
+    - These replays show the code is safe to run (no crash, nothing released early); they are not
+      evidence of release timing: recorded without v3, a trial's state after a consequence differs
+      from a corrected one. The live trials are.
   - **Latency before / after (2026-12-07, `analysis/latency_profile/{before,after}.md`, 29 trials,
     one process, idle machine).**
     - Fit: mean 70 → 30 ms per call, including the long tracking refits.

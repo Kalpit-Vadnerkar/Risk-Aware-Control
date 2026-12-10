@@ -311,9 +311,17 @@ def set_supervisor_goal(goal_id):
 
 
 def clear_external_emergency():
-    """A supervisor stop latches the gate's external emergency; clear it before every reset."""
-    subprocess.run(['ros2', 'service', 'call', '/control/vehicle_cmd_gate/service/clear_external_emergency_stop',
-                    'std_srvs/srv/Trigger', '{}'], capture_output=True, text=True, timeout=15)
+    """A supervisor stop latches the gate's external emergency; clear it before every reset.
+    The launch remaps the gate's ~/service/... names to /control/vehicle_cmd_gate/<name> (2026-12-09:
+    the old name waited forever for a service that does not exist)."""
+    try:
+        r = subprocess.run(['ros2', 'service', 'call', '/control/vehicle_cmd_gate/clear_external_emergency_stop',
+                            'std_srvs/srv/Trigger', '{}'], capture_output=True, text=True, timeout=15)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError('clear_external_emergency_stop did not answer in 15 s: is the gate up? '
+                           'run live_preflight.py --ros --expect active')
+    if 'success=True' not in r.stdout:
+        print(f'  WARNING: clear_external_emergency_stop: {r.stdout.strip()[-200:]} {r.stderr.strip()[-200:]}')
 
 
 def supervisor_issues(trial_log, campaign, relay_running) -> list:
