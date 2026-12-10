@@ -60,9 +60,12 @@ STEP_S = V.STEP_S       # 0.1 s
 TRACK_EVERY_S = 0.5
 SILENT_S = 0.5          # a stream this far behind the newest one is silent (E.floors lost_s) and no
                         # longer holds the data clock back (NDT losing lock must not freeze the core)
-REARM_RELEASE_S = 1.0   # after a release (residuals already back in the band) the detector re-arms
-                        # this soon: a fault that comes back must not wait REARM_S (gyro pilot replay:
-                        # the bias returned 2.9 s before a 10 s re-arm)
+REARM_RELEASE_S = 2.0   # after a release the detector re-arms this soon, for every fault: long enough
+                        # that the release's own effects have left the 1 s residual window and the
+                        # fault is confirmed gone (live LiDAR pilot 2: at 1 s NDT's jump back on the
+                        # clean clouds raised an alarm and an 8 s spurious correction), short enough
+                        # that a fault coming back is caught (was REARM_S = 10 s: the gyro bias
+                        # returned before it)
 RELEASE_S = 2.0         # gyro: residual inside the band this long (and the fault observable) -> release
 END_EVID_S = 3.0        # NDT: evidence after an end excursion before the change is fitted
 END_GUARD_S = 2.0       # NDT: excursions this soon after the onset belong to the onset
@@ -294,11 +297,7 @@ class SupervisorCore:
                 self.log('supervisor_armed', {'t': ta})
             return []
         if self._released and self.state in ('done', 'monitoring_steer'):
-            # after an NDT release the clouds switch back and NDT's heading jumps by the released error
-            # ~0.15 s later; that jump must leave the 1 s residual window first (live LiDAR pilot,
-            # 2026-12-09: a 1 s re-arm alarmed on it and held a spurious correction for 8 s)
-            after = (CMD_GUARD_S if self.hold_side == 'ndt' else REARM_RELEASE_S) if self._fault_gone else REARM_S
-            if ta >= self._done_t + after:
+            if ta >= self._done_t + (REARM_RELEASE_S if self._fault_gone else REARM_S):
                 self.log('supervisor_rearm', {'t': ta, 'episode': self.episode + 1})
                 self.episode += 1
                 self.t_arm, self.state = ta, 'watching'

@@ -769,8 +769,8 @@ Benchmark table (held-out CAL, every model):
       ignored (the switch to corrected clouds glitches one sample); holding the level constant is
       not such a command (it fired at the horizon, the moment the 60 s LiDAR schedules end, and
       masked their end).
-    - After a release the detector re-arms 1 s later (was 10 s: the gyro bias came back 2.9 s
-      before the re-arm in the pilot replay).
+    - After a release the detector re-arms 2 s later (was 10 s: the gyro bias came back 2.9 s
+      before the re-arm in the pilot replay; 1 s was tried and was too short, live pilot 2).
     - The hold is now published the moment it is decided, before the early check.
     - Replays of the pilot trials (`replay_live_trial.py`, the live add-back included): LiDAR
       released 3.0 s after the fault ended; gyro: all 4 bias periods caught within 0.1 s and
@@ -795,8 +795,11 @@ Benchmark table (held-out CAL, every model):
         0.44 m before recovering within 2 s.
       - A 1 s re-arm after the NDT release alarmed on NDT's own jump back (still in the 1 s
         window) and held a spurious correction (+1.7° tapering to 0) for 8 s, then monitor and
-        release. NDT releases now re-arm after 2 s (gyro releases: 1 s; the detector reads the raw
-        gyro, which does not jump).
+        release. Every release now re-arms after 2 s (one rule for all faults: the release's own
+        effects leave the residual window and the fault is confirmed gone).
+      - The release delay's cost is kept as a stated limitation, not engineered away in this paper:
+        until the fault is confirmed gone the correction stays, and on a fault that has ended it
+        is itself the error.
     - These replays show the code is safe to run (no crash, nothing released early); they are not
       evidence of release timing: recorded without v3, a trial's state after a consequence differs
       from a corrected one. The live trials are.
