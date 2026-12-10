@@ -800,6 +800,11 @@ Benchmark table (held-out CAL, every model):
       - The release delay's cost is kept as a stated limitation, not engineered away in this paper:
         until the fault is confirmed gone the correction stays, and on a fault that has ended it
         is itself the error.
+    - **engage_failed from a leftover route (2026-12-09, IMU block):** every trial that evening
+      started with the previous trial's route still active (the runner cleared it only when
+      Autoware said DRIVING / PLANNING; the near-start reset path never clears it). The new goal
+      was set on top, planning went silent; most trials recovered at the 60 s re-set, one never
+      did. The runner now always clears the route and waits for UNSET before setting a goal.
     - These replays show the code is safe to run (no crash, nothing released early); they are not
       evidence of release timing: recorded without v3, a trial's state after a consequence differs
       from a corrected one. The live trials are.

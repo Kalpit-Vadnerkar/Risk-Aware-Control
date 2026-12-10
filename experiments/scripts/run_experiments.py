@@ -502,8 +502,11 @@ class TrialRunner:
                 return False
         if state in (R.AutowareState.DRIVING, R.AutowareState.PLANNING):
             print('WARNING: vehicle already driving/planning, clearing route...')
-            R.clear_route()
-            time.sleep(3)
+        # Always start from no route (2026-12-09): a route left from the previous trial (ARRIVED, or
+        # SET after an early failure / the near-start reset path, which does not clear it) was
+        # still being planned when the next goal was set on top of it; planning then went silent
+        # and the trial ended engage_failed, or recovered only after the 60 s re-set.
+        clear_route_and_wait()
         self.config.save_metadata()
         return True
 
@@ -554,8 +557,8 @@ class TrialRunner:
         print('Waiting for planning trajectory before engage...')
         if not R.wait_for_trajectory(timeout=60.0):
             print('No trajectory after 60s, re-setting the route...')
-            R.clear_route()
-            time.sleep(20.0)
+            clear_route_and_wait()
+            time.sleep(18.0)
             if not self._set_goal() or not R.wait_for_trajectory(timeout=90.0):
                 print('ERROR: no trajectory after route re-set (engage_failed)')
                 return False
@@ -710,6 +713,24 @@ def _start_xy():
     with open(os.path.join(CONFIG_DIR, 'baseline.json')) as f:
         pos = json.load(f)['egoConfiguration']['egoPosition']
     return pos['x'], pos['y']
+
+
+def clear_route_and_wait(timeout=15.0) -> bool:
+    """Clear any route and wait until Autoware reports none (UNSET), then let planning settle."""
+    st, name = R.get_route_state()
+    if st == R.RouteState.UNSET:
+        return True
+    print(f'  Clearing the previous route (route state {name})...')
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        R.clear_route()
+        time.sleep(1.0)
+        st, name = R.get_route_state()
+        if st == R.RouteState.UNSET:
+            time.sleep(2.0)           # planning drops the old path
+            return True
+    print(f'  WARNING: route still {name} after {timeout:.0f} s')
+    return False
 
 
 def reset_vehicle(max_retries=2) -> bool:
