@@ -294,7 +294,11 @@ class SupervisorCore:
                 self.log('supervisor_armed', {'t': ta})
             return []
         if self._released and self.state in ('done', 'monitoring_steer'):
-            if ta >= self._done_t + (REARM_RELEASE_S if self._fault_gone else REARM_S):
+            # after an NDT release the clouds switch back and NDT's heading jumps by the released error
+            # ~0.15 s later; that jump must leave the 1 s residual window first (live LiDAR pilot,
+            # 2026-12-09: a 1 s re-arm alarmed on it and held a spurious correction for 8 s)
+            after = (CMD_GUARD_S if self.hold_side == 'ndt' else REARM_RELEASE_S) if self._fault_gone else REARM_S
+            if ta >= self._done_t + after:
                 self.log('supervisor_rearm', {'t': ta, 'episode': self.episode + 1})
                 self.episode += 1
                 self.t_arm, self.state = ta, 'watching'

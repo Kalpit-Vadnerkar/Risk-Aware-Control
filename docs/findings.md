@@ -785,6 +785,18 @@ Benchmark table (held-out CAL, every model):
       to the end: 4 small LiDAR faults (shift 0.3 m, yaw 0.5° / 2°, delay 5 ms) and 2 gyro trials
       ending in a monitored episode. 35 trials are not judgeable (recorded without v3, NDT lost
       lock before the fault ended).
+    - **Live pilot 2 (2026-12-09, release code):**
+      - Gyro bias 0.08, 3 bias periods: each detected 0.1-0.2 s after onset, hold applied 0.02 s
+        after the side decision (was 2.3 s), released 2.95-3.0 s after each bias-off, re-armed 1 s
+        later and re-detected at the next onset. EKF within 0.06 m / 1.2° all trial; goal reached.
+      - LiDAR yaw 5°: hold 0.4 s after onset; NDT within 0.4°, EKF within 0.15 m / 0.4° during the
+        fault; released 3.1 s after it ended; goal reached. **Cost of the release delay:** for those
+        3 s the correction rotated clean clouds by 5°, so NDT read +5° and the EKF reached +3.4° /
+        0.44 m before recovering within 2 s.
+      - A 1 s re-arm after the NDT release alarmed on NDT's own jump back (still in the 1 s
+        window) and held a spurious correction (+1.7° tapering to 0) for 8 s, then monitor and
+        release. NDT releases now re-arm after 2 s (gyro releases: 1 s; the detector reads the raw
+        gyro, which does not jump).
     - These replays show the code is safe to run (no crash, nothing released early); they are not
       evidence of release timing: recorded without v3, a trial's state after a consequence differs
       from a corrected one. The live trials are.
