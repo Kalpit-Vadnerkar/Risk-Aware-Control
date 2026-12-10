@@ -805,6 +805,12 @@ Benchmark table (held-out CAL, every model):
       Autoware said DRIVING / PLANNING; the near-start reset path never clears it). The new goal
       was set on top, planning went silent; most trials recovered at the 60 s re-set, one never
       did. The runner now always clears the route and waits for UNSET before setting a goal.
+    - **v3 armed between trials (2026-12-09, IMU block):** after a goal was reached the trial's core
+      stayed armed through the runner's reset. It alarmed (NDT side) on the parked / resetting car,
+      shifted the clouds 0.25 m and called the emergency stop just before the teleport; the next
+      trial's localization re-initialised 4.1 m / 8.6° off, planning gave a 2-point zero-speed
+      trajectory and the car never moved (invalid, the runner stopped). The runner now pauses the
+      supervisor (active_goal_id none: no core, all pass, stop cleared) as soon as a trial ends.
     - These replays show the code is safe to run (no crash, nothing released early); they are not
       evidence of release timing: recorded without v3, a trial's state after a consequence differs
       from a corrected one. The live trials are.

@@ -193,10 +193,26 @@ def main():
                 self._send({'gyro': 'pass', 'ndt': 'pass', 'kind': 'reset'})
                 self._call(self.clear_cli, 'clear_external_emergency_stop')
 
+        def _pause(self, reason):
+            """Between trials (active_goal_id = 'none'): no core, everything passes, no stop latched.
+            Until 2026-12-09 the last trial's core stayed armed through the runner's reset: it alarmed
+            on the parked / teleporting car, shifted the clouds and called the emergency stop during
+            localization re-initialisation (the next trial started 4 m / 8.6 deg off and never moved)."""
+            with self.lock:
+                self.core, self.goal = None, None
+            self._log('supervisor_paused', {'reason': reason})
+            if a.mode == 'active':
+                self._send({'gyro': 'pass', 'ndt': 'pass', 'kind': 'reset'})
+                self._call(self.clear_cli, 'clear_external_emergency_stop')
+
         def _on_param(self, params):
             for p in params:
-                if p.name == 'active_goal_id' and p.value:
-                    self._new_core(str(p.value), 'active_goal_id')
+                if p.name == 'active_goal_id':
+                    v = str(p.value or '')
+                    if v in ('', 'none'):
+                        self._pause('active_goal_id none')
+                    else:
+                        self._new_core(v, 'active_goal_id')
             return SetParametersResult(successful=True)
 
         # inputs

@@ -934,6 +934,8 @@ def main():
                     runner = TrialRunner(config)
                     runner.run()
                     t1 = time.time()
+                    if sup is not None:
+                        set_supervisor_goal('none')    # pause v3 before the reset (no core between trials)
                     write_trial_fault_log(campaign_log, config.fault_log_file, t0, t1)
                     if lidar is not None:
                         append_trial_log(lidar_log, config.fault_log_file, t0, t1)
