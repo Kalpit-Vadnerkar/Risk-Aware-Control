@@ -314,6 +314,10 @@ def main():
                         if c.get('stop'):
                             if a.mode == 'active':
                                 self._call(self.stop_cli, 'external_emergency_stop')
+                        if c.get('clear_stop'):
+                            # stop and recover (2026-12-10): the fault is seen to have gone
+                            if a.mode == 'active':
+                                self._call(self.clear_cli, 'clear_external_emergency_stop')
                 time.sleep(max(0.0, 0.05 - (time.time() - t0)))
 
     rclpy.init(args=['live_supervisor', '--ros-args', '-p', 'use_sim_time:=true'] + ros_args)   # argv[0] = program name

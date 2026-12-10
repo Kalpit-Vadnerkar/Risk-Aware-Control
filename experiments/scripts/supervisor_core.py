@@ -125,12 +125,22 @@ def rollout(job):
             'lane_exit_s': s['lane_exit_s'], 'peak_dev_m': s['peak_dev_m'], 'peak_psi_deg': s['peak_psi_deg']}
 
 
-def _unsafe(o, monitor_stage):
+def _unsafe(o, monitor_stage, name=''):
     """A rollout's verdict for _choose. consequential None = the twin could not judge (it left the
     road before the fault window): unsafe for monitor (no evidence the fault is harmless), not
-    unsafe for correct (no evidence the correction fails, so it does not escalate to stop)."""
+    unsafe for correct (no evidence the correction fails, so it does not escalate to stop).
+    STOP NEEDS EVIDENCE (2026-12-10): a future ('fut:*', the best model extended at its recent
+    rate for the whole horizon) can reject monitor but never escalates to stop; only a model the
+    data supports (the BIC-plausible set) can. Live LiDAR yaw_all_50 goal_012 t1: 3.3 s after a 5
+    deg step the spline's end slope was 1.9 deg/s; 'up' extended it to +108 deg at 60 s, its
+    tracked correction drifted 1.22 m, and the car was stopped while every fitted model's
+    correction stayed within 0.2 m."""
     c = o['consequential']
-    return bool(monitor_stage) if c is None else bool(c)
+    if c is None:
+        return bool(monitor_stage)
+    if not monitor_stage and str(name).startswith('fut:'):
+        return False
+    return bool(c)
 
 def schedule_latency(stages, workers):
     """Wall time a pool of `workers` would take for a decision the replay ran serially: every
@@ -254,6 +264,7 @@ class SupervisorCore:
         self.end_det = None
         self.obs_since = None
         self._fault_gone = False
+        self._stopped = False       # a stop is in force (cleared by the release)
         self._frozen = False
 
     # inputs (stamps in seconds, sim time)
@@ -332,10 +343,13 @@ class SupervisorCore:
                 self.hold_corr = []
                 self.held = self.held_gyro = self.watch_from = self.end_det = self.obs_since = None
                 self._fault_gone = False
+                self._stopped = False
                 self._frozen = False
                 self._released = False
             return []
-        if self.state in ('done', 'stopped', 'monitoring_steer'):
+        if self.state == 'stopped':
+            return self._watch_end(ta)    # stop and recover: released (stop cleared) when the fault ends
+        if self.state in ('done', 'monitoring_steer'):
             return []
         if self.state == 'tracking' and ta > self.t_h:
             return self._freeze(ta, 'horizon')   # keep the last level, keep watching for the fault's end
@@ -385,10 +399,13 @@ class SupervisorCore:
 
     def _release(self, ta, reason, **info):
         side = self.hold_side
-        self.log('supervisor_release', {'t': ta, 'side': side, 'reason': reason, **info})
+        stopped = self._stopped
+        self.log('supervisor_release', {'t': ta, 'side': side, 'reason': reason, 'clear_stop': stopped, **info})
         self._end(ta, 'done', True)
         self._fault_gone = True
-        return [self._cmd(ta, kind='release', reason=reason, **({'gyro': 'pass'} if side == 'gyro' else {'ndt': 'pass'}))]
+        self._stopped = False
+        return [self._cmd(ta, kind='release', reason=reason, **({'clear_stop': True} if stopped else {}),
+                          **({'gyro': 'pass'} if side == 'gyro' else {'ndt': 'pass'}))]
 
     def _watch_end(self, ta):
         self.watch_from = max(self.watch_from or 0.0, self.det + END_GUARD_S)
@@ -553,9 +570,8 @@ class SupervisorCore:
             self.log('supervisor_early', {'t': ta, 'choice': choice, 'wall_s': round(wall, 2),
                                           'hyps': sorted(h0), 'preds': preds, 'stages': self.stages})
             if choice == 'stop':
-                self.state = 'stopped'
                 self.decision = {'choice': 'stop', 'early': True, 't': ta, 'wall_s': wall}
-                out.append(self._cmd(ta, kind='stop', stop=True, reason='early check'))
+                out += self._stop(ta, side, fits0.get(sel0['best']), reason='early check')
         return out
 
     # final decision
@@ -600,8 +616,7 @@ class SupervisorCore:
             mon = 'monitor: held until the fault clears'
             self.log('supervisor_monitor_hold', {'t': ta, 'side': side, 'best': sel['best']})
         if choice == 'stop':
-            self.state = 'stopped'
-            return [self._cmd(ta, kind='stop', stop=True)]
+            return self._stop(ta, side, fits.get(sel['best']))
         if side == 'gyro':
             # the gyro stays substituted until its residual is back inside the band (_watch_end)
             fb = fits.get(sel['best'])
@@ -632,10 +647,27 @@ class SupervisorCore:
         self.log('supervisor_decision', {'t': ta, 'choice': choice, 'best': 'ndt_lost', 'wall_s': round(wall, 2),
                                          'preds': preds})
         if choice == 'stop':
-            self.state = 'stopped'
-            return [self._cmd(ta, kind='stop', stop=True, reason='NDT lost')]
+            return self._stop(ta, None, None, reason='NDT lost')
         self._end(ta, 'done', True)
         return []
+
+    def _stop(self, ta, side, fb, reason=None):
+        """STOP AND RECOVER (2026-12-10): the stop is held while the hold stays in force, and
+        released by the same release rule as a correction: when the fault is seen to have gone the
+        hold is released and the emergency stop cleared ('clear_stop' on the release command), so
+        the vehicle drives on. The NDT correction is frozen at its current level first (the relay
+        would otherwise extrapolate the last tracking rate for the whole stop). A fault whose end
+        cannot be seen at a standstill (a stuck / scale gyro) keeps the vehicle stopped."""
+        out = []
+        self._stopped = True
+        if side == 'gyro':
+            self.held_gyro = fb if fb is not None and fb['sensor'] == 'gyro' else None
+        elif side == 'ndt' and self.held is not None:
+            out += self._freeze(ta, 'stop')
+        out.append(self._cmd(ta, kind='stop', stop=True, **({'reason': reason} if reason else {})))
+        self.state = 'stopped'
+        self.watch_from = max(self.watch_from or 0.0, ta)
+        return out
 
     def _end(self, ta, state, released):
         self.state, self._done_t, self._released = state, ta, released
@@ -670,7 +702,7 @@ class SupervisorCore:
             for n, j in jobs:
                 w0 = time.time()
                 o = rollout(j)
-                jt.append([round(time.time() - w0, 3), _unsafe(o, name == mon)])
+                jt.append([round(time.time() - w0, 3), _unsafe(o, name == mon, n)])
                 preds[n][name] = o
             stages.append({'stage': name, 'n': len(jobs), 'wall_s': round(sum(d for d, _ in jt), 2), 'jobs': jt})
             return any(c for _, c in jt)
@@ -698,7 +730,7 @@ class SupervisorCore:
                 preds[n][st] = o
                 left[st] -= 1
                 done_n[st] += 1
-                bad[st] = bad[st] or _unsafe(o, st == mon)
+                bad[st] = bad[st] or _unsafe(o, st == mon, n)
             mon_rejected = not mjobs or bad[mon]
             if mjobs and not bad[mon] and left[mon] == 0:
                 choice = 'monitor'

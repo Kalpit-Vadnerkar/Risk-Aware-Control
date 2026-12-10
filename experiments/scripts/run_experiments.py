@@ -597,6 +597,12 @@ class TrialRunner:
         # in ~100 ms blips that a 1 Hz poll misses.
         R.reset_mrm_trigger_count()
         still = 0
+        # stop and recover (2026-12-10): with the live supervisor active, an MRM from its emergency
+        # stop is not the end of the trial; it is cleared when the fault is seen to have gone, and
+        # the vehicle drives on. The trial then ends only at the stuck timeout (or the goal).
+        sup = (getattr(self.config.campaign, 'supervisor', None) or {}).get('mode') == 'active'
+        mrm_end_s = timeout if sup else 30
+        was_mrm, resumed = False, 0
         while True:
             elapsed = time.time() - t0
             state, state_name = R.get_autoware_state()
@@ -605,9 +611,15 @@ class TrialRunner:
                 return {'status': 'goal_reached', 'goal_reached': True, 'driving_time': elapsed,
                         'mrm_trigger_count': R.get_mrm_trigger_count()}
             mrm_state, mrm_behavior = R.get_mrm_state()
+            if sup and was_mrm and mrm_state == R.MrmState.NORMAL and resumed < 3:
+                # the supervisor cleared its stop: re-engage if Autoware left autonomous mode
+                resumed += 1
+                print(f'\n  MRM cleared after a supervisor stop: re-engaging ({resumed})')
+                R.engage_autonomous()
+            was_mrm = mrm_state not in (None, R.MrmState.NORMAL)
             if mrm_state in (R.MrmState.MRM_SUCCEEDED, R.MrmState.MRM_FAILED):
                 still += 1
-                if still >= 30:
+                if still >= mrm_end_s:
                     b = mrm_behavior.name if mrm_behavior else 'UNKNOWN'
                     print(f'\nMRM completed ({mrm_state.name}, {b}), stopped {still}s')
                     return {'status': f'mrm_{mrm_state.name.lower()}', 'goal_reached': False,

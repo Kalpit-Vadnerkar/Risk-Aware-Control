@@ -853,6 +853,37 @@ Benchmark table (held-out CAL, every model):
         5.16° against the 5° fault: harmless for a step, wrong for a ramp). The guard now runs
         from the data time at which the command is issued (live, data keep arriving during the
         rollouts; serial replay unchanged).
+    - **False stop from a future; stop needs evidence; stop and recover (2026-12-10, LiDAR block,
+      yaw_all_50 goal_012 t1).** Decision stop 3.3 s after a 5° step (MRM, goal not reached);
+      goal_007 t1/t2 corrected and released normally. Reproduced at the live decision time
+      (452.67 s): best model a spline; its end slope (the tail of the step) 1.9 deg/s; the
+      futures extend the best model at its recent rate for the 60 s horizon: trend +21°, up
+      +108°, down -118° at 60 s. The first correct rollout to finish was fut:up, tracked
+      correction 1.22 m (0.6 m offline), and one unsafe correct rollout means stop; every fitted
+      model's correction stayed within 0.2 m.
+      - Stop rule: a future can reject monitor but never escalate to stop; only a BIC-plausible
+        model can (`_unsafe`). Same principle as monitor-hold: an action-changing decision rests
+        on evidence.
+      - Stop and recover: a stop is held while the hold stays in force and released by the same
+        release rule (NDT correction frozen at the stop; gyro model held); the release clears the
+        emergency stop (`clear_stop`, live node → clear service) and the vehicle drives on. The
+        runner no longer ends an active-supervisor trial on MRM after 30 s (only the stuck
+        timeout) and re-engages once MRM returns to NORMAL. Forced-stop replays: LiDAR yaw stop
+        cleared 3.0 s after the fault ended, gyro bias 2.9 s. A fault whose end is invisible at
+        a standstill (stuck / scale gyro) keeps the vehicle stopped to the stuck timeout.
+      - Offline release check after both: 86 releases, 0 premature, 0 alarms on 13 nominal drives;
+        stops 2, both on fitted models (lidar_extr_yaw_top_50 goal_007: ndt_yaw:a+d;
+        lidar_range_all_08: ndt_lost); their stock trials reached the goal (watch for false stops).
+      - goal_012 t1 (stop) and t2 (goal reached) moved to `_superseded` (old stop rule).
+      - Pilot A (yaw_all_50 goal_012, new rules): correct (ndt_yaw:a+d), released 3.0 s after the
+        fault ended, goal reached. A mid-fault `supervisor_change_ignored` froze tracking at
+        35 s (also on goal_007): harmless for a constant fault, watch on ramps.
+      - Pilot B (yaw_top_50 goal_007) never left the start (invalid twice, not the supervisor:
+        it never armed, no command, the fault never armed). Localization fine (0.04 m); the
+        behavior path planner held the car ~3 m after the start (factor 6 at 0.1 m), as in the
+        good goal_007 starts, but an AWSIM pedestrian (~1 m/s) paced 4-24 m from the ego for the
+        whole 100 s and the car never got its gap. The good trial had it at 11-19 m. Restart
+        AWSIM (resets its pedestrians) before re-running a goal_007 start that sits there.
     - These replays show the code is safe to run (no crash, nothing released early); they are not
       evidence of release timing: recorded without v3, a trial's state after a consequence differs
       from a corrected one. The live trials are.
