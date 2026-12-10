@@ -264,6 +264,7 @@ class SupervisorCore:
         self.end_det = None
         self.obs_since = None
         self._fault_gone = False
+        self._lost_wait, self._ndt_back = False, None
         self._stopped = False       # a stop is in force (cleared by the release)
         self._frozen = False
 
@@ -276,6 +277,18 @@ class SupervisorCore:
             return None
         last = [self.buf[k][-1][0] for k in self.STREAMS]
         return max(min(last), max(last) - SILENT_S)
+
+    def _open_ndt_gap(self, ta):
+        """Reference lost while NDT is still silent (2026-12-10). E.lost_alarms finds a gap between
+        two NDT stamps, so live a total outage was seen only when NDT returned (range_all_08: every
+        alarm 60 s late). Same rule, same alarm time (last NDT stamp + lost_s, car moving), without
+        waiting for the gap's end."""
+        t_ndt = self.buf['ndt'][-1][0]
+        t_a = t_ndt + E.floors()['lost_s']
+        if ta < t_a or t_a < self.t_arm + 0.2:
+            return None
+        v = [r[4] for r in self.buf['est'] if r[0] <= t_a + 1e-9]
+        return float(t_a) if v and abs(v[-1]) > 1.0 else None
 
     def ndt_state(self, ta):
         t_ndt = self.buf['ndt'][-1][0]
@@ -333,8 +346,18 @@ class SupervisorCore:
                 self.state = 'watching'
                 self.log('supervisor_armed', {'t': ta})
             return []
+        if self._released and self.state in ('done', 'monitoring_steer') and self._lost_wait:
+            t_ndt = self.buf['ndt'][-1][0]
+            if ta - t_ndt > SILENT_S:
+                self._ndt_back = None                # still lost (or lost again)
+            elif self._ndt_back is None:
+                self._ndt_back = t_ndt
+            rearm_at = None if self._ndt_back is None else self._ndt_back + REARM_RELEASE_S
+        else:
+            rearm_at = None if self._done_t is None else \
+                self._done_t + (REARM_RELEASE_S if self._fault_gone else REARM_S)
         if self._released and self.state in ('done', 'monitoring_steer'):
-            if ta >= self._done_t + (REARM_RELEASE_S if self._fault_gone else REARM_S):
+            if rearm_at is not None and ta >= rearm_at:
                 self.log('supervisor_rearm', {'t': ta, 'episode': self.episode + 1})
                 self.episode += 1
                 self.t_arm, self.state = ta, 'watching'
@@ -343,6 +366,7 @@ class SupervisorCore:
                 self.hold_corr = []
                 self.held = self.held_gyro = self.watch_from = self.end_det = self.obs_since = None
                 self._fault_gone = False
+                self._lost_wait, self._ndt_back = False, None
                 self._stopped = False
                 self._frozen = False
                 self._released = False
@@ -359,6 +383,9 @@ class SupervisorCore:
         ch = XS.channels(z)
         if self.state == 'watching':
             det, chan, _ = XS.detect(ch, self.t_arm + 0.2, ta)
+            g = self._open_ndt_gap(ta)
+            if g is not None and (det is None or g < det):
+                det, chan = g, 'lost'
             if det is None:
                 return []
             self.det, self.chan = det, chan
@@ -648,6 +675,11 @@ class SupervisorCore:
                                          'preds': preds})
         if choice == 'stop':
             return self._stop(ta, None, None, reason='NDT lost')
+        # no action for the outage itself: watch again as soon as NDT is back (REARM_RELEASE_S after
+        # its return), not REARM_S. A LiDAR fault often shows first as a short NDT loss, then as an
+        # NDT error once NDT re-converges on the faulty clouds (live yaw_top_50 goal_007: lost at
+        # 1.6 s, re-armed at 11.6 s by REARM_S, road-edge departure at ~6 s in all 3 trials).
+        self._lost_wait, self._ndt_back = True, None
         self._end(ta, 'done', True)
         return []
 

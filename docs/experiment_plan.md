@@ -172,6 +172,20 @@ by more sensor types:
 | reference and rate sensor together | IMU bias during a LiDAR degradation (dead-reckoning regime) | proposed |
 | a source with no redundancy | traffic-light state | done: flagged, unsized (the stated limit) |
 
+## Runs still owed (2026-12-10, after live phase 1)
+
+The paper's picture is built now from the 54 live fault trials + offline replays; these runs
+validate what the replays fill in. Live campaigns: 3 trials per goal (goal_007, goal_012).
+
+| run | why | stands in for it now |
+|---|---|---|
+| live_lidar_dropout_all_20 (6) | never collected (disk) | offline v3 on its 1 stock trial |
+| stock lidar_dropout_all_20 (+5), lidar_extr_yaw_top_50 (+4), lidar_range_all_08 (+5) | control arms with 1-2 trials: "harmful without a response" rests on 1-2 recordings | those 1-2 recordings |
+| live_lidar_range_all_08 (6, re-run) | supervisor saw a total NDT outage only when NDT returned (alarm 60 s late, fixed 2026-12-10 in supervisor_core `_open_ndt_gap`) | offline replay through the fixed core (decision at detection); live outcome = the uncorrected drive |
+| live_lidar_extr_dy_all_10 goal_007 (stop trials, 2) | ended by the runner's MRM counter bug before the release | logs up to the stop; the re-runs corrected |
+| stop vs correct on yaw_top_50 / dy_all_10 | 4 live stops on fitted models; was stop needed over correct? | twin's corrected rollout vs the stock recording |
+| range_all_08 goal_012 t2 bag | fails compression verification twice (copy has fewer messages): check readability | - |
+
 ## Open decisions (Kalpit / advisor)
 
 - Which extra goals: candidates once the gate results are in.

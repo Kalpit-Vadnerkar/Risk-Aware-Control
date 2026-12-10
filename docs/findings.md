@@ -899,6 +899,59 @@ Benchmark table (held-out CAL, every model):
         i.e. the twin says correcting is worse than doing nothing; likely the drift term
         extrapolated over 60 s against a frozen correction. To review offline (rep_at at te
         1827.28 / 2415.98) together with the 2 offline stops above.
+    - **Live phase 1 results (2026-12-10, `paper_results.py`, logs only; dropout_all_20 not yet
+      collected).** 54 live fault trials + 6 nominal, all valid.
+      - Goal reached, live vs stock: imu_bias_008 6/6 vs 0/6, imu_scale 6/6 vs 0/6, imu_stuck
+        6/6 vs 0/6, imu_bias_003 6/6 vs 5/6, yaw_all_50 6/6 vs 4/7, yaw_all_20 6/6 vs 6/7,
+        dy_all_10 6/6 vs 7/7, yaw_top_50 6/6 vs 2/2, range_all_08 6/6 vs 1/1 (stock arms of
+        yaw_top_50 and range_all_08 still incomplete). Live lateral RMSE 0.14-0.19 m everywhere
+        (stock imu_stuck 0.69, imu_bias_008 0.39, yaw_all_50 0.29).
+      - Nominal: 6 drives, 6.25 km, 0 alarms, 0 stops.
+      - Detection: every IMU bias / stuck and LiDAR episode detected; imu_scale 12/18 (the
+        undetected ones are to check against turns: a scale fault is invisible when straight).
+        Median delay 0.01-0.4 s (LiDAR, IMU bias), 2-3 s (scale, stuck). Side right in every
+        detected episode; model family right in every final decision.
+      - Release after the fault ended: median 2.7-2.9 s (IMU), 2.9-3.0 s (LiDAR extrinsic).
+        1 premature release (yaw_top_50 goal_012 t3, rule (b) at 16.6 s into the fault: an NDT
+        error change "cancels the held error"); re-alarm 2.1 s later, corrected, final release
+        3.0 s after the end. 3 imu_scale episodes held to the end of the trial.
+      - **Live stop and recover works:** yaw_top_50 goal_007 t4/t5 stopped on ndt_yaw:a ~14 s
+        into the fault, held ~49 s, released 3.0 s after the fault ended, clear succeeded, goal
+        reached. Their stock arm reached the goal 2/2 (stock goal_007 t1 still left the margin
+        3.9 s after onset, peak 0.66 m), so whether stop was needed over correct is open.
+      - **Supervisor stalls in a total NDT outage (range_all_08):** the lost channel detects at
+        0.4 s, but the alarm and decision are issued only when NDT returns, at the fault end
+        (60 s later) in all 6 trials; 3 then stop for 4 s (released 4.0 s after the end), 3
+        monitor. The supervisor is clocked by NDT data, so with no NDT it does not step.
+        Autoware drove through on the EKF (goal 6/6, stock 1/1). range_all_08 is therefore not
+        a test of the decision, only of detection; needs the supervisor stepped on the gyro /
+        a timer and a re-run before it goes in the paper.
+      - **Harm table (`paper_table.py`; harm = recorded road-edge departure / lane exit within
+        onset + 60 s; stock from the offline v3 replay of the stock recordings, live from
+        `live_eval`):** stock -> live harmful: bias_003 0/6 -> 0/6, bias_008 2/6 -> 0/6, scale 6/6 ->
+        0/6, stuck 6/6 -> 0/6, yaw_all_20 0/7 -> 0/6, yaw_all_50 7/7 -> 0/6, yaw_top_50 2/2 -> 3/6,
+        dy_all_10 7/7 -> 1/6, range_all_08 0/1 -> 0/6; nominal 0/6. Twin on stock (any hypothesis
+        harmful under monitor, 0.08 m guard, vs recorded outcome): TP 28, FN 2 (yaw_top_50), FP 11,
+        TN 7. Scoring "none" (no guard) instead gives FN 5 on yaw_all_50: the guard matters.
+      - **yaw_top_50 goal_007 harmful 3/3 = the NDT-lost re-arm gap:** NDT lost at ~1.6 s ->
+        ndt_lost decision with no action -> REARM_S 10 s -> heading alarm at ~11.7 s; departure at
+        5.7-6.2 s. REARM_RELEASE_S (2 s) applied only after a release with the fault gone; the
+        no-action lost outcome fell into REARM_S. Fixed (supervisor_core `_lost_wait`): re-arm
+        REARM_RELEASE_S after NDT returns. `replay_core.py` on the 3 live recordings (faithful up to
+        the live first command): hold at 4.3 / 3.9 / 3.7 s, decision correct (not stop) at 4.8 /
+        4.3 / 4.2 s, 1.4-2.3 s before the live departure. Prevention needs a live re-run.
+      - **NDT-lost detected while the gap is open** (supervisor_core `_open_ndt_gap`): E.lost_alarms
+        (frozen) finds a gap between two NDT stamps, so live a total outage was seen only when NDT
+        returned. Same rule and alarm time (last stamp + lost_s, moving). Stock range_all_08
+        replay: alarm at detection (was +60 s live), stop, released when NDT returned.
+      - dy_all_10 goal_012 t1 harmful live: road-edge departure 53.5 s into a tracked correction
+        (ndt_lat:a+d), peak 0.65 m: the drift term over a long correction.
+      - Twin at the decision (best model): monitor predicted consequential in 78/106, correction
+        predicted safe in 99/106. Goal reached / lateral RMSE hide harm: stock dy_all_10 reached
+        the goal 7/7 (RMSE 0.15-0.20) yet every trial left the road-edge margin 2.0-3.4 s after
+        onset (peak 0.78-1.03 m; offline v3 recorded outcome, onset + 60 s), so the twin's
+        "monitor is consequential" 6/6 was right. Score harm by the recorded 60 s outcome, never
+        by goal / RMSE.
     - These replays show the code is safe to run (no crash, nothing released early); they are not
       evidence of release timing: recorded without v3, a trial's state after a consequence differs
       from a corrected one. The live trials are.
