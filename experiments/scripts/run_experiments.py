@@ -596,7 +596,7 @@ class TrialRunner:
         # Counted in the subscription callback: MRM flaps NORMAL<->OPERATING
         # in ~100 ms blips that a 1 Hz poll misses.
         R.reset_mrm_trigger_count()
-        still = 0
+        still = mrm_still = 0
         # stop and recover (2026-12-10): with the live supervisor active, an MRM from its emergency
         # stop is not the end of the trial; it is cleared when the fault is seen to have gone, and
         # the vehicle drives on. The trial then ends only at the stuck timeout (or the goal).
@@ -617,11 +617,20 @@ class TrialRunner:
                 print(f'\n  MRM cleared after a supervisor stop: re-engaging ({resumed})')
                 R.engage_autonomous()
             was_mrm = mrm_state not in (None, R.MrmState.NORMAL)
+            if not was_mrm:
+                mrm_still = 0
             if mrm_state in (R.MrmState.MRM_SUCCEEDED, R.MrmState.MRM_FAILED):
-                still += 1
-                if still >= mrm_end_s:
+                # supervised runs use their own counter: sharing `still` with the velocity check
+                # below counts each stopped second twice and ended supervisor-stop trials at half
+                # the timeout, before the fault had gone. Stock runs keep the original rule.
+                if sup:
+                    mrm_still += 1
+                else:
+                    still += 1
+                n_mrm = mrm_still if sup else still
+                if n_mrm >= mrm_end_s:
                     b = mrm_behavior.name if mrm_behavior else 'UNKNOWN'
-                    print(f'\nMRM completed ({mrm_state.name}, {b}), stopped {still}s')
+                    print(f'\nMRM completed ({mrm_state.name}, {b}), stopped {n_mrm}s')
                     return {'status': f'mrm_{mrm_state.name.lower()}', 'goal_reached': False,
                             'driving_time': elapsed, 'mrm_trigger_count': R.get_mrm_trigger_count(),
                             'mrm_final_state': mrm_state.name, 'mrm_final_behavior': b}

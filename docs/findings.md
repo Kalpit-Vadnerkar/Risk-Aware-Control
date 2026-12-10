@@ -884,6 +884,21 @@ Benchmark table (held-out CAL, every model):
         good goal_007 starts, but an AWSIM pedestrian (~1 m/s) paced 4-24 m from the ego for the
         whole 100 s and the car never got its gap. The good trial had it at 11-19 m. Restart
         AWSIM (resets its pedestrians) before re-running a goal_007 start that sits there.
+      - First LiDAR batch (11 trials: yaw_all_50 ×2, dy_all_10 ×6, yaw_all_20 ×3): 9 correct →
+        released → goal reached. dy_all_10 goal_007 t2 and t3 decided **stop** (on fitted models,
+        not futures) and ended `mrm_mrm_succeeded`, both exactly 52 s after the stop, before the
+        60 s fault ended. Cause: a runner bug, not Autoware: the supervised MRM wait shared the
+        `still` counter with the velocity check, so each stopped second counted twice and the
+        trial ended at half the 100 s timeout. In t2 the supervisor released 3.0 s after the fault
+        ended and `clear_external_emergency_stop` succeeded, 5 s after the runner had stopped
+        recording. Fixed (own counter for supervised runs; stock runs unchanged). Both to move to
+        `_superseded` for re-run; the live resume after a clear is still unverified.
+      - Possible false stops: the stock arm reached the goal on all 4 dy_all_10 goal_007 trials
+        (lateral RMSE 0.15-0.20 m). t2: corrected rollout consequential only at 58.9 s of the
+        60 s horizon (peak 0.32 m). t3: corrected peak 0.85 m > monitor 0.71 m for ndt_lat:a+d,
+        i.e. the twin says correcting is worse than doing nothing; likely the drift term
+        extrapolated over 60 s against a frozen correction. To review offline (rep_at at te
+        1827.28 / 2415.98) together with the 2 offline stops above.
     - These replays show the code is safe to run (no crash, nothing released early); they are not
       evidence of release timing: recorded without v3, a trial's state after a consequence differs
       from a corrected one. The live trials are.
