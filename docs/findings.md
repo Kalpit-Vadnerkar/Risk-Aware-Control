@@ -1217,6 +1217,85 @@ Benchmark table (held-out CAL, every model):
   - **Trajectory override study:** `docs/autoware_trajectory_override.md`. A one-line launch patch
     plus a relay. The care points are speed blending at handback, the stale-message guard, and
     MRM handling (brake along the override path, not yield).
+- **Forecast-residual detection lags analytical redundancy** (2026-12-11,
+  `experiments/scripts/stgat_lag_compare.py`, outputs `experiments/analysis/stgat_lag/summary.{md,json}`).
+  The question comes from the comprehensive-exam committee. Setup: the ego_v6 ST-GAT
+  (`h30_30_ego6_nov22`) was replayed offline over 56 fault trials, the same ones v3 scores offline.
+  The onsets are the same fault-log event; the sim times match to 0.01 s on 56/56.
+  - Forecast-only detector: the lateral, heading, along-track and speed residuals of the forecasts
+    made in the last 1 s. Their per-channel conformal p-values (21 nominal CAL trials,
+    leave-one-trial-out) are Bonferroni-combined and fed to a capped CUSUM. The threshold is the
+    lowest that gives at most 6 nominal alarm episodes per hour, as in Layer 1. That is looser than
+    v3's floor of 1.2 x the nominal maximum, which favours the forecast.
+  - Delay is the first alarm in [onset, fault end]; "miss" means no alarm in that window. Median
+    [range] in s. The other variants are in `summary.md`: no CUSUM, a 3 s horizon residual, and
+    all Layer 1 channels.
+
+  | campaign | n | forecast residual (misses) | v3 offline |
+  |---|---|---|---|
+  | imu_bias_003 | 6 | 63 [18–295] (2) | 0.22 [0.20–0.25] |
+  | imu_bias_008 | 6 | 16 [2.4–18] (0) | 0.12 [0.05–0.14] |
+  | imu_scale | 6 | 12 [11–43] (1) | 12 [2.8–35] |
+  | imu_stuck | 6 | 26 [15–50] (0) | 6.7 [1.3–37] |
+  | imu_sweep_stuck_straight | 3 | 18 [16–19] (0) | 1.3 [1.2–1.4] |
+  | imu_sweep_stuck_ttt06 | 1 | 31 | 7.9 |
+  | lidar_extr_dy_all_10 | 7 | 4.2 (6); no CUSUM 0.53 [0.46–4.1] (1) | 0.01 [0.00–0.09] |
+  | lidar_extr_yaw_all_20 | 7 | 22 [18–39] (1) | 0.01 [0.00–0.06] |
+  | lidar_extr_yaw_all_50 | 7 | 5.6 [3.2–8.3] (0) | 0.03 [0.00–0.32] |
+  | lidar_extr_yaw_all_ramp | 7 | 19 [18–22] (3) | 7.6 [5.4–8.5] |
+
+  - A drifting estimate stays self-consistent, so the forecast keeps tracking it. The residual
+    grows only as the drift shows up in the motion, 2–60 s after onset.
+  - The 3 s horizon residual is slower still: 33/56 misses, and it never alarms on any LiDAR yaw
+    trial.
+  - The forecast residual is fast only for an abrupt jump. A 1 m LiDAR offset fires the per-window
+    alarm at 0.5 s, but a single spike never builds up a CUSUM.
+  - Scale faults show only in turns, so both detectors wait for a turn there (12 s each).
+  - Layer 1 with all channels is fast on gyro bias (0.56–0.59 s) only because of the model's
+    learned cross-source consistency heads, i.e. analytical redundancy inside the network.
+  - Live v3 (`paper_results/results.md`, different trials) detects in 0.11–0.21 s on bias,
+    2.1–2.9 s on scale and stuck, and 0.01–0.04 s on LiDAR extrinsic.
+
+- **Conformal alarm thresholds, v3.1** (2026-12-11; `conformal_floors.py`,
+  `experiments/configs/framework_eval_floors_conformal.json`, `experiments/analysis/conformal_floors/`).
+  They replace the hand-set floors (1.2 × the maximum seen on 6 nominal drives). The frozen v3 files
+  are untouched: `conformal_floors.apply()` patches the thresholds at run time.
+  - **Score:** the per-second block maximum of |C₁|, |K₁|, |Y₁| while moving (v > 1 m/s, first 5 s
+    skipped). K uses the slip-aware model (explain_v3s).
+  - **Threshold:** q_r = the ⌈(n+1)(1−α/3)⌉-th smallest score (Bonferroni across the 3 residuals).
+  - **Calibration:** n = 12 571 s (3.5 h) from 143 drives: 78 nominal (cache
+    `conformal_floors/nominal_cache`), 7 lidar_relay_nominal, and the pre-onset part of the dev split.
+  - **α = 0.0003 per second**, which makes q the calibration maximum.
+    - Thresholds: C₁ 0.248° (was 0.298), K₁ 1.869° (was 1.222), Y₁ 0.1315 m (was 0.142).
+    - Guarantee: ≤ 1/(n+1) per residual, ≤ 0.024 % of fault-free seconds in all, i.e. under 0.9
+      false alarms per hour.
+    - Held out (6 live_nominal drives + held-out pre-onset, 2 115 s, 35 trials): 0 exceedances.
+  - **α = 0.001 rejected** (C 0.195°, K 1.109°, Y 0.115 m). It gave 4 one-sample pre-onset alarms,
+    2 of them live (live_imu_bias_008 goal_012 t2, Y 0.121 m; live_lidar_extr_yaw_all_50 goal_012 t3,
+    C 0.245°). The explanation named NDT at all four, so these are real small NDT jumps: the method
+    would correct NDT in fault-free driving. α = 0.003 was worse.
+  - **Detection on all 141 scored fault trials** (dev, held-out, live; `detect.md`): never later than
+    v3, often earlier (imu_scale median 12.2 → 10.7 s, imu_stuck 6.7 → 3.0 s, stuck ttt06 7.9 → 2.1 s,
+    yaw_all_ramp 7.6 → 5.5 s, live yaw_top_50 goal_012 t3 0.25 → 0.05 s), 0 pre-onset alarms with
+    either rule.
+  - **Live decisions replayed offline** (`replay.json`, 54 live fault trials): the decision is identical
+    to offline v3 on every trial, detection earlier on 13. The 3 offline-vs-live disagreements
+    (yaw_all_50 / yaw_top_50 goal_012) were there before and are unchanged.
+  - **Live code path under v3.1** (2026-12-11). `explain_v3s.py` now calls `conformal_floors.apply()`
+    at import, so `live_supervisor.py` and `supervisor_core.py` run v3.1 with no new file (version log:
+    `docs/versions.md`; freeze record via `freeze.py`). `replay_core.py` fed the recorded topics of all
+    60 live trials through the current `supervisor_core` (logs `analysis/_logs/core_replay_v31*.log`).
+    The replay is faithful only up to the live run's first command, so it checks alarm and sensor:
+    - 54 fault trials: the same faulty sensor on all 54. Alarm earlier on 15 (e.g. live_imu_scale
+      goal_007 t2: 1.2 s vs 2.6 s live), the same or one 0.1 s step later on the rest.
+    - The one-step lag is the replay's step phase, not v3.1: with `conformal_floors.restore()` (v3
+      thresholds) the replay gives the same +0.1 s on imu_bias_008 goal_007 t2 and yaw_all_50 goal_007 t1.
+    - 6 live fault-free drives, whole recording: 0 alarms.
+  - **Out-of-library under v3.1** (`review_unmodelled.py --explainer explain_v31`, a wrapper that
+    applies the thresholds; `fault_model_review/unmodelled_explain_v31.md`). On the same 871
+    injections as the v3 run: 761 detected (was 762), 719 right sensor (94.5 %, unchanged), 42 wrong.
+    steer_scale loses 2 detections (K band higher). On all 19 fault-free drives now cached (adds the 6
+    live_nominal): 1 274 injections, 1 113 detected, 1 049 right (94.2 %), 64 wrong.
 
 ## 6. Superseded (don't revive without a new reason)
 

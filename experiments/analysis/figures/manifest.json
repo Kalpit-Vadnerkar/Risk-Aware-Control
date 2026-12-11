@@ -1,0 +1,253 @@
+{
+ "paper/delays": {
+  "files": [
+   "experiments/analysis/figures/paper/delays.png",
+   "experiments/analysis/figures/paper/delays.pdf"
+  ],
+  "git": "892fa53+dirty",
+  "inputs": [
+   "experiments/analysis/paper_results/table.json"
+  ],
+  "note": "IMU faults cycle 15 s on / 10 s off: several episodes per trial",
+  "time": "2026-12-10T18:23:19"
+ },
+ "paper/harm_rate": {
+  "files": [
+   "experiments/analysis/figures/paper/harm_rate.png",
+   "experiments/analysis/figures/paper/harm_rate.pdf"
+  ],
+  "git": "892fa53+dirty",
+  "inputs": [
+   "experiments/analysis/paper_results/table.json"
+  ],
+  "note": "stock n differs per fault (1-7 trials)",
+  "time": "2026-12-10T18:23:18"
+ },
+ "paper/peak_dev": {
+  "files": [
+   "experiments/analysis/figures/paper/peak_dev.png",
+   "experiments/analysis/figures/paper/peak_dev.pdf"
+  ],
+  "git": "892fa53+dirty",
+  "inputs": [
+   "experiments/analysis/paper_results/table.json"
+  ],
+  "note": "table.json stock_trials / live_trials peak, harmful",
+  "time": "2026-12-10T18:23:37"
+ },
+ "paper/twin_confusion": {
+  "files": [
+   "experiments/analysis/figures/paper/twin_confusion.png",
+   "experiments/analysis/figures/paper/twin_confusion.pdf"
+  ],
+  "git": "892fa53+dirty",
+  "inputs": [
+   "experiments/analysis/paper_results/table.json"
+  ],
+  "note": "prediction = any hypothesis consequential under monitor (0.08 m guard)",
+  "time": "2026-12-10T18:23:37"
+ },
+ "slide/conformal_band": {
+  "files": [
+   "experiments/analysis/figures/slide/conformal_band.png",
+   "experiments/analysis/figures/slide/conformal_band.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "experiments/configs/framework_eval_floors_conformal.json"
+  ],
+  "note": "alpha 0.0003 per s, Bonferroni over 3 residuals; held-out: live_nominal__goal_007__t2_20261209_193112",
+  "time": "2026-12-11T16:39:18"
+ },
+ "slide/conformal_hist": {
+  "files": [
+   "experiments/analysis/figures/slide/conformal_hist.png",
+   "experiments/analysis/figures/slide/conformal_hist.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "experiments/configs/framework_eval_floors_conformal.json"
+  ],
+  "note": "12571 fault-free seconds, 143 drives; red: the threshold",
+  "time": "2026-12-11T16:39:20"
+ },
+ "slide/delays": {
+  "files": [
+   "experiments/analysis/figures/slide/delays.png",
+   "experiments/analysis/figures/slide/delays.pdf"
+  ],
+  "git": "892fa53+dirty",
+  "inputs": [
+   "experiments/analysis/paper_results/table.json"
+  ],
+  "note": "IMU faults cycle 15 s on / 10 s off: several episodes per trial",
+  "time": "2026-12-10T18:23:21"
+ },
+ "slide/detect_vs_harm": {
+  "files": [
+   "experiments/analysis/figures/slide/detect_vs_harm.png",
+   "experiments/analysis/figures/slide/detect_vs_harm.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "experiments/analysis/framework_eval/v3_eval_idp_live_hc_gr8.json",
+   "experiments/analysis/framework_eval/v3_eval_heldout_idp_live_hc_gr8.json"
+  ],
+  "note": "alarm = v3.1 conformal detect on the same control-arm recording",
+  "time": "2026-12-11T14:28:03"
+ },
+ "slide/explain_rerun": {
+  "files": [
+   "experiments/analysis/figures/slide/explain_rerun.png",
+   "experiments/analysis/figures/slide/explain_rerun.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "experiments/analysis/framework_eval/v3_eval_idp_live_hc_gr8.json",
+   "experiments/analysis/framework_eval/v3_eval_heldout_idp_live_hc_gr8.json"
+  ],
+  "note": "green line: sensor decided (other sides >= 10 worse); dotted: settled",
+  "time": "2026-12-11T14:28:56"
+ },
+ "slide/fault_impact": {
+  "files": [
+   "experiments/analysis/figures/slide/fault_impact.png",
+   "experiments/analysis/figures/slide/fault_impact.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "experiments/analysis/framework_eval/v3_eval_idp_live_hc_gr8.json",
+   "experiments/analysis/framework_eval/v3_eval_heldout_idp_live_hc_gr8.json"
+  ],
+  "note": "control arms; |offset from planned path| clipped at 2.9 m; harm = lane exit (>1.5 m) or road-edge departure within 60 s; stuck = result status stuck, time the car stopped for good",
+  "time": "2026-12-11T14:28:02"
+ },
+ "slide/harm_rate": {
+  "files": [
+   "experiments/analysis/figures/slide/harm_rate.png",
+   "experiments/analysis/figures/slide/harm_rate.pdf"
+  ],
+  "git": "892fa53+dirty",
+  "inputs": [
+   "experiments/analysis/paper_results/table.json"
+  ],
+  "note": "stock n differs per fault (1-7 trials)",
+  "time": "2026-12-10T18:23:20"
+ },
+ "slide/model_fit": {
+  "files": [
+   "experiments/analysis/figures/slide/model_fit.png",
+   "experiments/analysis/figures/slide/model_fit.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "experiments/analysis/framework_eval/v3_eval_idp_live_hc_gr8.json",
+   "experiments/analysis/framework_eval/v3_eval_heldout_idp_live_hc_gr8.json"
+  ],
+  "note": "shaded: the window the test used at the decision; dashed: extrapolation",
+  "time": "2026-12-11T14:36:47"
+ },
+ "slide/out_of_library": {
+  "files": [
+   "experiments/analysis/figures/slide/out_of_library.png",
+   "experiments/analysis/figures/slide/out_of_library.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "experiments/analysis/fault_model_review/unmodelled_explain_v31.md"
+  ],
+  "note": "open-loop injection into recorded fault-free drives; v3 explain, conformal (v3.1) thresholds",
+  "time": "2026-12-11T14:40:26"
+ },
+ "slide/peak_dev": {
+  "files": [
+   "experiments/analysis/figures/slide/peak_dev.png",
+   "experiments/analysis/figures/slide/peak_dev.pdf"
+  ],
+  "git": "892fa53+dirty",
+  "inputs": [
+   "experiments/analysis/paper_results/table.json"
+  ],
+  "note": "table.json stock_trials / live_trials peak, harmful",
+  "time": "2026-12-10T18:23:38"
+ },
+ "slide/plausible_fan": {
+  "files": [
+   "experiments/analysis/figures/slide/plausible_fan.png",
+   "experiments/analysis/figures/slide/plausible_fan.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "experiments/analysis/framework_eval/v3_eval_idp_live_hc_gr8.json",
+   "experiments/analysis/framework_eval/v3_eval_heldout_idp_live_hc_gr8.json"
+  ],
+  "note": "imu_bias_008__goal_007__t1_20261122_055545; black line: onset; dashed: the re-run time; models given the recorded sensor inputs",
+  "time": "2026-12-11T16:38:55"
+ },
+ "slide/residual_nominal": {
+  "files": [
+   "experiments/analysis/figures/slide/residual_nominal.png",
+   "experiments/analysis/figures/slide/residual_nominal.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "nominal__goal_007__t1_20261121_221739",
+   "nominal__goal_007__t2_20261122_003749",
+   "nominal__goal_007__t3_20261122_023428",
+   "nominal__goal_012__t1_20261121_223832",
+   "nominal__goal_012__t2_20261122_011433",
+   "nominal__goal_012__t3_20261122_025809"
+  ],
+  "note": "threshold = 1.2 x calibration max; held-out = live_nominal (10 Dec)",
+  "time": "2026-12-11T11:35:42"
+ },
+ "slide/time_to_harm": {
+  "files": [
+   "experiments/analysis/figures/slide/time_to_harm.png",
+   "experiments/analysis/figures/slide/time_to_harm.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "experiments/analysis/framework_eval/v3_eval_idp_live_hc_gr8.json",
+   "experiments/analysis/framework_eval/v3_eval_heldout_idp_live_hc_gr8.json"
+  ],
+  "note": "control arms (AV stack alone); harm within 60 s; route A = goal_007, B = goal_012",
+  "time": "2026-12-11T14:28:02"
+ },
+ "slide/twin_confusion": {
+  "files": [
+   "experiments/analysis/figures/slide/twin_confusion.png",
+   "experiments/analysis/figures/slide/twin_confusion.pdf"
+  ],
+  "git": "892fa53+dirty",
+  "inputs": [
+   "experiments/analysis/paper_results/table.json"
+  ],
+  "note": "prediction = any hypothesis consequential under monitor (0.08 m guard)",
+  "time": "2026-12-10T18:23:38"
+ },
+ "slide/witness_gyro": {
+  "files": [
+   "experiments/analysis/figures/slide/witness_gyro.png",
+   "experiments/analysis/figures/slide/witness_gyro.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "imu_scale__goal_007__t1_20261122_063255"
+  ],
+  "note": "imu_scale__goal_007__t1_20261122_063255; alarm 3.72 s, harm 9.9 s after onset (v3.1 thresholds)",
+  "time": "2026-12-11T14:28:53"
+ },
+ "slide/witness_lidar": {
+  "files": [
+   "experiments/analysis/figures/slide/witness_lidar.png",
+   "experiments/analysis/figures/slide/witness_lidar.pdf"
+  ],
+  "git": "46ea69a+dirty",
+  "inputs": [
+   "lidar_extr_yaw_all_50__goal_007__t1_20261129_160151"
+  ],
+  "note": "lidar_extr_yaw_all_50__goal_007__t1_20261129_160151; alarm 0.02 s, harm 3.4 s after onset (v3.1 thresholds)",
+  "time": "2026-12-11T14:28:54"
+ }
+}

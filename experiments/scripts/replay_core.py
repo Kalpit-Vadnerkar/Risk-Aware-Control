@@ -50,7 +50,7 @@ def fmt(e, on):
     t = e.get('t', e.get('sim_time_sec'))
     extra = e.get('channel') or e.get('choice') or e.get('kind') or e.get('side') or ''
     best = e.get('best')
-    return f"{name}:{extra}{'(' + best + ')' if best else ''}@{t - on:.1f}"
+    return f"{name}:{extra}{'(' + best + ')' if best else ''}@{t - (on or 0):.1f}"
 
 
 def replay(key, until_s=None):
@@ -97,7 +97,7 @@ def main():
                           and e['t'] >= on), None)
         until = None if a.full else (a.until_s if a.until_s is not None else first_cmd)
         rp = replay(key, until)
-        print(f'== {key}  (onset {on:.2f}; replay to {"end" if until is None else f"onset + {until:.1f} s"})')
+        print(f'== {key}  (onset {"none" if on is None else f"{on:.2f}"}; replay to {"end" if until is None else f"onset + {until:.1f} s"})')
         print('  live  :', ' '.join(fmt(e, on) for e in lv if not e['event'].endswith('_on')))
         print('  replay:', ' '.join(fmt(e, on) for e in rp))
 

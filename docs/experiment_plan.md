@@ -19,7 +19,7 @@ working extension of the title: *whether a fault needs action depends on the sce
 | 3 | Hazard pilot | stock | `hazard_pilot.py`, `s2_pilot_stalled`, `s2_pilot_lead_brake` | 0.4 | yes | dissertation |
 | 4 | v3 phase 1, IMU, active (incl. the harmless arm) | `--supervisor --lidar-relay` | `live_nominal`, `live_imu_bias_008`, `live_imu_scale`, `live_imu_stuck`, `live_imu_bias_003` (6 each) | 2.7 | yes | PHM |
 | 5 | v3 phase 1, LiDAR mount faults, NDT corrected on the point clouds (the method). First trial: check `lidar_correction` events in the trial log and `verify_lidar_fault_delivery.py` | `--supervisor --lidar-relay` | `live_lidar_extr_yaw_all_50`, `live_lidar_extr_dy_all_10`, `live_lidar_extr_yaw_all_20`, `live_lidar_dropout_all_20` (6 each) | 2.2 | yes (cloud correction ROS-tested without AWSIM) | PHM |
-| 6 | Freeze v3, then the held-out sweep in shadow on stock Autoware (consequences real) | stock | `freeze_v3.py freeze` (after commit); 16 `live_shadow_sweep_*` (4 each) | 5.8 | yes | PHM |
+| 6 | Freeze v3, then the held-out sweep in shadow on stock Autoware (consequences real) | stock | `freeze.py freeze --version v3.1` (after commit); 16 `live_shadow_sweep_*` (4 each) | 5.8 | yes | PHM |
 | 7 | Risk loop: control arms, relay passthrough, active | stock, then `--traj-relay` | `s2_h*` controls; `rs_shadow_nominal`; `rs_nominal`, `rs_h*` (runbook `risk_loop_live_plan.md`) | ~11 | yes; defaults 0.2 s / 0 m since 2026-12-08 (Pareto front) | dissertation |
 | 8 | Frame physics, fault x hazard, both supervisors in shadow, cv scene: {stalled o12, pedestrian} x {none, gyro 0.03, gyro 0.08, dy 0.3, dy 1.0, yaw 5 deg} x 2 | stock + `--lidar-relay` | to be defined | 2.2 | **no**: needs an onset gate keyed to the hazard spot and fault+scenario campaigns | decision gate for the join |
 | 9 | Phase 2, shapes outside v2's library | `--supervisor --lidar-relay` | `live_imu_sweep_drift`, `live_lidar_extr_yaw_all_ramp`, `live_imu_sweep_pulse`, `live_h2_bias005_curve` | 2.2 | yes | PHM (optional), dissertation |
@@ -184,7 +184,23 @@ validate what the replays fill in. Live campaigns: 3 trials per goal (goal_007, 
 | live_lidar_range_all_08 (6, re-run) | supervisor saw a total NDT outage only when NDT returned (alarm 60 s late, fixed 2026-12-10 in supervisor_core `_open_ndt_gap`) | offline replay through the fixed core (decision at detection); live outcome = the uncorrected drive |
 | live_lidar_extr_dy_all_10 goal_007 (stop trials, 2) | ended by the runner's MRM counter bug before the release | logs up to the stop; the re-runs corrected |
 | stop vs correct on yaw_top_50 / dy_all_10 | 4 live stops on fitted models; was stop needed over correct? | twin's corrected rollout vs the stock recording |
+| live_lidar_extr_yaw_top_50 goal_007 (3, re-run) | 3/3 harmful live: NDT-lost outcome then the 10 s re-arm (fixed 2026-12-10, re-arm 2 s after NDT returns); 2 of them ended in stops | replay through the fixed core: correct (not stop) at 4.2-4.8 s, before the live departure |
+| "false stop" backlog (decided 2026-12-11) | the live stops traced to logic bugs (yaw_top_50 late re-arm) are set aside as bugs, not results; re-run in the lab to back the claim. range_all_08 stops are the rule, not a bug (NDT silent, nothing to verify a correction against): keep them as a stated cost | replays above |
 | range_all_08 goal_012 t2 bag | fails compression verification twice (copy has fewer messages): check readability | - |
+| live out-of-library faults (backlog, 2026-12-11) | the 94 % right-sensor result on 13 unmodelled shapes is offline, open loop (`findings.md` §5, v3.1). A live campaign of 2-3 shapes (gyro drift, NDT heading drift, steering offset) would validate it | offline injection |
+
+**Notes for the write-up (2026-12-11):**
+- **range_all_08 runs.** A case where the method fails is worth keeping as a stated limitation. It can
+  also be a finding about localization today: when NDT goes silent there is nothing to check a
+  correction against, so the supervisor can only stop. That is a gap in current localization methods,
+  not only in ours.
+- **"What if an immediate stop was right?"** The stack's own emergency functions (AEB, obstacle stop)
+  stay on and are never overridden. The supervisor handles the case they don't cover: a faulty belief
+  steering the car off the road with nothing in the way. Deck backup slide, 2026-12-11.
+- **Lateral shift with unchanged heading.** Y catches a step at once (1 m and 0.3 m LiDAR shifts detected
+  in 0.01 s). A slow lateral drift below about q_Y per second (0.13 m/s) builds up in Y but the 1 s
+  statistic misses it. An along-track shift is also weak (Y can't see it). Option: add a longer-window Y
+  statistic, calibrated the same conformal way.
 
 ## Open decisions (Kalpit / advisor)
 

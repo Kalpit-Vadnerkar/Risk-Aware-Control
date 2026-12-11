@@ -58,3 +58,12 @@ Every write (`notes-import`, `link`, `refresh`) first copies the deck to
   and at most a few words.
 - 45 of the 12-04 deck's pictures are unlinked (screenshots, logos, older plots). Link a picture
   when its slide is next updated; leave logos unlinked.
+
+## Building a new deck
+
+New decks are built by a script, `presentation/_build_<date>/build.py`, on the shared helpers in
+`presentation/deckkit.py`, which reproduce the template's title, cards, stats, tables, arrows and
+figure insertion (figures are linked with `src=` automatically). Start from the template, keep its
+title slide, and put the speaker notes in the script. After the first build, edit the notes through
+`notes-export` / `notes-import`, and update figures with `refresh`. Rebuild only to change the layout:
+a rebuild overwrites notes edited in PowerPoint, so export them first and copy them into the script.

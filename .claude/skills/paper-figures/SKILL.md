@@ -82,3 +82,14 @@ extraction cache (`predict_imu_sweep.load_cache`) and the replay (`replay_core.p
 Planned (add here when built): case-study timelines (residual vs nominal band through fault on /
 off with onset, alarm, decision, release; stock vs live path), twin rollouts per action vs what
 happened, the yaw_top_50 failure case (10 s re-arm gap), uncertainty bands.
+
+### Story figures (deck 2026-12-11)
+
+- `fault_impact`: stock trials, |offset from planned path| after onset, 6 faults, harm marked.
+- `time_to_harm`: stock harm times per fault vs the supervisor's alarm→correction and twin-decision medians.
+- `witness`: `witness_lidar` / `witness_gyro`: heading change from NDT, gyro and steering, and the C/K/Y
+  residuals with alarm bands around a fault.
+- `residual_nominal`: the three alarm statistics in the 6 calibration drives vs the 6 live fault-free drives.
+
+The stock series are cached in `experiments/analysis/figures/_cache/stock_series.json` (route projection is
+slow); delete it after the stock evaluation changes.

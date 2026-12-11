@@ -38,7 +38,7 @@ from pptx.util import Emu
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PRES = os.path.join(REPO, 'presentation')
-FONTS_OK = {'Play', 'Arial', 'Calibri', None}       # the template's title and body faces
+FONTS_OK = {'Play', 'Arial', 'Calibri', 'Cambria Math', None}   # template faces + equations
 
 
 def default_deck():
