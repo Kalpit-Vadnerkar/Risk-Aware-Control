@@ -643,8 +643,16 @@ Same layout. The whole LiDAR kit is rotated 5 degrees. Alone: NDT, and so the be
 The gyro reads 1.8 times the true turn rate. Alone: nothing happens on the straight; in the turn the belief over-rotates and the stack steers the car wide, out of the lane at 9.9 s. With the supervisor: the alarm comes at 2.6 s, as the turn begins; the gyro is replaced at once. The fit settles at 4.5 s on gyro bias plus scale; the twin predicts harm at 6.1 s for carrying on and the corrected car within 0.18 m: correct. It drives through the turn on the car-model yaw rate, and the correction is released when the fault goes away.
 """),
 ]
+TWIN_NOTE = (
+    "\n\nVisual markers: F = fault injected, A = alarm (the sensor is named and the correction starts at the same "
+    "step), D = fault fitted and the twin's predictions; R = correction released. The banners flash at each event. "
+    "From D on, the right map and the strip show the twin's roll-forward for every plausible explanation: orange "
+    "dashed = carry on, blue = corrected. These paths were recomputed offline by replaying the recording through "
+    "the supervisor up to the decision (the live log keeps only each prediction's summary); the replayed verdicts "
+    "match the live ones (gyro frozen 18/18, gyro scale 12/14, LiDAR 8/10; for the LiDAR trial the replay is made to "
+    "settle at the live decision's data time, because on its own it settles later).")
 for name, ttl, notes in VIDEOS:
-    s = d.slide(ttl, notes=notes)
+    s = d.slide(ttl, notes=notes + TWIN_NOTE)
     mp4, png = os.path.join(MEDIA, name + '.mp4'), os.path.join(MEDIA, name + '.png')
     w = 12.0
     h = w * 7.2 / 12.8
@@ -706,5 +714,42 @@ s = d.slide('Backup: how the band is set', notes=f"""
 The calibration scores behind the band. For each of the {N_CAL:,} fault-free seconds and each residual, the largest absolute one-second change within that second; the count axis is logarithmic. The red line is the band edge: with alpha/3 = 1/(n+1) it is the largest score seen, {Q[0]:.3f} deg, {Q[1]:.3f} deg and {Q[2]:.3f} m. Split conformal: a new fault-free second exceeds it with probability at most 1/(n+1) per residual, at most {P_FA*100:.3f} percent for the three. The long thin tail is why a looser level cut into real small NDT jumps.
 """)
 K.figure(s, FIG + 'conformal_hist.png', 0.6, 1.2, w=12.1)
+
+# ── backup: horizon ──────────────────────────────────────────────────────────────────────────
+s = d.slide('Backup: how far must the twin look ahead?', notes="""
+Today the supervisor decides once, when the fit settles, so that one prediction must cover the whole fault: 60 s is the fault window and the scoring window, not a safety derivation.
+
+Single shot, from the live logs: the earliest harm the twin predicted under carry-on came a median 5.3 s after the decision, 12.6 s at the 90th percentile, 24.5 s at most. With a shorter single-shot horizon the twin would have seen no harm and carried on uncorrected in 55 of 100 decisions at 5 s, 16 at 10 s, 5 at 20 s. So a single shot needs about 30 s.
+
+Rolling: re-predict every Delta seconds while correcting. If the check at t_k certifies the next H seconds safe and the next check fails, the stop starts at t_k + Delta + T_lat and must finish inside the certified window: H >= Delta + T_lat + T_act + T_stop(v). The compute latency grows with H: T_lat = k (H + T_w), with k = |P| |A| c / W: |P| plausible explanations (median 7, max 9), |A| = 2 actions, W = 6 workers, c = 0.026 s of compute per simulated second (one rollout runs about 38 times faster than real time), T_w = 15 s of warm-up per rollout. k = 0.06. Solving: H_min = (Delta + k T_w + T_act + T_stop) / (1 - k): 7.2 s at Delta = 1 s, 8.3 s at Delta = 2 s, at 11 m/s with 2.4 m/s^2 braking (4.6 s to stop). So 10 s rolling is just above the minimum.
+
+Cost: the pool is busy a fraction k (H + T_w) / Delta of the time: 10 s every 2 s keeps 75 percent of the pool busy, against one 4-second burst for the single 60 s decision. Starting rollouts from the current state instead of a 15 s warm-up cuts that to 30 percent.
+
+The upper limit on H is the twin's accuracy far ahead, not compute: the one live harm under correction (LiDAR shift 1 m, route B) came 53.5 s in, after the 60 s prediction said safe. A rolling check would re-predict with the refitted correction.
+
+Dynamic version: recompute H at every check from the current speed and plausible-set size, re-check at once when the corrected residuals leave their band, and lengthen Delta while they stay quiet.
+""")
+K.box(s, 0.55, 1.1, 6.0, 2.9, GREY_T)
+K.text(s, 0.75, 1.15, 5.7, 0.4, [[('Single decision (today)', {'bold': True, 'color': INK})]], size=16)
+K.table(s, 0.75, 1.6, 5.6, [['horizon (s)', '5', '10', '20', '30'],
+                            ['decisions that would carry on uncorrected', '55', '16', '5', '3']],
+        [2.8, 0.7, 0.7, 0.7, 0.7], size=12, rowh=0.45, first_bold=True)
+K.text(s, 0.75, 2.75, 5.7, 1.2, ['Earliest predicted harm after the decision: median 5.3 s, p90 12.6 s.',
+                                 '→ one-shot needs ≈ 30 s; 60 s = the fault window.'], size=13, bullet=True, space=4)
+K.box(s, 6.85, 1.1, 5.95, 2.9, TINT, PURPLE)
+K.text(s, 7.05, 1.15, 5.6, 0.4, [[('Rolling check every Δ', {'bold': True, 'color': PURPLE})]], size=16)
+K.text(s, 7.05, 1.6, 5.6, 2.3, [eq('H ≥ Δ + T_{lat} + T_{act} + T_{stop}(v)', size=16),
+                                eq('T_{lat} = k (H + T_{w}),   k = |𝒫| |A| c ⁄ W ≈ 0.06', size=15),
+                                eq('H_{min} = (Δ + k T_{w} + T_{act} + T_{stop}) ⁄ (1 − k)', size=16),
+                                [('7.2 s at Δ = 1 s, 8.3 s at Δ = 2 s (11 m/s, 2.4 m/s²)', {'size': 13, 'color': MUTED})]],
+       space=6)
+K.card(s, 0.55, 4.2, 6.0, 2.6, 'Cost and limits',
+       ['Pool busy k (H + T_w) ⁄ Δ: 10 s every 2 s → 75 %; one 60 s decision → one 4 s burst.',
+        'Far-ahead twin error limits H: the one live harm under correction came at 53.5 s.'], size=14,
+       fill=GREY_T, col=INK)
+K.card(s, 6.85, 4.2, 5.95, 2.6, 'Dynamic horizon (proposal)',
+       ['H from the current speed and plausible-set size, at every check.',
+        'Re-check at once if corrected residuals leave their band; lengthen Δ while quiet.'], size=14,
+       fill=GREEN_T, col=GREEN)
 
 print(d.save(OUT))

@@ -1297,6 +1297,48 @@ Benchmark table (held-out CAL, every model):
     steer_scale loses 2 detections (K band higher). On all 19 fault-free drives now cached (adds the 6
     live_nominal): 1 274 injections, 1 113 detected, 1 049 right (94.2 %), 64 wrong.
 
+- **Prediction horizon: what it must cover, what it costs** (2026-12-11, after the advisor meeting;
+  numbers from the 97 live decisions' logs, `supervisor_decision` stages and preds).
+  - **Today: one decision, 60 s.** The supervisor decides once, when the fit settles, and only
+    refits the correction afterwards. One prediction must then cover the whole fault: the live
+    faults last 60 s, and so does the window in which harm is scored. The horizon is the fault
+    window, not a safety derivation.
+  - **The one live harm under correction shows the weakness.** LiDAR shift 1 m, route B, t1: the
+    60 s prediction said "corrected, stays in lane"; the car touched the edge at 53.5 s, because the
+    correction's small residual error accumulated. A long single-shot prediction is only as good as
+    the twin far ahead.
+  - **How far the carry-on prediction had to look.** Earliest predicted harm under carry-on, after
+    the decision, over the 100 correct/stop decisions (range 8 m excluded): median 5.3 s, 90th
+    percentile 12.6 s, max 24.5 s (yaw 2°). A single shot with a shorter horizon would see no harm
+    and carry on uncorrected in 55 of 100 decisions at 5 s, 16 at 10 s, 5 at 15–20 s, 3 at 30 s
+    (those 3 are twin failures, not long harms). So a single shot needs about 30 s here.
+  - **Rolling horizon (re-predict every Δ while correcting) — the derivation.** If the check at
+    t_k certifies [t_k, t_k + H] safe and the next check (data at t_k + Δ, result T_lat later) fails,
+    the stop starts at t_k + Δ + T_lat and must end inside the certified window:
+        H ≥ Δ + T_lat + T_act + T_stop(v),   T_stop(v) = v / a_stop (+ the stop's own delay).
+    The compute latency grows with the horizon: with |𝒫| explanations, |A| actions, W workers and c
+    seconds of compute per simulated second per rollout, T_lat = k (H + T_w), k = |𝒫| |A| c / W, T_w
+    the twin's warm-up (15 s today). So
+        H_min = (Δ + k T_w + T_act + T_stop(v)) / (1 − k),   valid while k < 1 (faster than real time).
+    Measured: c = 0.026 (median of 97 live decisions; p90 0.029), |𝒫| median 7, max 9, |A| = 2,
+    W = 6 → k = 0.06 (max 0.08). With v = 11 m/s, a_stop = 2.4 m/s² (T_stop 4.6 s), T_act 0.3 s,
+    T_w 15 s: H_min = 7.2 s at Δ = 1 s, 8.3 s at Δ = 2 s; at 14 m/s (5.8 s to stop) 8.5 / 9.5 s.
+    So a 10 s rolling horizon is just above the minimum at urban speeds, not comfortably above it.
+  - **Cost.** Pool duty ρ = T_lat / Δ = k (H + T_w) / Δ. 10 s every 2 s: ρ = 0.75 of the 6-worker
+    pool, continuously, vs one 60 s decision ≈ 4.5 pool-seconds once (live median 4.0 s). The
+    warm-up dominates: starting each rollout from the current estimated state (T_w ≈ 0) gives
+    ρ = 0.3. Longer H lowers ρ for the largest admissible Δ (ρ → k/(1−k)), so compute alone favours
+    long horizons; what limits H from above is the twin's accuracy far ahead (the 53.5 s case) and
+    the extrapolated fault model (a fitted drift grows without bound), both of which make far-ahead
+    predictions pessimistic for carry-on and unreliable for correct.
+  - **Dynamic horizon (proposal, not implemented).** Recompute at each check:
+    H(t) = (Δ + k(t) T_w + T_act + T_stop(v(t)) + m) / (1 − k(t)), k(t) from the current plausible-set
+    size; trigger an extra check (Δ → 0) when the corrected residuals leave their band or a refit
+    moves θ̂ by more than its uncertainty; lengthen Δ while the corrected residuals stay quiet. The
+    single-shot 60 s decision becomes the first check of the sequence. To test: replay the 54 live
+    trials with H ∈ {10, 20, 30, 60} rolling, count decisions and stops vs today; the shift-1 m
+    route-B trial is the case a rolling check should catch.
+
 ## 6. Superseded (don't revive without a new reason)
 
 | Idea | Why dropped |
