@@ -20,6 +20,8 @@ frozen for v2. Later versions only patch values at run time.
 
 ## v3.1 (2026-12-11): conformal alarm thresholds
 
+Frozen 2026-12-11 at commit d0e506d (`experiments/configs/framework_freeze.json`; `freeze.py check`).
+
 - **Change.** Alarm thresholds for C₁, K₁, Y₁ are set by split conformal prediction on fault-free
   driving instead of 1.2 × the largest value seen on 6 nominal drives.
   - Thresholds: 0.248°, 1.869°, 0.131 m (were 0.298°, 1.222°, 0.142 m).
