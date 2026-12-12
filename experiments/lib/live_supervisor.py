@@ -12,8 +12,8 @@ stop). It never reads ground truth or the fault configuration.
        /vehicle/status/steering_status                  steering report
        /sensing/imu/imu_data_faulted                    the gyro as the fault injector left it
   OUT  /rac/supervisor/command (std_msgs/String, JSON)  -> response_relay.py
-       /control/vehicle_cmd_gate/service/external_emergency_stop        (std_srvs/Trigger)
-       /control/vehicle_cmd_gate/service/clear_external_emergency_stop  (on every new trial)
+       /control/vehicle_cmd_gate/external_emergency_stop        (std_srvs/Trigger)
+       /control/vehicle_cmd_gate/clear_external_emergency_stop  (on every new trial)
 
 Modes:
   --mode shadow   decide and log everything, send nothing (runs beside an ordinary campaign; no
@@ -49,8 +49,8 @@ sys.path.insert(0, HERE)
 import lidar_faults as LFX  # noqa: E402  (table_error for --ndt-fix cloud; numpy only)
 
 CMD_TOPIC = '/rac/supervisor/command'
-STOP_SRV = '/control/vehicle_cmd_gate/service/external_emergency_stop'
-CLEAR_SRV = '/control/vehicle_cmd_gate/service/clear_external_emergency_stop'
+STOP_SRV = '/control/vehicle_cmd_gate/external_emergency_stop'
+CLEAR_SRV = '/control/vehicle_cmd_gate/clear_external_emergency_stop'
 TOPICS = {'est': '/localization/kinematic_state', 'ndt': '/localization/pose_estimator/pose_with_covariance',
           'steer': '/vehicle/status/steering_status', 'imu_f': '/sensing/imu/imu_data_faulted'}
 
@@ -185,15 +185,34 @@ def main():
                 self.goal = goal
                 self.core = SC.SupervisorCore(goal, plant=a.plant, futures=not a.no_futures, pool=pool,
                                               log=lambda ev, d: self._log(ev, d), guard=a.guard)
+                # the hold is published the moment it is decided, before the early check's rollouts
+                # (until 2026-12-09 it waited for them: 2.3 s in both live pilot fault trials)
+                self.core.emit = self._emit_now
             self._log('supervisor_new_trial', {'goal': goal, 'reason': reason})
+            if a.mode == 'active':
+                self._send({'gyro': 'pass', 'ndt': 'pass', 'kind': 'reset'})
+                self._call(self.clear_cli, 'clear_external_emergency_stop')
+
+        def _pause(self, reason):
+            """Between trials (active_goal_id = 'none'): no core, everything passes, no stop latched.
+            Until 2026-12-09 the last trial's core stayed armed through the runner's reset: it alarmed
+            on the parked / teleporting car, shifted the clouds and called the emergency stop during
+            localization re-initialisation (the next trial started 4 m / 8.6 deg off and never moved)."""
+            with self.lock:
+                self.core, self.goal = None, None
+            self._log('supervisor_paused', {'reason': reason})
             if a.mode == 'active':
                 self._send({'gyro': 'pass', 'ndt': 'pass', 'kind': 'reset'})
                 self._call(self.clear_cli, 'clear_external_emergency_stop')
 
         def _on_param(self, params):
             for p in params:
-                if p.name == 'active_goal_id' and p.value:
-                    self._new_core(str(p.value), 'active_goal_id')
+                if p.name == 'active_goal_id':
+                    v = str(p.value or '')
+                    if v in ('', 'none'):
+                        self._pause('active_goal_id none')
+                    else:
+                        self._new_core(v, 'active_goal_id')
             return SetParametersResult(successful=True)
 
         # inputs
@@ -270,6 +289,12 @@ def main():
             fut.add_done_callback(lambda f: self._log('supervisor_service_result', {
                 'service': name, 'success': bool(f.result().success) if f.result() else None}))
 
+        def _emit_now(self, c):
+            c = dict(c, sim_time_issued=self._now())
+            self._send(c)
+            if c.get('stop') and a.mode == 'active':
+                self._call(self.stop_cli, 'external_emergency_stop')
+
         def _loop(self):
             while self.running:
                 t0 = time.time()
@@ -282,11 +307,17 @@ def main():
                         self._log('supervisor_error', {'error': repr(e)})
                         cmds = []
                     for c in cmds:
+                        if c.get('emitted'):
+                            continue                 # already published by _emit_now
                         c['sim_time_issued'] = self._now()
                         self._send(c)
                         if c.get('stop'):
                             if a.mode == 'active':
                                 self._call(self.stop_cli, 'external_emergency_stop')
+                        if c.get('clear_stop'):
+                            # stop and recover (2026-12-10): the fault is seen to have gone
+                            if a.mode == 'active':
+                                self._call(self.clear_cli, 'clear_external_emergency_stop')
                 time.sleep(max(0.0, 0.05 - (time.time() - t0)))
 
     rclpy.init(args=['live_supervisor', '--ros-args', '-p', 'use_sim_time:=true'] + ros_args)   # argv[0] = program name

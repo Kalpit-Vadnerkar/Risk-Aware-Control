@@ -735,6 +735,226 @@ Benchmark table (held-out CAL, every model):
     - ROS-tested on an isolated domain (`test_lidar_cloud_correction_ros.py`); not yet run in AWSIM.
     - Adopted as the method (default `--ndt-fix cloud`), not compared live against the pose
       correction (decision 2026-12-08).
+  - **Live pilot, 2026-12-09 (goal_007, one trial each, `--supervisor --lidar-relay`).**
+    - Fault-free (`live_nominal` t2): no alarm, no action, goal reached. The first attempt was
+      `engage_failed` (moved to `_invalid` by the runner).
+    - Gyro bias 0.08 (`live_imu_bias_008` t1): alarm 0.1 s after onset, gyro substituted, decision
+      correct (monitor would have left the lane at 12.7 s); EKF within 0.02 m / 0.9° for the rest
+      of the trial. Its two stops were Autoware's: a red light (group 1464, red 433-465.5 s) and a
+      yield to a car crossing at 12-13 m/s on green (~4 m/s² brake).
+    - LiDAR mount yaw 5° (`live_lidar_extr_yaw_all_50` t1): the cloud correction worked (NDT within
+      0.2° of truth while the fault was on), but **nothing released it**: the episode ended at
+      alarm + HORIZON_S (60 s), the same moment the fault's 60 s schedule ended, and the relay kept
+      rotating clean clouds by 5°. NDT +5.1°, EKF +4.7°, the car stopped on a green light and the
+      trial ended `stuck`. Not caught offline: the offline evaluation stops at the 60 s horizon.
+    - **Hold published late:** the "act first" hold went out only after the early check's
+      rollouts, 2.3 s after it was decided, in both fault trials (the twin assumed 0.3 s).
+    - **Wrong service names** (found before the first trial): the gate's emergency stop / clear
+      services are `/control/vehicle_cmd_gate/<name>`, not `.../service/<name>`. The supervisor's
+      stop would have been a silent no-op; the runner hung on the clear call.
+  - **Release (2026-12-09, `supervisor_core.py`).** A held correction is released when the fault goes
+    away, judged by the residuals and band (nominal floors R1 0.30°, L1 0.14 m) that raised the alarm:
+    - gyro: the raw gyro's 1 s residual back inside the band for 2 s, where the held error model
+      says the fault would show (a scale gyro on a straight shows nothing), and the raw gyro alive
+      (sd > 5.5e-8 rad/s: a stuck gyro is exactly constant, ~1e-19; a healthy one at a standstill
+      ~1e-6 — a frozen gyro agrees with NDT whenever the true rate equals the frozen value);
+    - NDT: a heading error keeps the 1 s sideways residual L1 out of the band while moving (pilot:
+      0.6-0.9 m against 0.14 m for the whole fault, back inside at its end), so the same rule
+      applies; a pure lateral step shows only when it changes, so its end is a new excursion, fitted
+      3 s later and released when the change goes back toward zero by at least half the held size
+      (the tracked level of a 1 m shift drifted to -0.5 m; the change at the end was +1.04 m). A
+      change that does not end it is not re-sized (that is a new fault): tracking stops and the
+      level is held constant, as it is after the 60 s horizon (a refit across a change, or the
+      relay extrapolating the last rate, reached 3.4 m). Excursions within 2 s of a correction command are
+      ignored (the switch to corrected clouds glitches one sample); holding the level constant is
+      not such a command (it fired at the horizon, the moment the 60 s LiDAR schedules end, and
+      masked their end).
+    - After a release the detector re-arms 2 s later (was 10 s: the gyro bias came back 2.9 s
+      before the re-arm in the pilot replay; 1 s was tried and was too short, live pilot 2).
+    - The hold is now published the moment it is decided, before the early check.
+    - Replays of the pilot trials (`replay_live_trial.py`, the live add-back included): LiDAR
+      released 3.0 s after the fault ended; gyro: all 4 bias periods caught within 0.1 s and
+      released 2.9 s after each ended; fault-free: no alarm.
+    - Robustness: an episode at the very end of a drive (the twin runs out of route) is scored
+      harmless instead of crashing the step; a 'correct' with no correction window holds NDT out
+      and releases on its residuals; the release checks skip silent streams.
+    - Over every cached fault trial (`release_check.py`, `analysis/live_shadow/release_check_all.md`):
+      87 fault trials, 72 releases (gyro 44, NDT 28), **0 while the fault was still on**, no
+      crash, no alarm on the 13 fault-free drives. All 14 trials of the LiDAR faults in the live
+      block (yaw 5°, shift 1 m) released 2.9-3.1 s after the fault ended (one 0.4 s). Still held
+      to the end: 4 small LiDAR faults (shift 0.3 m, yaw 0.5° / 2°, delay 5 ms) and 2 gyro trials
+      ending in a monitored episode. 35 trials are not judgeable (recorded without v3, NDT lost
+      lock before the fault ended).
+    - **Live pilot 2 (2026-12-09, release code):**
+      - Gyro bias 0.08, 3 bias periods: each detected 0.1-0.2 s after onset, hold applied 0.02 s
+        after the side decision (was 2.3 s), released 2.95-3.0 s after each bias-off, re-armed 1 s
+        later and re-detected at the next onset. EKF within 0.06 m / 1.2° all trial; goal reached.
+      - LiDAR yaw 5°: hold 0.4 s after onset; NDT within 0.4°, EKF within 0.15 m / 0.4° during the
+        fault; released 3.1 s after it ended; goal reached. **Cost of the release delay:** for those
+        3 s the correction rotated clean clouds by 5°, so NDT read +5° and the EKF reached +3.4° /
+        0.44 m before recovering within 2 s.
+      - A 1 s re-arm after the NDT release alarmed on NDT's own jump back (still in the 1 s
+        window) and held a spurious correction (+1.7° tapering to 0) for 8 s, then monitor and
+        release. Every release now re-arms after 2 s (one rule for all faults: the release's own
+        effects leave the residual window and the fault is confirmed gone).
+      - The release delay's cost is kept as a stated limitation, not engineered away in this paper:
+        until the fault is confirmed gone the correction stays, and on a fault that has ended it
+        is itself the error.
+    - **engage_failed from a leftover route (2026-12-09, IMU block):** every trial that evening
+      started with the previous trial's route still active (the runner cleared it only when
+      Autoware said DRIVING / PLANNING; the near-start reset path never clears it). The new goal
+      was set on top, planning went silent; most trials recovered at the 60 s re-set, one never
+      did. The runner now always clears the route and waits for UNSET before setting a goal.
+    - **v3 armed between trials (2026-12-09, IMU block):** after a goal was reached the trial's core
+      stayed armed through the runner's reset. It alarmed (NDT side) on the parked / resetting car,
+      shifted the clouds 0.25 m and called the emergency stop just before the teleport; the next
+      trial's localization re-initialised 4.1 m / 8.6° off, planning gave a 2-point zero-speed
+      trajectory and the car never moved (invalid, the runner stopped). The runner now pauses the
+      supervisor (active_goal_id none: no core, all pass, stop cleared) as soon as a trial ends.
+    - **Monitor-hold + twin-failed rule (2026-12-10, IMU block, 30 trials).** 28 trials: every
+      decision correct, every fault period released after it ended. The 2 stuck trials are the
+      only monitor verdicts; both released the gyro hold mid-drive with the fault still on
+      (kept in `<campaign>/_superseded/`):
+      - imu_scale goal_012 t3: no turn since onset, so no scale fit existed (not dropped by BIC:
+        not fitted); every bias-type rollout was harmless → monitor → released mid-turn with
+        the 1.8x scale still on; EKF yaw error 0.4 → 21.6° in 4 s, NDT lost lock, stuck.
+        Testing every single-term model would not have helped (tested: same verdict).
+      - imu_stuck goal_007 t3 (3rd period): every monitor rollout was 'empty' = harmless; the
+        twin, started 15 s before the window from the live EKF history, left the road with the
+        0.08 m guard before the fault window began and stopped. The empty rule was meant for an
+        episode at the route's end (140 m remained). On nominal ground truth the twin drives
+        this stretch fine.
+      - Fix 1, monitor-hold: a monitor verdict while a hold is in place keeps the hold, as a
+        correction from the best model, until the release rule says the fault has gone. The
+        rule is now: fault detected → correct; fault gone (residuals) → release; the twin
+        decides whether correcting is enough (else stop). 'Monitor' stays logged and is the
+        consequence prediction reported; live it no longer changes the action.
+      - Fix 2, twin-failed: a rollout that departs before the fault window returns
+        consequential None: unsafe for monitor, no evidence against correct (no stop).
+        Replayed, stuck t3's 3rd period → correct (correct rollouts 0.26 m peak).
+      - Offline release check with both (87 fault trials, 13 nominal): 84 releases, 0 premature,
+        median delay 2.95 s, 0 alarms on nominal drives; 16 monitor-holds, 13 released after
+        the fault ended, 3 held to the end (a stuck gyro on a straight, the last period of one
+        bias trial, one 2° yaw trial).
+      - The other 28 IMU trials had no monitor verdict, so their actions are unchanged: kept;
+        only the 2 are re-run.
+      - Re-runs: imu_stuck goal_007 t3: 3 periods, each correct, released 3.0 s after it ended;
+        imu_scale goal_012 t3: correct, held to the end (as t1 / t2: a scale fault shows only
+        in turns, so its end is not confirmed), goal reached.
+    - **First live LiDAR trial with monitor-hold (2026-12-10, yaw_all_50 goal_012 t1).** Alarm
+      0.1 s after onset; decision correct (ndt_yaw:a+d; twin: monitor → 1.04 m peak deviation,
+      10.5 m on the 'down' future; corrected → 0.22 m); released 3.0 s after the fault ended;
+      goal reached, lateral RMSE 0.19 m. Its stock control arm: 3/3 stuck, lateral RMSE
+      0.36-0.38 m. The twin's monitor prediction agrees with the stock outcome (evidence that
+      the prediction is right, not that it changed the action: monitor-hold corrects either way).
+      - **CMD_GUARD timed from the decision's data time (fixed):** the decision took 3.3 s, so the
+        guard (t + 2 s) had expired when the correction went out; the switch to corrected clouds
+        read as an error change, was ignored, and froze tracking 3 s after the start (frozen at
+        5.16° against the 5° fault: harmless for a step, wrong for a ramp). The guard now runs
+        from the data time at which the command is issued (live, data keep arriving during the
+        rollouts; serial replay unchanged).
+    - **False stop from a future; stop needs evidence; stop and recover (2026-12-10, LiDAR block,
+      yaw_all_50 goal_012 t1).** Decision stop 3.3 s after a 5° step (MRM, goal not reached);
+      goal_007 t1/t2 corrected and released normally. Reproduced at the live decision time
+      (452.67 s): best model a spline; its end slope (the tail of the step) 1.9 deg/s; the
+      futures extend the best model at its recent rate for the 60 s horizon: trend +21°, up
+      +108°, down -118° at 60 s. The first correct rollout to finish was fut:up, tracked
+      correction 1.22 m (0.6 m offline), and one unsafe correct rollout means stop; every fitted
+      model's correction stayed within 0.2 m.
+      - Stop rule: a future can reject monitor but never escalate to stop; only a BIC-plausible
+        model can (`_unsafe`). Same principle as monitor-hold: an action-changing decision rests
+        on evidence.
+      - Stop and recover: a stop is held while the hold stays in force and released by the same
+        release rule (NDT correction frozen at the stop; gyro model held); the release clears the
+        emergency stop (`clear_stop`, live node → clear service) and the vehicle drives on. The
+        runner no longer ends an active-supervisor trial on MRM after 30 s (only the stuck
+        timeout) and re-engages once MRM returns to NORMAL. Forced-stop replays: LiDAR yaw stop
+        cleared 3.0 s after the fault ended, gyro bias 2.9 s. A fault whose end is invisible at
+        a standstill (stuck / scale gyro) keeps the vehicle stopped to the stuck timeout.
+      - Offline release check after both: 86 releases, 0 premature, 0 alarms on 13 nominal drives;
+        stops 2, both on fitted models (lidar_extr_yaw_top_50 goal_007: ndt_yaw:a+d;
+        lidar_range_all_08: ndt_lost); their stock trials reached the goal (watch for false stops).
+      - goal_012 t1 (stop) and t2 (goal reached) moved to `_superseded` (old stop rule).
+      - Pilot A (yaw_all_50 goal_012, new rules): correct (ndt_yaw:a+d), released 3.0 s after the
+        fault ended, goal reached. A mid-fault `supervisor_change_ignored` froze tracking at
+        35 s (also on goal_007): harmless for a constant fault, watch on ramps.
+      - Pilot B (yaw_top_50 goal_007) never left the start (invalid twice, not the supervisor:
+        it never armed, no command, the fault never armed). Localization fine (0.04 m); the
+        behavior path planner held the car ~3 m after the start (factor 6 at 0.1 m), as in the
+        good goal_007 starts, but an AWSIM pedestrian (~1 m/s) paced 4-24 m from the ego for the
+        whole 100 s and the car never got its gap. The good trial had it at 11-19 m. Restart
+        AWSIM (resets its pedestrians) before re-running a goal_007 start that sits there.
+      - First LiDAR batch (11 trials: yaw_all_50 ×2, dy_all_10 ×6, yaw_all_20 ×3): 9 correct →
+        released → goal reached. dy_all_10 goal_007 t2 and t3 decided **stop** (on fitted models,
+        not futures) and ended `mrm_mrm_succeeded`, both exactly 52 s after the stop, before the
+        60 s fault ended. Cause: a runner bug, not Autoware: the supervised MRM wait shared the
+        `still` counter with the velocity check, so each stopped second counted twice and the
+        trial ended at half the 100 s timeout. In t2 the supervisor released 3.0 s after the fault
+        ended and `clear_external_emergency_stop` succeeded, 5 s after the runner had stopped
+        recording. Fixed (own counter for supervised runs; stock runs unchanged). Both to move to
+        `_superseded` for re-run; the live resume after a clear is still unverified.
+      - Possible false stops: the stock arm reached the goal on all 4 dy_all_10 goal_007 trials
+        (lateral RMSE 0.15-0.20 m). t2: corrected rollout consequential only at 58.9 s of the
+        60 s horizon (peak 0.32 m). t3: corrected peak 0.85 m > monitor 0.71 m for ndt_lat:a+d,
+        i.e. the twin says correcting is worse than doing nothing; likely the drift term
+        extrapolated over 60 s against a frozen correction. To review offline (rep_at at te
+        1827.28 / 2415.98) together with the 2 offline stops above.
+    - **Live phase 1 results (2026-12-10, `paper_results.py`, logs only; dropout_all_20 not yet
+      collected).** 54 live fault trials + 6 nominal, all valid.
+      - Goal reached, live vs stock: imu_bias_008 6/6 vs 0/6, imu_scale 6/6 vs 0/6, imu_stuck
+        6/6 vs 0/6, imu_bias_003 6/6 vs 5/6, yaw_all_50 6/6 vs 4/7, yaw_all_20 6/6 vs 6/7,
+        dy_all_10 6/6 vs 7/7, yaw_top_50 6/6 vs 2/2, range_all_08 6/6 vs 1/1 (stock arms of
+        yaw_top_50 and range_all_08 still incomplete). Live lateral RMSE 0.14-0.19 m everywhere
+        (stock imu_stuck 0.69, imu_bias_008 0.39, yaw_all_50 0.29).
+      - Nominal: 6 drives, 6.25 km, 0 alarms, 0 stops.
+      - Detection: every IMU bias / stuck and LiDAR episode detected; imu_scale 12/18 (the
+        undetected ones are to check against turns: a scale fault is invisible when straight).
+        Median delay 0.01-0.4 s (LiDAR, IMU bias), 2-3 s (scale, stuck). Side right in every
+        detected episode; model family right in every final decision.
+      - Release after the fault ended: median 2.7-2.9 s (IMU), 2.9-3.0 s (LiDAR extrinsic).
+        1 premature release (yaw_top_50 goal_012 t3, rule (b) at 16.6 s into the fault: an NDT
+        error change "cancels the held error"); re-alarm 2.1 s later, corrected, final release
+        3.0 s after the end. 3 imu_scale episodes held to the end of the trial.
+      - **Live stop and recover works:** yaw_top_50 goal_007 t4/t5 stopped on ndt_yaw:a ~14 s
+        into the fault, held ~49 s, released 3.0 s after the fault ended, clear succeeded, goal
+        reached. Their stock arm reached the goal 2/2 (stock goal_007 t1 still left the margin
+        3.9 s after onset, peak 0.66 m), so whether stop was needed over correct is open.
+      - **Supervisor stalls in a total NDT outage (range_all_08):** the lost channel detects at
+        0.4 s, but the alarm and decision are issued only when NDT returns, at the fault end
+        (60 s later) in all 6 trials; 3 then stop for 4 s (released 4.0 s after the end), 3
+        monitor. The supervisor is clocked by NDT data, so with no NDT it does not step.
+        Autoware drove through on the EKF (goal 6/6, stock 1/1). range_all_08 is therefore not
+        a test of the decision, only of detection; needs the supervisor stepped on the gyro /
+        a timer and a re-run before it goes in the paper.
+      - **Harm table (`paper_table.py`; harm = recorded road-edge departure / lane exit within
+        onset + 60 s; stock from the offline v3 replay of the stock recordings, live from
+        `live_eval`):** stock -> live harmful: bias_003 0/6 -> 0/6, bias_008 2/6 -> 0/6, scale 6/6 ->
+        0/6, stuck 6/6 -> 0/6, yaw_all_20 0/7 -> 0/6, yaw_all_50 7/7 -> 0/6, yaw_top_50 2/2 -> 3/6,
+        dy_all_10 7/7 -> 1/6, range_all_08 0/1 -> 0/6; nominal 0/6. Twin on stock (any hypothesis
+        harmful under monitor, 0.08 m guard, vs recorded outcome): TP 28, FN 2 (yaw_top_50), FP 11,
+        TN 7. Scoring "none" (no guard) instead gives FN 5 on yaw_all_50: the guard matters.
+      - **yaw_top_50 goal_007 harmful 3/3 = the NDT-lost re-arm gap:** NDT lost at ~1.6 s ->
+        ndt_lost decision with no action -> REARM_S 10 s -> heading alarm at ~11.7 s; departure at
+        5.7-6.2 s. REARM_RELEASE_S (2 s) applied only after a release with the fault gone; the
+        no-action lost outcome fell into REARM_S. Fixed (supervisor_core `_lost_wait`): re-arm
+        REARM_RELEASE_S after NDT returns. `replay_core.py` on the 3 live recordings (faithful up to
+        the live first command): hold at 4.3 / 3.9 / 3.7 s, decision correct (not stop) at 4.8 /
+        4.3 / 4.2 s, 1.4-2.3 s before the live departure. Prevention needs a live re-run.
+      - **NDT-lost detected while the gap is open** (supervisor_core `_open_ndt_gap`): E.lost_alarms
+        (frozen) finds a gap between two NDT stamps, so live a total outage was seen only when NDT
+        returned. Same rule and alarm time (last stamp + lost_s, moving). Stock range_all_08
+        replay: alarm at detection (was +60 s live), stop, released when NDT returned.
+      - dy_all_10 goal_012 t1 harmful live: road-edge departure 53.5 s into a tracked correction
+        (ndt_lat:a+d), peak 0.65 m: the drift term over a long correction.
+      - Twin at the decision (best model): monitor predicted consequential in 78/106, correction
+        predicted safe in 99/106. Goal reached / lateral RMSE hide harm: stock dy_all_10 reached
+        the goal 7/7 (RMSE 0.15-0.20) yet every trial left the road-edge margin 2.0-3.4 s after
+        onset (peak 0.78-1.03 m; offline v3 recorded outcome, onset + 60 s), so the twin's
+        "monitor is consequential" 6/6 was right. Score harm by the recorded 60 s outcome, never
+        by goal / RMSE.
+    - These replays show the code is safe to run (no crash, nothing released early); they are not
+      evidence of release timing: recorded without v3, a trial's state after a consequence differs
+      from a corrected one. The live trials are.
   - **Latency before / after (2026-12-07, `analysis/latency_profile/{before,after}.md`, 29 trials,
     one process, idle machine).**
     - Fit: mean 70 → 30 ms per call, including the long tracking refits.
@@ -997,6 +1217,127 @@ Benchmark table (held-out CAL, every model):
   - **Trajectory override study:** `docs/autoware_trajectory_override.md`. A one-line launch patch
     plus a relay. The care points are speed blending at handback, the stale-message guard, and
     MRM handling (brake along the override path, not yield).
+- **Forecast-residual detection lags analytical redundancy** (2026-12-11,
+  `experiments/scripts/stgat_lag_compare.py`, outputs `experiments/analysis/stgat_lag/summary.{md,json}`).
+  The question comes from the comprehensive-exam committee. Setup: the ego_v6 ST-GAT
+  (`h30_30_ego6_nov22`) was replayed offline over 56 fault trials, the same ones v3 scores offline.
+  The onsets are the same fault-log event; the sim times match to 0.01 s on 56/56.
+  - Forecast-only detector: the lateral, heading, along-track and speed residuals of the forecasts
+    made in the last 1 s. Their per-channel conformal p-values (21 nominal CAL trials,
+    leave-one-trial-out) are Bonferroni-combined and fed to a capped CUSUM. The threshold is the
+    lowest that gives at most 6 nominal alarm episodes per hour, as in Layer 1. That is looser than
+    v3's floor of 1.2 x the nominal maximum, which favours the forecast.
+  - Delay is the first alarm in [onset, fault end]; "miss" means no alarm in that window. Median
+    [range] in s. The other variants are in `summary.md`: no CUSUM, a 3 s horizon residual, and
+    all Layer 1 channels.
+
+  | campaign | n | forecast residual (misses) | v3 offline |
+  |---|---|---|---|
+  | imu_bias_003 | 6 | 63 [18–295] (2) | 0.22 [0.20–0.25] |
+  | imu_bias_008 | 6 | 16 [2.4–18] (0) | 0.12 [0.05–0.14] |
+  | imu_scale | 6 | 12 [11–43] (1) | 12 [2.8–35] |
+  | imu_stuck | 6 | 26 [15–50] (0) | 6.7 [1.3–37] |
+  | imu_sweep_stuck_straight | 3 | 18 [16–19] (0) | 1.3 [1.2–1.4] |
+  | imu_sweep_stuck_ttt06 | 1 | 31 | 7.9 |
+  | lidar_extr_dy_all_10 | 7 | 4.2 (6); no CUSUM 0.53 [0.46–4.1] (1) | 0.01 [0.00–0.09] |
+  | lidar_extr_yaw_all_20 | 7 | 22 [18–39] (1) | 0.01 [0.00–0.06] |
+  | lidar_extr_yaw_all_50 | 7 | 5.6 [3.2–8.3] (0) | 0.03 [0.00–0.32] |
+  | lidar_extr_yaw_all_ramp | 7 | 19 [18–22] (3) | 7.6 [5.4–8.5] |
+
+  - A drifting estimate stays self-consistent, so the forecast keeps tracking it. The residual
+    grows only as the drift shows up in the motion, 2–60 s after onset.
+  - The 3 s horizon residual is slower still: 33/56 misses, and it never alarms on any LiDAR yaw
+    trial.
+  - The forecast residual is fast only for an abrupt jump. A 1 m LiDAR offset fires the per-window
+    alarm at 0.5 s, but a single spike never builds up a CUSUM.
+  - Scale faults show only in turns, so both detectors wait for a turn there (12 s each).
+  - Layer 1 with all channels is fast on gyro bias (0.56–0.59 s) only because of the model's
+    learned cross-source consistency heads, i.e. analytical redundancy inside the network.
+  - Live v3 (`paper_results/results.md`, different trials) detects in 0.11–0.21 s on bias,
+    2.1–2.9 s on scale and stuck, and 0.01–0.04 s on LiDAR extrinsic.
+
+- **Conformal alarm thresholds, v3.1** (2026-12-11; `conformal_floors.py`,
+  `experiments/configs/framework_eval_floors_conformal.json`, `experiments/analysis/conformal_floors/`).
+  They replace the hand-set floors (1.2 × the maximum seen on 6 nominal drives). The frozen v3 files
+  are untouched: `conformal_floors.apply()` patches the thresholds at run time.
+  - **Score:** the per-second block maximum of |C₁|, |K₁|, |Y₁| while moving (v > 1 m/s, first 5 s
+    skipped). K uses the slip-aware model (explain_v3s).
+  - **Threshold:** q_r = the ⌈(n+1)(1−α/3)⌉-th smallest score (Bonferroni across the 3 residuals).
+  - **Calibration:** n = 12 571 s (3.5 h) from 143 drives: 78 nominal (cache
+    `conformal_floors/nominal_cache`), 7 lidar_relay_nominal, and the pre-onset part of the dev split.
+  - **α = 0.0003 per second**, which makes q the calibration maximum.
+    - Thresholds: C₁ 0.248° (was 0.298), K₁ 1.869° (was 1.222), Y₁ 0.1315 m (was 0.142).
+    - Guarantee: ≤ 1/(n+1) per residual, ≤ 0.024 % of fault-free seconds in all, i.e. under 0.9
+      false alarms per hour.
+    - Held out (6 live_nominal drives + held-out pre-onset, 2 115 s, 35 trials): 0 exceedances.
+  - **α = 0.001 rejected** (C 0.195°, K 1.109°, Y 0.115 m). It gave 4 one-sample pre-onset alarms,
+    2 of them live (live_imu_bias_008 goal_012 t2, Y 0.121 m; live_lidar_extr_yaw_all_50 goal_012 t3,
+    C 0.245°). The explanation named NDT at all four, so these are real small NDT jumps: the method
+    would correct NDT in fault-free driving. α = 0.003 was worse.
+  - **Detection on all 141 scored fault trials** (dev, held-out, live; `detect.md`): never later than
+    v3, often earlier (imu_scale median 12.2 → 10.7 s, imu_stuck 6.7 → 3.0 s, stuck ttt06 7.9 → 2.1 s,
+    yaw_all_ramp 7.6 → 5.5 s, live yaw_top_50 goal_012 t3 0.25 → 0.05 s), 0 pre-onset alarms with
+    either rule.
+  - **Live decisions replayed offline** (`replay.json`, 54 live fault trials): the decision is identical
+    to offline v3 on every trial, detection earlier on 13. The 3 offline-vs-live disagreements
+    (yaw_all_50 / yaw_top_50 goal_012) were there before and are unchanged.
+  - **Live code path under v3.1** (2026-12-11). `explain_v3s.py` now calls `conformal_floors.apply()`
+    at import, so `live_supervisor.py` and `supervisor_core.py` run v3.1 with no new file (version log:
+    `docs/versions.md`; freeze record via `freeze.py`). `replay_core.py` fed the recorded topics of all
+    60 live trials through the current `supervisor_core` (logs `analysis/_logs/core_replay_v31*.log`).
+    The replay is faithful only up to the live run's first command, so it checks alarm and sensor:
+    - 54 fault trials: the same faulty sensor on all 54. Alarm earlier on 15 (e.g. live_imu_scale
+      goal_007 t2: 1.2 s vs 2.6 s live), the same or one 0.1 s step later on the rest.
+    - The one-step lag is the replay's step phase, not v3.1: with `conformal_floors.restore()` (v3
+      thresholds) the replay gives the same +0.1 s on imu_bias_008 goal_007 t2 and yaw_all_50 goal_007 t1.
+    - 6 live fault-free drives, whole recording: 0 alarms.
+  - **Out-of-library under v3.1** (`review_unmodelled.py --explainer explain_v31`, a wrapper that
+    applies the thresholds; `fault_model_review/unmodelled_explain_v31.md`). On the same 871
+    injections as the v3 run: 761 detected (was 762), 719 right sensor (94.5 %, unchanged), 42 wrong.
+    steer_scale loses 2 detections (K band higher). On all 19 fault-free drives now cached (adds the 6
+    live_nominal): 1 274 injections, 1 113 detected, 1 049 right (94.2 %), 64 wrong.
+
+- **Prediction horizon: what it must cover, what it costs** (2026-12-11, after the advisor meeting;
+  numbers from the 97 live decisions' logs, `supervisor_decision` stages and preds).
+  - **Today: one decision, 60 s.** The supervisor decides once, when the fit settles, and only
+    refits the correction afterwards. One prediction must then cover the whole fault: the live
+    faults last 60 s, and so does the window in which harm is scored. The horizon is the fault
+    window, not a safety derivation.
+  - **The one live harm under correction shows the weakness.** LiDAR shift 1 m, route B, t1: the
+    60 s prediction said "corrected, stays in lane"; the car touched the edge at 53.5 s, because the
+    correction's small residual error accumulated. A long single-shot prediction is only as good as
+    the twin far ahead.
+  - **How far the carry-on prediction had to look.** Earliest predicted harm under carry-on, after
+    the decision, over the 100 correct/stop decisions (range 8 m excluded): median 5.3 s, 90th
+    percentile 12.6 s, max 24.5 s (yaw 2°). A single shot with a shorter horizon would see no harm
+    and carry on uncorrected in 55 of 100 decisions at 5 s, 16 at 10 s, 5 at 15–20 s, 3 at 30 s
+    (those 3 are twin failures, not long harms). So a single shot needs about 30 s here.
+  - **Rolling horizon (re-predict every Δ while correcting) — the derivation.** If the check at
+    t_k certifies [t_k, t_k + H] safe and the next check (data at t_k + Δ, result T_lat later) fails,
+    the stop starts at t_k + Δ + T_lat and must end inside the certified window:
+        H ≥ Δ + T_lat + T_act + T_stop(v),   T_stop(v) = v / a_stop (+ the stop's own delay).
+    The compute latency grows with the horizon: with |𝒫| explanations, |A| actions, W workers and c
+    seconds of compute per simulated second per rollout, T_lat = k (H + T_w), k = |𝒫| |A| c / W, T_w
+    the twin's warm-up (15 s today). So
+        H_min = (Δ + k T_w + T_act + T_stop(v)) / (1 − k),   valid while k < 1 (faster than real time).
+    Measured: c = 0.026 (median of 97 live decisions; p90 0.029), |𝒫| median 7, max 9, |A| = 2,
+    W = 6 → k = 0.06 (max 0.08). With v = 11 m/s, a_stop = 2.4 m/s² (T_stop 4.6 s), T_act 0.3 s,
+    T_w 15 s: H_min = 7.2 s at Δ = 1 s, 8.3 s at Δ = 2 s; at 14 m/s (5.8 s to stop) 8.5 / 9.5 s.
+    So a 10 s rolling horizon is just above the minimum at urban speeds, not comfortably above it.
+  - **Cost.** Pool duty ρ = T_lat / Δ = k (H + T_w) / Δ. 10 s every 2 s: ρ = 0.75 of the 6-worker
+    pool, continuously, vs one 60 s decision ≈ 4.5 pool-seconds once (live median 4.0 s). The
+    warm-up dominates: starting each rollout from the current estimated state (T_w ≈ 0) gives
+    ρ = 0.3. Longer H lowers ρ for the largest admissible Δ (ρ → k/(1−k)), so compute alone favours
+    long horizons; what limits H from above is the twin's accuracy far ahead (the 53.5 s case) and
+    the extrapolated fault model (a fitted drift grows without bound), both of which make far-ahead
+    predictions pessimistic for carry-on and unreliable for correct.
+  - **Dynamic horizon (proposal, not implemented).** Recompute at each check:
+    H(t) = (Δ + k(t) T_w + T_act + T_stop(v(t)) + m) / (1 − k(t)), k(t) from the current plausible-set
+    size; trigger an extra check (Δ → 0) when the corrected residuals leave their band or a refit
+    moves θ̂ by more than its uncertainty; lengthen Δ while the corrected residuals stay quiet. The
+    single-shot 60 s decision becomes the first check of the sequence. To test: replay the 54 live
+    trials with H ∈ {10, 20, 30, 60} rolling, count decisions and stops vs today; the shift-1 m
+    route-B trial is the case a rolling check should catch.
 
 ## 6. Superseded (don't revive without a new reason)
 

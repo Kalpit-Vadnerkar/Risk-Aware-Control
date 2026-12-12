@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page { size: Letter; margin: 0.85in 1in; }
+body { font-family: 'Times New Roman', Times, serif; font-size: 11.5pt; line-height: 1.38; color:#000; }
+h1 { font-size: 15pt; text-align:center; margin: 0 0 14pt; line-height:1.3; }
+.auth { text-align:center; font-size:12pt; }
+.aff { text-align:center; font-style:italic; margin-bottom: 4pt; }
+.mail { text-align:center; font-size:10.5pt; margin-bottom: 22pt; }
+h2 { font-size: 12pt; margin: 0 0 6pt; }
+p { text-align: justify; margin:0; }
+.kw { margin-top: 14pt; }
+.conf { text-align:center; font-size:9.5pt; color:#444; margin-bottom:18pt; }
+</style></head><body>
+<div class="conf">Abstract submitted to the 19th Annual Conference of the PHM Society (PHM 2027)</div>
+<h1>Knowing a Fault Exists versus Knowing It Needs Action: Separating Detection from Safety Prognosis in Autonomous Vehicle Health Monitoring</h1>
+<div class="auth">Kalpit Vadnerkar and Pierluigi Pisu</div>
+<div class="aff">Clemson University, Clemson, South Carolina, USA</div>
+<div class="mail">kvadner@g.clemson.edu</div>
+<h2>Abstract</h2>
+<p>Runtime monitors for autonomous vehicles typically answer a single question, whether something is wrong, and leave open the question that decides the response: will the fault lead to an unsafe outcome, and how soon? Many faults degrade the vehicle&#x27;s internal state without ever threatening safety, while others lead to a hazard within seconds, and treating both the same way either triggers unnecessary interventions or delays necessary ones. This work presents a layered health monitoring framework that separates fault detection from safety prognosis. The first layer uses a graph neural network, trained only on nominal driving, that forecasts the vehicle&#x27;s near-term motion from its map and scene context. Deviations between the forecast and the observed behavior are converted into calibrated statistical evidence through conformal prediction and accumulated over time, giving an early detector with a controlled false-alarm rate that requires no examples of faulty behavior. The second layer turns detection into a prognosis of safety. It estimates how far the vehicle&#x27;s believed position and heading have drifted from reality, projects the forecast onto the estimated true state, and evaluates the probability that the vehicle will leave the drivable area within the next few seconds. The framework is evaluated in a high-fidelity simulation of an open-source autonomous driving software stack under injected inertial sensor faults of several types and severities. In preliminary results, the detection layer typically flags faults well before any hazard develops, and the safety layer anticipates every road departure several seconds in advance, while remaining largely silent on faults that corrupt the state estimate but never endanger the vehicle. Simpler alternatives that forecast without correcting for the estimated state error, or that correct it by dead reckoning alone, miss a substantial share of departures. These results suggest that detection and response should be treated as distinct outputs of a health management system: calibrated detection provides early, statistically grounded warning that the vehicle&#x27;s state cannot be fully trusted, while predictive safety assessment determines whether, and how urgently, that warning requires action. Ongoing work extends the evaluation to perception faults and a broader range of driving scenarios, with the aim of providing a practical basis for graded fault responses in autonomous vehicles, from continued operation under monitoring to minimal-risk maneuvers.</p>
+<p class="kw"><b>Keywords:</b> runtime safety monitoring; autonomous vehicles; conformal prediction; sensor fault detection; prognostics of safety; graph neural networks</p>
+</body></html>

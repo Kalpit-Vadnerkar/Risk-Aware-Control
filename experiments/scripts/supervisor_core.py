@@ -18,7 +18,30 @@ only the bookkeeping that the offline evaluator does with hindsight is made caus
   ACT         monitor: release the hold-out; correct: gyro keeps the substitute, NDT comes back
               with the estimate subtracted; stop: the gate's emergency stop (2.4 m/s^2)
   TRACK       after an NDT correction the error model is re-fitted every TRACK_EVERY_S and the
-              relay's correction table updated (the twin assumed a 2 s tracking lag)
+              relay's correction table updated (the twin assumed a 2 s tracking lag), until the
+              horizon; then the last table is held
+  RELEASE     (2026-12-09) a held correction is released when the fault goes away, judged by the same
+              residuals and band (the nominal floors R1_deg / L1_m) that raised the alarm:
+              gyro  the raw gyro's 1 s residual R1 is back inside the band for RELEASE_S while the
+                    held error model says the fault would have shown in it (a scale or stuck gyro
+                    on a straight road shows nothing, so is not released there);
+              NDT   the same rule where the held error shows in the residuals: a heading error
+                    moves NDT sideways against its own heading (L1 ~ v sin e_yaw), so while moving
+                    L1 is out of the band for as long as the fault lasts (live LiDAR pilot: 0.6-0.9
+                    m/s against a 0.14 m band, back inside at the fault's end). A pure lateral step
+                    shows only when it changes: its end is a new excursion (a rising edge in R1 or
+                    L1), as its onset was; END_EVID_S after it the error model is fitted on that
+                    window, and the held error is released when every held component larger than
+                    the band is cancelled by the change (to within the band or 30 %). A change that
+                    does not cancel it is logged and ignored: re-sizing a held correction is a new
+                    fault, outside v3. Excursions within CMD_GUARD_S of a correction command are
+                    ignored (the switch to corrected clouds glitches one NDT sample).
+              MONITOR (2026-12-10): a monitor verdict while a hold is in place does not release it;
+              the hold continues as a correction from the best model until the rule above says
+              the fault has gone (supervisor_monitor_hold). Fault detected -> correct; fault gone
+              -> release; the twin decides whether correcting is enough (else stop).
+              A release re-arms the detector REARM_S later. Before 2026-12-09 nothing was released:
+              the live LiDAR pilot kept correcting clean clouds by 5 deg after the fault ended.
 
 Commands are dicts, consumed by the node (-> /rac/supervisor/command and the stop service) or by
 the replay (logged). Each carries 't' (when it was issued, data time) and the compute wall time.
@@ -41,6 +64,17 @@ STEP_S = V.STEP_S       # 0.1 s
 TRACK_EVERY_S = 0.5
 SILENT_S = 0.5          # a stream this far behind the newest one is silent (E.floors lost_s) and no
                         # longer holds the data clock back (NDT losing lock must not freeze the core)
+REARM_RELEASE_S = 2.0   # after a release the detector re-arms this soon, for every fault: long enough
+                        # that the release's own effects have left the 1 s residual window and the
+                        # fault is confirmed gone (live LiDAR pilot 2: at 1 s NDT's jump back on the
+                        # clean clouds raised an alarm and an 8 s spurious correction), short enough
+                        # that a fault coming back is caught (was REARM_S = 10 s: the gyro bias
+                        # returned before it)
+RELEASE_S = 2.0         # gyro: residual inside the band this long (and the fault observable) -> release
+END_EVID_S = 3.0        # NDT: evidence after an end excursion before the change is fitted
+END_GUARD_S = 2.0       # NDT: excursions this soon after the onset belong to the onset
+CMD_GUARD_S = 2.0       # NDT: ignore excursions this soon after a correction command
+RECENT_S = 40.0         # data kept for the release checks
 REARM_S = 10.0          # after a monitor / unconfirmed outcome the detector re-arms this much later
                         # (faults that come and go, e.g. the IMU campaigns' 15 s on / 10 s off)
 
@@ -72,11 +106,41 @@ def rollout(job):
         L = P.simulate(route, sdf, prof, t0, t_end, F._with_flag(wins), seed=0)
     finally:
         P.P['half_width'] = hw
+    if not np.any(np.asarray(L['t']) >= onset):
+        if len(L['margin']) and float(np.min(L['margin'])) < 0:
+            # (2026-12-10) the twin left the road while replaying the drive BEFORE the fault window
+            # (live imu_stuck goal_007 t3: the 0.08 m guard and the live estimate's start; the sim
+            # stops 2 s after a departure): the twin cannot judge this episode. Not 'no
+            # consequence': _choose counts it as unsafe for monitor and as no evidence against
+            # correct (consequential None).
+            return {'consequential': None, 'departure_s': None, 'lane_exit_s': None, 'peak_dev_m': None,
+                    'peak_psi_deg': None, 'empty': True, 'twin_failed': True}
+        # the twin reached the end of the route before the window starts (an episode at the very end
+        # of a drive): no future left to put at risk
+        return {'consequential': False, 'departure_s': None, 'lane_exit_s': None, 'peak_dev_m': None,
+                'peak_psi_deg': None, 'empty': True}
     s = P.summarize_series(L['t'], L['psi'], L['lat_err'], L['tlat'], L['margin'],
                            L['t'][L['ndt'] > 0.5], onset, t_end)
     return {'consequential': bool(s['departure'] or s['lane_exit']), 'departure_s': s['departure_s'],
             'lane_exit_s': s['lane_exit_s'], 'peak_dev_m': s['peak_dev_m'], 'peak_psi_deg': s['peak_psi_deg']}
 
+
+def _unsafe(o, monitor_stage, name=''):
+    """A rollout's verdict for _choose. consequential None = the twin could not judge (it left the
+    road before the fault window): unsafe for monitor (no evidence the fault is harmless), not
+    unsafe for correct (no evidence the correction fails, so it does not escalate to stop).
+    STOP NEEDS EVIDENCE (2026-12-10): a future ('fut:*', the best model extended at its recent
+    rate for the whole horizon) can reject monitor but never escalates to stop; only a model the
+    data supports (the BIC-plausible set) can. Live LiDAR yaw_all_50 goal_012 t1: 3.3 s after a 5
+    deg step the spline's end slope was 1.9 deg/s; 'up' extended it to +108 deg at 60 s, its
+    tracked correction drifted 1.22 m, and the car was stopped while every fitted model's
+    correction stayed within 0.2 m."""
+    c = o['consequential']
+    if c is None:
+        return bool(monitor_stage)
+    if not monitor_stage and str(name).startswith('fut:'):
+        return False
+    return bool(c)
 
 def schedule_latency(stages, workers):
     """Wall time a pool of `workers` would take for a decision the replay ran serially: every
@@ -193,6 +257,16 @@ class SupervisorCore:
         self.episode = 0
         self._released = False
         self._done_t = None
+        self.emit = None            # live node: publish a command immediately (the hold, act first)
+        self.held = None            # NDT: the correction command in force
+        self.held_gyro = None       # gyro: the fitted error model behind the substitute
+        self.watch_from = None
+        self.end_det = None
+        self.obs_since = None
+        self._fault_gone = False
+        self._lost_wait, self._ndt_back = False, None
+        self._stopped = False       # a stop is in force (cleared by the release)
+        self._frozen = False
 
     # inputs (stamps in seconds, sim time)
     def add(self, stream, row):
@@ -203,6 +277,18 @@ class SupervisorCore:
             return None
         last = [self.buf[k][-1][0] for k in self.STREAMS]
         return max(min(last), max(last) - SILENT_S)
+
+    def _open_ndt_gap(self, ta):
+        """Reference lost while NDT is still silent (2026-12-10). E.lost_alarms finds a gap between
+        two NDT stamps, so live a total outage was seen only when NDT returned (range_all_08: every
+        alarm 60 s late). Same rule, same alarm time (last NDT stamp + lost_s, car moving), without
+        waiting for the gap's end."""
+        t_ndt = self.buf['ndt'][-1][0]
+        t_a = t_ndt + E.floors()['lost_s']
+        if ta < t_a or t_a < self.t_arm + 0.2:
+            return None
+        v = [r[4] for r in self.buf['est'] if r[0] <= t_a + 1e-9]
+        return float(t_a) if v and abs(v[-1]) > 1.0 else None
 
     def ndt_state(self, ta):
         t_ndt = self.buf['ndt'][-1][0]
@@ -228,6 +314,21 @@ class SupervisorCore:
         self.seq += 1
         c = dict(kw, t=round(float(t), 3), seq=self.seq)
         self.log('supervisor_command', c)
+        if c.get('ndt') is not None and c.get('kind') not in ('track', 'freeze'):
+            # (a freeze holds the level already applied: the clouds do not change, no glitch; it
+            # fires at the horizon, which the 60 s LiDAR schedules end on, so it must not mask that end)
+            # the switch to (or between) corrected clouds glitches the residuals for ~1 s. Guard from
+            # the data time at which the command is ISSUED: live, data keep arriving while the
+            # decision's rollouts run, so a decision taken at data time t goes out seconds later
+            # (2026-12-10, live LiDAR yaw_all_50 goal_012 t1: decision 3.3 s, the guard from t had
+            # expired, the switch read as an error change and froze tracking 3 s after the start).
+            # In the serial replay no data arrive meanwhile, so this is t.
+            t_now = self.t_avail()
+            t_iss = max(float(t), t_now if t_now is not None else float(t))
+            self.watch_from = max(self.watch_from or 0.0, t_iss + CMD_GUARD_S)
+        if self.emit is not None and c.get('kind') == 'hold':
+            self.emit(c)                 # act first: publish now, before the early check runs
+            c = dict(c, emitted=True)
         return c
 
     # main entry: call at ~10 Hz; returns a list of commands
@@ -245,25 +346,46 @@ class SupervisorCore:
                 self.state = 'watching'
                 self.log('supervisor_armed', {'t': ta})
             return []
+        if self._released and self.state in ('done', 'monitoring_steer') and self._lost_wait:
+            t_ndt = self.buf['ndt'][-1][0]
+            if ta - t_ndt > SILENT_S:
+                self._ndt_back = None                # still lost (or lost again)
+            elif self._ndt_back is None:
+                self._ndt_back = t_ndt
+            rearm_at = None if self._ndt_back is None else self._ndt_back + REARM_RELEASE_S
+        else:
+            rearm_at = None if self._done_t is None else \
+                self._done_t + (REARM_RELEASE_S if self._fault_gone else REARM_S)
         if self._released and self.state in ('done', 'monitoring_steer'):
-            if ta >= self._done_t + REARM_S:
+            if rearm_at is not None and ta >= rearm_at:
                 self.log('supervisor_rearm', {'t': ta, 'episode': self.episode + 1})
                 self.episode += 1
                 self.t_arm, self.state = ta, 'watching'
                 self.det = self.chan = self.xs = None
                 self.hold_side = self.t_hold = self.decision = None
                 self.hold_corr = []
+                self.held = self.held_gyro = self.watch_from = self.end_det = self.obs_since = None
+                self._fault_gone = False
+                self._lost_wait, self._ndt_back = False, None
+                self._stopped = False
+                self._frozen = False
                 self._released = False
             return []
-        if self.state in ('done', 'stopped', 'monitoring_steer'):
+        if self.state == 'stopped':
+            return self._watch_end(ta)    # stop and recover: released (stop cleared) when the fault ends
+        if self.state in ('done', 'monitoring_steer'):
             return []
         if self.state == 'tracking' and ta > self.t_h:
-            self.state = 'done'
-            return []
+            return self._freeze(ta, 'horizon')   # keep the last level, keep watching for the fault's end
+        if self.state == 'holding':
+            return self._watch_end(ta)
         z = self.z(keep_s=90.0)
         ch = XS.channels(z)
         if self.state == 'watching':
             det, chan, _ = XS.detect(ch, self.t_arm + 0.2, ta)
+            g = self._open_ndt_gap(ta)
+            if g is not None and (det is None or g < det):
+                det, chan = g, 'lost'
             if det is None:
                 return []
             self.det, self.chan = det, chan
@@ -286,10 +408,156 @@ class SupervisorCore:
             if self.xs.done:
                 out += self._decide(z, ch, ta)
             return out
-        if self.state == 'tracking' and ta >= self.track_next:
-            self.track_next = ta + TRACK_EVERY_S
-            out += self._track(ch, ta)
+        if self.state == 'tracking':
+            out += self._watch_end(ta)
+            if self.state == 'tracking' and self.end_det is None and ta >= self.track_next:
+                self.track_next = ta + TRACK_EVERY_S
+                out += self._track(ch, ta)
         return out
+
+    # ── release: has the fault gone away? ─────────────────────────────────
+    def _recent(self, ta):
+        z = {}
+        for k, v in self.buf.items():
+            a = np.array(v, dtype=float)
+            z[k] = a[a[:, 0] >= ta - RECENT_S]
+        z['imu'] = z['imu_f']
+        return z
+
+    def _release(self, ta, reason, **info):
+        side = self.hold_side
+        stopped = self._stopped
+        self.log('supervisor_release', {'t': ta, 'side': side, 'reason': reason, 'clear_stop': stopped, **info})
+        self._end(ta, 'done', True)
+        self._fault_gone = True
+        self._stopped = False
+        return [self._cmd(ta, kind='release', reason=reason, **({'clear_stop': True} if stopped else {}),
+                          **({'gyro': 'pass'} if side == 'gyro' else {'ndt': 'pass'}))]
+
+    def _watch_end(self, ta):
+        self.watch_from = max(self.watch_from or 0.0, self.det + END_GUARD_S)
+        if ta < self.watch_from + 0.5:
+            return []
+        zr = self._recent(ta)
+        if any(len(zr[k]) < 10 for k in self.STREAMS):
+            return []                    # a stream silent (e.g. NDT lost): nothing to judge release on
+        ch = XS.channels(zr)
+        s, Fl = ch['s'], E.floors()
+        t = s['t']
+        if len(t) < 10:
+            return []
+        if self.hold_side == 'gyro':
+            m = t >= max(ta - RELEASE_S, self.watch_from, t[0] + 2.5)
+            if m.sum() < 5 or t[m][0] > ta - 0.8 * RELEASE_S:
+                return []
+            inband = bool(np.all(np.abs(s['R1'][m]) <= Fl['R1_deg']))
+            # a frozen gyro agrees with NDT whenever the true rate equals the frozen value (a
+            # straight): back in the band only counts if the raw gyro is alive (release check: a
+            # stuck gyro released after 3 s)
+            g = zr['imu_f']
+            gw = g[g[:, 0] >= t[m][0], 1]
+            # stuck: exactly constant (sd ~1e-19 in every imu_stuck trial); a healthy gyro at a
+            # standstill still varies (~1e-6 rad/s), so the line is 0.1 x the frozen floor (5.5e-8)
+            if len(gw) < 10 or float(np.std(gw)) < 0.1 * Fl['frozen_sd']:
+                return []
+            if not inband:
+                self.obs_since = None
+                return []
+            # would the held fault have shown in this window? (predicted 1 s residual)
+            f = self.held_gyro
+            if f is not None and f['terms'] != 'spline':
+                d = dict(zip(f['terms'], f['theta']))
+                tt = np.minimum(t[m], ta) - f['tau']
+                eg = d.get('b', 0.0) + d.get('d', 0.0) * tt + d.get('c', 0.0) * s['w_ndt'][m]
+                if np.degrees(np.abs(eg)).max() < 2 * Fl['R1_deg']:
+                    return []          # unobservable here (e.g. a scale fault on a straight)
+            return self._release(ta, 'gyro residual back inside the band', window_s=RELEASE_S)
+        if self.held is None:
+            # NDT held out (dropped), no correction: release when its residuals are back in the band
+            m = t >= max(ta - RELEASE_S, self.watch_from, t[0] + 2.5)
+            if m.sum() >= 5 and t[m][0] <= ta - 0.8 * RELEASE_S and \
+                    np.all(np.abs(s['R1'][m]) <= Fl['R1_deg']) and np.all(np.abs(s['L1'][m]) <= Fl['L1_m']):
+                return self._release(ta, 'held-out NDT residuals back inside the band')
+            return []
+        # NDT (a): residuals inside the band while the held heading error would show in L1
+        m = t >= max(ta - RELEASE_S, self.watch_from, t[0] + 2.5)
+        if self.end_det is None and m.sum() >= 5 and t[m][0] <= ta - 0.8 * RELEASE_S:
+            hy, hl = self._held_at(ta)
+            l1_pred = s['v'][m] * abs(math.sin(hy))          # m per 1 s
+            inband = bool(np.all(np.abs(s['R1'][m]) <= Fl['R1_deg']) and np.all(np.abs(s['L1'][m]) <= Fl['L1_m']))
+            if inband and l1_pred.min() > 2 * Fl['L1_m']:
+                return self._release(ta, 'NDT residuals back inside the band', held=[hy, hl],
+                                     l1_pred_min=float(l1_pred.min()))
+        # NDT (b): a new excursion (a rising edge in either residual) after the onset's
+        ok = t >= max(self.watch_from, t[0] + 2.5)       # residuals with their full history in the window
+        if self.end_det is None:
+            i = []
+            for hit in (np.abs(s['R1']) > Fl['R1_deg'], np.abs(s['L1']) > Fl['L1_m']):
+                i += list(np.flatnonzero(hit[1:] & ~hit[:-1] & ok[1:]) + 1)
+            if len(i):
+                i = [min(i)]
+                self.end_det = float(t[i[0]])
+                self.log('supervisor_change', {'t': ta, 'det': self.end_det})
+            return []
+        if ta < self.end_det + END_EVID_S:
+            return []
+        ws = self.end_det - V.WIN_PRE_S
+        fits, N = X.fit_all(ch, ws, ta, self.end_det)
+        end_det, self.end_det, self.watch_from = self.end_det, None, ta
+        if fits is None:
+            return []
+        sel = X.select(fits, N)
+        cands = [m for m in fits if m != 'none' and X.SIDE[fits[m]['sensor']] == 'ndt']
+        if not cands or X.SIDE[fits[sel['best']]['sensor']] != 'ndt':
+            self.log('supervisor_change_ignored', {'t': ta, 'det': end_det, 'best': sel['best']})
+            return []
+        best = min(cands, key=lambda m: sel['bic'][m])
+        w = F.model_window(ch, fits[best], ws, ta, ta + 1)
+        if w is None:
+            return []
+        dy, dl = float(w['yy'][-1]), float(w['ll'][-1])
+        hy, hl = self._held_at(end_det)
+        ny, nl = hy + dy, hl + dl
+        info = {'det': end_det, 'model': best, 'held': [hy, hl], 'change': [dy, dl], 'new': [ny, nl]}
+        sig_y = abs(math.degrees(hy)) > Fl['R1_deg']
+        sig_l = abs(hl) > Fl['L1_m']
+        # cancels = back toward zero by at least half the held size (the tracked level can be off:
+        # release check, lateral 1 m shift held as -0.49 m, change at the fault's end +1.04 m)
+        ok_y = abs(math.degrees(ny)) <= Fl['R1_deg'] or (dy * hy < 0 and abs(dy) >= 0.5 * abs(hy))
+        ok_l = abs(nl) <= Fl['L1_m'] or (dl * hl < 0 and abs(dl) >= 0.5 * abs(hl))
+        if (sig_y or sig_l) and (ok_y or not sig_y) and (ok_l or not sig_l):
+            return self._release(ta, 'NDT error change cancels the held error', **info)
+        self.log('supervisor_change_ignored', {'t': ta, **info})
+        # the error changed in a way that does not end it: data from here on no longer fit the
+        # onset's single-change model, so tracking stops at the level held before the change
+        return self._freeze(end_det, 'change not explained')
+
+    def _freeze(self, ta, why):
+        """Stop tracking: hold the current NDT correction constant (rate 0), so neither a refit on
+        data spanning a change nor the relay's extrapolation of the last rate can move it."""
+        self.state = 'holding'
+        if self.held is None or self._frozen:
+            return []
+        y, l = self._held_at(ta)
+        self._frozen = True
+        cmd = self._cmd(ta, kind='freeze', ndt='correct', reason=why,
+                        table={'t': [round(ta - 0.1, 3), round(ta, 3)], 'yaw': [y, y], 'lat': [l, l]}, rate=[0.0, 0.0])
+        self.held = cmd
+        return [cmd]
+
+    def _held_at(self, tq):
+        c = self.held
+        if c is None or 'table' not in c:
+            return 0.0, 0.0
+        tb = c['table']
+        tt = np.asarray(tb['t'], float)
+        y = float(np.interp(tq, tt, tb['yaw']))
+        l = float(np.interp(tq, tt, tb['lat']))
+        if tq > tt[-1]:
+            r = c.get('rate') or [0.0, 0.0]
+            y += r[0] * (tq - tt[-1])
+            l += r[1] * (tq - tt[-1])
+        return y, l
 
     # side decided: hold out, early check
     def _on_side(self, z, ch, ta):
@@ -319,6 +587,8 @@ class SupervisorCore:
         else:
             hold = {'ndt': 'drop'}
         out = [self._cmd(ta, kind='hold', **hold)]
+        if hold.get('ndt') == 'correct':
+            self.held = out[0]
         if h0:
             prof = F.live_prof(self.key, z, self.xs.side_t)
             choice, preds = self._choose(h0, side, self.t_hold, self.t_hold, prof, allow_monitor=False)
@@ -327,9 +597,8 @@ class SupervisorCore:
             self.log('supervisor_early', {'t': ta, 'choice': choice, 'wall_s': round(wall, 2),
                                           'hyps': sorted(h0), 'preds': preds, 'stages': self.stages})
             if choice == 'stop':
-                self.state = 'stopped'
                 self.decision = {'choice': 'stop', 'early': True, 't': ta, 'wall_s': wall}
-                out.append(self._cmd(ta, kind='stop', stop=True, reason='early check'))
+                out += self._stop(ta, side, fits0.get(sel0['best']), reason='early check')
         return out
 
     # final decision
@@ -360,19 +629,39 @@ class SupervisorCore:
                          'hyps': sorted(hyps)}
         self.log('supervisor_decision', {'t': ta, 'te': te, 'choice': choice, 'best': sel['best'],
                                          'wall_s': round(wall, 2), 'preds': preds, 'stages': self.stages})
+        mon = ''
         if choice == 'monitor':
-            self._end(ta, 'done', True)
-            return [self._cmd(ta, kind='release', **({'gyro': 'pass'} if side == 'gyro' else {'ndt': 'pass'}))]
+            if not self.hold_side:
+                self._end(ta, 'done', True)
+                return [self._cmd(ta, kind='release', **({'gyro': 'pass'} if side == 'gyro' else {'ndt': 'pass'}))]
+            # MONITOR-HOLD (2026-12-10): a hold is released only on evidence that the fault has gone
+            # (the release rule), never on a no-consequence verdict: the twin judges only the models
+            # the data supports so far, and a scale / stuck gyro is not identifiable before a turn
+            # (live imu_scale goal_012 t3: no scale fit at the decision, released mid-turn, the EKF
+            # lost 21 deg, the car stuck). The hold continues as a correction from the best model;
+            # the twin's verdict stays in supervisor_decision.
+            mon = 'monitor: held until the fault clears'
+            self.log('supervisor_monitor_hold', {'t': ta, 'side': side, 'best': sel['best']})
         if choice == 'stop':
-            self.state = 'stopped'
-            return [self._cmd(ta, kind='stop', stop=True)]
+            return self._stop(ta, side, fits.get(sel['best']))
         if side == 'gyro':
-            self._end(ta, 'done', False)              # the gyro stays substituted
-            return [self._cmd(ta, kind='correct', gyro='subst')]
+            # the gyro stays substituted until its residual is back inside the band (_watch_end)
+            fb = fits.get(sel['best'])
+            self.held_gyro = fb if fb is not None and fb['sensor'] == 'gyro' else None
+            self.state, self.watch_from = 'holding', ta
+            return [self._cmd(ta, kind='correct', gyro='subst', **({'reason': mon} if mon else {}))]
         self.corr_model = sel['best']
+        if not corr or corr[0] is None:
+            # 'correct' chosen but no correction window from the model: hold NDT out instead and
+            # release when its residuals are back inside the band (2026-12-09; crashed the step before)
+            self.log('supervisor_no_correction', {'t': ta, 'best': sel['best']})
+            self.state, self.held = 'holding', None
+            return [self._cmd(ta, kind='correct', ndt='drop', reason=mon or 'no correction model')]
         self.state = 'tracking'
         self.track_next = ta + TRACK_EVERY_S
-        return [self._cmd(ta, kind='correct', ndt='correct', **self._table(corr[0]))]
+        cmd = self._cmd(ta, kind='correct', ndt='correct', **self._table(corr[0]), **({'reason': mon} if mon else {}))
+        self.held = cmd
+        return [cmd]
 
     def _decide_lost(self, z, ch, ta):
         hyps = {'ndt_lost': [{'kind': 'ndt_lost', 'on': self.det - 0.5, 'off': self.t_h + 1}]}
@@ -385,10 +674,32 @@ class SupervisorCore:
         self.log('supervisor_decision', {'t': ta, 'choice': choice, 'best': 'ndt_lost', 'wall_s': round(wall, 2),
                                          'preds': preds})
         if choice == 'stop':
-            self.state = 'stopped'
-            return [self._cmd(ta, kind='stop', stop=True, reason='NDT lost')]
+            return self._stop(ta, None, None, reason='NDT lost')
+        # no action for the outage itself: watch again as soon as NDT is back (REARM_RELEASE_S after
+        # its return), not REARM_S. A LiDAR fault often shows first as a short NDT loss, then as an
+        # NDT error once NDT re-converges on the faulty clouds (live yaw_top_50 goal_007: lost at
+        # 1.6 s, re-armed at 11.6 s by REARM_S, road-edge departure at ~6 s in all 3 trials).
+        self._lost_wait, self._ndt_back = True, None
         self._end(ta, 'done', True)
         return []
+
+    def _stop(self, ta, side, fb, reason=None):
+        """STOP AND RECOVER (2026-12-10): the stop is held while the hold stays in force, and
+        released by the same release rule as a correction: when the fault is seen to have gone the
+        hold is released and the emergency stop cleared ('clear_stop' on the release command), so
+        the vehicle drives on. The NDT correction is frozen at its current level first (the relay
+        would otherwise extrapolate the last tracking rate for the whole stop). A fault whose end
+        cannot be seen at a standstill (a stuck / scale gyro) keeps the vehicle stopped."""
+        out = []
+        self._stopped = True
+        if side == 'gyro':
+            self.held_gyro = fb if fb is not None and fb['sensor'] == 'gyro' else None
+        elif side == 'ndt' and self.held is not None:
+            out += self._freeze(ta, 'stop')
+        out.append(self._cmd(ta, kind='stop', stop=True, **({'reason': reason} if reason else {})))
+        self.state = 'stopped'
+        self.watch_from = max(self.watch_from or 0.0, ta)
+        return out
 
     def _end(self, ta, state, released):
         self.state, self._done_t, self._released = state, ta, released
@@ -423,7 +734,7 @@ class SupervisorCore:
             for n, j in jobs:
                 w0 = time.time()
                 o = rollout(j)
-                jt.append([round(time.time() - w0, 3), bool(o['consequential'])])
+                jt.append([round(time.time() - w0, 3), _unsafe(o, name == mon, n)])
                 preds[n][name] = o
             stages.append({'stage': name, 'n': len(jobs), 'wall_s': round(sum(d for d, _ in jt), 2), 'jobs': jt})
             return any(c for _, c in jt)
@@ -451,7 +762,7 @@ class SupervisorCore:
                 preds[n][st] = o
                 left[st] -= 1
                 done_n[st] += 1
-                bad[st] = bad[st] or bool(o['consequential'])
+                bad[st] = bad[st] or _unsafe(o, st == mon, n)
             mon_rejected = not mjobs or bad[mon]
             if mjobs and not bad[mon] and left[mon] == 0:
                 choice = 'monitor'
@@ -481,4 +792,6 @@ class SupervisorCore:
         w = F.model_window(ch, fits[best], ws, ta, self.t_h + 1)
         if w is None:
             return []
-        return [self._cmd(ta, kind='track', ndt='correct', model=best, **self._table(w))]
+        cmd = self._cmd(ta, kind='track', ndt='correct', model=best, **self._table(w))
+        self.held = cmd
+        return [cmd]

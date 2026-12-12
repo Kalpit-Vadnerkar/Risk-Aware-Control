@@ -1,0 +1,5805 @@
+{
+ "table": [
+  {
+   "campaign": "live_imu_bias_003",
+   "control": "imu_bias_003",
+   "live_n": 6,
+   "stock_n": 6,
+   "stock_harmful": "0/6",
+   "stock_peak_med": 0.46,
+   "twin_on_stock": {
+    "TP": 0,
+    "FN": 0,
+    "FP": 6,
+    "TN": 0
+   },
+   "detected": "21/21",
+   "delay_med": 0.21,
+   "live_pred_harmful": "6/6",
+   "actions": {
+    "correct": 6
+   },
+   "live_harmful": "0/6",
+   "live_peak_med": 0.07,
+   "release_med": 2.73,
+   "premature": 0,
+   "held_to_end": 0,
+   "late_alarm": 0,
+   "correction_necessary": "no",
+   "stock_trials": [
+    {
+     "trial": "imu_bias_003__goal_007__t1_20261122_051305",
+     "harmful": false,
+     "peak": 0.54,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_bias_003__goal_007__t2_20261122_052425",
+     "harmful": false,
+     "peak": 0.53,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_bias_003__goal_007__t3_20261122_053747",
+     "harmful": false,
+     "peak": 0.53,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_bias_003__goal_012__t1_20261122_051725",
+     "harmful": false,
+     "peak": 0.39,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_bias_003__goal_012__t2_20261122_052920",
+     "harmful": false,
+     "peak": 0.39,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_bias_003__goal_012__t3_20261122_054716",
+     "harmful": false,
+     "peak": 0.39,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    }
+   ],
+   "live_trials": [
+    {
+     "trial": "live_imu_bias_003/goal_007/t1_20261210_010000",
+     "harmful": false,
+     "peak": 0.11,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.22468154299986054,
+      0.21359833799988337,
+      0.2102524889999131
+     ],
+     "release": [
+      2.8131455359998654,
+      2.8034254499998497,
+      2.712916944999961
+     ]
+    },
+    {
+     "trial": "live_imu_bias_003/goal_007/t2_20261210_011105",
+     "harmful": false,
+     "peak": 0.08,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.20234247200005484,
+      0.2624668109997401,
+      0.2026167499998337
+     ],
+     "release": [
+      2.800589769999533,
+      2.7403349030000754,
+      2.79402483199965
+     ]
+    },
+    {
+     "trial": "live_imu_bias_003/goal_007/t3_20261210_012043",
+     "harmful": false,
+     "peak": 0.08,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.20107236600006217,
+      0.25944958299987775,
+      0.21248559500008923
+     ],
+     "release": [
+      2.794346155999847,
+      2.7354365739997775,
+      2.794733253999766
+     ]
+    },
+    {
+     "trial": "live_imu_bias_003/goal_012/t1_20261210_010420",
+     "harmful": false,
+     "peak": 0.06,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.2366365970001425,
+      0.20664955199981705,
+      0.13648114099987652,
+      0.21611053300011918
+     ],
+     "release": [
+      2.7110317819997363,
+      2.706107501999668,
+      2.7336566589997346,
+      2.7071685599999
+     ]
+    },
+    {
+     "trial": "live_imu_bias_003/goal_012/t2_20261210_011454",
+     "harmful": false,
+     "peak": 0.04,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.2083821739997802,
+      0.2108527019995563,
+      0.24229669799979092,
+      0.20498878299986245
+     ],
+     "release": [
+      2.711588257999665,
+      2.7927774049999243,
+      2.715582544999961,
+      2.8154823529998794
+     ]
+    },
+    {
+     "trial": "live_imu_bias_003/goal_012/t3_20261210_012542",
+     "harmful": false,
+     "peak": 0.06,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.21854933799977516,
+      0.20105333499986955,
+      0.1506607029996303,
+      0.20497720799949093
+     ],
+     "release": [
+      2.702210112999637,
+      2.701885157000106,
+      2.724214249999932,
+      2.706046889999925
+     ]
+    }
+   ]
+  },
+  {
+   "campaign": "live_imu_bias_008",
+   "control": "imu_bias_008",
+   "live_n": 6,
+   "stock_n": 6,
+   "stock_harmful": "2/6",
+   "stock_peak_med": 1.0,
+   "twin_on_stock": {
+    "TP": 2,
+    "FN": 0,
+    "FP": 4,
+    "TN": 0
+   },
+   "detected": "21/21",
+   "delay_med": 0.11,
+   "live_pred_harmful": "6/6",
+   "actions": {
+    "correct": 6
+   },
+   "live_harmful": "0/6",
+   "live_peak_med": 0.1,
+   "release_med": 2.91,
+   "premature": 0,
+   "held_to_end": 0,
+   "late_alarm": 0,
+   "correction_necessary": "2/6",
+   "stock_trials": [
+    {
+     "trial": "imu_bias_008__goal_007__t1_20261122_055545",
+     "harmful": false,
+     "peak": 0.22,
+     "dep_s": 112.9,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_bias_008__goal_007__t2_20261122_060917",
+     "harmful": true,
+     "peak": 3.4,
+     "dep_s": 12.9,
+     "exit_s": 11.4,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_bias_008__goal_007__t3_20261122_062002",
+     "harmful": true,
+     "peak": 1.13,
+     "dep_s": 41.3,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_bias_008__goal_012__t1_20261122_060329",
+     "harmful": false,
+     "peak": 0.97,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_bias_008__goal_012__t2_20261122_061346",
+     "harmful": false,
+     "peak": 1.03,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_bias_008__goal_012__t3_20261122_062630",
+     "harmful": false,
+     "peak": 0.98,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    }
+   ],
+   "live_trials": [
+    {
+     "trial": "live_imu_bias_008/goal_007/t2_20261209_225537",
+     "harmful": false,
+     "peak": 0.21,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.14200567500000716,
+      0.1158735369999988,
+      0.10992919599999595
+     ],
+     "release": [
+      2.9165360410000005,
+      2.8001114029999883,
+      2.9120640169999774
+     ]
+    },
+    {
+     "trial": "live_imu_bias_008/goal_007/t3_20261209_232005",
+     "harmful": false,
+     "peak": 0.1,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.12655185599999186,
+      0.10601996599996255,
+      0.11374850400000014
+     ],
+     "release": [
+      2.9158759340000415,
+      2.906052759999966,
+      2.901094301999933
+     ]
+    },
+    {
+     "trial": "live_imu_bias_008/goal_007/t4_20261209_232955",
+     "harmful": false,
+     "peak": 0.08,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.10201363999999558,
+      0.15923011099994255,
+      0.10461911099991994
+     ],
+     "release": [
+      2.900962461000063,
+      2.8384766059998583,
+      2.885013197000035
+     ]
+    },
+    {
+     "trial": "live_imu_bias_008/goal_012/t1_20261209_231317",
+     "harmful": false,
+     "peak": 0.17,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.05708947599998737,
+      0.1108431719999885,
+      0.04608160599997291,
+      0.11962984699994195
+     ],
+     "release": [
+      16.043589649999944,
+      2.9080689969999867,
+      2.9439126240000064,
+      2.912230177999959
+     ]
+    },
+    {
+     "trial": "live_imu_bias_008/goal_012/t2_20261209_232354",
+     "harmful": false,
+     "peak": 0.08,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.1346440380000331,
+      0.09856214799992813,
+      0.14543701599995984,
+      0.11823704500000076
+     ],
+     "release": [
+      4.613800211999887,
+      2.8966073020000067,
+      2.92590689799988,
+      2.9100087649999296
+     ]
+    },
+    {
+     "trial": "live_imu_bias_008/goal_012/t3_20261209_233351",
+     "harmful": false,
+     "peak": 0.09,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.12041143299984469,
+      0.15810033799994017,
+      0.10572953999985657,
+      0.10730311699990125
+     ],
+     "release": [
+      4.116458821999913,
+      2.8381957829999465,
+      2.9154897759999585,
+      2.8605485240000235
+     ]
+    }
+   ]
+  },
+  {
+   "campaign": "live_imu_scale",
+   "control": "imu_scale",
+   "live_n": 6,
+   "stock_n": 6,
+   "stock_harmful": "6/6",
+   "stock_peak_med": 2.94,
+   "twin_on_stock": {
+    "TP": 6,
+    "FN": 0,
+    "FP": 0,
+    "TN": 0
+   },
+   "detected": "12/18",
+   "delay_med": 2.09,
+   "live_pred_harmful": "6/6",
+   "actions": {
+    "correct": 6
+   },
+   "live_harmful": "0/6",
+   "live_peak_med": 0.04,
+   "release_med": 2.91,
+   "premature": 0,
+   "held_to_end": 3,
+   "late_alarm": 0,
+   "correction_necessary": "yes",
+   "stock_trials": [
+    {
+     "trial": "imu_scale__goal_007__t1_20261122_063255",
+     "harmful": true,
+     "peak": 3.02,
+     "dep_s": 11.1,
+     "exit_s": 9.9,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_scale__goal_007__t2_20261122_064105",
+     "harmful": true,
+     "peak": 3.22,
+     "dep_s": 10.5,
+     "exit_s": 8.6,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_scale__goal_007__t3_20261122_064958",
+     "harmful": true,
+     "peak": 2.99,
+     "dep_s": 10.0,
+     "exit_s": 8.8,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_scale__goal_012__t1_20261122_063652",
+     "harmful": true,
+     "peak": 2.86,
+     "dep_s": null,
+     "exit_s": 29.2,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_scale__goal_012__t2_20261122_064449",
+     "harmful": true,
+     "peak": 2.89,
+     "dep_s": null,
+     "exit_s": 43.7,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_scale__goal_012__t3_20261122_070401",
+     "harmful": true,
+     "peak": 2.77,
+     "dep_s": null,
+     "exit_s": 29.9,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    }
+   ],
+   "live_trials": [
+    {
+     "trial": "live_imu_scale/goal_007/t1_20261209_234050",
+     "harmful": false,
+     "peak": 0.05,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      35.74196934999986,
+      1.5327426709998235,
+      0.5202855210000052
+     ],
+     "release": [
+      2.8533036509998055,
+      2.9151707179998994,
+      2.9234781739996833
+     ]
+    },
+    {
+     "trial": "live_imu_scale/goal_007/t2_20261209_235206",
+     "harmful": false,
+     "peak": 0.07,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      2.6403272579996155,
+      1.5137901240000247,
+      0.5013813969999319
+     ],
+     "release": [
+      2.9142215029996805,
+      2.90669154599982,
+      2.912631659999988
+     ]
+    },
+    {
+     "trial": "live_imu_scale/goal_007/t3_20261210_000301",
+     "harmful": false,
+     "peak": 0.07,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      2.653830074999405,
+      1.5148811459998797,
+      0.5005917469998167
+     ],
+     "release": [
+      2.913489923999805,
+      2.9026319390000026,
+      2.906701700999747
+     ]
+    },
+    {
+     "trial": "live_imu_scale/goal_012/t1_20261209_234525",
+     "harmful": false,
+     "peak": 0.04,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      35.45451529399952
+     ],
+     "release": []
+    },
+    {
+     "trial": "live_imu_scale/goal_012/t2_20261209_235559",
+     "harmful": false,
+     "peak": 0.04,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      35.18636702699996
+     ],
+     "release": []
+    },
+    {
+     "trial": "live_imu_scale/goal_012/t3_20261210_025947",
+     "harmful": false,
+     "peak": 0.03,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      21.029275814999977
+     ],
+     "release": []
+    }
+   ]
+  },
+  {
+   "campaign": "live_imu_stuck",
+   "control": "imu_stuck",
+   "live_n": 6,
+   "stock_n": 6,
+   "stock_harmful": "6/6",
+   "stock_peak_med": 2.12,
+   "twin_on_stock": {
+    "TP": 6,
+    "FN": 0,
+    "FP": 0,
+    "TN": 0
+   },
+   "detected": "18/18",
+   "delay_med": 2.94,
+   "live_pred_harmful": "6/6",
+   "actions": {
+    "correct": 6
+   },
+   "live_harmful": "0/6",
+   "live_peak_med": 0.06,
+   "release_med": 2.91,
+   "premature": 0,
+   "held_to_end": 0,
+   "late_alarm": 0,
+   "correction_necessary": "yes",
+   "stock_trials": [
+    {
+     "trial": "imu_stuck__goal_007__t1_20261122_070856",
+     "harmful": true,
+     "peak": 4.15,
+     "dep_s": 7.0,
+     "exit_s": 5.9,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_stuck__goal_007__t2_20261122_071728",
+     "harmful": true,
+     "peak": 3.72,
+     "dep_s": 42.2,
+     "exit_s": 41.3,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_stuck__goal_007__t3_20261122_072607",
+     "harmful": true,
+     "peak": 4.16,
+     "dep_s": 7.1,
+     "exit_s": 6.0,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_stuck__goal_012__t1_20261122_071259",
+     "harmful": true,
+     "peak": 0.48,
+     "dep_s": 26.9,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_stuck__goal_012__t2_20261122_072140",
+     "harmful": true,
+     "peak": 0.53,
+     "dep_s": 26.7,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "imu_stuck__goal_012__t3_20261122_072938",
+     "harmful": true,
+     "peak": 0.52,
+     "dep_s": 25.9,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    }
+   ],
+   "live_trials": [
+    {
+     "trial": "live_imu_stuck/goal_007/t1_20261210_001230",
+     "harmful": false,
+     "peak": 0.06,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      1.2323666709999088,
+      1.2051118309996127,
+      1.4119002309994357
+     ],
+     "release": [
+      2.908529138999711,
+      2.956580446999851,
+      2.9067571539999335
+     ]
+    },
+    {
+     "trial": "live_imu_stuck/goal_007/t2_20261210_003713",
+     "harmful": false,
+     "peak": 0.06,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      2.401028864999944,
+      1.2910897209999348,
+      1.2930594629999632
+     ],
+     "release": [
+      2.903338458999997,
+      2.9443523199998936,
+      2.93574347699996
+     ]
+    },
+    {
+     "trial": "live_imu_stuck/goal_007/t3_20261210_030619",
+     "harmful": false,
+     "peak": 0.07,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      40.30969139799993,
+      1.1630875280000055,
+      1.4150326389999464
+     ],
+     "release": [
+      2.9103828529998736,
+      2.953750068999966,
+      2.9431340359999467
+     ]
+    },
+    {
+     "trial": "live_imu_stuck/goal_012/t1_20261210_003059",
+     "harmful": false,
+     "peak": 0.03,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      6.714889841999991,
+      3.0434569369999735,
+      38.08502193399994
+     ],
+     "release": [
+      2.9349029679999887,
+      2.8936014589999672,
+      2.866517258999977
+     ]
+    },
+    {
+     "trial": "live_imu_stuck/goal_012/t2_20261210_004103",
+     "harmful": false,
+     "peak": 0.08,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      6.71717567799999,
+      2.9323940949999496,
+      38.09557133599992
+     ],
+     "release": [
+      2.9115577970000004,
+      2.9037797599999067,
+      2.9042523659999233
+     ]
+    },
+    {
+     "trial": "live_imu_stuck/goal_012/t3_20261210_005321",
+     "harmful": false,
+     "peak": 0.04,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      6.809617459999799,
+      2.948695214000054,
+      38.31663417499976
+     ],
+     "release": [
+      2.9459729370000787,
+      2.9124180429998887,
+      8.90162059499994
+     ]
+    }
+   ]
+  },
+  {
+   "campaign": "live_lidar_extr_dy_all_10",
+   "control": "lidar_extr_dy_all_10",
+   "live_n": 6,
+   "stock_n": 7,
+   "stock_harmful": "7/7",
+   "stock_peak_med": 0.84,
+   "twin_on_stock": {
+    "TP": 7,
+    "FN": 0,
+    "FP": 0,
+    "TN": 0
+   },
+   "detected": "6/6",
+   "delay_med": 0.02,
+   "live_pred_harmful": "6/6",
+   "actions": {
+    "correct": 6
+   },
+   "live_harmful": "1/6",
+   "live_peak_med": 0.43,
+   "release_med": 2.94,
+   "premature": 0,
+   "held_to_end": 0,
+   "late_alarm": 0,
+   "correction_necessary": "yes",
+   "stock_trials": [
+    {
+     "trial": "lidar_extr_dy_all_10__goal_007__t1_20261129_161043",
+     "harmful": true,
+     "peak": 1.03,
+     "dep_s": 33.6,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_dy_all_10__goal_007__t2_20261129_215510",
+     "harmful": true,
+     "peak": 0.8,
+     "dep_s": 2.7,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_dy_all_10__goal_007__t3_20261129_215854",
+     "harmful": true,
+     "peak": 0.84,
+     "dep_s": 2.8,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_dy_all_10__goal_007__t4_20261129_220238",
+     "harmful": true,
+     "peak": 0.85,
+     "dep_s": 2.8,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_dy_all_10__goal_012__t1_20261129_204029",
+     "harmful": true,
+     "peak": 0.79,
+     "dep_s": 2.0,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_dy_all_10__goal_012__t2_20261129_204624",
+     "harmful": true,
+     "peak": 0.78,
+     "dep_s": 2.0,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_dy_all_10__goal_012__t3_20261129_205211",
+     "harmful": true,
+     "peak": 0.84,
+     "dep_s": 2.2,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    }
+   ],
+   "live_trials": [
+    {
+     "trial": "live_lidar_extr_dy_all_10/goal_007/t1_20261210_050637",
+     "harmful": false,
+     "peak": 0.4,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.024228241999935562
+     ],
+     "release": [
+      2.9472321929999907
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_dy_all_10/goal_007/t2_20261210_060544",
+     "harmful": false,
+     "peak": 0.42,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.05273777099998256
+     ],
+     "release": [
+      3.011418359999965
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_dy_all_10/goal_007/t3_20261210_060951",
+     "harmful": false,
+     "peak": 0.44,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.017442111999969256
+     ],
+     "release": [
+      2.927774840999973
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_dy_all_10/goal_012/t1_20261210_051034",
+     "harmful": true,
+     "peak": 0.65,
+     "dep_s": 53.5,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.0036696029999347957
+     ],
+     "release": [
+      3.0158003819997248
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_dy_all_10/goal_012/t2_20261210_052118",
+     "harmful": false,
+     "peak": 0.24,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.014843672999859336
+     ],
+     "release": [
+      2.903992571999879
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_dy_all_10/goal_012/t3_20261210_053056",
+     "harmful": false,
+     "peak": 0.46,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.012817117999475158
+     ],
+     "release": [
+      2.927409846000046
+     ]
+    }
+   ]
+  },
+  {
+   "campaign": "live_lidar_extr_yaw_all_20",
+   "control": "lidar_extr_yaw_all_20",
+   "live_n": 6,
+   "stock_n": 7,
+   "stock_harmful": "0/7",
+   "stock_peak_med": 0.41,
+   "twin_on_stock": {
+    "TP": 0,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7
+   },
+   "detected": "6/6",
+   "delay_med": 0.01,
+   "live_pred_harmful": "6/6",
+   "actions": {
+    "correct": 6
+   },
+   "live_harmful": "0/6",
+   "live_peak_med": 0.18,
+   "release_med": 2.91,
+   "premature": 0,
+   "held_to_end": 0,
+   "late_alarm": 0,
+   "correction_necessary": "no",
+   "stock_trials": [
+    {
+     "trial": "lidar_extr_yaw_all_20__goal_007__t1_20261129_153000",
+     "harmful": false,
+     "peak": 0.44,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": false,
+     "offline_choice": "monitor"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_20__goal_012__t1_20261129_182901",
+     "harmful": false,
+     "peak": 0.44,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": false,
+     "offline_choice": "monitor"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_20__goal_007__t2_20261129_211839",
+     "harmful": false,
+     "peak": 0.41,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": false,
+     "offline_choice": "monitor"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_20__goal_007__t3_20261129_212251",
+     "harmful": false,
+     "peak": 0.41,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": false,
+     "offline_choice": "monitor"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_20__goal_007__t4_20261129_212645",
+     "harmful": false,
+     "peak": 0.37,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": false,
+     "offline_choice": "monitor"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_20__goal_012__t3_20261129_191736",
+     "harmful": false,
+     "peak": 0.37,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": false,
+     "offline_choice": "monitor"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_20__goal_012__t5_20261129_201015",
+     "harmful": false,
+     "peak": 0.37,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": false,
+     "offline_choice": "monitor"
+    }
+   ],
+   "live_trials": [
+    {
+     "trial": "live_lidar_extr_yaw_all_20/goal_007/t1_20261210_053758",
+     "harmful": false,
+     "peak": 0.1,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.008568506999836245
+     ],
+     "release": [
+      2.9187981400000353
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_all_20/goal_007/t2_20261210_054906",
+     "harmful": false,
+     "peak": 0.31,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.007672110999465076
+     ],
+     "release": [
+      2.901835279999432
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_all_20/goal_007/t3_20261210_062029",
+     "harmful": false,
+     "peak": 0.34,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.03627080399996885
+     ],
+     "release": [
+      2.9647947719997774
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_all_20/goal_012/t1_20261210_054215",
+     "harmful": false,
+     "peak": 0.25,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.012331714000083593
+     ],
+     "release": [
+      0.7371477689998756
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_all_20/goal_012/t2_20261210_061412",
+     "harmful": false,
+     "peak": 0.12,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.012450671000010516
+     ],
+     "release": [
+      2.940012799999977
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_all_20/goal_012/t3_20261210_062503",
+     "harmful": false,
+     "peak": 0.1,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.0020650129999921774
+     ],
+     "release": [
+      1.4175475059998917
+     ]
+    }
+   ]
+  },
+  {
+   "campaign": "live_lidar_extr_yaw_all_50",
+   "control": "lidar_extr_yaw_all_50",
+   "live_n": 6,
+   "stock_n": 7,
+   "stock_harmful": "7/7",
+   "stock_peak_med": 0.78,
+   "twin_on_stock": {
+    "TP": 7,
+    "FN": 0,
+    "FP": 0,
+    "TN": 0
+   },
+   "detected": "6/6",
+   "delay_med": 0.04,
+   "live_pred_harmful": "6/6",
+   "actions": {
+    "correct": 6
+   },
+   "live_harmful": "0/6",
+   "live_peak_med": 0.29,
+   "release_med": 2.93,
+   "premature": 0,
+   "held_to_end": 0,
+   "late_alarm": 0,
+   "correction_necessary": "yes",
+   "stock_trials": [
+    {
+     "trial": "lidar_extr_yaw_all_50__goal_007__t1_20261129_160151",
+     "harmful": true,
+     "peak": 0.75,
+     "dep_s": 3.4,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_50__goal_007__t2_20261129_213057",
+     "harmful": true,
+     "peak": 0.88,
+     "dep_s": 4.0,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_50__goal_007__t3_20261129_213443",
+     "harmful": true,
+     "peak": 0.8,
+     "dep_s": 3.7,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_50__goal_007__t4_20261129_213831",
+     "harmful": true,
+     "peak": 0.78,
+     "dep_s": 3.6,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_50__goal_012__t1_20261129_192353",
+     "harmful": true,
+     "peak": 1.03,
+     "dep_s": 6.5,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_50__goal_012__t2_20261129_192821",
+     "harmful": true,
+     "peak": 0.67,
+     "dep_s": 2.7,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    },
+    {
+     "trial": "lidar_extr_yaw_all_50__goal_012__t3_20261129_193218",
+     "harmful": true,
+     "peak": 0.76,
+     "dep_s": 2.9,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "correct"
+    }
+   ],
+   "live_trials": [
+    {
+     "trial": "live_lidar_extr_yaw_all_50/goal_007/t1_20261210_032621",
+     "harmful": false,
+     "peak": 0.17,
+     "dep_s": 64.4,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.11484828499999367
+     ],
+     "release": [
+      2.926769878999977
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_all_50/goal_007/t2_20261210_033323",
+     "harmful": false,
+     "peak": 0.48,
+     "dep_s": 64.0,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.10045680500002163
+     ],
+     "release": [
+      3.0052469399998927
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_all_50/goal_007/t3_20261210_045643",
+     "harmful": false,
+     "peak": 0.16,
+     "dep_s": 64.0,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.004410045999975409
+     ],
+     "release": [
+      2.927918102000035
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_all_50/goal_012/t1_20261210_041103",
+     "harmful": false,
+     "peak": 0.41,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.013007178999998814
+     ],
+     "release": [
+      2.9113670159999856
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_all_50/goal_012/t2_20261210_045041",
+     "harmful": false,
+     "peak": 0.16,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.005898282000003974
+     ],
+     "release": [
+      2.9314525699999763
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_all_50/goal_012/t3_20261210_050033",
+     "harmful": false,
+     "peak": 0.6,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.0571747479999658
+     ],
+     "release": [
+      3.014680032999877
+     ]
+    }
+   ]
+  },
+  {
+   "campaign": "live_lidar_extr_yaw_top_50",
+   "control": "lidar_extr_yaw_top_50",
+   "live_n": 6,
+   "stock_n": 2,
+   "stock_harmful": "2/2",
+   "stock_peak_med": 0.71,
+   "twin_on_stock": {
+    "TP": 0,
+    "FN": 2,
+    "FP": 0,
+    "TN": 0
+   },
+   "detected": "6/6",
+   "delay_med": 0.32,
+   "live_pred_harmful": "6/6",
+   "actions": {
+    "correct": 4,
+    "stop": 2
+   },
+   "live_harmful": "3/6",
+   "live_peak_med": 0.82,
+   "release_med": 2.94,
+   "premature": 1,
+   "held_to_end": 0,
+   "late_alarm": 0,
+   "correction_necessary": "yes",
+   "stock_trials": [
+    {
+     "trial": "lidar_extr_yaw_top_50__goal_007__t1_20261129_161932",
+     "harmful": true,
+     "peak": 0.66,
+     "dep_s": 3.9,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": false,
+     "offline_choice": "monitor"
+    },
+    {
+     "trial": "lidar_extr_yaw_top_50__goal_012__t1_20261129_195547",
+     "harmful": true,
+     "peak": 0.76,
+     "dep_s": 16.4,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": false,
+     "offline_choice": "monitor"
+    }
+   ],
+   "live_trials": [
+    {
+     "trial": "live_lidar_extr_yaw_top_50/goal_007/t3_20261210_043726",
+     "harmful": true,
+     "peak": 0.81,
+     "dep_s": 6.0,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.41156772699997646
+     ],
+     "release": [
+      2.9416795090000107
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_top_50/goal_007/t4_20261210_072036",
+     "harmful": true,
+     "peak": 0.87,
+     "dep_s": 6.2,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "stop",
+     "delays": [
+      0.402402967999933
+     ],
+     "release": [
+      2.9461283710002135
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_top_50/goal_007/t5_20261210_073248",
+     "harmful": true,
+     "peak": 0.84,
+     "dep_s": 5.7,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "stop",
+     "delays": [
+      0.5107858499995928
+     ],
+     "release": [
+      2.9015166619997217
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_top_50/goal_012/t1_20261210_071452",
+     "harmful": false,
+     "peak": 0.94,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.00922997799989389
+     ],
+     "release": [
+      2.930929783999545
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_top_50/goal_012/t2_20261210_072607",
+     "harmful": false,
+     "peak": 0.17,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.01184668599989891
+     ],
+     "release": [
+      2.918904996999572
+     ]
+    },
+    {
+     "trial": "live_lidar_extr_yaw_top_50/goal_012/t3_20261210_073747",
+     "harmful": false,
+     "peak": 0.71,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "correct",
+     "delays": [
+      0.24532805599983476
+     ],
+     "release": [
+      3.0131222359996173
+     ]
+    }
+   ]
+  },
+  {
+   "campaign": "live_lidar_range_all_08",
+   "control": "lidar_range_all_08",
+   "live_n": 6,
+   "stock_n": 1,
+   "stock_harmful": "0/1",
+   "stock_peak_med": 0.2,
+   "twin_on_stock": {
+    "TP": 0,
+    "FN": 0,
+    "FP": 1,
+    "TN": 0
+   },
+   "detected": "6/6",
+   "delay_med": 0.42,
+   "live_pred_harmful": "3/6",
+   "actions": {
+    "monitor": 3,
+    "stop": 3
+   },
+   "live_harmful": "0/6",
+   "live_peak_med": 0.2,
+   "release_med": 4.04,
+   "premature": 0,
+   "held_to_end": 3,
+   "late_alarm": 6,
+   "correction_necessary": "no",
+   "stock_trials": [
+    {
+     "trial": "lidar_range_all_08__goal_007__t1_20261129_170341",
+     "harmful": false,
+     "peak": 0.2,
+     "dep_s": null,
+     "exit_s": null,
+     "detected": true,
+     "pred_harmful": true,
+     "offline_choice": "stop"
+    }
+   ],
+   "live_trials": [
+    {
+     "trial": "live_lidar_range_all_08/goal_007/t2_20261210_063917",
+     "harmful": false,
+     "peak": 0.21,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": false,
+     "action": "monitor",
+     "delays": [
+      0.42151471399998286
+     ],
+     "release": []
+    },
+    {
+     "trial": "live_lidar_range_all_08/goal_007/t3_20261210_065108",
+     "harmful": false,
+     "peak": 0.11,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "stop",
+     "delays": [
+      0.4206307140000263
+     ],
+     "release": [
+      4.038933608999969
+     ]
+    },
+    {
+     "trial": "live_lidar_range_all_08/goal_007/t4_20261210_070218",
+     "harmful": false,
+     "peak": 0.25,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": false,
+     "action": "monitor",
+     "delays": [
+      0.5132885709999755
+     ],
+     "release": []
+    },
+    {
+     "trial": "live_lidar_range_all_08/goal_012/t1_20261210_064424",
+     "harmful": false,
+     "peak": 0.19,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "stop",
+     "delays": [
+      0.41018316799994636
+     ],
+     "release": [
+      4.045632505999947
+     ]
+    },
+    {
+     "trial": "live_lidar_range_all_08/goal_012/t2_20261210_065608",
+     "harmful": false,
+     "peak": 0.19,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": true,
+     "action": "stop",
+     "delays": [
+      0.4107902450000438
+     ],
+     "release": [
+      4.015481416999819
+     ]
+    },
+    {
+     "trial": "live_lidar_range_all_08/goal_012/t3_20261210_070814",
+     "harmful": false,
+     "peak": 0.21,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": false,
+     "action": "monitor",
+     "delays": [
+      0.42519713999990927
+     ],
+     "release": []
+    }
+   ]
+  },
+  {
+   "campaign": "live_nominal",
+   "control": "nominal",
+   "live_n": 6,
+   "stock_n": 0,
+   "stock_harmful": "-",
+   "stock_peak_med": null,
+   "twin_on_stock": {
+    "TP": 0,
+    "FN": 0,
+    "FP": 0,
+    "TN": 0
+   },
+   "detected": "-",
+   "delay_med": null,
+   "live_pred_harmful": "-",
+   "actions": {
+    "none": 6
+   },
+   "live_harmful": "0/6",
+   "live_peak_med": 0.06,
+   "release_med": null,
+   "premature": 0,
+   "held_to_end": 0,
+   "late_alarm": 0,
+   "correction_necessary": "unknown (no stock outcome)",
+   "stock_trials": [],
+   "live_trials": [
+    {
+     "trial": "live_nominal/goal_007/t2_20261209_193112",
+     "harmful": false,
+     "peak": 0.17,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": null,
+     "action": null,
+     "delays": [],
+     "release": []
+    },
+    {
+     "trial": "live_nominal/goal_007/t3_20261209_221156",
+     "harmful": false,
+     "peak": 0.08,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": null,
+     "action": null,
+     "delays": [],
+     "release": []
+    },
+    {
+     "trial": "live_nominal/goal_007/t4_20261209_222540",
+     "harmful": false,
+     "peak": 0.06,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": null,
+     "action": null,
+     "delays": [],
+     "release": []
+    },
+    {
+     "trial": "live_nominal/goal_012/t1_20261209_220505",
+     "harmful": false,
+     "peak": 0.05,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": null,
+     "action": null,
+     "delays": [],
+     "release": []
+    },
+    {
+     "trial": "live_nominal/goal_012/t3_20261209_221855",
+     "harmful": false,
+     "peak": 0.05,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": null,
+     "action": null,
+     "delays": [],
+     "release": []
+    },
+    {
+     "trial": "live_nominal/goal_012/t4_20261209_222942",
+     "harmful": false,
+     "peak": 0.05,
+     "dep_s": null,
+     "exit_s": null,
+     "pred_harmful": null,
+     "action": null,
+     "delays": [],
+     "release": []
+    }
+   ]
+  }
+ ],
+ "trials": [
+  {
+   "trial": "live_imu_bias_003/goal_007/t1_20261210_010000",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.11
+   },
+   "episodes": [
+    {
+     "on": 1922.942300355,
+     "off": 1942.953840066,
+     "detected": true,
+     "delay_s": 0.22468154299986054,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1945.766985602,
+     "premature": false,
+     "release_delay_s": 2.8131455359998654
+    },
+    {
+     "on": 1952.953388477,
+     "off": 1972.9635650700002,
+     "detected": true,
+     "delay_s": 0.21359833799988337,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1975.76699052,
+     "premature": false,
+     "release_delay_s": 2.8034254499998497
+    },
+    {
+     "on": 2010.856743817,
+     "off": 2030.854083049,
+     "detected": true,
+     "delay_s": 0.2102524889999131,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2033.566999994,
+     "premature": false,
+     "release_delay_s": 2.712916944999961
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.48,
+     "cor_peak": 0.18,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.43,
+     "cor_peak": 0.2,
+     "mon_dep_s": 10.9
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.28,
+     "cor_peak": 0.24,
+     "mon_dep_s": 4.8
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_bias_003/goal_007/t2_20261210_011105",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.08
+   },
+   "episodes": [
+    {
+     "on": 2566.764744953,
+     "off": 2586.7665013590004,
+     "detected": true,
+     "delay_s": 0.20234247200005484,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2589.567091129,
+     "premature": false,
+     "release_delay_s": 2.800589769999533
+    },
+    {
+     "on": 2596.8046255480003,
+     "off": 2616.826761144,
+     "detected": true,
+     "delay_s": 0.2624668109997401,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2619.567096047,
+     "premature": false,
+     "release_delay_s": 2.7403349030000754
+    },
+    {
+     "on": 2649.6644842630003,
+     "off": 2669.6730798860003,
+     "detected": true,
+     "delay_s": 0.2026167499998337,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2672.467104718,
+     "premature": false,
+     "release_delay_s": 2.79402483199965
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.49,
+     "cor_peak": 0.18,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.53,
+     "cor_peak": 0.19,
+     "mon_dep_s": 32.6
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.33,
+     "cor_peak": 0.24,
+     "mon_dep_s": 4.4
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_bias_003/goal_007/t3_20261210_012043",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.08
+   },
+   "episodes": [
+    {
+     "on": 3144.866109817,
+     "off": 3164.872839731,
+     "detected": true,
+     "delay_s": 0.20107236600006217,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3167.667185887,
+     "premature": false,
+     "release_delay_s": 2.794346155999847
+    },
+    {
+     "on": 3174.9077375340003,
+     "off": 3194.931754231,
+     "detected": true,
+     "delay_s": 0.25944958299987775,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3197.667190805,
+     "premature": false,
+     "release_delay_s": 2.7354365739997775
+    },
+    {
+     "on": 3228.454710291,
+     "off": 3248.4724663360003,
+     "detected": true,
+     "delay_s": 0.21248559500008923,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3251.26719959,
+     "premature": false,
+     "release_delay_s": 2.794733253999766
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.49,
+     "cor_peak": 0.18,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.25,
+     "cor_peak": 0.19,
+     "mon_dep_s": 10.8
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.33,
+     "cor_peak": 0.24,
+     "mon_dep_s": 4.2
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_bias_003/goal_012/t1_20261210_010420",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.06
+   },
+   "episodes": [
+    {
+     "on": 2214.130393032,
+     "off": 2234.156001535,
+     "detected": true,
+     "delay_s": 0.2366365970001425,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2236.867033317,
+     "premature": false,
+     "release_delay_s": 2.7110317819997363
+    },
+    {
+     "on": 2304.1603948290003,
+     "off": 2324.160940567,
+     "detected": true,
+     "delay_s": 0.20664955199981705,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2326.867048069,
+     "premature": false,
+     "release_delay_s": 2.706107501999668
+    },
+    {
+     "on": 2347.630570354,
+     "off": 2367.633398541,
+     "detected": true,
+     "delay_s": 0.13648114099987652,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2370.3670552,
+     "premature": false,
+     "release_delay_s": 2.7336566589997346
+    },
+    {
+     "on": 2377.650945896,
+     "off": 2397.6598915570003,
+     "detected": true,
+     "delay_s": 0.21611053300011918,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2400.367060117,
+     "premature": false,
+     "release_delay_s": 2.7071685599999
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.56,
+     "cor_peak": 0.16,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.29,
+     "cor_peak": 0.2,
+     "mon_dep_s": 10.5
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.47,
+     "cor_peak": 0.53,
+     "mon_dep_s": 17.8
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.73,
+     "cor_peak": 0.57,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_bias_003/goal_012/t2_20261210_011454",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.04
+   },
+   "episodes": [
+    {
+     "on": 2803.258744016,
+     "off": 2823.2555416200003,
+     "detected": true,
+     "delay_s": 0.2083821739997802,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2825.967129878,
+     "premature": false,
+     "release_delay_s": 2.711588257999665
+    },
+    {
+     "on": 2885.1562869130003,
+     "off": 2905.174365914,
+     "detected": true,
+     "delay_s": 0.2108527019995563,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2907.967143319,
+     "premature": false,
+     "release_delay_s": 2.7927774049999243
+    },
+    {
+     "on": 2928.624850047,
+     "off": 2948.651567888,
+     "detected": true,
+     "delay_s": 0.24229669799979092,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2951.367150433,
+     "premature": false,
+     "release_delay_s": 2.715582544999961
+    },
+    {
+     "on": 2958.6621628790003,
+     "off": 2978.651673014,
+     "detected": true,
+     "delay_s": 0.20498878299986245,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2981.467155367,
+     "premature": false,
+     "release_delay_s": 2.8154823529998794
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.54,
+     "cor_peak": 0.15,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.25,
+     "cor_peak": 0.2,
+     "mon_dep_s": 9.9
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.71,
+     "cor_peak": 0.53,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.73,
+     "cor_peak": 0.57,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_bias_003/goal_012/t3_20261210_012542",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.06
+   },
+   "episodes": [
+    {
+     "on": 3495.1486902630004,
+     "off": 3515.165033176,
+     "detected": true,
+     "delay_s": 0.21854933799977516,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3517.867243289,
+     "premature": false,
+     "release_delay_s": 2.702210112999637
+    },
+    {
+     "on": 3582.266200543,
+     "off": 3602.265372409,
+     "detected": true,
+     "delay_s": 0.20105333499986955,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3604.967257566,
+     "premature": false,
+     "release_delay_s": 2.701885157000106
+    },
+    {
+     "on": 3625.9166003220002,
+     "off": 3645.9430504790002,
+     "detected": true,
+     "delay_s": 0.1506607029996303,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3648.667264729,
+     "premature": false,
+     "release_delay_s": 2.724214249999932
+    },
+    {
+     "on": 3655.9622887510004,
+     "off": 3675.961222757,
+     "detected": true,
+     "delay_s": 0.20497720799949093,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3678.667269647,
+     "premature": false,
+     "release_delay_s": 2.706046889999925
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.53,
+     "cor_peak": 0.16,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.23,
+     "cor_peak": 0.2,
+     "mon_dep_s": 9.9
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 6.99,
+     "cor_peak": 0.52,
+     "mon_dep_s": 15.8
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.73,
+     "cor_peak": 0.57,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_bias_008/goal_007/t2_20261209_225537",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.21
+   },
+   "episodes": [
+    {
+     "on": 179.424690424,
+     "off": 194.450162976,
+     "detected": true,
+     "delay_s": 0.14200567500000716,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 197.366699017,
+     "premature": false,
+     "release_delay_s": 2.9165360410000005
+    },
+    {
+     "on": 207.950827234,
+     "off": 222.96659226900002,
+     "detected": true,
+     "delay_s": 0.1158735369999988,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 225.766703672,
+     "premature": false,
+     "release_delay_s": 2.8001114029999883
+    },
+    {
+     "on": 266.456781164,
+     "off": 281.45464926,
+     "detected": true,
+     "delay_s": 0.10992919599999595,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 284.366713277,
+     "premature": false,
+     "release_delay_s": 2.9120640169999774
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 2.91,
+     "cor_peak": 0.18,
+     "mon_dep_s": 7.8
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 3.39,
+     "cor_peak": 0.2,
+     "mon_dep_s": 9.8
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.48,
+     "cor_peak": 0.25,
+     "mon_dep_s": 3.5
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_bias_008/goal_007/t3_20261209_232005",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.1
+   },
+   "episodes": [
+    {
+     "on": 585.22354409,
+     "off": 600.234222929,
+     "detected": true,
+     "delay_s": 0.12655185599999186,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 603.150098863,
+     "premature": false,
+     "release_delay_s": 2.9158759340000415
+    },
+    {
+     "on": 614.044080701,
+     "off": 629.044050824,
+     "detected": true,
+     "delay_s": 0.10601996599996255,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 631.950103584,
+     "premature": false,
+     "release_delay_s": 2.906052759999966
+    },
+    {
+     "on": 669.836361309,
+     "off": 684.849018429,
+     "detected": true,
+     "delay_s": 0.11374850400000014,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 687.750112731,
+     "premature": false,
+     "release_delay_s": 2.901094301999933
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 4.38,
+     "cor_peak": 0.17,
+     "mon_dep_s": 7.1
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 3.27,
+     "cor_peak": 0.2,
+     "mon_dep_s": 9.8
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.42,
+     "cor_peak": 0.24,
+     "mon_dep_s": 3.5
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_bias_008/goal_007/t4_20261209_232955",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.08
+   },
+   "episodes": [
+    {
+     "on": 1178.248179506,
+     "off": 1193.249233603,
+     "detected": true,
+     "delay_s": 0.10201363999999558,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1196.150196064,
+     "premature": false,
+     "release_delay_s": 2.900962461000063
+    },
+    {
+     "on": 1209.4909681660001,
+     "off": 1224.511724572,
+     "detected": true,
+     "delay_s": 0.15923011099994255,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1227.350201178,
+     "premature": false,
+     "release_delay_s": 2.8384766059998583
+    },
+    {
+     "on": 1263.945588082,
+     "off": 1278.965196914,
+     "detected": true,
+     "delay_s": 0.10461911099991994,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1281.850210111,
+     "premature": false,
+     "release_delay_s": 2.885013197000035
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 4.91,
+     "cor_peak": 0.17,
+     "mon_dep_s": 10.2
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.78,
+     "cor_peak": 0.2,
+     "mon_dep_s": 11.7
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.43,
+     "cor_peak": 0.24,
+     "mon_dep_s": 3.5
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_bias_008/goal_012/t1_20261209_231317",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.17
+   },
+   "episodes": [
+    {
+     "on": 231.392948461,
+     "off": 246.40645336800003,
+     "detected": true,
+     "delay_s": 0.05708947599998737,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 262.450043018,
+     "premature": false,
+     "release_delay_s": 16.043589649999944
+    },
+    {
+     "on": 328.23921064800004,
+     "off": 343.241987741,
+     "detected": true,
+     "delay_s": 0.1108431719999885,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 346.150056738,
+     "premature": false,
+     "release_delay_s": 2.9080689969999867
+    },
+    {
+     "on": 372.003979377,
+     "off": 387.006151293,
+     "detected": true,
+     "delay_s": 0.04608160599997291,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 389.950063917,
+     "premature": false,
+     "release_delay_s": 2.9439126240000064
+    },
+    {
+     "on": 397.03043525000004,
+     "off": 412.03783783700004,
+     "detected": true,
+     "delay_s": 0.11962984699994195,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 414.950068015,
+     "premature": false,
+     "release_delay_s": 2.912230177999959
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.83,
+     "cor_peak": 0.26,
+     "mon_dep_s": 35.6
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 21.86,
+     "cor_peak": 0.21,
+     "mon_dep_s": 16.2
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.66,
+     "cor_peak": 0.52,
+     "mon_dep_s": 18.1
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 9.22,
+     "cor_peak": 0.55,
+     "mon_dep_s": 14.3
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_bias_008/goal_012/t2_20261209_232354",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.08
+   },
+   "episodes": [
+    {
+     "on": 823.815491017,
+     "off": 838.8363380400001,
+     "detected": true,
+     "delay_s": 0.1346440380000331,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 843.450138252,
+     "premature": false,
+     "release_delay_s": 4.613800211999887
+    },
+    {
+     "on": 917.5515882660001,
+     "off": 932.55354603,
+     "detected": true,
+     "delay_s": 0.09856214799992813,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 935.450153332,
+     "premature": false,
+     "release_delay_s": 2.8966073020000067
+    },
+    {
+     "on": 953.1047192330001,
+     "off": 968.1242522690001,
+     "detected": true,
+     "delay_s": 0.14543701599995984,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 971.050159167,
+     "premature": false,
+     "release_delay_s": 2.92590689799988
+    },
+    {
+     "on": 978.131923302,
+     "off": 993.1401545000001,
+     "detected": true,
+     "delay_s": 0.11823704500000076,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 996.050163265,
+     "premature": false,
+     "release_delay_s": 2.9100087649999296
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 1.27,
+     "cor_peak": 0.22,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.63,
+     "cor_peak": 0.21,
+     "mon_dep_s": 17.6
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 1.33,
+     "cor_peak": 0.52,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 9.09,
+     "cor_peak": 0.55,
+     "mon_dep_s": 14.3
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_bias_008/goal_012/t3_20261209_233351",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.09
+   },
+   "episodes": [
+    {
+     "on": 1450.229826297,
+     "off": 1465.233782023,
+     "detected": true,
+     "delay_s": 0.12041143299984469,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1469.350240845,
+     "premature": false,
+     "release_delay_s": 4.116458821999913
+    },
+    {
+     "on": 1548.592153521,
+     "off": 1563.612060978,
+     "detected": true,
+     "delay_s": 0.15810033799994017,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1566.450256761,
+     "premature": false,
+     "release_delay_s": 2.8381957829999465
+    },
+    {
+     "on": 1592.2445314660001,
+     "off": 1607.234774148,
+     "detected": true,
+     "delay_s": 0.10572953999985657,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1610.150263924,
+     "premature": false,
+     "release_delay_s": 2.9154897759999585
+    },
+    {
+     "on": 1617.2429619870002,
+     "off": 1632.289719497,
+     "detected": true,
+     "delay_s": 0.10730311699990125,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1635.150268021,
+     "premature": false,
+     "release_delay_s": 2.8605485240000235
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 1.34,
+     "cor_peak": 0.2,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 1.31,
+     "cor_peak": 0.21,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 1.34,
+     "cor_peak": 0.52,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.57,
+     "cor_peak": 0.55,
+     "mon_dep_s": 15.4
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_scale/goal_007/t1_20261209_234050",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.05
+   },
+   "episodes": [
+    {
+     "on": 1830.808336601,
+     "off": 1873.8970039720002,
+     "detected": true,
+     "delay_s": 35.74196934999986,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1876.750307623,
+     "premature": false,
+     "release_delay_s": 2.8533036509998055
+    },
+    {
+     "on": 1894.617568132,
+     "off": 1904.0351418550001,
+     "detected": true,
+     "delay_s": 1.5327426709998235,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1906.950312573,
+     "premature": false,
+     "release_delay_s": 2.9151707179998994
+    },
+    {
+     "on": 1949.4300341,
+     "off": 1959.1268434310002,
+     "detected": true,
+     "delay_s": 0.5202855210000052,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1962.050321605,
+     "premature": false,
+     "release_delay_s": 2.9234781739996833
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 2.08,
+     "cor_peak": 0.17,
+     "mon_dep_s": 7.1
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 2.04,
+     "cor_peak": 0.19,
+     "mon_dep_s": 8.3
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 6.46,
+     "cor_peak": 0.25,
+     "mon_dep_s": 12.3
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_scale/goal_007/t2_20261209_235206",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.07
+   },
+   "episodes": [
+    {
+     "on": 2506.010083941,
+     "off": 2515.8361913520002,
+     "detected": true,
+     "delay_s": 2.6403272579996155,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2518.750412855,
+     "premature": false,
+     "release_delay_s": 2.9142215029996805
+    },
+    {
+     "on": 2534.336625534,
+     "off": 2543.6437258660003,
+     "detected": true,
+     "delay_s": 1.5137901240000247,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2546.550417412,
+     "premature": false,
+     "release_delay_s": 2.90669154599982
+    },
+    {
+     "on": 2590.7490433410003,
+     "off": 2600.737795111,
+     "detected": true,
+     "delay_s": 0.5013813969999319,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2603.650426771,
+     "premature": false,
+     "release_delay_s": 2.912631659999988
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 1.64,
+     "cor_peak": 0.18,
+     "mon_dep_s": 6.2
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 1.95,
+     "cor_peak": 0.2,
+     "mon_dep_s": 8.2
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 3.77,
+     "cor_peak": 0.25,
+     "mon_dep_s": 34.6
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_scale/goal_007/t3_20261210_000301",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.07
+   },
+   "episodes": [
+    {
+     "on": 3159.9966883230004,
+     "off": 3170.037030163,
+     "detected": true,
+     "delay_s": 2.653830074999405,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3172.950520087,
+     "premature": false,
+     "release_delay_s": 2.913489923999805
+    },
+    {
+     "on": 3188.5356417430003,
+     "off": 3197.647892672,
+     "detected": true,
+     "delay_s": 1.5148811459998797,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3200.550524611,
+     "premature": false,
+     "release_delay_s": 2.9026319390000026
+    },
+    {
+     "on": 3244.9499402230003,
+     "off": 3255.043832318,
+     "detected": true,
+     "delay_s": 0.5005917469998167,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3257.950534019,
+     "premature": false,
+     "release_delay_s": 2.906701700999747
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 1.55,
+     "cor_peak": 0.18,
+     "mon_dep_s": 6.1
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 1.98,
+     "cor_peak": 0.19,
+     "mon_dep_s": 8.2
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 7.39,
+     "cor_peak": 0.25,
+     "mon_dep_s": 12.9
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_scale/goal_012/t1_20261209_234525",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.04
+   },
+   "episodes": [
+    {
+     "on": 2147.7958425680004,
+     "off": 2191.5896572320003,
+     "detected": true,
+     "delay_s": 35.45451529399952,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "held_to_end": true
+    },
+    {
+     "on": 2246.437426304,
+     "off": 2276.7320572040003,
+     "detected": false
+    },
+    {
+     "on": 2289.942059839,
+     "off": 2338.040690005,
+     "detected": false
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.12,
+     "cor_peak": 0.15,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_scale/goal_012/t2_20261209_235559",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.04
+   },
+   "episodes": [
+    {
+     "on": 2787.064095575,
+     "off": 2830.737744521,
+     "detected": true,
+     "delay_s": 35.18636702699996,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "held_to_end": true
+    },
+    {
+     "on": 2885.6364351240004,
+     "off": 2916.004143217,
+     "detected": false
+    },
+    {
+     "on": 2929.231670526,
+     "off": 2977.411665811,
+     "detected": false
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.13,
+     "cor_peak": 0.15,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_scale/goal_012/t3_20261210_025947",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.03
+   },
+   "episodes": [
+    {
+     "on": 186.62075822100002,
+     "off": 216.242625508,
+     "detected": true,
+     "delay_s": 21.029275814999977,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "held_to_end": true
+    },
+    {
+     "on": 271.039344872,
+     "off": 301.518293248,
+     "detected": false
+    },
+    {
+     "on": 314.617470915,
+     "off": 362.621674041,
+     "detected": false
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.13,
+     "cor_peak": 0.16,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_stuck/goal_007/t1_20261210_001230",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.06
+   },
+   "episodes": [
+    {
+     "on": 3727.418244502,
+     "off": 3737.342083935,
+     "detected": true,
+     "delay_s": 1.2323666709999088,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3740.250613074,
+     "premature": false,
+     "release_delay_s": 2.908529138999711
+    },
+    {
+     "on": 3755.745503981,
+     "off": 3765.094037184,
+     "detected": true,
+     "delay_s": 1.2051118309996127,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3768.050617631,
+     "premature": false,
+     "release_delay_s": 2.956580446999851
+    },
+    {
+     "on": 3812.1387248580004,
+     "off": 3822.043869804,
+     "detected": true,
+     "delay_s": 1.4119002309994357,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3824.950626958,
+     "premature": false,
+     "release_delay_s": 2.9067571539999335
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 2.15,
+     "cor_peak": 0.18,
+     "mon_dep_s": 7.0
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 3.35,
+     "cor_peak": 0.19,
+     "mon_dep_s": 5.1
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 12.24,
+     "cor_peak": 0.26,
+     "mon_dep_s": 20.7
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_stuck/goal_007/t2_20261210_003713",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.06
+   },
+   "episodes": [
+    {
+     "on": 535.0657258990001,
+     "off": 544.863417993,
+     "detected": true,
+     "delay_s": 2.401028864999944,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 547.766756452,
+     "premature": false,
+     "release_delay_s": 2.903338458999997
+    },
+    {
+     "on": 563.3756695010001,
+     "off": 572.8224087220001,
+     "detected": true,
+     "delay_s": 1.2910897209999348,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 575.766761042,
+     "premature": false,
+     "release_delay_s": 2.9443523199998936
+    },
+    {
+     "on": 618.9737088730001,
+     "off": 630.33102699,
+     "detected": true,
+     "delay_s": 1.2930594629999632,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 633.266770467,
+     "premature": false,
+     "release_delay_s": 2.93574347699996
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 2.5,
+     "cor_peak": 0.22,
+     "mon_dep_s": 4.2
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 4.08,
+     "cor_peak": 0.19,
+     "mon_dep_s": 5.7
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 10.24,
+     "cor_peak": 0.24,
+     "mon_dep_s": 23.3
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_stuck/goal_007/t3_20261210_030619",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.07
+   },
+   "episodes": [
+    {
+     "on": 548.540405122,
+     "off": 596.7397154370001,
+     "detected": true,
+     "delay_s": 40.30969139799993,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 599.65009829,
+     "premature": false,
+     "release_delay_s": 2.9103828529998736
+    },
+    {
+     "on": 615.587013565,
+     "off": 624.99635286,
+     "detected": true,
+     "delay_s": 1.1630875280000055,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 627.950102929,
+     "premature": false,
+     "release_delay_s": 2.953750068999966
+    },
+    {
+     "on": 671.6350776820001,
+     "off": 681.706978186,
+     "detected": true,
+     "delay_s": 1.4150326389999464,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 684.650112222,
+     "premature": false,
+     "release_delay_s": 2.9431340359999467
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 3.11,
+     "cor_peak": 0.18,
+     "mon_dep_s": 5.2
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 3.84,
+     "cor_peak": 0.19,
+     "mon_dep_s": 5.4
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 11.94,
+     "cor_peak": 0.26,
+     "mon_dep_s": 21.4
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_stuck/goal_012/t1_20261210_003059",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.03
+   },
+   "episodes": [
+    {
+     "on": 186.85180855200002,
+     "off": 216.231799622,
+     "detected": true,
+     "delay_s": 6.714889841999991,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 219.16670259,
+     "premature": false,
+     "release_delay_s": 2.9349029679999887
+    },
+    {
+     "on": 271.123254669,
+     "off": 301.473115097,
+     "detected": true,
+     "delay_s": 3.0434569369999735,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 304.366716556,
+     "premature": false,
+     "release_delay_s": 2.8936014589999672
+    },
+    {
+     "on": 314.48170252200003,
+     "off": 367.60021013100004,
+     "detected": true,
+     "delay_s": 38.08502193399994,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:spline",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 370.46672739,
+     "premature": false,
+     "release_delay_s": 2.866517258999977
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.38,
+     "cor_peak": 0.16,
+     "mon_dep_s": 8.7
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.41,
+     "cor_peak": 0.2,
+     "mon_dep_s": 6.3
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:spline",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.19,
+     "cor_peak": 0.67,
+     "mon_dep_s": 15.2
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_stuck/goal_012/t2_20261210_004103",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.08
+   },
+   "episodes": [
+    {
+     "on": 811.549625113,
+     "off": 863.455250878,
+     "detected": true,
+     "delay_s": 6.71717567799999,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 866.366808675,
+     "premature": false,
+     "release_delay_s": 2.9115577970000004
+    },
+    {
+     "on": 918.634423628,
+     "off": 940.5630415520001,
+     "detected": true,
+     "delay_s": 2.9323940949999496,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 943.466821312,
+     "premature": false,
+     "release_delay_s": 2.9037797599999067
+    },
+    {
+     "on": 953.77125791,
+     "off": 1001.7625789780001,
+     "detected": true,
+     "delay_s": 38.09557133599992,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:spline",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1004.666831344,
+     "premature": false,
+     "release_delay_s": 2.9042523659999233
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.37,
+     "cor_peak": 0.15,
+     "mon_dep_s": 8.7
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.46,
+     "cor_peak": 0.2,
+     "mon_dep_s": 6.7
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:spline",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.2,
+     "cor_peak": 0.67,
+     "mon_dep_s": 15.0
+    }
+   ]
+  },
+  {
+   "trial": "live_imu_stuck/goal_012/t3_20261210_005321",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.04
+   },
+   "episodes": [
+    {
+     "on": 1522.857299938,
+     "off": 1553.220948805,
+     "detected": true,
+     "delay_s": 6.809617459999799,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1556.166921742,
+     "premature": false,
+     "release_delay_s": 2.9459729370000787
+    },
+    {
+     "on": 1608.218235543,
+     "off": 1637.7545175490002,
+     "detected": true,
+     "delay_s": 2.948695214000054,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1640.666935592,
+     "premature": false,
+     "release_delay_s": 2.9124180429998887
+    },
+    {
+     "on": 1650.8503093670001,
+     "off": 1699.165326045,
+     "detected": true,
+     "delay_s": 38.31663417499976,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "gyro",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1708.06694664,
+     "premature": false,
+     "release_delay_s": 8.90162059499994
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "gyro:b+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.38,
+     "cor_peak": 0.16,
+     "mon_dep_s": 8.6
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.46,
+     "cor_peak": 0.2,
+     "mon_dep_s": 7.1
+    },
+    {
+     "choice": "correct",
+     "best": "gyro:b+c",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.23,
+     "cor_peak": 0.67,
+     "mon_dep_s": 4.5
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_dy_all_10/goal_007/t1_20261210_050637",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.4
+   },
+   "episodes": [
+    {
+     "on": 1138.5592917190002,
+     "off": 1198.636298095,
+     "detected": true,
+     "delay_s": 0.024228241999935562,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_lat:a",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1201.583530288,
+     "premature": false,
+     "release_delay_s": 2.9472321929999907
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_lat:a",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.65,
+     "cor_peak": 0.18,
+     "mon_dep_s": 3.9
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_dy_all_10/goal_007/t2_20261210_060544",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.42
+   },
+   "episodes": [
+    {
+     "on": 194.88062751400003,
+     "off": 254.921957251,
+     "detected": true,
+     "delay_s": 0.05273777099998256,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_lat:a",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 257.933375611,
+     "premature": false,
+     "release_delay_s": 3.011418359999965
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_lat:a",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.58,
+     "cor_peak": 0.18,
+     "mon_dep_s": 3.7
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_dy_all_10/goal_007/t3_20261210_060951",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.44
+   },
+   "episodes": [
+    {
+     "on": 429.91596169200005,
+     "off": 490.00563929000003,
+     "detected": true,
+     "delay_s": 0.017442111999969256,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_lat:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 492.933414131,
+     "premature": false,
+     "release_delay_s": 2.927774840999973
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_lat:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.55,
+     "cor_peak": 0.33,
+     "mon_dep_s": 3.8
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_dy_all_10/goal_012/t1_20261210_051034",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": true,
+    "departure_s": 53.5,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.65
+   },
+   "episodes": [
+    {
+     "on": 1378.979889763,
+     "off": 1439.0677693270002,
+     "detected": true,
+     "delay_s": 0.0036696029999347957,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_lat:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1442.083569709,
+     "premature": false,
+     "release_delay_s": 3.0158003819997248
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_lat:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.54,
+     "cor_peak": 0.37,
+     "mon_dep_s": 4.5
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_dy_all_10/goal_012/t2_20261210_052118",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.24
+   },
+   "episodes": [
+    {
+     "on": 2034.8688232030001,
+     "off": 2094.979684631,
+     "detected": true,
+     "delay_s": 0.014843672999859336,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_both:a",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2097.883677203,
+     "premature": false,
+     "release_delay_s": 2.903992571999879
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_both:a",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 1.1,
+     "cor_peak": 0.28,
+     "mon_dep_s": 5.7
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_dy_all_10/goal_012/t3_20261210_053056",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.46
+   },
+   "episodes": [
+    {
+     "on": 2599.4709423030004,
+     "off": 2659.556359902,
+     "detected": true,
+     "delay_s": 0.012817117999475158,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_lat:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2662.483769748,
+     "premature": false,
+     "release_delay_s": 2.927409846000046
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_lat:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.68,
+     "cor_peak": 0.32,
+     "mon_dep_s": 4.0
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_20/goal_007/t1_20261210_053758",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.1
+   },
+   "episodes": [
+    {
+     "on": 3043.0752636260004,
+     "off": 3103.16504432,
+     "detected": true,
+     "delay_s": 0.008568506999836245,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3106.08384246,
+     "premature": false,
+     "release_delay_s": 2.9187981400000353
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.56,
+     "cor_peak": 0.23,
+     "mon_dep_s": 7.6
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_20/goal_007/t2_20261210_054906",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.31
+   },
+   "episodes": [
+    {
+     "on": 3697.3762672700004,
+     "off": 3757.4821144280004,
+     "detected": true,
+     "delay_s": 0.007672110999465076,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3760.383949708,
+     "premature": false,
+     "release_delay_s": 2.901835279999432
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.51,
+     "cor_peak": 0.22,
+     "mon_dep_s": 9.1
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_20/goal_007/t3_20261210_062029",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.34
+   },
+   "episodes": [
+    {
+     "on": 1068.897237741,
+     "off": 1128.9687240990002,
+     "detected": true,
+     "delay_s": 0.03627080399996885,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:spline",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1131.933518871,
+     "premature": false,
+     "release_delay_s": 2.9647947719997774
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:spline",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.52,
+     "cor_peak": 0.22,
+     "mon_dep_s": 10.6
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_20/goal_012/t1_20261210_054215",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.25
+   },
+   "episodes": [
+    {
+     "on": 3297.771542168,
+     "off": 3357.846736079,
+     "detected": true,
+     "delay_s": 0.012331714000083593,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:spline",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3358.583883848,
+     "premature": false,
+     "release_delay_s": 0.7371477689998756
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:spline",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.58,
+     "cor_peak": 0.19,
+     "mon_dep_s": 12.9
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_20/goal_012/t2_20261210_061412",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.12
+   },
+   "episodes": [
+    {
+     "on": 699.92099739,
+     "off": 759.993445587,
+     "detected": true,
+     "delay_s": 0.012450671000010516,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:a",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 762.933458387,
+     "premature": false,
+     "release_delay_s": 2.940012799999977
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:a",
+     "mon_cons": false,
+     "cor_cons": false,
+     "mon_peak": 0.26,
+     "cor_peak": 0.13,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_20/goal_012/t3_20261210_062503",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.1
+   },
+   "episodes": [
+    {
+     "on": 1379.231494394,
+     "off": 1439.3160219810002,
+     "detected": true,
+     "delay_s": 0.0020650129999921774,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:spline",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 1440.733569487,
+     "premature": false,
+     "release_delay_s": 1.4175475059998917
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:spline",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.43,
+     "cor_peak": 0.15,
+     "mon_dep_s": 28.4
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_50/goal_007/t1_20261210_032621",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": 64.4,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.17
+   },
+   "episodes": [
+    {
+     "on": 195.251850404,
+     "off": 255.33993912000003,
+     "detected": true,
+     "delay_s": 0.11484828499999367,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 258.266708999,
+     "premature": false,
+     "release_delay_s": 2.926769878999977
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.74,
+     "cor_peak": 0.27,
+     "mon_dep_s": 5.0
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_50/goal_007/t2_20261210_033323",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": 64.0,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.48
+   },
+   "episodes": [
+    {
+     "on": 603.266308761,
+     "off": 663.3615289520001,
+     "detected": true,
+     "delay_s": 0.10045680500002163,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 666.366775892,
+     "premature": false,
+     "release_delay_s": 3.0052469399998927
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.79,
+     "cor_peak": 0.27,
+     "mon_dep_s": 5.5
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_50/goal_007/t3_20261210_045643",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": 64.0,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.16
+   },
+   "episodes": [
+    {
+     "on": 543.579012387,
+     "off": 603.655514658,
+     "detected": true,
+     "delay_s": 0.004410045999975409,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 606.58343276,
+     "premature": false,
+     "release_delay_s": 2.927918102000035
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.81,
+     "cor_peak": 0.23,
+     "mon_dep_s": 5.6
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_50/goal_012/t1_20261210_041103",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.41
+   },
+   "episodes": [
+    {
+     "on": 176.82035513900001,
+     "off": 236.922005629,
+     "detected": true,
+     "delay_s": 0.013007178999998814,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 239.833372645,
+     "premature": false,
+     "release_delay_s": 2.9113670159999856
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 1.04,
+     "cor_peak": 0.21,
+     "mon_dep_s": 7.1
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_50/goal_012/t2_20261210_045041",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.16
+   },
+   "episodes": [
+    {
+     "on": 176.377463962,
+     "off": 236.45192000100002,
+     "detected": true,
+     "delay_s": 0.005898282000003974,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 239.383372571,
+     "premature": false,
+     "release_delay_s": 2.9314525699999763
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 1.12,
+     "cor_peak": 0.32,
+     "mon_dep_s": 5.7
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_all_50/goal_012/t3_20261210_050033",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.6
+   },
+   "episodes": [
+    {
+     "on": 756.2262825490001,
+     "off": 816.2687875910001,
+     "detected": true,
+     "delay_s": 0.0571747479999658,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 819.283467624,
+     "premature": false,
+     "release_delay_s": 3.014680032999877
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 1.11,
+     "cor_peak": 0.24,
+     "mon_dep_s": 7.0
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_top_50/goal_007/t3_20261210_043726",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": true,
+    "departure_s": 6.0,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.81
+   },
+   "episodes": [
+    {
+     "on": 195.888464367,
+     "off": 255.958362928,
+     "detected": true,
+     "delay_s": 0.41156772699997646,
+     "channel": "lost",
+     "alarm_lag_s": 1.2000002780000045,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct",
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 258.900042437,
+     "premature": false,
+     "release_delay_s": 2.9416795090000107
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_lost",
+     "mon_cons": null,
+     "cor_cons": false,
+     "mon_peak": null,
+     "cor_peak": 0.45,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:a+d",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.63,
+     "cor_peak": 0.68,
+     "mon_dep_s": 0.3
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_top_50/goal_007/t4_20261210_072036",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": true,
+    "departure_s": 6.2,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.87
+   },
+   "episodes": [
+    {
+     "on": 2693.081371779,
+     "off": 2753.137656719,
+     "detected": true,
+     "delay_s": 0.402402967999933,
+     "channel": "lost",
+     "alarm_lag_s": 1.4000003119999747,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct",
+      "stop"
+     ],
+     "choice": "stop",
+     "best": "ndt_yaw:a",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": true,
+     "premature_n": 0,
+     "release_t": 2756.08378509,
+     "premature": false,
+     "release_delay_s": 2.9461283710002135
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_lost",
+     "mon_cons": null,
+     "cor_cons": false,
+     "mon_peak": null,
+     "cor_peak": 0.33,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "stop",
+     "best": "ndt_yaw:a",
+     "mon_cons": true,
+     "cor_cons": null,
+     "mon_peak": 0.63,
+     "cor_peak": null,
+     "mon_dep_s": 0.5
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_top_50/goal_007/t5_20261210_073248",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": true,
+    "departure_s": 5.7,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.84
+   },
+   "episodes": [
+    {
+     "on": 3397.7731044230004,
+     "off": 3457.882383937,
+     "detected": true,
+     "delay_s": 0.5107858499995928,
+     "channel": "lost",
+     "alarm_lag_s": 1.000000246000127,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct",
+      "stop"
+     ],
+     "choice": "stop",
+     "best": "ndt_yaw:a",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": true,
+     "premature_n": 0,
+     "release_t": 3460.783900599,
+     "premature": false,
+     "release_delay_s": 2.9015166619997217
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_lost",
+     "mon_cons": null,
+     "cor_cons": false,
+     "mon_peak": null,
+     "cor_peak": 0.29,
+     "mon_dep_s": null
+    },
+    {
+     "choice": "stop",
+     "best": "ndt_yaw:a",
+     "mon_cons": true,
+     "cor_cons": null,
+     "mon_peak": 0.58,
+     "cor_peak": null,
+     "mon_dep_s": 0.2
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_top_50/goal_012/t1_20261210_071452",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.94
+   },
+   "episodes": [
+    {
+     "on": 2324.6744844,
+     "off": 2384.7527949210003,
+     "detected": true,
+     "delay_s": 0.00922997799989389,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:spline",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 2387.683724705,
+     "premature": false,
+     "release_delay_s": 2.930929783999545
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:spline",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.63,
+     "cor_peak": 0.48,
+     "mon_dep_s": 7.9
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_top_50/goal_012/t2_20261210_072607",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.17
+   },
+   "episodes": [
+    {
+     "on": 3005.971979366,
+     "off": 3066.0649313810004,
+     "detected": true,
+     "delay_s": 0.01184668599989891,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:spline",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "release_t": 3068.983836378,
+     "premature": false,
+     "release_delay_s": 2.918904996999572
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:spline",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.8,
+     "cor_peak": 0.3,
+     "mon_dep_s": 9.6
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_extr_yaw_top_50/goal_012/t3_20261210_073747",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.71
+   },
+   "episodes": [
+    {
+     "on": 3703.338612341,
+     "off": 3763.3708284550003,
+     "detected": true,
+     "delay_s": 0.24532805599983476,
+     "channel": "consistency",
+     "alarm_lag_s": 0.0,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "correct",
+      "correct"
+     ],
+     "choice": "correct",
+     "best": "ndt_yaw:a",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 1,
+     "release_t": 3719.983943086,
+     "premature": true,
+     "release_delay_s": 3.0131222359996173
+    }
+   ],
+   "twin": [
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:spline",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 10.41,
+     "cor_peak": 0.67,
+     "mon_dep_s": 58.3
+    },
+    {
+     "choice": "correct",
+     "best": "ndt_yaw:a",
+     "mon_cons": true,
+     "cor_cons": false,
+     "mon_peak": 0.52,
+     "cor_peak": 0.43,
+     "mon_dep_s": 14.7
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_range_all_08/goal_007/t2_20261210_063917",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.21
+   },
+   "episodes": [
+    {
+     "on": 195.061850579,
+     "off": 255.097705109,
+     "detected": true,
+     "delay_s": 0.42151471399998286,
+     "channel": "lost",
+     "alarm_lag_s": 59.700009867999995,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "monitor"
+     ],
+     "choice": "monitor",
+     "best": "ndt_lost",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "held_to_end": true
+    }
+   ],
+   "twin": [
+    {
+     "choice": "monitor",
+     "best": "ndt_lost",
+     "mon_cons": null,
+     "cor_cons": false,
+     "mon_peak": null,
+     "cor_peak": 0.45,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_range_all_08/goal_007/t3_20261210_065108",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.11
+   },
+   "episodes": [
+    {
+     "on": 897.362849695,
+     "off": 957.444557323,
+     "detected": true,
+     "delay_s": 0.4206307140000263,
+     "channel": "lost",
+     "alarm_lag_s": 59.60000985099998,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "stop"
+     ],
+     "choice": "stop",
+     "best": "ndt_lost",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": true,
+     "premature_n": 0,
+     "release_t": 961.483490932,
+     "premature": false,
+     "release_delay_s": 4.038933608999969
+    }
+   ],
+   "twin": [
+    {
+     "choice": "stop",
+     "best": "ndt_lost",
+     "mon_cons": null,
+     "cor_cons": true,
+     "mon_peak": null,
+     "cor_peak": 0.37,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_range_all_08/goal_007/t4_20261210_070218",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.25
+   },
+   "episodes": [
+    {
+     "on": 1590.870305528,
+     "off": 1650.9713726070001,
+     "detected": true,
+     "delay_s": 0.5132885709999755,
+     "channel": "lost",
+     "alarm_lag_s": 59.900009899999986,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "monitor"
+     ],
+     "choice": "monitor",
+     "best": "ndt_lost",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "held_to_end": true
+    }
+   ],
+   "twin": [
+    {
+     "choice": "monitor",
+     "best": "ndt_lost",
+     "mon_cons": null,
+     "cor_cons": null,
+     "mon_peak": null,
+     "cor_peak": null,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_range_all_08/goal_012/t1_20261210_064424",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.19
+   },
+   "episodes": [
+    {
+     "on": 507.57323334800003,
+     "off": 567.637794533,
+     "detected": true,
+     "delay_s": 0.41018316799994636,
+     "channel": "lost",
+     "alarm_lag_s": 59.60000985100004,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "stop"
+     ],
+     "choice": "stop",
+     "best": "ndt_lost",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": true,
+     "premature_n": 0,
+     "release_t": 571.683427039,
+     "premature": false,
+     "release_delay_s": 4.045632505999947
+    }
+   ],
+   "twin": [
+    {
+     "choice": "stop",
+     "best": "ndt_lost",
+     "mon_cons": null,
+     "cor_cons": true,
+     "mon_peak": null,
+     "cor_peak": 0.67,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_range_all_08/goal_012/t2_20261210_065608",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.19
+   },
+   "episodes": [
+    {
+     "on": 1204.672740534,
+     "off": 1264.7680598860002,
+     "detected": true,
+     "delay_s": 0.4107902450000438,
+     "channel": "lost",
+     "alarm_lag_s": 59.60000985199986,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "stop"
+     ],
+     "choice": "stop",
+     "best": "ndt_lost",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": true,
+     "premature_n": 0,
+     "release_t": 1268.783541303,
+     "premature": false,
+     "release_delay_s": 4.015481416999819
+    }
+   ],
+   "twin": [
+    {
+     "choice": "stop",
+     "best": "ndt_lost",
+     "mon_cons": null,
+     "cor_cons": true,
+     "mon_peak": null,
+     "cor_peak": 0.53,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_lidar_range_all_08/goal_012/t3_20261210_070814",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.21
+   },
+   "episodes": [
+    {
+     "on": 1918.658450673,
+     "off": 1978.7345136330002,
+     "detected": true,
+     "delay_s": 0.42519713999990927,
+     "channel": "lost",
+     "alarm_lag_s": 59.600009851000095,
+     "side": "ndt",
+     "side_ok": true,
+     "choices": [
+      "monitor"
+     ],
+     "choice": "monitor",
+     "best": "ndt_lost",
+     "family_ok": true,
+     "stop_after_fault": false,
+     "stopped": false,
+     "premature_n": 0,
+     "held_to_end": true
+    }
+   ],
+   "twin": [
+    {
+     "choice": "monitor",
+     "best": "ndt_lost",
+     "mon_cons": null,
+     "cor_cons": null,
+     "mon_peak": null,
+     "cor_peak": null,
+     "mon_dep_s": null
+    }
+   ]
+  },
+  {
+   "trial": "live_nominal/goal_007/t2_20261209_193112",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.17
+   },
+   "episodes": [],
+   "twin": []
+  },
+  {
+   "trial": "live_nominal/goal_007/t3_20261209_221156",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.08
+   },
+   "episodes": [],
+   "twin": []
+  },
+  {
+   "trial": "live_nominal/goal_007/t4_20261209_222540",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.06
+   },
+   "episodes": [],
+   "twin": []
+  },
+  {
+   "trial": "live_nominal/goal_012/t1_20261209_220505",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.05
+   },
+   "episodes": [],
+   "twin": []
+  },
+  {
+   "trial": "live_nominal/goal_012/t3_20261209_221855",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.05
+   },
+   "episodes": [],
+   "twin": []
+  },
+  {
+   "trial": "live_nominal/goal_012/t4_20261209_222942",
+   "status": "goal_reached",
+   "outcome": {
+    "consequential": false,
+    "departure_s": null,
+    "lane_exit_s": null,
+    "peak_dev_m": 0.05
+   },
+   "episodes": [],
+   "twin": []
+  }
+ ]
+}

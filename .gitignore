@@ -67,3 +67,7 @@ experiments/analysis/scene_baselines/cache/
 # Downloaded reference papers (copyright; REPORT.md files are tracked)
 docs/references/**/*.pdf
 docs/references/**/*.txt
+
+# Deck tool backups and renders (deck.py)
+presentation/_backups/
+presentation/_render/

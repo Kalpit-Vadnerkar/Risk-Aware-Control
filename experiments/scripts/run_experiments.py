@@ -311,9 +311,17 @@ def set_supervisor_goal(goal_id):
 
 
 def clear_external_emergency():
-    """A supervisor stop latches the gate's external emergency; clear it before every reset."""
-    subprocess.run(['ros2', 'service', 'call', '/control/vehicle_cmd_gate/service/clear_external_emergency_stop',
-                    'std_srvs/srv/Trigger', '{}'], capture_output=True, text=True, timeout=15)
+    """A supervisor stop latches the gate's external emergency; clear it before every reset.
+    The launch remaps the gate's ~/service/... names to /control/vehicle_cmd_gate/<name> (2026-12-09:
+    the old name waited forever for a service that does not exist)."""
+    try:
+        r = subprocess.run(['ros2', 'service', 'call', '/control/vehicle_cmd_gate/clear_external_emergency_stop',
+                            'std_srvs/srv/Trigger', '{}'], capture_output=True, text=True, timeout=15)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError('clear_external_emergency_stop did not answer in 15 s: is the gate up? '
+                           'run live_preflight.py --ros --expect active')
+    if 'success=True' not in r.stdout:
+        print(f'  WARNING: clear_external_emergency_stop: {r.stdout.strip()[-200:]} {r.stderr.strip()[-200:]}')
 
 
 def supervisor_issues(trial_log, campaign, relay_running) -> list:
@@ -494,8 +502,11 @@ class TrialRunner:
                 return False
         if state in (R.AutowareState.DRIVING, R.AutowareState.PLANNING):
             print('WARNING: vehicle already driving/planning, clearing route...')
-            R.clear_route()
-            time.sleep(3)
+        # Always start from no route (2026-12-09): a route left from the previous trial (ARRIVED, or
+        # SET after an early failure / the near-start reset path, which does not clear it) was
+        # still being planned when the next goal was set on top of it; planning then went silent
+        # and the trial ended engage_failed, or recovered only after the 60 s re-set.
+        clear_route_and_wait()
         self.config.save_metadata()
         return True
 
@@ -546,8 +557,8 @@ class TrialRunner:
         print('Waiting for planning trajectory before engage...')
         if not R.wait_for_trajectory(timeout=60.0):
             print('No trajectory after 60s, re-setting the route...')
-            R.clear_route()
-            time.sleep(20.0)
+            clear_route_and_wait()
+            time.sleep(18.0)
             if not self._set_goal() or not R.wait_for_trajectory(timeout=90.0):
                 print('ERROR: no trajectory after route re-set (engage_failed)')
                 return False
@@ -585,7 +596,13 @@ class TrialRunner:
         # Counted in the subscription callback: MRM flaps NORMAL<->OPERATING
         # in ~100 ms blips that a 1 Hz poll misses.
         R.reset_mrm_trigger_count()
-        still = 0
+        still = mrm_still = 0
+        # stop and recover (2026-12-10): with the live supervisor active, an MRM from its emergency
+        # stop is not the end of the trial; it is cleared when the fault is seen to have gone, and
+        # the vehicle drives on. The trial then ends only at the stuck timeout (or the goal).
+        sup = (getattr(self.config.campaign, 'supervisor', None) or {}).get('mode') == 'active'
+        mrm_end_s = timeout if sup else 30
+        was_mrm, resumed = False, 0
         while True:
             elapsed = time.time() - t0
             state, state_name = R.get_autoware_state()
@@ -594,11 +611,26 @@ class TrialRunner:
                 return {'status': 'goal_reached', 'goal_reached': True, 'driving_time': elapsed,
                         'mrm_trigger_count': R.get_mrm_trigger_count()}
             mrm_state, mrm_behavior = R.get_mrm_state()
+            if sup and was_mrm and mrm_state == R.MrmState.NORMAL and resumed < 3:
+                # the supervisor cleared its stop: re-engage if Autoware left autonomous mode
+                resumed += 1
+                print(f'\n  MRM cleared after a supervisor stop: re-engaging ({resumed})')
+                R.engage_autonomous()
+            was_mrm = mrm_state not in (None, R.MrmState.NORMAL)
+            if not was_mrm:
+                mrm_still = 0
             if mrm_state in (R.MrmState.MRM_SUCCEEDED, R.MrmState.MRM_FAILED):
-                still += 1
-                if still >= 30:
+                # supervised runs use their own counter: sharing `still` with the velocity check
+                # below counts each stopped second twice and ended supervisor-stop trials at half
+                # the timeout, before the fault had gone. Stock runs keep the original rule.
+                if sup:
+                    mrm_still += 1
+                else:
+                    still += 1
+                n_mrm = mrm_still if sup else still
+                if n_mrm >= mrm_end_s:
                     b = mrm_behavior.name if mrm_behavior else 'UNKNOWN'
-                    print(f'\nMRM completed ({mrm_state.name}, {b}), stopped {still}s')
+                    print(f'\nMRM completed ({mrm_state.name}, {b}), stopped {n_mrm}s')
                     return {'status': f'mrm_{mrm_state.name.lower()}', 'goal_reached': False,
                             'driving_time': elapsed, 'mrm_trigger_count': R.get_mrm_trigger_count(),
                             'mrm_final_state': mrm_state.name, 'mrm_final_behavior': b}
@@ -702,6 +734,24 @@ def _start_xy():
     with open(os.path.join(CONFIG_DIR, 'baseline.json')) as f:
         pos = json.load(f)['egoConfiguration']['egoPosition']
     return pos['x'], pos['y']
+
+
+def clear_route_and_wait(timeout=15.0) -> bool:
+    """Clear any route and wait until Autoware reports none (UNSET), then let planning settle."""
+    st, name = R.get_route_state()
+    if st == R.RouteState.UNSET:
+        return True
+    print(f'  Clearing the previous route (route state {name})...')
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        R.clear_route()
+        time.sleep(1.0)
+        st, name = R.get_route_state()
+        if st == R.RouteState.UNSET:
+            time.sleep(2.0)           # planning drops the old path
+            return True
+    print(f'  WARNING: route still {name} after {timeout:.0f} s')
+    return False
 
 
 def reset_vehicle(max_retries=2) -> bool:
@@ -905,6 +955,8 @@ def main():
                     runner = TrialRunner(config)
                     runner.run()
                     t1 = time.time()
+                    if sup is not None:
+                        set_supervisor_goal('none')    # pause v3 before the reset (no core between trials)
                     write_trial_fault_log(campaign_log, config.fault_log_file, t0, t1)
                     if lidar is not None:
                         append_trial_log(lidar_log, config.fault_log_file, t0, t1)

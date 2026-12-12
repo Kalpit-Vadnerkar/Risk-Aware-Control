@@ -439,7 +439,7 @@ def evaluate(key):
     camp = key.split('__')[0]
     run_dir = E.trial_dir(key)
     gt = z['gt']
-    if camp.startswith('lidar_'):
+    if camp.startswith(('lidar_', 'live_lidar_')):   # live LiDAR recordings too (live_eval)
         fam = 'lidar'
         lf, lp, onset, off, tw = E.lidar_truth(run_dir, z)
         true_wins = [tw] if tw else None

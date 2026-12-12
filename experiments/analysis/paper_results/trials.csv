@@ -1,0 +1,115 @@
+arm,campaign,trial,goal,fault,status,goal_reached,mrm,lat_rmse,time_ratio,alarms,decisions,stops,stops_cleared,monitor_holds,choices,n_episodes,detected,delays,release_delays,premature,held_to_end
+live,live_imu_bias_003,live_imu_bias_003/goal_007/t1_20261210_010000,goal_007,imu_bias,goal_reached,True,0,0.153111369707104,1.251268250751299,3,3,0,0,0,correct correct correct,3,3,0.22 0.21 0.21,2.81 2.80 2.71,0,0
+live,live_imu_bias_003,live_imu_bias_003/goal_007/t2_20261210_011105,goal_007,imu_bias,goal_reached,True,0,0.16567960071976354,1.07473353436113,3,3,0,0,0,correct correct correct,3,3,0.20 0.26 0.20,2.80 2.74 2.79,0,0
+live,live_imu_bias_003,live_imu_bias_003/goal_007/t3_20261210_012043,goal_007,imu_bias,goal_reached,True,0,0.16450031926486636,1.074846698345152,3,3,0,0,0,correct correct correct,3,3,0.20 0.26 0.21,2.79 2.74 2.79,0,0
+live,live_imu_bias_003,live_imu_bias_003/goal_012/t1_20261210_010420,goal_012,imu_bias,goal_reached,True,0,0.13766866182050155,1.647156250448278,4,4,0,0,0,correct correct correct correct,4,4,0.24 0.21 0.14 0.22,2.71 2.71 2.73 2.71,0,0
+live,live_imu_bias_003,live_imu_bias_003/goal_012/t2_20261210_011454,goal_012,imu_bias,goal_reached,True,0,0.15215636444312236,1.387931868652355,4,4,0,0,0,correct correct correct correct,4,4,0.21 0.21 0.24 0.20,2.71 2.79 2.72 2.82,0,0
+live,live_imu_bias_003,live_imu_bias_003/goal_012/t3_20261210_012542,goal_012,imu_bias,goal_reached,True,0,0.13971298492125833,1.6301882844021496,4,4,0,0,0,correct correct correct correct,4,4,0.22 0.20 0.15 0.20,2.70 2.70 2.72 2.71,0,0
+stock,imu_bias_003,imu_bias_003/goal_007/t1_20261122_051305,goal_007,imu_bias,goal_reached,True,0,0.2048277692789985,1.2737374182896384,0,0,0,0,0,,3,0,,,0,0
+stock,imu_bias_003,imu_bias_003/goal_007/t2_20261122_052425,goal_007,imu_bias,goal_reached,True,0,0.2250667055906303,1.0896365074068783,0,0,0,0,0,,3,0,,,0,0
+stock,imu_bias_003,imu_bias_003/goal_007/t3_20261122_053747,goal_007,imu_bias,goal_reached,True,0,0.2281288941857638,1.0813833567053448,0,0,0,0,0,,3,0,,,0,0
+stock,imu_bias_003,imu_bias_003/goal_012/t1_20261122_051725,goal_012,imu_bias,goal_reached,True,0,0.15402300849134662,1.768899938706573,0,0,0,0,0,,4,0,,,0,0
+stock,imu_bias_003,imu_bias_003/goal_012/t2_20261122_052920,goal_012,imu_bias,stuck,False,0,0.1436844652169061,2.306786060655405,0,0,0,0,0,,4,0,,,0,0
+stock,imu_bias_003,imu_bias_003/goal_012/t3_20261122_054716,goal_012,imu_bias,goal_reached,True,0,0.1451561231356144,2.0904646162256864,0,0,0,0,0,,8,0,,,0,0
+live,live_imu_bias_008,live_imu_bias_008/goal_007/t2_20261209_225537,goal_007,imu_bias,goal_reached,True,0,0.15944028620979672,1.1691887339516112,3,3,0,0,0,correct correct correct,3,3,0.14 0.12 0.11,2.92 2.80 2.91,0,0
+live,live_imu_bias_008,live_imu_bias_008/goal_007/t3_20261209_232005,goal_007,imu_bias,goal_reached,True,0,0.16562392064318276,1.0822741839397423,3,3,0,0,0,correct correct correct,3,3,0.13 0.11 0.11,2.92 2.91 2.90,0,0
+live,live_imu_bias_008,live_imu_bias_008/goal_007/t4_20261209_232955,goal_007,imu_bias,goal_reached,True,1,0.16925406514818192,1.1241916743351839,3,3,0,0,0,correct correct correct,3,3,0.10 0.16 0.10,2.90 2.84 2.89,0,0
+live,live_imu_bias_008,live_imu_bias_008/goal_012/t1_20261209_231317,goal_012,imu_bias,goal_reached,True,0,0.1373272158196367,1.6814015087310001,4,4,0,0,0,correct correct correct correct,4,4,0.06 0.11 0.05 0.12,16.04 2.91 2.94 2.91,0,0
+live,live_imu_bias_008,live_imu_bias_008/goal_012/t2_20261209_232354,goal_012,imu_bias,goal_reached,True,0,0.14711579298295083,1.4274219425281225,4,4,0,0,0,correct correct correct correct,4,4,0.13 0.10 0.15 0.12,4.61 2.90 2.93 2.91,0,0
+live,live_imu_bias_008,live_imu_bias_008/goal_012/t3_20261209_233351,goal_012,imu_bias,goal_reached,True,0,0.1329271239878367,1.631805442782907,4,4,0,0,0,correct correct correct correct,4,4,0.12 0.16 0.11 0.11,4.12 2.84 2.92 2.86,0,0
+stock,imu_bias_008,imu_bias_008/goal_007/t1_20261122_055545,goal_007,imu_bias,stuck,False,4,0.8868916532052691,2.61308359864265,0,0,0,0,0,,5,0,,,0,0
+stock,imu_bias_008,imu_bias_008/goal_007/t2_20261122_060917,goal_007,imu_bias,stuck,False,3,0.19804008785293858,4.40662270687391,0,0,0,0,0,,1,0,,,0,0
+stock,imu_bias_008,imu_bias_008/goal_007/t3_20261122_062002,goal_007,imu_bias,stuck,False,7,0.710663536233548,2.167960285926836,0,0,0,0,0,,3,0,,,0,0
+stock,imu_bias_008,imu_bias_008/goal_012/t1_20261122_060329,goal_012,imu_bias,stuck,False,0,0.31309781221416333,1.8840581635704607,0,0,0,0,0,,6,0,,,0,0
+stock,imu_bias_008,imu_bias_008/goal_012/t2_20261122_061346,goal_012,imu_bias,stuck,False,0,0.4397052331229298,2.0477006339205293,0,0,0,0,0,,6,0,,,0,0
+stock,imu_bias_008,imu_bias_008/goal_012/t3_20261122_062630,goal_012,imu_bias,stuck,False,0,0.3363955545632198,1.9905681232199475,0,0,0,0,0,,6,0,,,0,0
+live,live_imu_scale,live_imu_scale/goal_007/t1_20261209_234050,goal_007,imu_scale_factor,goal_reached,True,0,0.157536671500792,1.3393850642315164,3,3,0,0,0,correct correct correct,3,3,35.74 1.53 0.52,2.85 2.92 2.92,0,0
+live,live_imu_scale,live_imu_scale/goal_007/t2_20261209_235206,goal_007,imu_scale_factor,goal_reached,True,0,0.16615255926436784,1.104348654066911,3,3,0,0,0,correct correct correct,3,3,2.64 1.51 0.50,2.91 2.91 2.91,0,0
+live,live_imu_scale,live_imu_scale/goal_007/t3_20261210_000301,goal_007,imu_scale_factor,goal_reached,True,0,0.17643699034147725,1.090227737539581,3,3,0,0,0,correct correct correct,3,3,2.65 1.51 0.50,2.91 2.90 2.91,0,0
+live,live_imu_scale,live_imu_scale/goal_012/t1_20261209_234525,goal_012,imu_scale_factor,goal_reached,True,0,0.13001506654620557,1.6476707950878442,1,1,0,0,0,correct,3,1,35.45,,0,1
+live,live_imu_scale,live_imu_scale/goal_012/t2_20261209_235559,goal_012,imu_scale_factor,goal_reached,True,0,0.13459138632430517,1.7146711663921208,1,1,0,0,0,correct,3,1,35.19,,0,1
+live,live_imu_scale,live_imu_scale/goal_012/t3_20261210_025947,goal_012,imu_scale_factor,goal_reached,True,0,0.1523069320001966,1.4768123268288207,1,1,0,0,0,correct,3,1,21.03,,0,1
+stock,imu_scale,imu_scale/goal_007/t1_20261122_063255,goal_007,imu_scale_factor,stuck,False,2,0.16836975963284012,3.7981736104381167,0,0,0,0,0,,1,0,,,0,0
+stock,imu_scale,imu_scale/goal_007/t2_20261122_064105,goal_007,imu_scale_factor,stuck,False,2,0.12449065262053921,3.54551009300246,0,0,0,0,0,,1,0,,,0,0
+stock,imu_scale,imu_scale/goal_007/t3_20261122_064958,goal_007,imu_scale_factor,stuck,False,1,0.32777546193741164,4.27855613950072,0,0,0,0,0,,1,0,,,0,0
+stock,imu_scale,imu_scale/goal_012/t1_20261122_063652,goal_012,imu_scale_factor,stuck,False,0,0.22930536874646432,3.022999133650408,0,0,0,0,0,,1,0,,,0,0
+stock,imu_scale,imu_scale/goal_012/t2_20261122_064449,goal_012,imu_scale_factor,stuck,False,0,0.13653963115827722,3.763963314599247,0,0,0,0,0,,1,0,,,0,0
+stock,imu_scale,imu_scale/goal_012/t3_20261122_070401,goal_012,imu_scale_factor,stuck,False,0,0.21203585876558764,3.391579433375261,0,0,0,0,0,,1,0,,,0,0
+live,live_imu_stuck,live_imu_stuck/goal_007/t1_20261210_001230,goal_007,imu_stuck_at,goal_reached,True,0,0.16504374903395092,1.072051793495495,3,3,0,0,0,correct correct correct,3,3,1.23 1.21 1.41,2.91 2.96 2.91,0,0
+live,live_imu_stuck,live_imu_stuck/goal_007/t2_20261210_003713,goal_007,imu_stuck_at,goal_reached,True,0,0.16921913358268248,1.0895551235590606,3,3,0,0,0,correct correct correct,3,3,2.40 1.29 1.29,2.90 2.94 2.94,0,0
+live,live_imu_stuck,live_imu_stuck/goal_007/t3_20261210_030619,goal_007,imu_stuck_at,goal_reached,True,0,0.13907629583782077,1.3838724088997574,3,3,0,0,0,correct correct correct,3,3,40.31 1.16 1.42,2.91 2.95 2.94,0,0
+live,live_imu_stuck,live_imu_stuck/goal_012/t1_20261210_003059,goal_012,imu_stuck_at,goal_reached,True,0,0.14925176289394437,1.4704725663325393,3,3,0,0,0,correct correct correct,3,3,6.71 3.04 38.09,2.93 2.89 2.87,0,0
+live,live_imu_stuck,live_imu_stuck/goal_012/t2_20261210_004103,goal_012,imu_stuck_at,goal_reached,True,0,0.1405815340813819,1.6972320877893394,3,3,0,0,0,correct correct correct,3,3,6.72 2.93 38.10,2.91 2.90 2.90,0,0
+live,live_imu_stuck,live_imu_stuck/goal_012/t3_20261210_005321,goal_012,imu_stuck_at,goal_reached,True,0,0.1357067627832099,1.5024596185679922,3,3,0,0,0,correct correct correct,3,3,6.81 2.95 38.32,2.95 2.91 8.90,0,0
+stock,imu_stuck,imu_stuck/goal_007/t1_20261122_070856,goal_007,imu_stuck_at,stuck,False,1,0.7315925962423648,4.337440806491487,0,0,0,0,0,,1,0,,,0,0
+stock,imu_stuck,imu_stuck/goal_007/t2_20261122_071728,goal_007,imu_stuck_at,stuck,False,1,0.7609334801741737,4.552622765940625,0,0,0,0,0,,1,0,,,0,0
+stock,imu_stuck,imu_stuck/goal_007/t3_20261122_072607,goal_007,imu_stuck_at,stuck,False,1,0.9570247339260594,3.6703186339806066,0,0,0,0,0,,1,0,,,0,0
+stock,imu_stuck,imu_stuck/goal_012/t1_20261122_071259,goal_012,imu_stuck_at,stuck,False,0,0.6330468587119105,3.386877436405891,0,0,0,0,0,,1,0,,,0,0
+stock,imu_stuck,imu_stuck/goal_012/t2_20261122_072140,goal_012,imu_stuck_at,stuck,False,0,0.5896079051005015,3.30075224949323,0,0,0,0,0,,1,0,,,0,0
+stock,imu_stuck,imu_stuck/goal_012/t3_20261122_072938,goal_012,imu_stuck_at,stuck,False,0,0.6548141824238367,3.0928563132782614,0,0,0,0,0,,1,0,,,0,0
+live,live_lidar_extr_dy_all_10,live_lidar_extr_dy_all_10/goal_007/t1_20261210_050637,goal_007,lidar_extrinsic_lat,goal_reached,True,0,0.1897372701527149,1.130665872794331,1,1,0,0,0,correct,1,1,0.02,2.95,0,0
+live,live_lidar_extr_dy_all_10,live_lidar_extr_dy_all_10/goal_007/t2_20261210_060544,goal_007,lidar_extrinsic_lat,goal_reached,True,0,0.16821004491948804,1.1603587511067204,1,1,0,0,0,correct,1,1,0.05,3.01,0,0
+live,live_lidar_extr_dy_all_10,live_lidar_extr_dy_all_10/goal_007/t3_20261210_060951,goal_007,lidar_extrinsic_lat,goal_reached,True,0,0.17727467825366378,1.139588228406104,1,1,0,0,0,correct,1,1,0.02,2.93,0,0
+live,live_lidar_extr_dy_all_10,live_lidar_extr_dy_all_10/goal_012/t1_20261210_051034,goal_012,lidar_extrinsic_lat,goal_reached,True,0,0.1501216808429058,1.5864365095844255,1,1,0,0,0,correct,1,1,0.00,3.02,0,0
+live,live_lidar_extr_dy_all_10,live_lidar_extr_dy_all_10/goal_012/t2_20261210_052118,goal_012,lidar_extrinsic_lat,goal_reached,True,0,0.1799192860430732,1.5581251330379289,1,1,0,0,0,correct,1,1,0.01,2.90,0,0
+live,live_lidar_extr_dy_all_10,live_lidar_extr_dy_all_10/goal_012/t3_20261210_053056,goal_012,lidar_extrinsic_lat,goal_reached,True,0,0.14839376124931009,1.6139345749573102,1,1,0,0,0,correct,1,1,0.01,2.93,0,0
+stock,lidar_extr_dy_all_10,lidar_extr_dy_all_10/goal_007/t1_20261129_161043,goal_007,lidar_extrinsic_lat,goal_reached,True,0,0.1544138667299331,1.357526505825802,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_dy_all_10,lidar_extr_dy_all_10/goal_007/t2_20261129_215510,goal_007,lidar_extrinsic_lat,goal_reached,True,0,0.20366775504915616,1.067154588896303,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_dy_all_10,lidar_extr_dy_all_10/goal_007/t3_20261129_215854,goal_007,lidar_extrinsic_lat,goal_reached,True,0,0.20397295178518243,1.0741540676072954,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_dy_all_10,lidar_extr_dy_all_10/goal_007/t4_20261129_220238,goal_007,lidar_extrinsic_lat,goal_reached,True,0,0.19341097710283772,1.0741624910717276,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_dy_all_10,lidar_extr_dy_all_10/goal_012/t1_20261129_204029,goal_012,lidar_extrinsic_lat,goal_reached,True,0,0.16112553220489237,1.4532242657023706,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_dy_all_10,lidar_extr_dy_all_10/goal_012/t2_20261129_204624,goal_012,lidar_extrinsic_lat,goal_reached,True,0,0.17465030992782346,1.414996420373613,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_dy_all_10,lidar_extr_dy_all_10/goal_012/t3_20261129_205211,goal_012,lidar_extrinsic_lat,goal_reached,True,0,0.17170081367419396,1.4253469484261432,0,0,0,0,0,,1,0,,,0,0
+live,live_lidar_extr_yaw_all_20,live_lidar_extr_yaw_all_20/goal_007/t1_20261210_053758,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.15972873680529315,1.2339047377409862,1,1,0,0,0,correct,1,1,0.01,2.92,0,0
+live,live_lidar_extr_yaw_all_20,live_lidar_extr_yaw_all_20/goal_007/t2_20261210_054906,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.1719915886063778,1.1328522586564136,1,1,0,0,0,correct,1,1,0.01,2.90,0,0
+live,live_lidar_extr_yaw_all_20,live_lidar_extr_yaw_all_20/goal_007/t3_20261210_062029,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.16225400002048487,1.1747085200734702,1,1,0,0,0,correct,1,1,0.04,2.96,0,0
+live,live_lidar_extr_yaw_all_20,live_lidar_extr_yaw_all_20/goal_012/t1_20261210_054215,goal_012,lidar_extrinsic_yaw,goal_reached,True,0,0.14329782564839347,1.6865183474598302,1,1,0,0,0,correct,1,1,0.01,0.74,0,0
+live,live_lidar_extr_yaw_all_20,live_lidar_extr_yaw_all_20/goal_012/t2_20261210_061412,goal_012,lidar_extrinsic_yaw,goal_reached,True,0,0.16540214297944983,1.526954484810799,1,1,0,0,0,correct,1,1,0.01,2.94,0,0
+live,live_lidar_extr_yaw_all_20,live_lidar_extr_yaw_all_20/goal_012/t3_20261210_062503,goal_012,lidar_extrinsic_yaw,goal_reached,True,0,0.1508953150123196,1.7809025656626973,1,1,0,0,0,correct,1,1,0.00,1.42,0,0
+stock,lidar_extr_yaw_all_20,lidar_extr_yaw_all_20/goal_007/t1_20261129_153000,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.17069980490702488,1.413335770721411,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_20,lidar_extr_yaw_all_20/goal_007/t2_20261129_211839,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.18040628913887713,1.2170896256939576,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_20,lidar_extr_yaw_all_20/goal_007/t3_20261129_212251,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.18640643367374224,1.1174038175540122,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_20,lidar_extr_yaw_all_20/goal_007/t4_20261129_212645,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.1886139958389837,1.1384457635707104,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_20,lidar_extr_yaw_all_20/goal_012/t1_20261129_182901,goal_012,lidar_extrinsic_yaw,stuck,False,0,0.15450988051306566,1.8275766360426848,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_20,lidar_extr_yaw_all_20/goal_012/t3_20261129_191736,goal_012,lidar_extrinsic_yaw,goal_reached,True,0,0.16215368511214884,1.4910148142325548,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_20,lidar_extr_yaw_all_20/goal_012/t5_20261129_201015,goal_012,lidar_extrinsic_yaw,goal_reached,True,0,0.17150848855191658,1.5252663050544666,0,0,0,0,0,,1,0,,,0,0
+live,live_lidar_extr_yaw_all_50,live_lidar_extr_yaw_all_50/goal_007/t1_20261210_032621,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.1693044212501201,1.1954875108691871,1,1,0,0,0,correct,1,1,0.11,2.93,0,0
+live,live_lidar_extr_yaw_all_50,live_lidar_extr_yaw_all_50/goal_007/t2_20261210_033323,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.17635611301353254,1.160321616874724,1,1,0,0,0,correct,1,1,0.10,3.01,0,0
+live,live_lidar_extr_yaw_all_50,live_lidar_extr_yaw_all_50/goal_007/t3_20261210_045643,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.18112682571085237,1.081346333412981,1,1,0,0,0,correct,1,1,0.00,2.93,0,0
+live,live_lidar_extr_yaw_all_50,live_lidar_extr_yaw_all_50/goal_012/t1_20261210_041103,goal_012,lidar_extrinsic_yaw,goal_reached,True,0,0.16346363833301447,1.4706431134070692,1,1,0,0,0,correct,1,1,0.01,2.91,0,0
+live,live_lidar_extr_yaw_all_50,live_lidar_extr_yaw_all_50/goal_012/t2_20261210_045041,goal_012,lidar_extrinsic_yaw,goal_reached,True,0,0.17054118757764908,1.4100818705906126,1,1,0,0,0,correct,1,1,0.01,2.93,0,0
+live,live_lidar_extr_yaw_all_50,live_lidar_extr_yaw_all_50/goal_012/t3_20261210_050033,goal_012,lidar_extrinsic_yaw,goal_reached,True,0,0.17487388899173134,1.3764849375816905,1,1,0,0,0,correct,1,1,0.06,3.01,0,0
+stock,lidar_extr_yaw_all_50,lidar_extr_yaw_all_50/goal_007/t1_20261129_160151,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.28404281171923773,1.0759744252332293,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_50,lidar_extr_yaw_all_50/goal_007/t2_20261129_213057,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.29167837722356404,1.083026757690931,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_50,lidar_extr_yaw_all_50/goal_007/t3_20261129_213443,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.27905274053040785,1.097402886085389,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_50,lidar_extr_yaw_all_50/goal_007/t4_20261129_213831,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.27910891135499405,1.0899053129308918,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_50,lidar_extr_yaw_all_50/goal_012/t1_20261129_192353,goal_012,lidar_extrinsic_yaw,stuck,False,0,0.3569812796789259,3.3125684609432873,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_50,lidar_extr_yaw_all_50/goal_012/t2_20261129_192821,goal_012,lidar_extrinsic_yaw,stuck,False,0,0.3780582059774836,2.998175728637481,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_all_50,lidar_extr_yaw_all_50/goal_012/t3_20261129_193218,goal_012,lidar_extrinsic_yaw,stuck,False,0,0.3783851465558172,2.942936850095583,0,0,0,0,0,,1,0,,,0,0
+live,live_lidar_extr_yaw_top_50,live_lidar_extr_yaw_top_50/goal_007/t3_20261210_043726,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.22630884494277637,1.1041246946355223,2,2,0,0,0,correct correct,1,1,0.41,2.94,0,0
+live,live_lidar_extr_yaw_top_50,live_lidar_extr_yaw_top_50/goal_007/t4_20261210_072036,goal_007,lidar_extrinsic_yaw,goal_reached,True,1,0.18558912172855663,1.676492218237185,2,2,1,1,0,correct stop,1,1,0.40,2.95,0,0
+live,live_lidar_extr_yaw_top_50,live_lidar_extr_yaw_top_50/goal_007/t5_20261210_073248,goal_007,lidar_extrinsic_yaw,goal_reached,True,1,0.19446836994188382,1.43058396605308,2,2,1,1,0,correct stop,1,1,0.51,2.90,0,0
+live,live_lidar_extr_yaw_top_50,live_lidar_extr_yaw_top_50/goal_012/t1_20261210_071452,goal_012,lidar_extrinsic_yaw,goal_reached,True,1,0.184795817816154,1.3530942072075447,1,1,0,0,0,correct,1,1,0.01,2.93,0,0
+live,live_lidar_extr_yaw_top_50,live_lidar_extr_yaw_top_50/goal_012/t2_20261210_072607,goal_012,lidar_extrinsic_yaw,goal_reached,True,0,0.14582649977017403,1.6204283777505493,1,1,0,0,0,correct,1,1,0.01,2.92,0,0
+live,live_lidar_extr_yaw_top_50,live_lidar_extr_yaw_top_50/goal_012/t3_20261210_073747,goal_012,lidar_extrinsic_yaw,goal_reached,True,1,0.19111379156708586,1.6059151938483516,2,2,0,0,0,correct correct,1,1,0.25,3.01,1,0
+stock,lidar_extr_yaw_top_50,lidar_extr_yaw_top_50/goal_007/t1_20261129_161932,goal_007,lidar_extrinsic_yaw,goal_reached,True,0,0.2705842945715056,1.3284026935736057,0,0,0,0,0,,1,0,,,0,0
+stock,lidar_extr_yaw_top_50,lidar_extr_yaw_top_50/goal_012/t1_20261129_195547,goal_012,lidar_extrinsic_yaw,goal_reached,True,1,0.23157806121225355,2.1041388317639145,0,0,0,0,0,,1,0,,,0,0
+live,live_lidar_range_all_08,live_lidar_range_all_08/goal_007/t2_20261210_063917,goal_007,lidar_range,goal_reached,True,0,0.14186360793516728,1.5252833456206463,1,1,0,0,0,monitor,1,1,0.42,,0,1
+live,live_lidar_range_all_08,live_lidar_range_all_08/goal_007/t3_20261210_065108,goal_007,lidar_range,goal_reached,True,1,0.14012597026423265,1.5062551916121483,1,1,1,1,0,stop,1,1,0.42,4.04,0,0
+live,live_lidar_range_all_08,live_lidar_range_all_08/goal_007/t4_20261210_070218,goal_007,lidar_range,goal_reached,True,0,0.14055819328546917,1.8112415866065126,1,1,0,0,0,monitor,1,1,0.51,,0,1
+live,live_lidar_range_all_08,live_lidar_range_all_08/goal_012/t1_20261210_064424,goal_012,lidar_range,goal_reached,True,1,0.13068895838888822,1.6436732019698186,1,1,1,1,0,stop,1,1,0.41,4.05,0,0
+live,live_lidar_range_all_08,live_lidar_range_all_08/goal_012/t2_20261210_065608,goal_012,lidar_range,goal_reached,True,1,0.14172385303415952,2.0625380102510067,1,1,1,1,0,stop,1,1,0.41,4.02,0,0
+live,live_lidar_range_all_08,live_lidar_range_all_08/goal_012/t3_20261210_070814,goal_012,lidar_range,goal_reached,True,0,0.15274798168490095,1.5153673275613853,2,1,0,0,0,monitor,1,1,0.43,,0,1
+stock,lidar_range_all_08,lidar_range_all_08/goal_007/t1_20261129_170341,goal_007,lidar_range,goal_reached,True,0,0.14934352903309908,1.4506336732139442,0,0,0,0,0,,1,0,,,0,0
+live,live_nominal,live_nominal/goal_007/t2_20261209_193112,goal_007,,goal_reached,True,0,0.1679790555009532,1.189001038594991,0,0,0,0,0,,0,0,,,0,0
+live,live_nominal,live_nominal/goal_007/t3_20261209_221156,goal_007,,goal_reached,True,0,0.15916618407573171,1.1806138373884862,0,0,0,0,0,,0,0,,,0,0
+live,live_nominal,live_nominal/goal_007/t4_20261209_222540,goal_007,,goal_reached,True,0,0.15544795235757491,1.1611851512970706,0,0,0,0,0,,0,0,,,0,0
+live,live_nominal,live_nominal/goal_012/t1_20261209_220505,goal_012,,goal_reached,True,0,0.13539024663749463,1.6801769153910882,0,0,0,0,0,,0,0,,,0,0
+live,live_nominal,live_nominal/goal_012/t3_20261209_221855,goal_012,,goal_reached,True,0,0.13647268714070582,1.6604939999381192,0,0,0,0,0,,0,0,,,0,0
+live,live_nominal,live_nominal/goal_012/t4_20261209_222942,goal_012,,goal_reached,True,0,0.1297364819557497,1.6591189277087914,0,0,0,0,0,,0,0,,,0,0
+stock,nominal,nominal/goal_007/t1_20261121_221739,goal_007,,goal_reached,True,0,0.13996458385487762,1.3590116940688872,0,0,0,0,0,,0,0,,,0,0
+stock,nominal,nominal/goal_007/t2_20261122_003749,goal_007,,goal_reached,True,1,0.15767526097778803,1.2509434171514695,0,0,0,0,0,,0,0,,,0,0
+stock,nominal,nominal/goal_007/t3_20261122_023428,goal_007,,goal_reached,True,0,0.13519400627859984,1.3426414478584658,0,0,0,0,0,,0,0,,,0,0
+stock,nominal,nominal/goal_012/t1_20261121_223832,goal_012,,goal_reached,True,0,0.13786724087387217,1.708676593878647,0,0,0,0,0,,0,0,,,0,0
+stock,nominal,nominal/goal_012/t2_20261122_011433,goal_012,,goal_reached,True,102,0.1567461579304351,1.369927156804373,0,0,0,0,0,,0,0,,,0,0
+stock,nominal,nominal/goal_012/t3_20261122_025809,goal_012,,goal_reached,True,0,0.13918255411424102,1.4426595158442104,0,0,0,0,0,,0,0,,,0,0

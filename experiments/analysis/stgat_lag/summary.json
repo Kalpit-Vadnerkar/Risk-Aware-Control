@@ -1,0 +1,2170 @@
+{
+ "cal": {
+  "fc_recent": {
+   "kappa": 4.282019605701985,
+   "h": 29.510862249736647,
+   "cap": 59.021724499473294,
+   "h_inst": 7.414585648986703,
+   "rate_cusum": 5.992841883306051,
+   "rate_inst": 5.992841883306051,
+   "hours": 1.0011944444444445
+  },
+  "fc_recent_inst": {
+   "kappa": 4.282019605701985,
+   "h": 29.510862249736647,
+   "cap": 59.021724499473294,
+   "h_inst": 7.414585648986703,
+   "rate_cusum": 5.992841883306051,
+   "rate_inst": 5.992841883306051,
+   "hours": 1.0011944444444445
+  },
+  "fc_3s": {
+   "kappa": 4.3394441796391225,
+   "h": 18.734088219728132,
+   "cap": 37.468176439456265,
+   "h_inst": 6.130337298798096,
+   "rate_cusum": 5.992841883306051,
+   "rate_inst": 5.992841883306051,
+   "hours": 1.0011944444444445
+  },
+  "layer1_all": {
+   "kappa": 4.494029479639987,
+   "h": 18.05465364546202,
+   "cap": 36.10930729092404,
+   "h_inst": 8.005777623041155,
+   "rate_cusum": 5.992841883306051,
+   "rate_inst": 5.992841883306051,
+   "hours": 1.0011944444444445
+  }
+ },
+ "rows": [
+  {
+   "trial": "imu_bias_003__goal_007__t1_20261122_051305",
+   "campaign": "imu_bias_003",
+   "onset_rel_s": 64.80905032157898,
+   "onset_abs": 1795342471.464762,
+   "fc_recent": {
+    "detect_s": 106.99646949768066,
+    "detect_ext_s": 106.99646949768066,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 108.2350959777832
+   },
+   "fc_recent_inst": {
+    "detect_s": 106.60651159286499,
+    "detect_ext_s": 106.60651159286499,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 108.2350959777832
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 108.2350959777832
+   },
+   "layer1_all": {
+    "detect_s": 0.6021120548248291,
+    "detect_ext_s": 0.6021120548248291,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 108.2350959777832
+   },
+   "v3_detect_s": 0.25,
+   "onset_sim": 180.279246527,
+   "v3_onset_t": 180.28,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_bias_003__goal_007__t2_20261122_052425",
+   "campaign": "imu_bias_003",
+   "onset_rel_s": 37.109251499176025,
+   "onset_abs": 1795343123.9717147,
+   "fc_recent": {
+    "detect_s": 18.203417539596558,
+    "detect_ext_s": 18.203417539596558,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 104.82428550720215
+   },
+   "fc_recent_inst": {
+    "detect_s": 17.204513788223267,
+    "detect_ext_s": 17.204513788223267,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 104.82428550720215
+   },
+   "fc_3s": {
+    "detect_s": 22.192880630493164,
+    "detect_ext_s": 22.192880630493164,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 104.82428550720215
+   },
+   "layer1_all": {
+    "detect_s": 0.6058659553527832,
+    "detect_ext_s": 0.6058659553527832,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 104.82428550720215
+   },
+   "v3_detect_s": 0.24,
+   "onset_sim": 832.796321332,
+   "v3_onset_t": 832.8,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_bias_003__goal_007__t3_20261122_053747",
+   "campaign": "imu_bias_003",
+   "onset_rel_s": 36.44119048118591,
+   "onset_abs": 1795343924.9228625,
+   "fc_recent": {
+    "detect_s": 19.85804271697998,
+    "detect_ext_s": 19.85804271697998,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 104.21499371528625
+   },
+   "fc_recent_inst": {
+    "detect_s": 19.44845175743103,
+    "detect_ext_s": 19.44845175743103,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 104.21499371528625
+   },
+   "fc_3s": {
+    "detect_s": 22.95353412628174,
+    "detect_ext_s": 22.95353412628174,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 104.21499371528625
+   },
+   "layer1_all": {
+    "detect_s": 0.5458099842071533,
+    "detect_ext_s": 0.5458099842071533,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 104.21499371528625
+   },
+   "v3_detect_s": 0.2,
+   "onset_sim": 1633.732140473,
+   "v3_onset_t": 1633.73,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_bias_003__goal_012__t1_20261122_051725",
+   "campaign": "imu_bias_003",
+   "onset_rel_s": 86.53652763366699,
+   "onset_abs": 1795342753.5997102,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 192.06515789031982
+   },
+   "fc_recent_inst": {
+    "detect_s": null,
+    "detect_ext_s": 201.67878651618958,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 192.06515789031982
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 192.06515789031982
+   },
+   "layer1_all": {
+    "detect_s": 0.5680863857269287,
+    "detect_ext_s": 0.5680863857269287,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 192.06515789031982
+   },
+   "v3_detect_s": 0.22,
+   "onset_sim": 462.41496825400003,
+   "v3_onset_t": 462.41,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_bias_003__goal_012__t2_20261122_052920",
+   "campaign": "imu_bias_003",
+   "onset_rel_s": 69.04859066009521,
+   "onset_abs": 1795343450.822452,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 193.1510510444641
+   },
+   "fc_recent_inst": {
+    "detect_s": 43.034146547317505,
+    "detect_ext_s": 43.034146547317505,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 193.1510510444641
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 193.1510510444641
+   },
+   "layer1_all": {
+    "detect_s": 0.5451159477233887,
+    "detect_ext_s": 0.5451159477233887,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 193.1510510444641
+   },
+   "v3_detect_s": 0.22,
+   "onset_sim": 1159.617996595,
+   "v3_onset_t": 1159.62,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_bias_003__goal_012__t3_20261122_054716",
+   "campaign": "imu_bias_003",
+   "onset_rel_s": 58.948866844177246,
+   "onset_abs": 1795344516.245717,
+   "fc_recent": {
+    "detect_s": 294.7517249584198,
+    "detect_ext_s": 294.7517249584198,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 300.83716893196106
+   },
+   "fc_recent_inst": {
+    "detect_s": 294.64460039138794,
+    "detect_ext_s": 294.64460039138794,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 300.83716893196106
+   },
+   "fc_3s": {
+    "detect_s": 296.35843658447266,
+    "detect_ext_s": 296.35843658447266,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 300.83716893196106
+   },
+   "layer1_all": {
+    "detect_s": 0.5555086135864258,
+    "detect_ext_s": 0.5555086135864258,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 300.83716893196106
+   },
+   "v3_detect_s": 0.21,
+   "onset_sim": 186.74194374500001,
+   "v3_onset_t": 186.74,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_bias_008__goal_007__t1_20261122_055545",
+   "campaign": "imu_bias_008",
+   "onset_rel_s": 66.10370779037476,
+   "onset_abs": 1795345032.2073164,
+   "fc_recent": {
+    "detect_s": 2.395134687423706,
+    "detect_ext_s": 2.395134687423706,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 171.10854053497314
+   },
+   "fc_recent_inst": {
+    "detect_s": 1.8894808292388916,
+    "detect_ext_s": 1.8894808292388916,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 171.10854053497314
+   },
+   "fc_3s": {
+    "detect_s": 3.511382579803467,
+    "detect_ext_s": 3.511382579803467,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 171.10854053497314
+   },
+   "layer1_all": {
+    "detect_s": 0.603762149810791,
+    "detect_ext_s": 0.603762149810791,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 171.10854053497314
+   },
+   "v3_detect_s": 0.14,
+   "onset_sim": 702.711382252,
+   "v3_onset_t": 702.71,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_bias_008__goal_007__t2_20261122_060917",
+   "campaign": "imu_bias_008",
+   "onset_rel_s": 66.52579164505005,
+   "onset_abs": 1795345845.6276023,
+   "fc_recent": {
+    "detect_s": 4.964369058609009,
+    "detect_ext_s": 4.964369058609009,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 15.015259981155396
+   },
+   "fc_recent_inst": {
+    "detect_s": null,
+    "detect_ext_s": 17.87933850288391,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 15.015259981155396
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": 20.362619400024414,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 15.015259981155396
+   },
+   "layer1_all": {
+    "detect_s": 0.6658613681793213,
+    "detect_ext_s": 0.6658613681793213,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 15.015259981155396
+   },
+   "v3_detect_s": 0.13,
+   "onset_sim": 1516.120734558,
+   "v3_onset_t": 1516.12,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_bias_008__goal_007__t3_20261122_062002",
+   "campaign": "imu_bias_008",
+   "onset_rel_s": 61.4975221157074,
+   "onset_abs": 1795346484.8072877,
+   "fc_recent": {
+    "detect_s": 14.505587577819824,
+    "detect_ext_s": 14.505587577819824,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 99.83357048034668
+   },
+   "fc_recent_inst": {
+    "detect_s": 14.400620937347412,
+    "detect_ext_s": 14.400620937347412,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 99.83357048034668
+   },
+   "fc_3s": {
+    "detect_s": 17.097505807876587,
+    "detect_ext_s": 17.097505807876587,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 99.83357048034668
+   },
+   "layer1_all": {
+    "detect_s": 0.6060032844543457,
+    "detect_ext_s": 0.6060032844543457,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 99.83357048034668
+   },
+   "v3_detect_s": 0.05,
+   "onset_sim": 2155.296204273,
+   "v3_onset_t": 2155.3,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_bias_008__goal_012__t1_20261122_060329",
+   "campaign": "imu_bias_008",
+   "onset_rel_s": 72.54036402702332,
+   "onset_abs": 1795345503.6414866,
+   "fc_recent": {
+    "detect_s": 17.26225185394287,
+    "detect_ext_s": 17.26225185394287,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 189.05909180641174
+   },
+   "fc_recent_inst": {
+    "detect_s": 17.052489757537842,
+    "detect_ext_s": 17.052489757537842,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 189.05909180641174
+   },
+   "fc_3s": {
+    "detect_s": 104.36253094673157,
+    "detect_ext_s": 104.36253094673157,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 189.05909180641174
+   },
+   "layer1_all": {
+    "detect_s": 0.5546975135803223,
+    "detect_ext_s": 0.5546975135803223,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 189.05909180641174
+   },
+   "v3_detect_s": 0.1,
+   "onset_sim": 1174.147996189,
+   "v3_onset_t": 1174.15,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_bias_008__goal_012__t2_20261122_061346",
+   "campaign": "imu_bias_008",
+   "onset_rel_s": 81.3140799999237,
+   "onset_abs": 1795346128.6212294,
+   "fc_recent": {
+    "detect_s": 17.37798047065735,
+    "detect_ext_s": 17.37798047065735,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 203.3728220462799
+   },
+   "fc_recent_inst": {
+    "detect_s": 17.178321361541748,
+    "detect_ext_s": 17.178321361541748,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 203.3728220462799
+   },
+   "fc_3s": {
+    "detect_s": 118.77461004257202,
+    "detect_ext_s": 118.77461004257202,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 203.3728220462799
+   },
+   "layer1_all": {
+    "detect_s": 0.5792207717895508,
+    "detect_ext_s": 0.5792207717895508,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 203.3728220462799
+   },
+   "v3_detect_s": 0.14,
+   "onset_sim": 1799.1136250920001,
+   "v3_onset_t": 1799.11,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_bias_008__goal_012__t3_20261122_062630",
+   "campaign": "imu_bias_008",
+   "onset_rel_s": 72.35136151313782,
+   "onset_abs": 1795346883.9528592,
+   "fc_recent": {
+    "detect_s": 17.751322507858276,
+    "detect_ext_s": 17.751322507858276,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 204.15968489646912
+   },
+   "fc_recent_inst": {
+    "detect_s": 17.44573736190796,
+    "detect_ext_s": 17.44573736190796,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 204.15968489646912
+   },
+   "fc_3s": {
+    "detect_s": 20.45890712738037,
+    "detect_ext_s": 20.45890712738037,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 204.15968489646912
+   },
+   "layer1_all": {
+    "detect_s": 0.555349588394165,
+    "detect_ext_s": 0.555349588394165,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 204.15968489646912
+   },
+   "v3_detect_s": 0.11,
+   "onset_sim": 2554.444650669,
+   "v3_onset_t": 2554.44,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_scale__goal_007__t1_20261122_063255",
+   "campaign": "imu_scale",
+   "onset_rel_s": 44.201345920562744,
+   "onset_abs": 1795347240.5309951,
+   "fc_recent": {
+    "detect_s": 11.87422800064087,
+    "detect_ext_s": 11.87422800064087,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 12.62416958808899
+   },
+   "fc_recent_inst": {
+    "detect_s": 11.96876335144043,
+    "detect_ext_s": 11.96876335144043,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 12.62416958808899
+   },
+   "fc_3s": {
+    "detect_s": 11.57234263420105,
+    "detect_ext_s": 11.57234263420105,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 12.62416958808899
+   },
+   "layer1_all": {
+    "detect_s": 4.578684568405151,
+    "detect_ext_s": 4.578684568405151,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 12.62416958808899
+   },
+   "v3_detect_s": 3.82,
+   "onset_sim": 2911.032466119,
+   "v3_onset_t": 2911.03,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_scale__goal_007__t2_20261122_064105",
+   "campaign": "imu_scale",
+   "onset_rel_s": 34.88914084434509,
+   "onset_abs": 1795347721.2013357,
+   "fc_recent": {
+    "detect_s": 11.20673942565918,
+    "detect_ext_s": 11.20673942565918,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 12.019827365875244
+   },
+   "fc_recent_inst": {
+    "detect_s": 10.901251316070557,
+    "detect_ext_s": 10.901251316070557,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 12.019827365875244
+   },
+   "fc_3s": {
+    "detect_s": 11.00587010383606,
+    "detect_ext_s": 11.00587010383606,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 12.019827365875244
+   },
+   "layer1_all": {
+    "detect_s": 3.3278210163116455,
+    "detect_ext_s": 3.3278210163116455,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 12.019827365875244
+   },
+   "v3_detect_s": 2.76,
+   "onset_sim": 3391.688715604,
+   "v3_onset_t": 3391.69,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_scale__goal_007__t3_20261122_064958",
+   "campaign": "imu_scale",
+   "onset_rel_s": 67.57769203186035,
+   "onset_abs": 1795348286.905878,
+   "fc_recent": {
+    "detect_s": 11.030437231063843,
+    "detect_ext_s": 11.030437231063843,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 11.519458293914795
+   },
+   "fc_recent_inst": {
+    "detect_s": 11.125411987304688,
+    "detect_ext_s": 11.125411987304688,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 11.519458293914795
+   },
+   "fc_3s": {
+    "detect_s": 10.002740144729614,
+    "detect_ext_s": 10.002740144729614,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 11.519458293914795
+   },
+   "layer1_all": {
+    "detect_s": 3.716273307800293,
+    "detect_ext_s": 3.716273307800293,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 11.519458293914795
+   },
+   "v3_detect_s": 3.24,
+   "onset_sim": 3957.4115871010004,
+   "v3_onset_t": 3957.41,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_scale__goal_012__t1_20261122_063652",
+   "campaign": "imu_scale",
+   "onset_rel_s": 46.85520553588867,
+   "onset_abs": 1795347480.1568582,
+   "fc_recent": {
+    "detect_s": 27.744893312454224,
+    "detect_ext_s": 27.744893312454224,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 29.653586864471436
+   },
+   "fc_recent_inst": {
+    "detect_s": 27.14844012260437,
+    "detect_ext_s": 27.14844012260437,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 29.653586864471436
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": 33.64281415939331,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 29.653586864471436
+   },
+   "layer1_all": {
+    "detect_s": 23.153916835784912,
+    "detect_ext_s": 23.153916835784912,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 29.653586864471436
+   },
+   "v3_detect_s": 20.5,
+   "onset_sim": 3150.649407887,
+   "v3_onset_t": 3150.65,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_scale__goal_012__t2_20261122_064449",
+   "campaign": "imu_scale",
+   "onset_rel_s": 77.70825338363647,
+   "onset_abs": 1795347988.3235888,
+   "fc_recent": {
+    "detect_s": 42.68196487426758,
+    "detect_ext_s": 42.68196487426758,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 44.37374448776245
+   },
+   "fc_recent_inst": {
+    "detect_s": 42.090665340423584,
+    "detect_ext_s": 42.090665340423584,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 44.37374448776245
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": 47.98419952392578,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 44.37374448776245
+   },
+   "layer1_all": {
+    "detect_s": 37.9801607131958,
+    "detect_ext_s": 37.9801607131958,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 44.37374448776245
+   },
+   "v3_detect_s": 35.23,
+   "onset_sim": 3658.8212370270003,
+   "v3_onset_t": 3658.82,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_scale__goal_012__t3_20261122_070401",
+   "campaign": "imu_scale",
+   "onset_rel_s": 66.21608662605286,
+   "onset_abs": 1795349134.4179916,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": 31.987473249435425,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.443461656570435
+   },
+   "fc_recent_inst": {
+    "detect_s": 27.992496967315674,
+    "detect_ext_s": 27.992496967315674,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.443461656570435
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": 34.482829093933105,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.443461656570435
+   },
+   "layer1_all": {
+    "detect_s": 23.98024344444275,
+    "detect_ext_s": 23.98024344444275,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.443461656570435
+   },
+   "v3_detect_s": 21.21,
+   "onset_sim": 186.236371058,
+   "v3_onset_t": 186.24,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_stuck__goal_007__t1_20261122_070856",
+   "campaign": "imu_stuck",
+   "onset_rel_s": 61.65096974372864,
+   "onset_abs": 1795349418.6449819,
+   "fc_recent": {
+    "detect_s": 15.556262969970703,
+    "detect_ext_s": 15.556262969970703,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 113.94989466667175
+   },
+   "fc_recent_inst": {
+    "detect_s": 15.556262969970703,
+    "detect_ext_s": 15.556262969970703,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 113.94989466667175
+   },
+   "fc_3s": {
+    "detect_s": 19.154830932617188,
+    "detect_ext_s": 19.154830932617188,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 113.94989466667175
+   },
+   "layer1_all": {
+    "detect_s": 2.7582850456237793,
+    "detect_ext_s": 2.7582850456237793,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 113.94989466667175
+   },
+   "v3_detect_s": 2.51,
+   "onset_sim": 470.43634638500004,
+   "v3_onset_t": 470.44,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_stuck__goal_007__t2_20261122_071728",
+   "campaign": "imu_stuck",
+   "onset_rel_s": 36.29872274398804,
+   "onset_abs": 1795349905.9042542,
+   "fc_recent": {
+    "detect_s": 49.902281761169434,
+    "detect_ext_s": 49.902281761169434,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 146.99425721168518
+   },
+   "fc_recent_inst": {
+    "detect_s": 49.79670453071594,
+    "detect_ext_s": 49.79670453071594,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 146.99425721168518
+   },
+   "fc_3s": {
+    "detect_s": 53.217238664627075,
+    "detect_ext_s": 53.217238664627075,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 146.99425721168518
+   },
+   "layer1_all": {
+    "detect_s": 37.79731750488281,
+    "detect_ext_s": 37.79731750488281,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 146.99425721168518
+   },
+   "v3_detect_s": 37.34,
+   "onset_sim": 957.713201215,
+   "v3_onset_t": 957.71,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_stuck__goal_007__t3_20261122_072607",
+   "campaign": "imu_stuck",
+   "onset_rel_s": 35.395315647125244,
+   "onset_abs": 1795350423.6276147,
+   "fc_recent": {
+    "detect_s": 14.569676637649536,
+    "detect_ext_s": 14.569676637649536,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 111.95965695381165
+   },
+   "fc_recent_inst": {
+    "detect_s": 14.369467973709106,
+    "detect_ext_s": 14.369467973709106,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 111.95965695381165
+   },
+   "fc_3s": {
+    "detect_s": 17.78034281730652,
+    "detect_ext_s": 17.78034281730652,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 111.95965695381165
+   },
+   "layer1_all": {
+    "detect_s": 2.874864339828491,
+    "detect_ext_s": 2.874864339828491,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 111.95965695381165
+   },
+   "v3_detect_s": 1.31,
+   "onset_sim": 1475.4355099870002,
+   "v3_onset_t": 1475.44,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_stuck__goal_012__t1_20261122_071259",
+   "campaign": "imu_stuck",
+   "onset_rel_s": 56.845951795578,
+   "onset_abs": 1795349657.8454013,
+   "fc_recent": {
+    "detect_s": 26.660388946533203,
+    "detect_ext_s": 26.660388946533203,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 141.55006766319275
+   },
+   "fc_recent_inst": {
+    "detect_s": 26.253342866897583,
+    "detect_ext_s": 26.253342866897583,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 141.55006766319275
+   },
+   "fc_3s": {
+    "detect_s": 47.14641523361206,
+    "detect_ext_s": 47.14641523361206,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 141.55006766319275
+   },
+   "layer1_all": {
+    "detect_s": 22.843904733657837,
+    "detect_ext_s": 22.843904733657837,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 141.55006766319275
+   },
+   "v3_detect_s": 6.6,
+   "onset_sim": 709.645661033,
+   "v3_onset_t": 709.65,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_stuck__goal_012__t2_20261122_072140",
+   "campaign": "imu_stuck",
+   "onset_rel_s": 59.06646156311035,
+   "onset_abs": 1795350180.658108,
+   "fc_recent": {
+    "detect_s": 26.455690622329712,
+    "detect_ext_s": 26.455690622329712,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 138.34581923484802
+   },
+   "fc_recent_inst": {
+    "detect_s": 25.9502055644989,
+    "detect_ext_s": 25.9502055644989,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 138.34581923484802
+   },
+   "fc_3s": {
+    "detect_s": 44.22950220108032,
+    "detect_ext_s": 44.22950220108032,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 138.34581923484802
+   },
+   "layer1_all": {
+    "detect_s": 22.937002420425415,
+    "detect_ext_s": 22.937002420425415,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 138.34581923484802
+   },
+   "v3_detect_s": 6.8,
+   "onset_sim": 1232.4487574680002,
+   "v3_onset_t": 1232.45,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_stuck__goal_012__t3_20261122_072938",
+   "campaign": "imu_stuck",
+   "onset_rel_s": 47.359904527664185,
+   "onset_abs": 1795350646.3724914,
+   "fc_recent": {
+    "detect_s": 26.45379948616028,
+    "detect_ext_s": 26.45379948616028,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 139.32783341407776
+   },
+   "fc_recent_inst": {
+    "detect_s": 25.230645895004272,
+    "detect_ext_s": 25.230645895004272,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 139.32783341407776
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 139.32783341407776
+   },
+   "layer1_all": {
+    "detect_s": 22.433531522750854,
+    "detect_ext_s": 22.433531522750854,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 139.32783341407776
+   },
+   "v3_detect_s": 7.21,
+   "onset_sim": 1698.1452195030001,
+   "v3_onset_t": 1698.15,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_sweep_stuck_straight__goal_007__t1_20261129_135734",
+   "campaign": "imu_sweep_stuck_straight",
+   "onset_rel_s": 113.9649920463562,
+   "onset_abs": 1795978795.1275675,
+   "fc_recent": {
+    "detect_s": 18.34614849090576,
+    "detect_ext_s": 18.34614849090576,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.047884702682495
+   },
+   "fc_recent_inst": {
+    "detect_s": 15.85220980644226,
+    "detect_ext_s": 15.85220980644226,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.047884702682495
+   },
+   "fc_3s": {
+    "detect_s": 21.43451452255249,
+    "detect_ext_s": 21.43451452255249,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.047884702682495
+   },
+   "layer1_all": {
+    "detect_s": 2.148738145828247,
+    "detect_ext_s": 2.148738145828247,
+    "pre_onset_alarm": true,
+    "alarm_at_onset": false,
+    "window_s": 30.047884702682495
+   },
+   "v3_detect_s": 1.21,
+   "onset_sim": 233.97251693500002,
+   "v3_onset_t": 233.97,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_sweep_stuck_straight__goal_007__t2_20261129_140259",
+   "campaign": "imu_sweep_stuck_straight",
+   "onset_rel_s": 84.29312896728516,
+   "onset_abs": 1795979085.0712292,
+   "fc_recent": {
+    "detect_s": 15.896372079849243,
+    "detect_ext_s": 15.896372079849243,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.042824268341064
+   },
+   "fc_recent_inst": {
+    "detect_s": 15.403307437896729,
+    "detect_ext_s": 15.403307437896729,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.042824268341064
+   },
+   "fc_3s": {
+    "detect_s": 20.802902936935425,
+    "detect_ext_s": 20.802902936935425,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.042824268341064
+   },
+   "layer1_all": {
+    "detect_s": 2.3178131580352783,
+    "detect_ext_s": 2.3178131580352783,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.042824268341064
+   },
+   "v3_detect_s": 1.35,
+   "onset_sim": 523.92924271,
+   "v3_onset_t": 523.93,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_sweep_stuck_straight__goal_007__t3_20261129_140737",
+   "campaign": "imu_sweep_stuck_straight",
+   "onset_rel_s": 89.03531432151794,
+   "onset_abs": 1795979367.4182248,
+   "fc_recent": {
+    "detect_s": 18.549765586853027,
+    "detect_ext_s": 18.549765586853027,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.04859447479248
+   },
+   "fc_recent_inst": {
+    "detect_s": 15.269289016723633,
+    "detect_ext_s": 15.269289016723633,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.04859447479248
+   },
+   "fc_3s": {
+    "detect_s": 21.353609561920166,
+    "detect_ext_s": 21.353609561920166,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.04859447479248
+   },
+   "layer1_all": {
+    "detect_s": 2.24865984916687,
+    "detect_ext_s": 2.24865984916687,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 30.04859447479248
+   },
+   "v3_detect_s": 1.32,
+   "onset_sim": 806.2681793710001,
+   "v3_onset_t": 806.27,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "imu_sweep_stuck_ttt06__goal_012__t1_20261129_134730",
+   "campaign": "imu_sweep_stuck_ttt06",
+   "onset_rel_s": 66.24827718734741,
+   "onset_abs": 1795978137.9017189,
+   "fc_recent": {
+    "detect_s": 30.762201070785522,
+    "detect_ext_s": 30.762201070785522,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 120.0103542804718
+   },
+   "fc_recent_inst": {
+    "detect_s": 30.056954860687256,
+    "detect_ext_s": 30.056954860687256,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 120.0103542804718
+   },
+   "fc_3s": {
+    "detect_s": 53.16917824745178,
+    "detect_ext_s": 53.16917824745178,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 120.0103542804718
+   },
+   "layer1_all": {
+    "detect_s": 28.15664505958557,
+    "detect_ext_s": 28.15664505958557,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 120.0103542804718
+   },
+   "v3_detect_s": 7.9,
+   "onset_sim": 182.07885426700003,
+   "v3_onset_t": 182.08,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_dy_all_10__goal_007__t1_20261129_161043",
+   "campaign": "lidar_extr_dy_all_10",
+   "onset_rel_s": 52.99851179122925,
+   "onset_abs": 1795986717.7296035,
+   "fc_recent": {
+    "detect_s": 4.173686742782593,
+    "detect_ext_s": 4.173686742782593,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.067623138427734
+   },
+   "fc_recent_inst": {
+    "detect_s": 3.7749786376953125,
+    "detect_ext_s": 3.7749786376953125,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.067623138427734
+   },
+   "fc_3s": {
+    "detect_s": 7.069438219070435,
+    "detect_ext_s": 7.069438219070435,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.067623138427734
+   },
+   "layer1_all": {
+    "detect_s": 4.173686742782593,
+    "detect_ext_s": 4.173686742782593,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.067623138427734
+   },
+   "v3_detect_s": 0.01,
+   "onset_sim": 968.768781673,
+   "v3_onset_t": 968.77,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_dy_all_10__goal_007__t2_20261129_215510",
+   "campaign": "lidar_extr_dy_all_10",
+   "onset_rel_s": 52.31276488304138,
+   "onset_abs": 1796007384.00122,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": 60.98965501785278,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07435989379883
+   },
+   "fc_recent_inst": {
+    "detect_s": 4.098541259765625,
+    "detect_ext_s": 4.098541259765625,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07435989379883
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07435989379883
+   },
+   "layer1_all": {
+    "detect_s": 0.8708879947662354,
+    "detect_ext_s": 0.8708879947662354,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07435989379883
+   },
+   "v3_detect_s": 0.04,
+   "onset_sim": 2361.008149828,
+   "v3_onset_t": 2361.01,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_dy_all_10__goal_007__t3_20261129_215854",
+   "campaign": "lidar_extr_dy_all_10",
+   "onset_rel_s": 51.847535610198975,
+   "onset_abs": 1796007607.2264771,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": 60.869099617004395,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07344460487366
+   },
+   "fc_recent_inst": {
+    "detect_s": 0.5438485145568848,
+    "detect_ext_s": 0.5438485145568848,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07344460487366
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07344460487366
+   },
+   "layer1_all": {
+    "detect_s": 0.7640986442565918,
+    "detect_ext_s": 0.7640986442565918,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07344460487366
+   },
+   "v3_detect_s": 0.01,
+   "onset_sim": 2584.2404273300003,
+   "v3_onset_t": 2584.24,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_dy_all_10__goal_007__t4_20261129_220238",
+   "campaign": "lidar_extr_dy_all_10",
+   "onset_rel_s": 52.359684228897095,
+   "onset_abs": 1796007831.844223,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": 60.94647407531738,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07008099555969
+   },
+   "fc_recent_inst": {
+    "detect_s": null,
+    "detect_ext_s": 60.33631110191345,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07008099555969
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07008099555969
+   },
+   "layer1_all": {
+    "detect_s": 0.7479026317596436,
+    "detect_ext_s": 0.7479026317596436,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07008099555969
+   },
+   "v3_detect_s": 0.0,
+   "onset_sim": 2808.84751953,
+   "v3_onset_t": 2808.85,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_dy_all_10__goal_012__t1_20261129_204029",
+   "campaign": "lidar_extr_dy_all_10",
+   "onset_rel_s": 47.7902295589447,
+   "onset_abs": 1796002898.3208823,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": 60.90270233154297,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.0528085231781
+   },
+   "fc_recent_inst": {
+    "detect_s": 0.5070645809173584,
+    "detect_ext_s": 0.5070645809173584,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.0528085231781
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.0528085231781
+   },
+   "layer1_all": {
+    "detect_s": 0.8116245269775391,
+    "detect_ext_s": 0.8116245269775391,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.0528085231781
+   },
+   "v3_detect_s": 0.06,
+   "onset_sim": 1976.1749297790002,
+   "v3_onset_t": 1976.17,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_dy_all_10__goal_012__t2_20261129_204624",
+   "campaign": "lidar_extr_dy_all_10",
+   "onset_rel_s": 40.74341177940369,
+   "onset_abs": 1796003246.6752841,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": 60.86428260803223,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07278490066528
+   },
+   "fc_recent_inst": {
+    "detect_s": 0.4564955234527588,
+    "detect_ext_s": 0.4564955234527588,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07278490066528
+   },
+   "fc_3s": {
+    "detect_s": 46.94770646095276,
+    "detect_ext_s": 46.94770646095276,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07278490066528
+   },
+   "layer1_all": {
+    "detect_s": 0.7621943950653076,
+    "detect_ext_s": 0.7621943950653076,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07278490066528
+   },
+   "v3_detect_s": 0.01,
+   "onset_sim": 2324.5256023680004,
+   "v3_onset_t": 2324.53,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_dy_all_10__goal_012__t3_20261129_205211",
+   "campaign": "lidar_extr_dy_all_10",
+   "onset_rel_s": 42.58578968048096,
+   "onset_abs": 1796003595.6286747,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": 60.89446973800659,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05508899688721
+   },
+   "fc_recent_inst": {
+    "detect_s": 0.5095441341400146,
+    "detect_ext_s": 0.5095441341400146,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05508899688721
+   },
+   "fc_3s": {
+    "detect_s": 41.698206663131714,
+    "detect_ext_s": 41.698206663131714,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05508899688721
+   },
+   "layer1_all": {
+    "detect_s": 0.7962570190429688,
+    "detect_ext_s": 0.7962570190429688,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05508899688721
+   },
+   "v3_detect_s": 0.09,
+   "onset_sim": 2673.445645412,
+   "v3_onset_t": 2673.45,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_20__goal_007__t1_20261129_153000",
+   "campaign": "lidar_extr_yaw_all_20",
+   "onset_rel_s": 63.10693311691284,
+   "onset_abs": 1795984285.2256944,
+   "fc_recent": {
+    "detect_s": 22.583396911621094,
+    "detect_ext_s": 22.583396911621094,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06805658340454
+   },
+   "fc_recent_inst": {
+    "detect_s": 21.98279571533203,
+    "detect_ext_s": 21.98279571533203,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06805658340454
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06805658340454
+   },
+   "layer1_all": {
+    "detect_s": 5.497028112411499,
+    "detect_ext_s": 5.497028112411499,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06805658340454
+   },
+   "v3_detect_s": 0.03,
+   "onset_sim": 602.202045504,
+   "v3_onset_t": 602.2,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_20__goal_007__t2_20261129_211839",
+   "campaign": "lidar_extr_yaw_all_20",
+   "onset_rel_s": 77.22015333175659,
+   "onset_abs": 1796005217.8037345,
+   "fc_recent": {
+    "detect_s": 18.8740394115448,
+    "detect_ext_s": 18.8740394115448,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06280970573425
+   },
+   "fc_recent_inst": {
+    "detect_s": 18.472933292388916,
+    "detect_ext_s": 18.472933292388916,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06280970573425
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06280970573425
+   },
+   "layer1_all": {
+    "detect_s": 18.8740394115448,
+    "detect_ext_s": 18.8740394115448,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06280970573425
+   },
+   "v3_detect_s": 0.01,
+   "onset_sim": 194.838793232,
+   "v3_onset_t": 194.84,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_20__goal_007__t3_20261129_212251",
+   "campaign": "lidar_extr_yaw_all_20",
+   "onset_rel_s": 58.04275727272034,
+   "onset_abs": 1796005451.0245066,
+   "fc_recent": {
+    "detect_s": 18.366899251937866,
+    "detect_ext_s": 18.366899251937866,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07361650466919
+   },
+   "fc_recent_inst": {
+    "detect_s": 17.966798305511475,
+    "detect_ext_s": 17.966798305511475,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07361650466919
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07361650466919
+   },
+   "layer1_all": {
+    "detect_s": 18.366899251937866,
+    "detect_ext_s": 18.366899251937866,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07361650466919
+   },
+   "v3_detect_s": 0.0,
+   "onset_sim": 428.04636365700003,
+   "v3_onset_t": 428.05,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_20__goal_007__t4_20261129_212645",
+   "campaign": "lidar_extr_yaw_all_20",
+   "onset_rel_s": 54.85463285446167,
+   "onset_abs": 1796005681.4403377,
+   "fc_recent": {
+    "detect_s": 21.343551635742188,
+    "detect_ext_s": 21.343551635742188,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.0729615688324
+   },
+   "fc_recent_inst": {
+    "detect_s": 20.847376108169556,
+    "detect_ext_s": 20.847376108169556,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.0729615688324
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.0729615688324
+   },
+   "layer1_all": {
+    "detect_s": 21.343551635742188,
+    "detect_ext_s": 21.343551635742188,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.0729615688324
+   },
+   "v3_detect_s": 0.01,
+   "onset_sim": 658.443484161,
+   "v3_onset_t": 658.44,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_20__goal_012__t1_20261129_182901",
+   "campaign": "lidar_extr_yaw_all_20",
+   "onset_rel_s": 88.83476161956787,
+   "onset_abs": 1795995051.4208753,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": true,
+    "alarm_at_onset": false,
+    "window_s": 60.070703744888306
+   },
+   "fc_recent_inst": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": true,
+    "alarm_at_onset": false,
+    "window_s": 60.070703744888306
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.070703744888306
+   },
+   "layer1_all": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": true,
+    "alarm_at_onset": false,
+    "window_s": 60.070703744888306
+   },
+   "v3_detect_s": 0.03,
+   "onset_sim": 218.655943422,
+   "v3_onset_t": 218.66,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_20__goal_012__t3_20261129_191736",
+   "campaign": "lidar_extr_yaw_all_20",
+   "onset_rel_s": 48.78860020637512,
+   "onset_abs": 1795997926.2759793,
+   "fc_recent": {
+    "detect_s": 38.11438846588135,
+    "detect_ext_s": 38.11438846588135,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05894708633423
+   },
+   "fc_recent_inst": {
+    "detect_s": 37.71399784088135,
+    "detect_ext_s": 37.71399784088135,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05894708633423
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05894708633423
+   },
+   "layer1_all": {
+    "detect_s": 23.72327470779419,
+    "detect_ext_s": 23.72327470779419,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05894708633423
+   },
+   "v3_detect_s": 0.06,
+   "onset_sim": 1569.8566767290001,
+   "v3_onset_t": 1569.86,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_20__goal_012__t5_20261129_201015",
+   "campaign": "lidar_extr_yaw_all_20",
+   "onset_rel_s": 59.747742652893066,
+   "onset_abs": 1796001096.7815278,
+   "fc_recent": {
+    "detect_s": 38.546013832092285,
+    "detect_ext_s": 38.546013832092285,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.092670917510986
+   },
+   "fc_recent_inst": {
+    "detect_s": 38.23696327209473,
+    "detect_ext_s": 38.23696327209473,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.092670917510986
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.092670917510986
+   },
+   "layer1_all": {
+    "detect_s": 23.035573482513428,
+    "detect_ext_s": 23.035573482513428,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.092670917510986
+   },
+   "v3_detect_s": 0.01,
+   "onset_sim": 174.61956931400002,
+   "v3_onset_t": 174.62,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_50__goal_007__t1_20261129_160151",
+   "campaign": "lidar_extr_yaw_all_50",
+   "onset_rel_s": 52.03831887245178,
+   "onset_abs": 1795986185.0334835,
+   "fc_recent": {
+    "detect_s": 3.171976327896118,
+    "detect_ext_s": 3.171976327896118,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06578612327576
+   },
+   "fc_recent_inst": {
+    "detect_s": 2.584228515625,
+    "detect_ext_s": 2.584228515625,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06578612327576
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06578612327576
+   },
+   "layer1_all": {
+    "detect_s": 0.9813425540924072,
+    "detect_ext_s": 0.9813425540924072,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.06578612327576
+   },
+   "v3_detect_s": 0.03,
+   "onset_sim": 436.057076815,
+   "v3_onset_t": 436.06,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_50__goal_007__t2_20261129_213057",
+   "campaign": "lidar_extr_yaw_all_50",
+   "onset_rel_s": 54.72548151016235,
+   "onset_abs": 1796005933.00405,
+   "fc_recent": {
+    "detect_s": 4.880852699279785,
+    "detect_ext_s": 4.880852699279785,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07780337333679
+   },
+   "fc_recent_inst": {
+    "detect_s": 3.9751193523406982,
+    "detect_ext_s": 3.9751193523406982,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07780337333679
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07780337333679
+   },
+   "layer1_all": {
+    "detect_s": 2.6805150508880615,
+    "detect_ext_s": 2.6805150508880615,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07780337333679
+   },
+   "v3_detect_s": 0.32,
+   "onset_sim": 910.0291268520001,
+   "v3_onset_t": 910.03,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_50__goal_007__t3_20261129_213443",
+   "campaign": "lidar_extr_yaw_all_50",
+   "onset_rel_s": 56.04735994338989,
+   "onset_abs": 1796006161.032065,
+   "fc_recent": {
+    "detect_s": 5.953451633453369,
+    "detect_ext_s": 5.953451633453369,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07612347602844
+   },
+   "fc_recent_inst": {
+    "detect_s": 5.458833932876587,
+    "detect_ext_s": 5.458833932876587,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07612347602844
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07612347602844
+   },
+   "layer1_all": {
+    "detect_s": 0.9565305709838867,
+    "detect_ext_s": 0.9565305709838867,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.07612347602844
+   },
+   "v3_detect_s": 0.0,
+   "onset_sim": 1138.047189915,
+   "v3_onset_t": 1138.05,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_50__goal_007__t4_20261129_213831",
+   "campaign": "lidar_extr_yaw_all_50",
+   "onset_rel_s": 53.481942653656006,
+   "onset_abs": 1796006385.8697536,
+   "fc_recent": {
+    "detect_s": 5.41393256187439,
+    "detect_ext_s": 5.41393256187439,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.058024406433105
+   },
+   "fc_recent_inst": {
+    "detect_s": 3.01369047164917,
+    "detect_ext_s": 3.01369047164917,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.058024406433105
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.058024406433105
+   },
+   "layer1_all": {
+    "detect_s": 1.012871265411377,
+    "detect_ext_s": 1.012871265411377,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.058024406433105
+   },
+   "v3_detect_s": 0.06,
+   "onset_sim": 1362.8930859650002,
+   "v3_onset_t": 1362.89,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_50__goal_012__t1_20261129_192353",
+   "campaign": "lidar_extr_yaw_all_50",
+   "onset_rel_s": 70.39587688446045,
+   "onset_abs": 1795998325.378862,
+   "fc_recent": {
+    "detect_s": 8.337335586547852,
+    "detect_ext_s": 8.337335586547852,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05617070198059
+   },
+   "fc_recent_inst": {
+    "detect_s": 8.231682062149048,
+    "detect_ext_s": 8.231682062149048,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05617070198059
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05617070198059
+   },
+   "layer1_all": {
+    "detect_s": 1.0104117393493652,
+    "detect_ext_s": 1.0104117393493652,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.05617070198059
+   },
+   "v3_detect_s": 0.09,
+   "onset_sim": 1968.931470658,
+   "v3_onset_t": 1968.93,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_50__goal_012__t2_20261129_192821",
+   "campaign": "lidar_extr_yaw_all_50",
+   "onset_rel_s": 42.01166248321533,
+   "onset_abs": 1795998565.0050914,
+   "fc_recent": {
+    "detect_s": 5.789345026016235,
+    "detect_ext_s": 5.789345026016235,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.04986810684204
+   },
+   "fc_recent_inst": {
+    "detect_s": 5.483412265777588,
+    "detect_ext_s": 5.483412265777588,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.04986810684204
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.04986810684204
+   },
+   "layer1_all": {
+    "detect_s": 2.1855244636535645,
+    "detect_ext_s": 2.1855244636535645,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.04986810684204
+   },
+   "v3_detect_s": 0.03,
+   "onset_sim": 2208.583100871,
+   "v3_onset_t": 2208.58,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_50__goal_012__t3_20261129_193218",
+   "campaign": "lidar_extr_yaw_all_50",
+   "onset_rel_s": 38.51906776428223,
+   "onset_abs": 1795998797.6238544,
+   "fc_recent": {
+    "detect_s": 5.572803974151611,
+    "detect_ext_s": 5.572803974151611,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.077189683914185
+   },
+   "fc_recent_inst": {
+    "detect_s": 5.173663377761841,
+    "detect_ext_s": 5.173663377761841,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.077189683914185
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.077189683914185
+   },
+   "layer1_all": {
+    "detect_s": 0.8639895915985107,
+    "detect_ext_s": 0.8639895915985107,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 60.077189683914185
+   },
+   "v3_detect_s": 0.02,
+   "onset_sim": 2441.197789507,
+   "v3_onset_t": 2441.2,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_ramp__goal_007__t1_20261129_174631",
+   "campaign": "lidar_extr_yaw_all_ramp",
+   "onset_rel_s": 82.58595776557922,
+   "onset_abs": 1795992495.1664345,
+   "fc_recent": {
+    "detect_s": 21.81248688697815,
+    "detect_ext_s": 21.81248688697815,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12107753753662
+   },
+   "fc_recent_inst": {
+    "detect_s": 21.333702325820923,
+    "detect_ext_s": 21.333702325820923,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12107753753662
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12107753753662
+   },
+   "layer1_all": {
+    "detect_s": 21.81248688697815,
+    "detect_ext_s": 21.81248688697815,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12107753753662
+   },
+   "v3_detect_s": 7.17,
+   "onset_sim": 3332.017406936,
+   "v3_onset_t": 3332.02,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_ramp__goal_007__t2_20261129_214234",
+   "campaign": "lidar_extr_yaw_all_ramp",
+   "onset_rel_s": 51.71733117103577,
+   "onset_abs": 1796006627.4015095,
+   "fc_recent": {
+    "detect_s": 18.490743160247803,
+    "detect_ext_s": 18.490743160247803,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12472128868103
+   },
+   "fc_recent_inst": {
+    "detect_s": 18.08644413948059,
+    "detect_ext_s": 18.08644413948059,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12472128868103
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12472128868103
+   },
+   "layer1_all": {
+    "detect_s": 18.490743160247803,
+    "detect_ext_s": 18.490743160247803,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12472128868103
+   },
+   "v3_detect_s": 8.24,
+   "onset_sim": 1604.412639862,
+   "v3_onset_t": 1604.41,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_ramp__goal_007__t3_20261129_214615",
+   "campaign": "lidar_extr_yaw_all_ramp",
+   "onset_rel_s": 51.77229928970337,
+   "onset_abs": 1796006848.6480265,
+   "fc_recent": {
+    "detect_s": 18.747269868850708,
+    "detect_ext_s": 18.747269868850708,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.15379095077515
+   },
+   "fc_recent_inst": {
+    "detect_s": 18.241621017456055,
+    "detect_ext_s": 18.241621017456055,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.15379095077515
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.15379095077515
+   },
+   "layer1_all": {
+    "detect_s": 18.64092254638672,
+    "detect_ext_s": 18.64092254638672,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.15379095077515
+   },
+   "v3_detect_s": 7.6,
+   "onset_sim": 1825.6463984450002,
+   "v3_onset_t": 1825.65,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_ramp__goal_007__t4_20261129_215108",
+   "campaign": "lidar_extr_yaw_all_ramp",
+   "onset_rel_s": 51.882994651794434,
+   "onset_abs": 1796007141.5887778,
+   "fc_recent": {
+    "detect_s": 18.702468156814575,
+    "detect_ext_s": 18.702468156814575,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.125155210495
+   },
+   "fc_recent_inst": {
+    "detect_s": 18.306743383407593,
+    "detect_ext_s": 18.306743383407593,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.125155210495
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.125155210495
+   },
+   "layer1_all": {
+    "detect_s": 18.702468156814575,
+    "detect_ext_s": 18.702468156814575,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.125155210495
+   },
+   "v3_detect_s": 5.36,
+   "onset_sim": 2118.594639706,
+   "v3_onset_t": 2118.59,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_ramp__goal_012__t1_20261129_201647",
+   "campaign": "lidar_extr_yaw_all_ramp",
+   "onset_rel_s": 59.44036555290222,
+   "onset_abs": 1796001487.9660342,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.16148900985718
+   },
+   "fc_recent_inst": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.16148900985718
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.16148900985718
+   },
+   "layer1_all": {
+    "detect_s": 22.872075080871582,
+    "detect_ext_s": 22.872075080871582,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.16148900985718
+   },
+   "v3_detect_s": 8.5,
+   "onset_sim": 565.8320844790001,
+   "v3_onset_t": 565.83,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_ramp__goal_012__t2_20261129_202443",
+   "campaign": "lidar_extr_yaw_all_ramp",
+   "onset_rel_s": 63.70257830619812,
+   "onset_abs": 1796001968.7326021,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12984251976013
+   },
+   "fc_recent_inst": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12984251976013
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12984251976013
+   },
+   "layer1_all": {
+    "detect_s": 21.702420949935913,
+    "detect_ext_s": 21.702420949935913,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.12984251976013
+   },
+   "v3_detect_s": 7.14,
+   "onset_sim": 1046.5893108290002,
+   "v3_onset_t": 1046.59,
+   "v3_channel": "consistency"
+  },
+  {
+   "trial": "lidar_extr_yaw_all_ramp__goal_012__t3_20261129_203216",
+   "campaign": "lidar_extr_yaw_all_ramp",
+   "onset_rel_s": 59.56682324409485,
+   "onset_abs": 1796002417.2879932,
+   "fc_recent": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.18516898155212
+   },
+   "fc_recent_inst": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.18516898155212
+   },
+   "fc_3s": {
+    "detect_s": null,
+    "detect_ext_s": null,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.18516898155212
+   },
+   "layer1_all": {
+    "detect_s": 23.245781660079956,
+    "detect_ext_s": 23.245781660079956,
+    "pre_onset_alarm": false,
+    "alarm_at_onset": false,
+    "window_s": 90.18516898155212
+   },
+   "v3_detect_s": 8.41,
+   "onset_sim": 1495.124934897,
+   "v3_onset_t": 1495.12,
+   "v3_channel": "consistency"
+  }
+ ]
+}
